@@ -94,7 +94,12 @@ def macro_direction(datasets_1h: dict[str, DataSet], config: dict) -> dict:
     total = len([v for v in detail.values() if v is not None])
     return {"detail": detail, "bullish_count": bullish, "total": total,
             "macro_ok": total > 0 and bullish >= 1,
-            "macro_strong": total > 0 and bullish == total}
+            "macro_strong": total > 0 and bullish == total,
+            # Gemini Agent 2 (18:56 hourly): 1H macro bullish ko daily
+            # trend se alag label karo, warna LIVE daily FAIL ke saath
+            # takrao lagta hai. Yeh sirf label hai, gate nahi badalta.
+            "label": ("intraday (1H EMA50) bullish, HTF daily "
+                      "unconfirmed — live daily checklist alag hai")}
 
 
 # --- Scoring (100 mein se, 4 layer) ---------------------------------
@@ -116,6 +121,10 @@ class DreamScore:
     risk_reward: float = 0.0
     profit_cost_multiple: float = 0.0
     friction_r: float = 0.0
+    friction_breakdown: dict = field(default_factory=dict)
+    shadow_capped_score: float | None = None
+    cap_reasons: list = field(default_factory=list)
+    atr_value: float | None = None
     volume_ratio_value: float | None = None
     relative_strength: float | None = None
     distance_in_atr: float | None = None
@@ -135,7 +144,16 @@ class DreamScore:
                  "trade nahi (80+ bhi auto buy nahi)")
         sig = ", ".join(s["strategy"] for s in self.signals) or "koi nahi"
         of = self.indicators.get("order_flow_body_ratio")
-        return (f"{self.symbol} [{self.kind}/{self.tier}] score {self.total:.0f}/100 "
+        cap = (f" shadow-cap {self.shadow_capped_score:.0f}"
+               if self.shadow_capped_score is not None
+               and self.shadow_capped_score < self.total else "")
+        fb = self.friction_breakdown or {}
+        fric = (f" friction {fb.get('friction_r')}R "
+                f"(fees {fb.get('fee_r')}R + slippage "
+                f"{fb.get('slippage_r')}R, stop "
+                f"{fb.get('stop_distance_pct')}%, spread data nahi)"
+                if fb else "")
+        return (f"{self.symbol} [{self.kind}/{self.tier}] score {self.total:.0f}/100{cap}{fric} "
                 f"OF-body {of} "
                 f"({layers}) regime {self.regime} qeemat {self.price:.4f} "
                 f"vol {self.volume_ratio_value} RS {self.relative_strength} "
@@ -599,6 +617,177 @@ def regime_signals(symbol: str, ds1h: DataSet, config: dict,
     return signals
 
 
+def friction_decomposition(price: float, stop_dist: float,
+                           config: dict) -> dict:
+    """Friction ko hison mein toro (Gemini teeno agents, 18:56 hourly).
+
+    Gate 0.20R barqarar hai — yeh sirf saboot hai ke reject ki wajah
+    fees hai, slippage hai ya stop bohat tight hai. Spread ka
+    tasdeeq-shuda public data nahi, is liye spread_pct None
+    ("data nahi") hai, andaza nahi lagaya jata.
+    """
+    fees = config["fees"]
+    fee_pct = float(fees["buy_pct"]) + float(fees["sell_pct"])
+    slippage_pct = 2.0 * float(fees.get("slippage_pct", 0.0))
+    total_pct = fee_pct + slippage_pct
+    stop_pct = (stop_dist / price * 100.0) if price > 0 else 0.0
+    def in_r(pct):
+        return round(pct / stop_pct, 3) if stop_pct > 0 else 999.0
+    friction_r = in_r(total_pct)
+    rr = float(config["dream"].get("min_risk_reward", 1.5))
+    # Breakeven win rate: p*(RR-f) = (1-p)*(1+f)  =>  p=(1+f)/(RR+1)
+    breakeven = round((1.0 + friction_r) / (rr + 1.0) * 100.0, 1)
+    return {"fee_pct_roundtrip": round(fee_pct, 4),
+            "slippage_pct_roundtrip": round(slippage_pct, 4),
+            "spread_pct": None,
+            "spread_note": "data nahi — public spread source tay nahi",
+            "total_cost_pct": round(total_pct, 4),
+            "stop_distance_pct": round(stop_pct, 3),
+            "fee_r": in_r(fee_pct), "slippage_r": in_r(slippage_pct),
+            "friction_r": friction_r,
+            "max_friction_r": float(config["dream"].get(
+                "max_friction_r", 0.20)),
+            "breakeven_win_rate_pct_at_min_rr": breakeven}
+
+
+def shadow_capped_score(total: float, regime: str,
+                        vol_ratio: float | None,
+                        config: dict) -> tuple[float, list]:
+    """Choppy/low-volume par shadow cap — sirf diagnostic.
+
+    Asal score aur eligibility NAHI badaltay (choppy pehle hi
+    no-trade hai). Maqsad: LINK 93 jaisay score log mein jhooti
+    taqat na dikhayen; cap qaida tab bane ga jab 30-50 rejected
+    shadow outcomes saboot dein.
+    """
+    cap_cfg = config["dream"].get("shadow_score_cap", {})
+    capped, reasons = float(total), []
+    choppy_cap = float(cap_cfg.get("choppy_cap", 75))
+    if regime == "choppy" and capped > choppy_cap:
+        capped = choppy_cap
+        reasons.append(f"choppy regime shadow cap {choppy_cap:.0f}")
+    low_thr = float(cap_cfg.get("low_volume_threshold", 0.8))
+    low_cap = float(cap_cfg.get("low_volume_cap", 79))
+    if vol_ratio is not None and vol_ratio < low_thr and capped > low_cap:
+        capped = low_cap
+        reasons.append(
+            f"volume {vol_ratio:.2f} guna kam, shadow cap {low_cap:.0f}")
+    return round(capped, 2), reasons
+
+
+def build_pullback_shadow_record(score: "DreamScore", config: dict,
+                                 now: datetime) -> dict | None:
+    """80+ friction-rejected coin ke liye virtual pullback-limit record.
+
+    Limit = qeemat - 0.5 ATR. Fill sirf tab mana jayega jab qeemat
+    limit se kam az kam 0.05% neechay jaye (Agent 1 ki sakht shart:
+    sirf wick touch par asal order aksar fill nahi hota). Yeh
+    shadow hisaab hai, koi order nahi lagta.
+    """
+    if score.total < float(config["dream"].get("min_score", 80)):
+        return None
+    if score.friction_r <= float(config["dream"].get(
+            "max_friction_r", 0.20)):
+        return None
+    if not score.atr_value:
+        return None
+    log_cfg = config["dream"].get("friction_logger", {})
+    limit = score.price - float(log_cfg.get("pullback_atr", 0.5)) * score.atr_value
+    stop_dist = score.price - score.stop
+    return {
+        "symbol": score.symbol, "recorded_at": now.isoformat(),
+        "score": score.total,
+        "shadow_capped_score": score.shadow_capped_score,
+        "regime": score.regime, "price_at_scan": score.price,
+        "limit_price": round(limit, 8),
+        "fill_threshold": round(
+            limit * (1 - float(log_cfg.get(
+                "fill_below_limit_pct", 0.05)) / 100.0), 8),
+        "fill_window_hours": float(log_cfg.get("fill_window_hours", 2)),
+        "stop": round(limit - stop_dist, 8),
+        "target": round(limit + float(config["dream"].get(
+            "min_risk_reward", 1.5)) * stop_dist, 8),
+        "friction_breakdown": score.friction_breakdown,
+        "status": "tracking", "filled_at": None, "outcome": None,
+        "note": "virtual shadow, koi order nahi; fill sirf limit se "
+                "0.05% neechay janay par"}
+
+
+def evaluate_pullback_shadow(record: dict, candles: list) -> dict:
+    """Band candles (dict: at/high/low/close) se fill/outcome parkho."""
+    if record.get("status") != "tracking":
+        return record
+    start = datetime.fromisoformat(record["recorded_at"])
+    deadline = start + timedelta(
+        hours=float(record.get("fill_window_hours", 2)))
+    for candle in candles:
+        at = candle["at"]
+        if isinstance(at, str):
+            at = datetime.fromisoformat(at)
+        if at <= start:
+            continue
+        if record.get("filled_at") is None:
+            if at > deadline:
+                record["status"] = "expired_no_fill"
+                record["outcome"] = "no_fill"
+                return record
+            if candle["low"] <= record["fill_threshold"]:
+                record["filled_at"] = at.isoformat()
+                continue
+        else:
+            if candle["low"] <= record["stop"]:
+                record["status"] = "closed"
+                record["outcome"] = "would_lose"
+                return record
+            if candle["high"] >= record["target"]:
+                record["status"] = "closed"
+                record["outcome"] = "would_win"
+                return record
+    return record
+
+
+def build_rejected_counterfactual(score: "DreamScore", config: dict,
+                                  now: datetime) -> dict | None:
+    """80+ rejected setup ka 1H/4H/24H counterfactual record.
+
+    30-50 aisay records ke baad hi pata chale ga friction gate ne
+    haar se bachaya ya trend miss karwaya (Agent 2/3). Hindsight
+    warning: yeh data qaida dheela karne ke liye akela kafi nahi.
+    """
+    if score.total < float(config["dream"].get("min_score", 80)):
+        return None
+    if score.eligible:
+        return None
+    horizons = config["dream"].get("friction_logger", {}).get(
+        "counterfactual_horizons_hours", [1, 4, 24])
+    return {"symbol": score.symbol, "recorded_at": now.isoformat(),
+            "score": score.total,
+            "shadow_capped_score": score.shadow_capped_score,
+            "regime": score.regime, "price_at_scan": score.price,
+            "friction_breakdown": score.friction_breakdown,
+            "reject_reasons": list(score.reasons),
+            "horizons": {str(h): None for h in horizons},
+            "status": "tracking"}
+
+
+def evaluate_counterfactual(record: dict, price_now: float,
+                            now: datetime) -> dict:
+    start = datetime.fromisoformat(record["recorded_at"])
+    for horizon in list(record.get("horizons", {})):
+        if record["horizons"][horizon] is not None:
+            continue
+        if now >= start + timedelta(hours=float(horizon)):
+            base = record["price_at_scan"]
+            record["horizons"][horizon] = {
+                "price": price_now,
+                "move_pct": round((price_now - base) / base * 100.0, 3)
+                if base else None,
+                "at": now.isoformat()}
+    if all(v is not None for v in record.get("horizons", {}).values()):
+        record["status"] = "resolved"
+    return record
+
+
 def score_coin(symbol: str, kind: str, ds1h: DataSet,
                ds15m: DataSet | None, config: dict, macro: dict,
                btc_1h: DataSet | None,
@@ -659,6 +848,9 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
     # ho to stop itna tight hai ke fees hi edge kha jayengi — reject.
     friction_r = ((price * cost_pct / 100.0) / stop_dist
                   if stop_dist > 0 else 999.0)
+    breakdown = friction_decomposition(price, stop_dist, config)
+    capped_score, cap_reasons = shadow_capped_score(
+        total, regime_info["regime"], vol_ratio, config)
     if friction_r > float(dcfg.get("max_friction_r", 0.20)):
         eligible = False
         reasons.append(
@@ -692,6 +884,9 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         entry=price, stop=stop, target=target, risk_reward=round(rr, 3),
         profit_cost_multiple=round(profit_cost_multiple, 2),
         friction_r=round(friction_r, 3),
+        friction_breakdown=breakdown,
+        shadow_capped_score=capped_score, cap_reasons=cap_reasons,
+        atr_value=round(atr_value, 8) if atr_value else None,
         volume_ratio_value=(round(vol_ratio, 3) if vol_ratio is not None else None),
         relative_strength=rs, distance_in_atr=support_dist_atr,
         signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at,
