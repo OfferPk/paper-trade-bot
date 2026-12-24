@@ -1,15 +1,17 @@
-"""Market data: CSV parhna, HTTP JSON fetch, aur data ki jaanch.
+"""Market data: MEXC/Binance public klines, CSV, HTTP JSON, data jaanch.
 
-Sakht qaida: kharab ya purana (stale) data ho to trade ruk jati hai.
-Har candle ke saath source aur waqt record hota hai; andaza kabhi nahi.
+Sakht qaida: sirf public price data, bina login/API key ke. Kharab ya
+purana (stale) data ho to trade ruk jati hai. Har candle ke saath
+source aur waqt record hota hai; andaza kabhi nahi.
 """
 from __future__ import annotations
 
 import csv
 import json
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -28,6 +30,7 @@ class Candle:
     volume: float
     source: str = ""
     fetched_at: str = ""
+    open_time_ms: int | None = None
 
 
 @dataclass
@@ -107,6 +110,28 @@ def check_fresh(candles: list[Candle], max_age_days: int,
             f"{age} din purani, hadd {max_age_days} din")
 
 
+def check_fresh_hours(candles: list[Candle], max_age_hours: float,
+                      now: datetime | None = None) -> None:
+    """Crypto 24/7 hai: aakhri candle ghanton mein purani ho to roko."""
+    if not candles:
+        raise DataError("data khaali hai")
+    now = now or datetime.now(timezone.utc)
+    last = candles[-1]
+    if last.open_time_ms is not None:
+        opened = datetime.fromtimestamp(last.open_time_ms / 1000,
+                                        tz=timezone.utc)
+    else:
+        opened = datetime(last.day.year, last.day.month, last.day.day,
+                          tzinfo=timezone.utc)
+    age_hours = (now - opened).total_seconds() / 3600.0
+    if age_hours < -1:
+        raise DataError("data ka waqt aagay ka hai — jaanch karo")
+    if age_hours > max_age_hours:
+        raise DataError(
+            f"data purana hai: aakhri candle {opened.isoformat()}, "
+            f"{age_hours:.1f} ghantay purani, hadd {max_age_hours} ghantay")
+
+
 def load_csv(path: str | Path, symbol: str | None = None,
              min_bars: int = 1) -> DataSet:
     """OHLCV CSV parho. Columns: date,symbol,open,high,low,close,volume.
@@ -183,3 +208,113 @@ def fetch_http_json(url_template: str, symbol: str, timeout: int = 20,
     validate_candles(candles, min_bars=min_bars)
     return DataSet(symbol=symbol.upper(), candles=candles,
                    source=url, fetched_at=fetched_at)
+
+
+# --- Exchange public klines (MEXC primary, Binance fallback) ---
+# Sirf public price data hai: koi login, API key ya order ka rasta nahi.
+# MEXC is server se live verified hai (2026-12-24); Binance
+# api.binance.com is server se HTTP 451 (geo-block) deta hai, is liye
+# woh sirf configurable fallback hai.
+
+EXCHANGE_PATHS = {
+    "mexc": "/api/v3/klines",
+    "binance": "/api/v3/klines",
+}
+
+
+def parse_exchange_klines(payload, symbol: str, exchange: str,
+                          source: str, fetched_at: str) -> list[Candle]:
+    """MEXC/Binance klines jawab ko candles mein badlo.
+
+    Format: [openTimeMs, open, high, low, close, volume, closeTimeMs, ...]
+    MEXC 8 fields deta hai, Binance 12 — pehlay 6 dono mein ek jaisay hain.
+    """
+    if isinstance(payload, dict):
+        # Exchange error jawab, maslan {"code": ..., "msg": ...}
+        raise DataError(
+            f"{exchange} error jawab: {payload.get('msg') or payload}")
+    if not isinstance(payload, list) or not payload:
+        raise DataError(f"{exchange} klines jawab khaali ya list nahi hai")
+    candles = []
+    for row in payload:
+        try:
+            open_ms = int(row[0])
+            day = datetime.fromtimestamp(open_ms / 1000,
+                                         tz=timezone.utc).date()
+            candles.append(Candle(
+                day=day, symbol=symbol.upper(),
+                open=float(row[1]), high=float(row[2]),
+                low=float(row[3]), close=float(row[4]),
+                volume=float(row[5]),
+                source=source, fetched_at=fetched_at,
+                open_time_ms=open_ms))
+        except (IndexError, TypeError, ValueError) as exc:
+            raise DataError(f"{exchange} kline kharab hai: {row}") from exc
+    candles.sort(key=lambda c: c.open_time_ms or 0)
+    return candles
+
+
+def _default_opener(request, timeout):
+    return urllib.request.urlopen(request, timeout=timeout)
+
+
+def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
+                          min_bars: int = 1, opener=None) -> DataSet:
+    """Ek exchange se public daily klines fetch karo (bina key/login)."""
+    exchange = exchange.lower()
+    if exchange not in EXCHANGE_PATHS:
+        raise DataError(f"exchange maloom nahi: {exchange} (mexc/binance)")
+    ex_cfg = config.get("exchange", {})
+    base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
+    if not base:
+        raise DataError(f"config mein {exchange}_base_url nahi hai")
+    interval = str(ex_cfg.get("interval", "1d"))
+    limit = int(ex_cfg.get("klines_limit", 120))
+    url = (f"{base}{EXCHANGE_PATHS[exchange]}"
+           f"?symbol={symbol.upper()}&interval={interval}&limit={limit}")
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+    timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    try:
+        with (opener or _default_opener)(request, timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise DataError(
+            f"{exchange} HTTP {exc.code} — qeemat nahi mili ({url})") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise DataError(f"{exchange} se rabta nahi hua: {exc}") from exc
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise DataError(f"{exchange} jawab JSON nahi hai") from exc
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    source = f"{exchange}:{url}"
+    candles = parse_exchange_klines(payload, symbol, exchange,
+                                    source, fetched_at)
+    validate_candles(candles, min_bars=min_bars)
+    return DataSet(symbol=symbol.upper(), candles=candles,
+                   source=source, fetched_at=fetched_at)
+
+
+def fetch_klines_with_fallback(symbol: str, config: dict,
+                               min_bars: int = 1, opener=None,
+                               exchange: str | None = None) -> DataSet:
+    """Primary exchange (MEXC) pehle; fail ho to fallback (Binance).
+
+    Dono fail hon to saaf DataError — andazay se qeemat kabhi nahi.
+    """
+    ex_cfg = config.get("exchange", {})
+    order = []
+    if exchange:
+        order.append(exchange.lower())
+    for name in (ex_cfg.get("primary", "mexc"), ex_cfg.get("fallback")):
+        if name and str(name).lower() not in order:
+            order.append(str(name).lower())
+    errors = []
+    for name in order:
+        try:
+            return fetch_exchange_klines(name, symbol, config,
+                                         min_bars=min_bars, opener=opener)
+        except DataError as exc:
+            errors.append(str(exc))
+            if exchange:
+                break
+    raise DataError("qeemat kisi source se nahi mili: " + " | ".join(errors))

@@ -127,6 +127,30 @@ def structure_uptrend(highs: list[float], lows: list[float],
     return False
 
 
+def atr(highs: list[float], lows: list[float], closes: list[float],
+        period: int = 14) -> float | None:
+    """Average True Range (Wilder) — crypto volatility naapnay ke liye.
+
+    Stop ka faasla ATR ke mutabiq rakha jata hai taake aam rozana
+    harkat hi stop ko na chhu le. Kam az kam period+1 candles chahiye.
+    """
+    if period <= 0 or len(closes) < period + 1:
+        return None
+    if not (len(highs) == len(lows) == len(closes)):
+        return None
+    true_ranges = []
+    for i in range(1, len(closes)):
+        true_ranges.append(max(
+            highs[i] - lows[i],
+            abs(highs[i] - closes[i - 1]),
+            abs(lows[i] - closes[i - 1]),
+        ))
+    value = sum(true_ranges[:period]) / period
+    for tr in true_ranges[period:]:
+        value = (value * (period - 1) + tr) / period
+    return value
+
+
 def bullish_rsi_divergence(closes: list[float], period: int = 14,
                            lookback: int = 20) -> bool:
     """Qeemat neechay ka naya low banaye lekin RSI oopar rahe to divergence."""

@@ -1,7 +1,7 @@
-"""Paper Trade Bot — PSX shares, sirf farzi paisa.
+"""Paper Trade Bot — crypto spot (MEXC/Binance public qeematein), sirf farzi paisa.
 
-Sakht hadd: asal paisa, asal account, asal order ya broker login ka
+Sakht hadd: asal paisa, asal account, asal order ya exchange login/API key ka
 koi rasta is package mein hai hi nahi.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

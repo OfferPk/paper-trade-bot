@@ -1,23 +1,30 @@
-# Paper Trade Bot (PSX, sirf farzi paisa)
+# Paper Trade Bot (Crypto Spot, sirf farzi paisa)
 
-Chief ke hukm (2026-12-24) par bana hua paper-trading bot. Yeh bot PSX shares par **farzi (virtual) paisay** se trade seekhta hai: qeemat fetch karta hai, 8-point checklist par parkhta hai, aur sirf checklist pass honay par farzi ledger mein trade darj karta hai.
+Chief ke hukm (2026-12-24 17:36 PKT: "PSX py ni crypto mai trade karna hum ny mexc ya binance mai our daily trade karna hai") par bot ab **crypto spot** par **farzi (virtual) paisay** se trade seekhta hai: MEXC/Binance ki asal public qeematein fetch karta hai, daily poori watchlist ko 8-point checklist par parkhta hai, aur sirf checklist pass honay par farzi ledger mein trade darj karta hai.
 
 ## Sakht hadd
 
-- **Sirf paper trade.** Asal paisa, asal account, asal order ya broker login ka koi rasta is code mein hai hi nahi.
+- **Sirf paper trade.** Asal paisa, asal account, asal order, exchange login ya API key ka koi rasta is code mein hai hi nahi. Sirf public price data (bina login/key ke) istemal hota hai.
+- **Leverage/futures/margin bilkul nahi** — sirf spot long (khareed). Config mein leverage on ho to bot ruk jata hai.
 - Real trading ka waqt Chief khud tay karein ge; tab tak yeh bot farzi paisay par hi rahega.
 - Farzi munafa asal munafay ki zamanat nahi hai.
 
-## Hadaf aur design
+## Qeemat ka source
 
-- Win ratio **80/20** ka hadaf, saath **expectancy** (ausat trade ka natija) lazmi naapa jata hai — ek bara nuqsan kai chhoti jeeton ko kha sakta hai.
-- Mahinay mein 2–3 chuninda trades, haftay mein zyada se zyada 1 nayi, ek waqt mein zyada se zyada 2 positions, kam az kam 50% cash.
-- **8-point checklist** tamam lazmi: trend, support/demand zone, kam az kam 3 tasdeeq (structure, momentum, volume), stop:target kam az kam 1:1.5, risk pehli 30 band trades tak 0.5%, bari khabar nahi, haar ki hadd, FOMO nahi.
-- Time stop 10 trading din. Farzi fees 0.25% khareed + 0.25% farokht.
+- **MEXC primary:** `https://api.mexc.com/api/v3/klines` — 2026-12-24 ko is server se bina key ke live verified hai.
+- **Binance fallback:** `https://api.binance.com/api/v3/klines` — is server se HTTP 451 (geo-block) deta hai, is liye sirf configurable fallback hai. Dono fail hon to bot saaf error deta hai, andazay se qeemat kabhi nahi banti.
+- Har qeemat ke saath source aur fetch waqt (PKT) likha jata hai. Purana (48 ghantay se zyada) ya kharab data ho to trade ruk jati hai.
+
+## Hadaf aur design (v4)
+
+- Win ratio **80/20** ka hadaf, saath **expectancy** (ausat trade ka natija, USDT/trade aur R mein) lazmi naapa jata hai — ek bara nuqsan kai chhoti jeeton ko kha sakta hai.
+- **Daily scan** poori watchlist par; nayi trade zyada se zyada **1 per day**, ek waqt mein zyada se zyada 2 positions, kam az kam 50% cash. Daily ka matlab roz zabardasti trade nahi — mauqa ho to trade, warna wajah ledger mein.
+- **8-point checklist** tamam lazmi: trend (20-din SMA), support/demand zone, kam az kam 3 tasdeeq (structure, momentum, volume), stop:target kam az kam 1:1.5, risk pehli 30 band trades tak 0.5% (5 USDT), bari khabar nahi (Fed/CPI/hack/listing), haar ki hadd, FOMO nahi.
+- Crypto volatility ke liye **ATR stop**: stop support ke neechay ya 1.5×ATR, jo mehfooz ho; stop ka faasla 1.5–6% hadd mein. Time stop 7 calendar din (market 24/7 hai). Farzi fees 0.1% khareed + 0.1% farokht (assumption hai, kisi exchange ki asal fee ka dawa nahi).
 - Qawaid pehli 30 band trades tak nahi badlay jayenge; ratio ki pehli parakh 30 par hogi.
-- Watchlist: OGDC, PPL, MEBL, LUCK, ENGROH. Farzi sarmaya PKR 100,000.
+- Watchlist: BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT. Farzi sarmaya **1,000 USDT**. PSX phase (PKR 100,000, 0 band trades) band karke record `data/ledger.json` ki `history` mein mehfooz hai.
 
-Poori tafseel: [docs/STRATEGY.md](docs/STRATEGY.md) · Seekhay huay sabak: [docs/LESSONS.md](docs/LESSONS.md) · Pehli report: [docs/REPORT-2026-12-24.md](docs/REPORT-2026-12-24.md)
+Poori tafseel: [docs/STRATEGY.md](docs/STRATEGY.md) · Seekhay huay sabak: [docs/LESSONS.md](docs/LESSONS.md) · Report: [docs/REPORT-2026-12-24.md](docs/REPORT-2026-12-24.md)
 
 ## Chalana kaisay hai
 
@@ -27,47 +34,47 @@ Python 3.12, sirf standard library — koi pip install nahi chahiye.
 cd paper-trade-bot
 export PYTHONPATH=src
 
-# Watchlist ko checklist par parkho (CSV data se)
-python3 -m paper_trade_bot scan --data data/sample_ohlcv.csv --symbol SAMPLE --allow-stale
+# Daily scan: poori watchlist, MEXC asal qeematein (dry, ledger nahi badalti)
+python3 -m paper_trade_bot scan-all
+
+# Ek pair parkho
+python3 -m paper_trade_bot scan --symbol BTCUSDT
 
 # Farzi khareed — dry-run default hai, ledger nahi badalti
-python3 -m paper_trade_bot buy --data prices.csv --symbol OGDC
+python3 -m paper_trade_bot buy --symbol BTCUSDT
 # Asal farzi darj karne ke liye:
-python3 -m paper_trade_bot buy --data prices.csv --symbol OGDC --execute
+python3 -m paper_trade_bot buy --symbol BTCUSDT --execute
 
-# Stop/target/time-stop jaancho
-python3 -m paper_trade_bot check-exits --price OGDC=280.5 --execute
+# Stop/target/time-stop jaancho (daily candle high/low se)
+python3 -m paper_trade_bot check-exits --execute
 
 # Exact ginti wali report
 python3 -m paper_trade_bot report
-python3 -m paper_trade_bot report --output report.md
 
 # Backtest (historical CSV par wohi checklist)
 python3 -m paper_trade_bot backtest --data data/sample_ohlcv.csv --symbol SAMPLE
 ```
 
-Data CSV ka format: `date,symbol,open,high,low,close,volume`. HTTP JSON source chahiye to `config.json` mein `data.price_url_template` tay karo (maslan `https://example.com/ohlcv/{symbol}.json`, jawab list ya `{"candles": [...]}`); source aur fetch waqt har dafa record hota hai. Purana (stale) ya kharab data ho to bot trade rok deta hai.
-
-**Note:** `data/sample_ohlcv.csv` **SYNTHETIC farzi sample** hai, asal market data nahi — sirf bot test karne ke liye hai.
+CSV data bhi chal sakta hai: `--data prices.csv` (format `date,symbol,open,high,low,close,volume`). **Note:** `data/sample_ohlcv.csv` **SYNTHETIC farzi sample** hai, asal market data nahi — sirf bot test karne ke liye hai.
 
 ## Structure
 
 ```
-config.json                  # watchlist, risk, checklist thresholds, fees
-data/ledger.json             # farzi account, positions, band trades, faislay, sabak
+config.json                  # watchlist, exchange, risk, checklist thresholds, fees
+data/ledger.json             # farzi USDT account, positions, band trades, faislay, sabak, PSX history
 data/sample_ohlcv.csv        # SYNTHETIC sample (asal data nahi)
-docs/STRATEGY.md             # design v3 mukammal
+docs/STRATEGY.md             # design v4 mukammal
 docs/LESSONS.md              # seekhay huay sabak
-docs/REPORT-2026-12-24.md    # pehli exact report
+docs/REPORT-2026-12-24.md    # exact report
 src/paper_trade_bot/
-  indicators.py              # SMA, EMA, RSI, MACD, support/resistance, volume, structure
+  indicators.py              # SMA, EMA, RSI, MACD, ATR, support/resistance, volume, structure
   checklist.py               # 8-point checklist, har point pass/fail + wajah
-  risk.py                    # position sizing, risk-reward, hadd jaanch
+  risk.py                    # fractional position sizing, risk-reward, daily hadd jaanch
   ledger.py                  # JSON ledger (atomic), paper buy/close, ratio + expectancy
-  data.py                    # CSV + HTTP JSON fetch, stale/bad data jaanch
+  data.py                    # MEXC/Binance public klines + CSV, stale/bad data jaanch
   backtest.py                # historical data par checklist (lookahead nahi)
   report.py                  # markdown report exact ginti ke saath
-  cli.py                     # scan / buy / check-exits / report / backtest
+  cli.py                     # scan / scan-all / buy / check-exits / report / backtest
 tests/                       # unittest
 ```
 

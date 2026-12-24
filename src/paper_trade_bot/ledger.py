@@ -1,15 +1,15 @@
-"""Paper ledger — JSON file, atomic likhai, sirf farzi paisa.
+"""Paper ledger — JSON file, atomic likhai, sirf farzi paisa (USDT).
 
-Yahan koi broker, account ya asal order ka rasta hai hi nahi.
+Yahan koi exchange login, API key ya asal order ka rasta hai hi nahi.
 Har band trade ginti mein aati hai: win / lose / breakeven,
-win ratio aur expectancy (PKR/trade aur R mein).
+win ratio aur expectancy (USDT/trade aur R mein).
 """
 from __future__ import annotations
 
 import json
 import os
 import tempfile
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from .risk import check_limits, position_size
@@ -19,15 +19,19 @@ class LedgerError(ValueError):
     pass
 
 
-def new_ledger(initial_capital_pkr: float, created: str = "") -> dict:
+def new_ledger(initial_capital: float, currency: str = "USDT",
+               created: str = "") -> dict:
     return {
         "paper_only": True,
-        "account": {"initial_capital_pkr": initial_capital_pkr,
-                    "cash_pkr": initial_capital_pkr, "created": created},
+        "market": "CRYPTO_SPOT",
+        "account": {"currency": currency,
+                    "initial_capital": initial_capital,
+                    "cash": initial_capital, "created": created},
         "positions": [],
         "closed_trades": [],
         "decision_log": [],
         "lessons": [],
+        "history": {},
     }
 
 
@@ -42,6 +46,7 @@ def load_ledger(path: str | Path) -> dict:
             raise LedgerError(f"ledger mein '{key}' nahi hai — file kharab lagti hai")
     data.setdefault("decision_log", [])
     data.setdefault("lessons", [])
+    data.setdefault("history", {})
     return data
 
 
@@ -66,22 +71,23 @@ def _week_key(day: date) -> tuple[int, int]:
     return iso[0], iso[1]
 
 
-def new_trades_in_week(ledger: dict, day: date) -> int:
+def new_trades_on_day(ledger: dict, day: date) -> int:
+    """Aaj kitni nayi trades khuli (daily hadd 1 ke liye)."""
     count = 0
     for trade in ledger["closed_trades"]:
-        if _week_key(date.fromisoformat(trade["entry_date"])) == _week_key(day):
+        if date.fromisoformat(trade["entry_date"]) == day:
             count += 1
     for pos in ledger["positions"]:
-        if _week_key(date.fromisoformat(pos["entry_date"])) == _week_key(day):
+        if date.fromisoformat(pos["entry_date"]) == day:
             count += 1
     return count
 
 
-def weekly_loss_pkr(ledger: dict, day: date) -> float:
+def weekly_loss(ledger: dict, day: date) -> float:
     total = 0.0
     for trade in ledger["closed_trades"]:
         if _week_key(date.fromisoformat(trade["exit_date"])) == _week_key(day):
-            total += min(trade["pnl_pkr"], 0.0)
+            total += min(trade["pnl"], 0.0)
     return abs(total)
 
 
@@ -95,49 +101,56 @@ def consecutive_losses(ledger: dict) -> int:
     return count
 
 
+def losses_on_day(ledger: dict, day: date) -> int:
+    return sum(1 for t in ledger["closed_trades"]
+               if t["outcome"] == "lose"
+               and date.fromisoformat(t["exit_date"]) == day)
+
+
 def paper_buy(ledger: dict, config: dict, *, symbol: str, entry: float,
-              stop: float, target: float, risk_pkr: float, reason: str,
+              stop: float, target: float, risk_amount: float, reason: str,
               checklist_summary: str, source: str, entry_date: date) -> dict:
-    """Farzi khareed. Hadd toote to LedgerError — trade nahi hogi."""
+    """Farzi spot khareed. Hadd toote to LedgerError — trade nahi hogi."""
     symbol = symbol.upper()
     if any(p["symbol"] == symbol for p in ledger["positions"]):
         raise LedgerError(
             f"{symbol} ki position pehle se khuli hai — averaging down mana hai")
-    shares = position_size(entry, stop, risk_pkr, config)
-    if shares <= 0:
+    quantity = position_size(entry, stop, risk_amount, config)
+    if quantity <= 0:
         raise LedgerError("position size sifar hai — risk/entry/stop jaancho")
-    fee = entry * shares * float(config["fees"]["buy_pct"]) / 100.0
-    cost = entry * shares + fee
-    capital = float(ledger["account"]["initial_capital_pkr"])
+    fee = entry * quantity * float(config["fees"]["buy_pct"]) / 100.0
+    cost = entry * quantity + fee
+    capital = float(ledger["account"]["initial_capital"])
     problems = check_limits(
-        cash_pkr=float(ledger["account"]["cash_pkr"]), capital_pkr=capital,
+        cash=float(ledger["account"]["cash"]), capital=capital,
         open_positions=len(ledger["positions"]),
-        position_value_pkr=cost,
-        new_trades_this_week=new_trades_in_week(ledger, entry_date),
-        weekly_loss_pkr=weekly_loss_pkr(ledger, entry_date),
+        position_value=cost,
+        new_trades_today=new_trades_on_day(ledger, entry_date),
+        weekly_loss=weekly_loss(ledger, entry_date),
         config=config)
-    if cost > float(ledger["account"]["cash_pkr"]):
+    if cost > float(ledger["account"]["cash"]):
         problems.append("cash kam hai")
     if problems:
         raise LedgerError("trade roki gayi: " + "; ".join(problems))
     position = {
-        "symbol": symbol, "shares": shares, "entry": entry, "stop": stop,
-        "target": target, "risk_pkr": risk_pkr, "entry_fee_pkr": round(fee, 2),
+        "symbol": symbol, "quantity": quantity, "entry": entry,
+        "stop": stop, "target": target, "risk_amount": risk_amount,
+        "entry_fee": round(fee, 6),
         "entry_date": entry_date.isoformat(), "reason": reason,
         "checklist": checklist_summary, "source": source,
     }
-    ledger["account"]["cash_pkr"] = round(
-        float(ledger["account"]["cash_pkr"]) - cost, 2)
+    ledger["account"]["cash"] = round(
+        float(ledger["account"]["cash"]) - cost, 6)
     ledger["positions"].append(position)
     return position
 
 
-def post_mortem_template(trade: dict) -> str:
+def post_mortem_template(trade: dict, currency: str = "USDT") -> str:
     return (
-        f"Post-mortem {trade['symbol']}: entry {trade['entry']:.2f} "
-        f"({trade['entry_date']}), exit {trade['exit']:.2f} ({trade['exit_date']}, "
+        f"Post-mortem {trade['symbol']}: entry {trade['entry']:.4f} "
+        f"({trade['entry_date']}), exit {trade['exit']:.4f} ({trade['exit_date']}, "
         f"{trade['exit_reason']}), natija {trade['outcome']} "
-        f"PKR {trade['pnl_pkr']:,.2f} ({trade['r_multiple']:.2f}R). "
+        f"{currency} {trade['pnl']:,.2f} ({trade['r_multiple']:.2f}R). "
         "Sawal: qaida toota? achanak market harkat thi? indicator fail hua? "
         "Agli dafa kya mukhtalif hoga? (jawab yahan likho)")
 
@@ -149,59 +162,62 @@ def paper_close(ledger: dict, config: dict, *, symbol: str, exit_price: float,
     position = next((p for p in ledger["positions"] if p["symbol"] == symbol), None)
     if position is None:
         raise LedgerError(f"{symbol} ki khuli position nahi hai")
-    shares = int(position["shares"])
-    fee = exit_price * shares * float(config["fees"]["sell_pct"]) / 100.0
-    proceeds = exit_price * shares - fee
-    cost = position["entry"] * shares + float(position["entry_fee_pkr"])
+    quantity = float(position["quantity"])
+    fee = exit_price * quantity * float(config["fees"]["sell_pct"]) / 100.0
+    proceeds = exit_price * quantity - fee
+    cost = position["entry"] * quantity + float(position["entry_fee"])
     pnl = proceeds - cost
     outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
+    currency = str(ledger["account"].get("currency", "USDT"))
     trade = {
         **position,
         "exit": exit_price, "exit_date": exit_date.isoformat(),
-        "exit_reason": exit_reason, "exit_fee_pkr": round(fee, 2),
-        "pnl_pkr": round(pnl, 2), "outcome": outcome,
-        "r_multiple": round(pnl / float(position["risk_pkr"]), 4)
-        if position["risk_pkr"] else 0.0,
+        "exit_reason": exit_reason, "exit_fee": round(fee, 6),
+        "pnl": round(pnl, 6), "outcome": outcome,
+        "r_multiple": round(pnl / float(position["risk_amount"]), 4)
+        if position["risk_amount"] else 0.0,
         "exit_source": source,
     }
-    trade["post_mortem"] = post_mortem_template(trade)
+    trade["post_mortem"] = post_mortem_template(trade, currency)
     ledger["positions"] = [p for p in ledger["positions"] if p["symbol"] != symbol]
-    ledger["account"]["cash_pkr"] = round(
-        float(ledger["account"]["cash_pkr"]) + proceeds, 2)
+    ledger["account"]["cash"] = round(
+        float(ledger["account"]["cash"]) + proceeds, 6)
     ledger["closed_trades"].append(trade)
     return trade
 
 
-def trading_days_held(entry_date: date, today: date) -> int:
-    """Haftay ke kaam walay din ginno (chhutti ka calendar bahir se tay hota hai)."""
-    if today <= entry_date:
-        return 0
-    days = 0
-    cursor = entry_date
-    while cursor < today:
-        cursor += timedelta(days=1)
-        if cursor.weekday() < 5:
-            days += 1
-    return days
+def days_held(entry_date: date, today: date) -> int:
+    """Crypto 24/7 hai — calendar din ginno, weekend bhi shamil."""
+    return max((today - entry_date).days, 0)
 
 
-def check_exits(ledger: dict, config: dict, prices: dict[str, float],
+def check_exits(ledger: dict, config: dict, market: dict,
                 today: date, source: str = "") -> list[dict]:
-    """Stop / target / time-stop poora ho to position band karo."""
+    """Stop / target / time-stop jaancho.
+
+    market: {symbol: qeemat} ya {symbol: Candle}. Candle ho to daily
+    high/low se parkho (24/7 market mein din ke andar stop chhu sakta
+    hai). Ek hi candle mein stop aur target dono chhue hon to stop
+    pehle gina jata hai — mehfooz andaza, munafa barha kar nahi dikhana.
+    """
     closed = []
-    time_stop = int(config["risk"]["time_stop_trading_days"])
+    time_stop = int(config["risk"]["time_stop_days"])
     for position in list(ledger["positions"]):
         symbol = position["symbol"]
-        if symbol not in prices:
+        if symbol not in market:
             continue
-        price = float(prices[symbol])
-        held = trading_days_held(date.fromisoformat(position["entry_date"]), today)
-        if price <= float(position["stop"]):
+        item = market[symbol]
+        if hasattr(item, "high") and hasattr(item, "low"):
+            high, low, price = float(item.high), float(item.low), float(item.close)
+        else:
+            high = low = price = float(item)
+        held = days_held(date.fromisoformat(position["entry_date"]), today)
+        if low <= float(position["stop"]):
             closed.append(paper_close(
                 ledger, config, symbol=symbol,
                 exit_price=float(position["stop"]), exit_date=today,
                 exit_reason="stop-loss", source=source))
-        elif price >= float(position["target"]):
+        elif high >= float(position["target"]):
             closed.append(paper_close(
                 ledger, config, symbol=symbol,
                 exit_price=float(position["target"]), exit_date=today,
@@ -209,7 +225,7 @@ def check_exits(ledger: dict, config: dict, prices: dict[str, float],
         elif held >= time_stop:
             closed.append(paper_close(
                 ledger, config, symbol=symbol, exit_price=price,
-                exit_date=today, exit_reason=f"time-stop ({held} trading din)",
+                exit_date=today, exit_reason=f"time-stop ({held} din)",
                 source=source))
     return closed
 
@@ -220,22 +236,23 @@ def stats(ledger: dict) -> dict:
     wins = [t for t in closed if t["outcome"] == "win"]
     losses = [t for t in closed if t["outcome"] == "lose"]
     breakeven = [t for t in closed if t["outcome"] == "breakeven"]
-    total_pnl = sum(t["pnl_pkr"] for t in closed)
+    total_pnl = sum(t["pnl"] for t in closed)
     n = len(closed)
     return {
+        "currency": str(ledger["account"].get("currency", "USDT")),
         "closed_trades": n,
         "win": len(wins),
         "lose": len(losses),
         "breakeven": len(breakeven),
         "win_ratio_pct": round(len(wins) / n * 100, 2) if n else None,
-        "avg_win_pkr": round(sum(t["pnl_pkr"] for t in wins) / len(wins), 2)
+        "avg_win": round(sum(t["pnl"] for t in wins) / len(wins), 4)
         if wins else None,
-        "avg_loss_pkr": round(sum(t["pnl_pkr"] for t in losses) / len(losses), 2)
+        "avg_loss": round(sum(t["pnl"] for t in losses) / len(losses), 4)
         if losses else None,
-        "expectancy_pkr_per_trade": round(total_pnl / n, 2) if n else None,
+        "expectancy_per_trade": round(total_pnl / n, 4) if n else None,
         "expectancy_r": round(sum(t["r_multiple"] for t in closed) / n, 4)
         if n else None,
-        "total_pnl_pkr": round(total_pnl, 2),
-        "cash_pkr": float(ledger["account"]["cash_pkr"]),
+        "total_pnl": round(total_pnl, 4),
+        "cash": float(ledger["account"]["cash"]),
         "open_positions": len(ledger["positions"]),
     }
