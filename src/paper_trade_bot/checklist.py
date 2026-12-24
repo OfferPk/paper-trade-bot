@@ -1,0 +1,225 @@
+"""8-point checklist (design v3) — tamam 8 lazmi, ek adhoora = trade nahi.
+
+Har point ka pass/fail aur wajah wapas aati hai taake ledger aur report
+mein exact likha ja sakay ke trade kyun hui ya kyun nahi hui.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from . import indicators
+from .data import DataSet
+from .risk import risk_amount_pkr, risk_reward
+
+
+@dataclass
+class Point:
+    key: str
+    name: str
+    passed: bool
+    reason: str
+
+
+@dataclass
+class ChecklistResult:
+    symbol: str
+    entry: float
+    stop: float
+    target: float
+    risk_reward: float
+    risk_pkr: float
+    points: list[Point] = field(default_factory=list)
+    confirmations: list[str] = field(default_factory=list)
+
+    @property
+    def passed(self) -> bool:
+        return all(p.passed for p in self.points)
+
+    @property
+    def failed_keys(self) -> list[str]:
+        return [p.key for p in self.points if not p.passed]
+
+    def summary(self) -> str:
+        lines = [f"{self.symbol}: {'PASS — trade jaiz' if self.passed else 'FAIL — trade nahi'}"
+                 f" | entry {self.entry:.2f} stop {self.stop:.2f} "
+                 f"target {self.target:.2f} RR 1:{self.risk_reward:.2f} "
+                 f"risk PKR {self.risk_pkr:,.0f}"]
+        for p in self.points:
+            lines.append(f"  ({p.key}) {p.name}: {'PASS' if p.passed else 'FAIL'} — {p.reason}")
+        lines.append(f"  Tasdeeq ({len(self.confirmations)}): "
+                     + (", ".join(self.confirmations) or "koi nahi"))
+        return "\n".join(lines)
+
+
+def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
+             closed_trades: int = 0, major_news: bool = False,
+             consecutive_losses: int = 0, losses_today: int = 0,
+             before_holiday: bool = False, sector_strong: bool = False,
+             entry_zone: tuple[float, float] | None = None) -> ChecklistResult:
+    """Watchlist share ko 8-point checklist par parkho.
+
+    major_news / losses jaisi maloomat bahir se aati hain (khabar code
+    andazay se nahi parh sakta) — agent/Chief inhein tay karke deta hai.
+    """
+    cfg = config["checklist"]
+    closes, highs, lows, volumes = (dataset.closes, dataset.highs,
+                                    dataset.lows, dataset.volumes)
+    if not closes:
+        raise ValueError("data khaali hai")
+    entry = closes[-1]
+    points: list[Point] = []
+    confirmations: list[str] = []
+
+    # Support zone pehle tay karo — (b), (d), (h) isi par khaday hain.
+    zone = entry_zone or _config_zone(config, dataset.symbol)
+    sr = indicators.support_resistance(highs, lows, int(cfg["support_lookback_bars"]))
+    if zone is None and sr is not None:
+        zone = (sr["support_low"], sr["support_high"])
+    resistance = sr["resistance"] if sr else None
+
+    # Stop support ke neechay, target risk-reward se.
+    if zone is not None:
+        stop = zone[0] * (1 - float(cfg["stop_buffer_pct"]) / 100.0)
+    else:
+        stop = entry * 0.97
+    if stop >= entry:
+        stop = entry * (1 - float(cfg["min_stop_distance_pct"]) / 100.0)
+    stop_distance_pct = (entry - stop) / entry * 100.0
+    target = entry + float(cfg["target_risk_reward"]) * (entry - stop)
+    rr = risk_reward(entry, stop, target)
+    risk_pkr = risk_amount_pkr(capital_pkr, closed_trades, config, before_holiday)
+
+    # (a) Trend: 20-din ausat se oopar aur ausat oopar ja rahi ho.
+    sma_now = indicators.sma(closes, int(cfg["sma_period"]))
+    slope = int(cfg["sma_slope_lookback"])
+    sma_prev = (indicators.sma(closes[:-slope], int(cfg["sma_period"]))
+                if len(closes) > slope else None)
+    if sma_now is None:
+        points.append(Point("a", "Trend", False,
+                            f"data kam hai, {cfg['sma_period']}-din ausat nahi ban sakti"))
+    elif entry <= sma_now:
+        points.append(Point("a", "Trend", False,
+                            f"qeemat {entry:.2f} {cfg['sma_period']}-din ausat "
+                            f"{sma_now:.2f} se neechay hai"))
+    elif sma_prev is not None and sma_now <= sma_prev:
+        points.append(Point("a", "Trend", False,
+                            f"{cfg['sma_period']}-din ausat neechay ja rahi hai"))
+    else:
+        points.append(Point("a", "Trend", True,
+                            f"qeemat {entry:.2f} ausat {sma_now:.2f} se oopar, ausat barh rahi hai"))
+
+    # (b) Jagah: support/demand zone ke qareeb.
+    if zone is None:
+        points.append(Point("b", "Support zone", False,
+                            "support/entry zone tay nahi hai"))
+    else:
+        above_pct = (entry - zone[1]) / zone[1] * 100.0
+        if entry < zone[0]:
+            points.append(Point("b", "Support zone", False,
+                                f"qeemat {entry:.2f} support zone {zone[0]:.2f}-{zone[1]:.2f} se neechay toot gayi hai"))
+        elif above_pct <= float(cfg["support_tolerance_pct"]):
+            points.append(Point("b", "Support zone", True,
+                                f"qeemat zone {zone[0]:.2f}-{zone[1]:.2f} ke qareeb hai ({above_pct:.1f}% oopar)"))
+        else:
+            points.append(Point("b", "Support zone", False,
+                                f"qeemat zone se {above_pct:.1f}% oopar hai, darmiyan mein latki hai"))
+
+    # (c) Teen tasdeeq: structure, momentum, volume (+ sector izafi).
+    if indicators.structure_uptrend(highs, lows, int(cfg["support_lookback_bars"])):
+        confirmations.append("structure HH/HL ya support qaim")
+    rsi_now = indicators.rsi(closes, int(cfg["rsi_period"]))
+    macd_now = indicators.macd(closes, int(cfg["macd_fast"]),
+                               int(cfg["macd_slow"]), int(cfg["macd_signal"]))
+    momentum = False
+    rsi_prev = indicators.rsi(closes[:-1], int(cfg["rsi_period"])) if len(closes) > 1 else None
+    if indicators.bullish_rsi_divergence(closes, int(cfg["rsi_period"])):
+        momentum = True
+    elif (rsi_now is not None and float(cfg["rsi_min"]) <= rsi_now <= float(cfg["rsi_max"])
+          and macd_now is not None and macd_now["histogram"] > 0
+          and macd_now["histogram"] >= macd_now["prev_histogram"]):
+        momentum = True
+    elif (rsi_now is not None and rsi_prev is not None
+          and rsi_now > rsi_prev and rsi_now >= 45
+          and macd_now is not None
+          and macd_now["histogram"] > macd_now["prev_histogram"]):
+        # Reversal nishani: RSI aur MACD histogram dono palat rahay hain.
+        momentum = True
+    if momentum:
+        confirmations.append(
+            f"momentum (RSI {rsi_now:.1f})" if rsi_now is not None else "momentum")
+    # Volume tasdeeq: haaliya 3 din mein kisi green candle par aam se zyada volume.
+    vol_ratio = None
+    for back in range(min(3, len(dataset.candles))):
+        candle = dataset.candles[-1 - back]
+        ratio = indicators.volume_ratio(
+            volumes[:len(volumes) - back], int(cfg["volume_average_period"]))
+        if (candle.close > candle.open and ratio is not None
+                and ratio >= float(cfg["volume_ratio_min"])):
+            vol_ratio = ratio
+            break
+    if vol_ratio is not None:
+        confirmations.append(f"volume green candle par (ausat ka {vol_ratio:.2f} guna)")
+    if sector_strong:
+        confirmations.append("sector mustahkam")
+    need = int(cfg["min_confirmations"])
+    points.append(Point(
+        "c", "Teen tasdeeq", len(confirmations) >= need,
+        f"{len(confirmations)}/{need} tasdeeq: " + (", ".join(confirmations) or "koi nahi")))
+
+    # (d) Stop/Target: RR hadd aur stop ka faasla munasib.
+    d_problems = []
+    if rr < float(cfg["min_risk_reward"]):
+        d_problems.append(f"RR 1:{rr:.2f} hadd 1:{cfg['min_risk_reward']} se kam hai")
+    if stop_distance_pct < float(cfg["min_stop_distance_pct"]):
+        d_problems.append(f"stop bohat qareeb hai ({stop_distance_pct:.1f}%)")
+    if stop_distance_pct > float(cfg["max_stop_distance_pct"]):
+        d_problems.append(f"stop bohat door hai ({stop_distance_pct:.1f}%)")
+    if resistance is not None and entry < resistance < target:
+        room_pct = (resistance - entry) / entry * 100.0
+        if room_pct < stop_distance_pct:
+            # Rukawat entry ke bohat qareeb hai — target se pehle hi deewar hai.
+            d_problems.append(
+                f"resistance {resistance:.2f} entry se sirf {room_pct:.1f}% oopar hai")
+    points.append(Point("d", "Stop/Target", not d_problems,
+                        "; ".join(d_problems) if d_problems else
+                        f"stop {stop:.2f} ({stop_distance_pct:.1f}% neechay), "
+                        f"target {target:.2f}, RR 1:{rr:.2f}"))
+
+    # (e) Risk hadd ke andar.
+    risk_pct = risk_pkr / capital_pkr * 100.0 if capital_pkr else 0.0
+    risk_cap = float(config["risk"]["risk_pct_max_after_review"])
+    points.append(Point("e", "Risk", risk_pct <= risk_cap,
+                        f"risk PKR {risk_pkr:,.0f} ({risk_pct:.2f}% sarmaya)"))
+
+    # (f) Khabar.
+    points.append(Point("f", "Khabar nahi", not major_news,
+                        "bari khabar/SBP policy/result hai" if major_news
+                        else "bari khabar nahi hai"))
+
+    # (g) Haar ki hadd.
+    max_losses = int(config["risk"]["max_consecutive_losses"])
+    g_ok = consecutive_losses < max_losses and losses_today < max_losses
+    points.append(Point("g", "Haar ki hadd", g_ok,
+                        f"lagataar haar {consecutive_losses}, aaj haar {losses_today}, hadd {max_losses}"))
+
+    # (h) FOMO nahi: qeemat entry zone mein.
+    if zone is None:
+        points.append(Point("h", "FOMO nahi", False, "entry zone tay nahi hai"))
+    else:
+        above_pct = (entry - zone[1]) / zone[1] * 100.0
+        fomo_limit = float(cfg["fomo_max_above_zone_pct"])
+        points.append(Point(
+            "h", "FOMO nahi", above_pct <= fomo_limit,
+            f"qeemat zone se {above_pct:.1f}% oopar hai, hadd {fomo_limit}%"))
+
+    return ChecklistResult(symbol=dataset.symbol, entry=entry, stop=stop,
+                           target=target, risk_reward=rr, risk_pkr=risk_pkr,
+                           points=points, confirmations=confirmations)
+
+
+def _config_zone(config: dict, symbol: str) -> tuple[float, float] | None:
+    zones = config.get("entry_zones") or {}
+    raw = zones.get(symbol.upper())
+    if raw and len(raw) == 2:
+        return float(raw[0]), float(raw[1])
+    return None
