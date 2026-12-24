@@ -21,7 +21,10 @@ from .data import (DataError, check_fresh, check_fresh_hours,
 from .ledger import (LedgerError, check_exits, consecutive_losses,
                      load_ledger, losses_on_day, paper_buy, save_ledger,
                      stats)
+from .diagnostics import btc_regime, correlation_matrix, format_diagnostics
 from .report import render_report
+from .shadow import (load_tracker, record_rejection, save_tracker,
+                     shadow_stats, update_outcomes)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
@@ -100,14 +103,20 @@ def cmd_scan_all(args, fetcher=None) -> int:
     """Daily scan: poori watchlist, har symbol ka natija + khulasa.
 
     Ek symbol ka data fail ho to baqi scan jaari rehta hai, lekin fail
-    saaf likha jata hai — andazay se qeemat nahi banti.
+    saaf likha jata hai — andazay se qeemat nahi banti. Saath BTC
+    regime/correlation diagnostic aur shadow rejection record hota
+    hai (Gemini suggestions; live qawaid nahi badaltay, account par
+    asar nahi).
     """
     config = _load_config(args.config)
     ledger = load_ledger(args.ledger)
-    now_pkt = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
+    now_pkt_dt = datetime.now(PKT)
+    now_pkt = now_pkt_dt.strftime("%Y-%m-%d %H:%M PKT")
     print(f"Daily crypto scan — {now_pkt} — sirf farzi paisa, "
           f"exchange {config['exchange']['primary']} primary")
     passed, failed, errors = [], [], []
+    datasets: dict = {}
+    results: dict = {}
     for symbol in [s.upper() for s in config["watchlist"]]:
         try:
             dataset = _dataset(args, config, symbol, fetcher=fetcher)
@@ -117,8 +126,43 @@ def cmd_scan_all(args, fetcher=None) -> int:
             errors.append(symbol)
             print(f"{symbol}: DATA FAIL — {exc}")
             continue
+        datasets[symbol] = dataset
+        results[symbol] = result
         _print_scan(dataset, result)
         (passed if result.passed else failed).append(symbol)
+    regime = None
+    if "BTCUSDT" in datasets:
+        regime = btc_regime(datasets["BTCUSDT"], config)
+        lookback = int(config.get("diagnostics", {})
+                       .get("correlation_lookback_days", 30))
+        matrix = correlation_matrix(datasets, lookback)
+        print(format_diagnostics(regime, matrix))
+    shadow_path = getattr(args, "shadow_file", None)
+    if shadow_path and not getattr(args, "no_shadow", False):
+        tracker = load_tracker(shadow_path)
+        resolved = update_outcomes(tracker, datasets, config,
+                                   today=args.today or date.today())
+        recorded = []
+        for symbol in failed:
+            rec = record_rejection(
+                tracker, results[symbol],
+                recorded_at=now_pkt_dt.isoformat(),
+                source=datasets[symbol].source,
+                btc_regime=regime["btc_regime"] if regime else None)
+            if rec is not None:
+                recorded.append(symbol)
+        save_tracker(shadow_path, tracker)
+        ss = shadow_stats(tracker)
+        print(f"Shadow tracker: naye FAIL record {recorded or 'koi nahi'} | "
+              f"kul {ss['total']}, tracking {ss['tracking']}, "
+              f"resolved {ss['resolved']} (would-win {ss['would_win']}, "
+              f"would-lose {ss['would_lose']}) — sirf 30 band trades ke "
+              "baad review ke liye, account par asar nahi")
+        for rec in resolved:
+            print(f"  Shadow resolved {rec['symbol']}: "
+                  f"{rec['outcome']['result']} "
+                  f"({rec['outcome']['exit_reason']}, farzi "
+                  f"{rec['outcome']['hypothetical_pnl']} USDT)")
     print(f"Khulasa: PASS {passed or 'koi nahi'} | FAIL {failed or 'koi nahi'}"
           f" | DATA FAIL {errors or 'koi nahi'}")
     s = stats(ledger)
@@ -200,7 +244,10 @@ def cmd_check_exits(args, fetcher=None) -> int:
 
 def cmd_report(args) -> int:
     ledger = load_ledger(args.ledger)
-    text = render_report(ledger)
+    shadow_path = getattr(args, "shadow_file", None) or str(
+        REPO_ROOT / "data" / "shadow_tracker.json")
+    tracker = load_tracker(shadow_path)
+    text = render_report(ledger, shadow=tracker if tracker["records"] else None)
     if args.output:
         Path(args.output).write_text(text, encoding="utf-8")
         print(f"Report likh di: {args.output}")
@@ -250,6 +297,11 @@ def build_parser() -> argparse.ArgumentParser:
                        help="purana data jaan boojh kar qabool karo (sirf test)")
         p.add_argument("--today", type=date.fromisoformat, default=None,
                        help="aaj ki tareekh YYYY-MM-DD (test ke liye)")
+        p.add_argument("--shadow-file",
+                       default=str(REPO_ROOT / "data" / "shadow_tracker.json"),
+                       help="shadow rejection tracker ka rasta")
+        p.add_argument("--no-shadow", action="store_true",
+                       help="FAIL setup shadow tracker mein darj na karo")
 
     p_scan = sub.add_parser("scan", help="ek ya tamam pair checklist par parkho")
     common(p_scan)

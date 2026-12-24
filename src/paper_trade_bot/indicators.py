@@ -167,3 +167,45 @@ def bullish_rsi_divergence(closes: list[float], period: int = 14,
     if rsi_first is None or rsi_now is None:
         return False
     return rsi_now > rsi_first
+
+
+def daily_returns(closes: list[float]) -> list[float]:
+    """Rozana % tabdeeli (correlation ke liye)."""
+    return [(cur - prev) / prev for prev, cur in zip(closes, closes[1:])
+            if prev > 0]
+
+
+def correlation(closes_a: list[float], closes_b: list[float],
+                lookback: int = 30) -> float | None:
+    """Do coins ke daily returns ka Pearson correlation (-1 se +1).
+
+    Gemini suggestion 2026-12-24: BTC girnay par baqi coins aam tor
+    par saath girtay hain — yeh sirf diagnostic logging hai, live
+    trade rokne ka qaida nahi (qawaid 30 band trades tak band hain).
+    """
+    ra = daily_returns(closes_a)[-lookback:]
+    rb = daily_returns(closes_b)[-lookback:]
+    n = min(len(ra), len(rb))
+    if n < 5:
+        return None
+    ra, rb = ra[-n:], rb[-n:]
+    mean_a, mean_b = sum(ra) / n, sum(rb) / n
+    cov = sum((x - mean_a) * (y - mean_b) for x, y in zip(ra, rb))
+    var_a = sum((x - mean_a) ** 2 for x in ra)
+    var_b = sum((y - mean_b) ** 2 for y in rb)
+    if var_a <= 0 or var_b <= 0:
+        return None
+    return cov / (var_a * var_b) ** 0.5
+
+
+def distance_in_atr(price: float, support: float,
+                    atr_value: float | None) -> float | None:
+    """Support se doori ATR ki ikaiyon mein (Gemini suggestion).
+
+    4.7% doori BTC ke liye bohat zyada aur SOL ke liye mamooli ho
+    sakti hai — har coin ki volatility alag hai. Sirf display/log
+    hai, live filter nahi.
+    """
+    if atr_value is None or atr_value <= 0:
+        return None
+    return (price - support) / atr_value

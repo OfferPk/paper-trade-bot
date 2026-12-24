@@ -20,8 +20,9 @@ Chief ke hukm (2026-12-24 17:36 PKT: "PSX py ni crypto mai trade karna hum ny me
 - Win ratio **80/20** ka hadaf, saath **expectancy** (ausat trade ka natija, USDT/trade aur R mein) lazmi naapa jata hai — ek bara nuqsan kai chhoti jeeton ko kha sakta hai.
 - **Daily scan** poori watchlist par; nayi trade zyada se zyada **1 per day**, ek waqt mein zyada se zyada 2 positions, kam az kam 50% cash. Daily ka matlab roz zabardasti trade nahi — mauqa ho to trade, warna wajah ledger mein.
 - **8-point checklist** tamam lazmi: trend (20-din SMA), support/demand zone, kam az kam 3 tasdeeq (structure, momentum, volume), stop:target kam az kam 1:1.5, risk pehli 30 band trades tak 0.5% (5 USDT), bari khabar nahi (Fed/CPI/hack/listing), haar ki hadd, FOMO nahi.
-- Crypto volatility ke liye **ATR stop**: stop support ke neechay ya 1.5×ATR, jo mehfooz ho; stop ka faasla 1.5–6% hadd mein. Time stop 7 calendar din (market 24/7 hai). Farzi fees 0.1% khareed + 0.1% farokht (assumption hai, kisi exchange ki asal fee ka dawa nahi).
+- Crypto volatility ke liye **ATR stop**: stop support ke neechay ya 1.5×ATR, jo mehfooz ho; stop ka faasla 1.5–6% hadd mein. Time stop 7 calendar din (market 24/7 hai). Farzi fees 0.1% khareed + 0.1% farokht aur **slippage 0.05% entry/exit dono par** (assumption hai, kisi exchange ki asal fee ka dawa nahi) — expectancy haqeeqat ke qareeb rakhne ke liye.
 - Qawaid pehli 30 band trades tak nahi badlay jayenge; ratio ki pehli parakh 30 par hogi.
+- **Hourly Gemini loop (v0.3.0):** har ghantay tafseeli report Gemini ko, research suggestions durust hon to code mein implement. Pehli 4 suggestions lag chuki hain: BTC regime/correlation logger, shadow rejection tracker (FAIL setups ka 7-din farzi natija, `data/shadow_tracker.json`), slippage+fees math, distance-in-ATR metric. Yeh sab diagnostic/accounting hain, live qawaid nahi badaltay.
 - Watchlist: BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT. Farzi sarmaya **1,000 USDT**. PSX phase (PKR 100,000, 0 band trades) band karke record `data/ledger.json` ki `history` mein mehfooz hai.
 
 Poori tafseel: [docs/STRATEGY.md](docs/STRATEGY.md) · Seekhay huay sabak: [docs/LESSONS.md](docs/LESSONS.md) · Report: [docs/REPORT-2026-12-24.md](docs/REPORT-2026-12-24.md)
@@ -62,6 +63,7 @@ CSV data bhi chal sakta hai: `--data prices.csv` (format `date,symbol,open,high,
 ```
 config.json                  # watchlist, exchange, risk, checklist thresholds, fees
 data/ledger.json             # farzi USDT account, positions, band trades, faislay, sabak, PSX history
+data/shadow_tracker.json     # FAIL setups ka 7-din farzi natija (diagnostic, trade nahi)
 data/sample_ohlcv.csv        # SYNTHETIC sample (asal data nahi)
 docs/STRATEGY.md             # design v4 mukammal
 docs/LESSONS.md              # seekhay huay sabak
@@ -73,6 +75,8 @@ src/paper_trade_bot/
   ledger.py                  # JSON ledger (atomic), paper buy/close, ratio + expectancy
   data.py                    # MEXC/Binance public klines + CSV, stale/bad data jaanch
   backtest.py                # historical data par checklist (lookahead nahi)
+  diagnostics.py             # BTC regime + correlation logger (sirf log)
+  shadow.py                  # shadow rejection tracker (7-din farzi natija)
   report.py                  # markdown report exact ginti ke saath
   cli.py                     # scan / scan-all / buy / check-exits / report / backtest
 tests/                       # unittest
