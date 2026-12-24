@@ -6,11 +6,64 @@
     "currency": "USDT",
     "initial_capital": 10.0,
     "target_capital": 100.0,
-    "cash": 10.0,
+    "cash": 5.0,
     "created": "2026-12-24T18:30:00+05:00",
     "note": "challenge shadow hai, live 1000 USDT account alag hai"
   },
-  "open_trade": null,
+  "open_trade": {
+    "symbol": "NEARUSDT",
+    "kind": "scout",
+    "tier": "scout",
+    "score": 82.75,
+    "layers": {
+      "trend": 18.75,
+      "momentum": 17.0,
+      "volume": 20.0,
+      "structure": 12.0,
+      "volatility": 15
+    },
+    "layer_max": {
+      "trend": 25,
+      "momentum": 20,
+      "volume": 20,
+      "structure": 20,
+      "volatility": 15
+    },
+    "indicators": {
+      "obv": -7790620.96,
+      "macd_histogram": 0.001334,
+      "rsi": 59.83,
+      "rs_7d_pct": -10.24,
+      "order_flow_body_ratio": 0.3092,
+      "order_flow_lower_wick_ratio": 0.4737,
+      "order_flow_upper_wick_ratio": 0.2171,
+      "funding_rate": 0.0001,
+      "poc_estimate": 2.159596,
+      "poc_volume_pct": 23.86,
+      "value_area_low": 2.123733,
+      "value_area_high": 2.267183
+    },
+    "regime": "trending",
+    "signals": [],
+    "entry": 2.2525,
+    "entry_fill": 2.25362625,
+    "stop": 2.2096633288102554,
+    "target": 2.316755006784617,
+    "trailing_stop": null,
+    "quantity": 2.21643007,
+    "risk_amount": 0.2,
+    "position_value": 4.995005,
+    "stop_distance_pct": 1.9508,
+    "entry_fee": 0.004995,
+    "remaining_quantity": 2.21643007,
+    "partial_exits": [],
+    "partial_exit_enabled": true,
+    "ladder_done_r": [],
+    "phase": "calibration",
+    "opened_at": "2026-12-24T20:08:01.592339+05:00",
+    "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=NEARUSDT&interval=60m&limit=301",
+    "shadow_only": true
+  },
   "closed_trades": [],
   "signal_log": [
     {
@@ -22,11 +75,65 @@
       "score": 87.0,
       "regime": "trending",
       "price": 464.0
+    },
+    {
+      "at": "2026-12-24T19:56:54.509679+05:00",
+      "strategy": "rubber_band",
+      "symbol": "BNBUSDT",
+      "reason": "BTC macro mazboot, correlation 0.83, RS -0.281% peechay, volume 1.37 guna",
+      "shadow_only": true,
+      "score": 87.0,
+      "regime": "trending",
+      "price": 464.0
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "XRPUSDT",
+      "reason": "ATR squeeze, range high 0.7951 se oopar close, volume 3.13 guna, correlation 0.6168214680915118",
+      "shadow_only": true,
+      "score": 90.0,
+      "regime": "trending",
+      "price": 0.8115,
+      "candle_open_time_ms": 1798120800000
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "strategy": "rubber_band",
+      "symbol": "BNBUSDT",
+      "reason": "BTC macro mazboot, correlation 0.81, RS -1.258% peechay, volume 2.06 guna",
+      "shadow_only": true,
+      "score": 85.0,
+      "regime": "trending",
+      "price": 465.79,
+      "candle_open_time_ms": 1798120800000
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "SUIUSDT",
+      "reason": "ATR squeeze, range high 0.5830 se oopar close, volume 2.43 guna, correlation 0.6665838237191335",
+      "shadow_only": true,
+      "score": 82.88,
+      "regime": "choppy",
+      "price": 0.5836,
+      "candle_open_time_ms": 1798120800000
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "strategy": "rubber_band",
+      "symbol": "SOLUSDT",
+      "reason": "BTC macro mazboot, correlation 0.71, RS -0.926% peechay, volume 2.09 guna",
+      "shadow_only": true,
+      "score": 82.12,
+      "regime": "choppy",
+      "price": 61.06,
+      "candle_open_time_ms": 1798120800000
     }
   ],
   "cooldown_until": null,
   "day_start": {
-    "day": null,
+    "day": "2026-12-24",
     "balance": 10.0
   },
   "peak_balance": 10.0,
@@ -68,7 +175,11 @@
         "friction 0.24R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 7.931,
+          "move_pct": 0.762,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -102,7 +213,11 @@
         "friction 0.32R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 465.79,
+          "move_pct": 0.386,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -135,7 +250,11 @@
         "friction 0.28R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.8115,
+          "move_pct": 2.204,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -170,7 +289,11 @@
         "friction 0.25R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 1574.88,
+          "move_pct": 0.451,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -204,7 +327,11 @@
         "friction 0.27R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.05063,
+          "move_pct": 0.616,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -237,6 +364,358 @@
         "qeemat POC andazay se 3% se zyada oopar",
         "RS 0.0% BTC se halka peechay",
         "friction 0.26R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": {
+          "price": 49049.28,
+          "move_pct": 0.975,
+          "at": "2026-12-24T20:08:01.592339+05:00"
+        },
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 93.0,
+      "shadow_capped_score": 93.0,
+      "regime": "trending",
+      "price_at_scan": 1574.88,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.271,
+        "fee_r": 0.157,
+        "slippage_r": 0.079,
+        "friction_r": 0.236,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.4
+      },
+      "reject_reasons": [
+        "MACD histogram musbat lekin kam ho raha hai",
+        "24h high se chipki qeemat, position 0.95",
+        "friction 0.24R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 92.0,
+      "shadow_capped_score": 92.0,
+      "regime": "trending",
+      "price_at_scan": 0.05063,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.174,
+        "fee_r": 0.17,
+        "slippage_r": 0.085,
+        "friction_r": 0.256,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.2
+      },
+      "reject_reasons": [
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "24h high se chipki qeemat, position 0.97",
+        "RS -1.004% BTC se peechay",
+        "friction 0.26R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 90.0,
+      "shadow_capped_score": 90.0,
+      "regime": "trending",
+      "price_at_scan": 0.8115,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.321,
+        "fee_r": 0.151,
+        "slippage_r": 0.076,
+        "friction_r": 0.227,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.1
+      },
+      "reject_reasons": [
+        "RSI 79.63769555284183 zone se bahar",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "friction 0.23R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 89.12,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 7.931,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.288,
+        "fee_r": 0.155,
+        "slippage_r": 0.078,
+        "friction_r": 0.233,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.3
+      },
+      "reject_reasons": [
+        "ADX 23 darmiyana",
+        "24h high se chipki qeemat, position 0.96",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -0.718% BTC se halka peechay",
+        "regime choppy — no-trade (RAMS gatekeeper)",
+        "friction 0.23R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 85.0,
+      "shadow_capped_score": 85.0,
+      "regime": "trending",
+      "price_at_scan": 465.79,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 0.969,
+        "fee_r": 0.206,
+        "slippage_r": 0.103,
+        "friction_r": 0.31,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 52.4
+      },
+      "reject_reasons": [
+        "RSI 71.97709197691282 zone se bahar",
+        "24h high se chipki qeemat, position 0.97",
+        "RS -1.258% BTC se peechay",
+        "friction 0.31R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 84.0,
+      "shadow_capped_score": 84.0,
+      "regime": "trending",
+      "price_at_scan": 49049.28,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.298,
+        "fee_r": 0.154,
+        "slippage_r": 0.077,
+        "friction_r": 0.231,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.2
+      },
+      "reject_reasons": [
+        "RSI 80.12410337419155 zone se bahar",
+        "24h high se chipki qeemat, position 0.97",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS 0.0% BTC se halka peechay",
+        "friction 0.23R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "INJUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 83.0,
+      "shadow_capped_score": 83.0,
+      "regime": "trending",
+      "price_at_scan": 5.319,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 2.213,
+        "fee_r": 0.09,
+        "slippage_r": 0.045,
+        "friction_r": 0.136,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 45.4
+      },
+      "reject_reasons": [
+        "RSI 70.20651249970172 zone se bahar",
+        "MACD histogram musbat lekin kam ho raha hai",
+        "volume 1.28 guna, spike 1.5 se kam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "qeemat POC andazay se 3% se zyada oopar"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.88,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 0.5836,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.369,
+        "fee_r": 0.146,
+        "slippage_r": 0.073,
+        "friction_r": 0.219,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 48.8
+      },
+      "reject_reasons": [
+        "ADX 22 darmiyana",
+        "EMA50>EMA200 (1H) nahi",
+        "24h high se chipki qeemat, position 0.95",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -0.66% BTC se halka peechay",
+        "regime choppy — no-trade (RAMS gatekeeper)",
+        "friction 0.22R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.12,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 61.06,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.283,
+        "fee_r": 0.156,
+        "slippage_r": 0.078,
+        "friction_r": 0.234,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.4
+      },
+      "reject_reasons": [
+        "ADX 21 darmiyana",
+        "RSI 71.23845958505058 zone se bahar",
+        "24h high se chipki qeemat, position 0.94",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -0.926% BTC se halka peechay",
+        "regime choppy — no-trade (RAMS gatekeeper)",
+        "friction 0.23R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "ARBUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.0,
+      "shadow_capped_score": 79.0,
+      "regime": "trending",
+      "price_at_scan": 0.11108,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.955,
+        "fee_r": 0.102,
+        "slippage_r": 0.051,
+        "friction_r": 0.153,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 46.1
+      },
+      "reject_reasons": [
+        "MACD histogram musbat lekin kam ho raha hai",
+        "volume 0.32 guna kam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "HH/HL structure tasdeeq nahi"
       ],
       "horizons": {
         "1": null,
@@ -303,7 +782,7 @@
         "breakeven_win_rate_pct_at_min_rr": 52.9
       },
       "status": "tracking",
-      "filled_at": null,
+      "filled_at": "2026-12-24T14:30:00+00:00",
       "outcome": null,
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
@@ -363,7 +842,7 @@
         "breakeven_win_rate_pct_at_min_rr": 49.8
       },
       "status": "tracking",
-      "filled_at": null,
+      "filled_at": "2026-12-24T14:30:00+00:00",
       "outcome": null,
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
@@ -393,7 +872,7 @@
         "breakeven_win_rate_pct_at_min_rr": 50.8
       },
       "status": "tracking",
-      "filled_at": null,
+      "filled_at": "2026-12-24T14:30:00+00:00",
       "outcome": null,
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
@@ -421,6 +900,254 @@
         "friction_r": 0.263,
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 50.5
+      },
+      "status": "tracking",
+      "filled_at": "2026-12-24T14:15:00+00:00",
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 93.0,
+      "shadow_capped_score": 93.0,
+      "regime": "trending",
+      "price_at_scan": 1574.88,
+      "limit_price": 1568.20947931,
+      "fill_threshold": 1567.42537457,
+      "fill_window_hours": 2.0,
+      "stop": 1548.19791725,
+      "target": 1598.22682241,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.271,
+        "fee_r": 0.157,
+        "slippage_r": 0.079,
+        "friction_r": 0.236,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.4
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 92.0,
+      "shadow_capped_score": 92.0,
+      "regime": "trending",
+      "price_at_scan": 0.05063,
+      "limit_price": 0.05043193,
+      "fill_threshold": 0.05040671,
+      "fill_window_hours": 2.0,
+      "stop": 0.04983772,
+      "target": 0.05132325,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.174,
+        "fee_r": 0.17,
+        "slippage_r": 0.085,
+        "friction_r": 0.256,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.2
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 90.0,
+      "shadow_capped_score": 90.0,
+      "regime": "trending",
+      "price_at_scan": 0.8115,
+      "limit_price": 0.80792639,
+      "fill_threshold": 0.80752243,
+      "fill_window_hours": 2.0,
+      "stop": 0.79720558,
+      "target": 0.82400762,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.321,
+        "fee_r": 0.151,
+        "slippage_r": 0.076,
+        "friction_r": 0.227,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.1
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 89.12,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 7.931,
+      "limit_price": 7.89696248,
+      "fill_threshold": 7.89301399,
+      "fill_window_hours": 2.0,
+      "stop": 7.7948499,
+      "target": 8.05013134,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.288,
+        "fee_r": 0.155,
+        "slippage_r": 0.078,
+        "friction_r": 0.233,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.3
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 85.0,
+      "shadow_capped_score": 85.0,
+      "regime": "trending",
+      "price_at_scan": 465.79,
+      "limit_price": 464.2855295,
+      "fill_threshold": 464.05338674,
+      "fill_window_hours": 2.0,
+      "stop": 459.77211801,
+      "target": 471.05564674,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 0.969,
+        "fee_r": 0.206,
+        "slippage_r": 0.103,
+        "friction_r": 0.31,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 52.4
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 84.0,
+      "shadow_capped_score": 84.0,
+      "regime": "trending",
+      "price_at_scan": 49049.28,
+      "limit_price": 48837.08599934,
+      "fill_threshold": 48812.66745635,
+      "fill_window_hours": 2.0,
+      "stop": 48200.50399738,
+      "target": 49791.95900229,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.298,
+        "fee_r": 0.154,
+        "slippage_r": 0.077,
+        "friction_r": 0.231,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.2
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.88,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 0.5836,
+      "limit_price": 0.58093609,
+      "fill_threshold": 0.58064562,
+      "fill_window_hours": 2.0,
+      "stop": 0.57294433,
+      "target": 0.59292371,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.369,
+        "fee_r": 0.146,
+        "slippage_r": 0.073,
+        "friction_r": 0.219,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 48.8
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "recorded_at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.12,
+      "shadow_capped_score": 75.0,
+      "regime": "choppy",
+      "price_at_scan": 61.06,
+      "limit_price": 60.79882,
+      "fill_threshold": 60.76842059,
+      "fill_window_hours": 2.0,
+      "stop": 60.01527999,
+      "target": 61.97413001,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.283,
+        "fee_r": 0.156,
+        "slippage_r": 0.078,
+        "friction_r": 0.234,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 49.4
       },
       "status": "tracking",
       "filled_at": null,
@@ -550,6 +1277,251 @@
           "rotation_candidate": false
         }
       ]
+    },
+    {
+      "at": "2026-12-24T19:56:54.509679+05:00",
+      "ranking": [
+        {
+          "rank": 1,
+          "symbol": "INJUSDT",
+          "kind": "scout",
+          "relative_strength": 3.43,
+          "score": 78.0,
+          "eligible": false,
+          "rotation_candidate": true
+        },
+        {
+          "rank": 2,
+          "symbol": "OPUSDT",
+          "kind": "scout",
+          "relative_strength": 3.067,
+          "score": 74.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 3,
+          "symbol": "ARBUSDT",
+          "kind": "scout",
+          "relative_strength": 3.002,
+          "score": 73.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 4,
+          "symbol": "AVAXUSDT",
+          "kind": "core",
+          "relative_strength": 2.288,
+          "score": 66.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 5,
+          "symbol": "XRPUSDT",
+          "kind": "core",
+          "relative_strength": 1.245,
+          "score": 86.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 6,
+          "symbol": "NEARUSDT",
+          "kind": "scout",
+          "relative_strength": 0.582,
+          "score": 66.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 7,
+          "symbol": "ETHUSDT",
+          "kind": "macro",
+          "relative_strength": 0.324,
+          "score": 84.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 8,
+          "symbol": "SUIUSDT",
+          "kind": "scout",
+          "relative_strength": 0.166,
+          "score": 75.88,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 9,
+          "symbol": "BTCUSDT",
+          "kind": "macro",
+          "relative_strength": 0.0,
+          "score": 81.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 10,
+          "symbol": "LINKUSDT",
+          "kind": "core",
+          "relative_strength": -0.13,
+          "score": 87.12,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 11,
+          "symbol": "BNBUSDT",
+          "kind": "core",
+          "relative_strength": -0.281,
+          "score": 87.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 12,
+          "symbol": "SOLUSDT",
+          "kind": "core",
+          "relative_strength": -0.313,
+          "score": 78.25,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 13,
+          "symbol": "DOGEUSDT",
+          "kind": "scout",
+          "relative_strength": -1.005,
+          "score": 83.0,
+          "eligible": false,
+          "rotation_candidate": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "ranking": [
+        {
+          "rank": 1,
+          "symbol": "INJUSDT",
+          "kind": "scout",
+          "relative_strength": 3.042,
+          "score": 83.0,
+          "eligible": false,
+          "rotation_candidate": true
+        },
+        {
+          "rank": 2,
+          "symbol": "OPUSDT",
+          "kind": "scout",
+          "relative_strength": 2.793,
+          "score": 76.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 3,
+          "symbol": "ARBUSDT",
+          "kind": "scout",
+          "relative_strength": 2.317,
+          "score": 82.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 4,
+          "symbol": "XRPUSDT",
+          "kind": "core",
+          "relative_strength": 1.834,
+          "score": 90.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 5,
+          "symbol": "AVAXUSDT",
+          "kind": "core",
+          "relative_strength": 1.184,
+          "score": 76.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 6,
+          "symbol": "NEARUSDT",
+          "kind": "scout",
+          "relative_strength": 0.227,
+          "score": 82.75,
+          "eligible": true,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 7,
+          "symbol": "ETHUSDT",
+          "kind": "macro",
+          "relative_strength": 0.028,
+          "score": 93.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 8,
+          "symbol": "BTCUSDT",
+          "kind": "macro",
+          "relative_strength": 0.0,
+          "score": 84.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 9,
+          "symbol": "SUIUSDT",
+          "kind": "scout",
+          "relative_strength": -0.66,
+          "score": 82.88,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 10,
+          "symbol": "LINKUSDT",
+          "kind": "core",
+          "relative_strength": -0.718,
+          "score": 89.12,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 11,
+          "symbol": "SOLUSDT",
+          "kind": "core",
+          "relative_strength": -0.926,
+          "score": 82.12,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 12,
+          "symbol": "DOGEUSDT",
+          "kind": "scout",
+          "relative_strength": -1.004,
+          "score": 92.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 13,
+          "symbol": "BNBUSDT",
+          "kind": "core",
+          "relative_strength": -1.258,
+          "score": 85.0,
+          "eligible": false,
+          "rotation_candidate": false
+        }
+      ],
+      "candle_open_time_ms": 1798120800000
     }
   ],
   "universe_log": [
@@ -638,6 +1610,187 @@
           "quote_volume": 34117370.09182,
           "change_24h_pct": 10.25,
           "last_price": 0.13259,
+          "in_pool": false
+        }
+      ],
+      "source": "mexc:https://api.mexc.com/api/v3/ticker/24hr"
+    },
+    {
+      "at": "2026-12-24T19:56:54.509679+05:00",
+      "universe_size": 60,
+      "universe": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "ENAUSDT",
+        "NEARUSDT",
+        "PUMPUSDT",
+        "DOGEUSDT",
+        "TRXUSDT",
+        "HYPEUSDT",
+        "BNBUSDT",
+        "WLDUSDT",
+        "UNIUSDT",
+        "LTCUSDT",
+        "ADAUSDT",
+        "SUIUSDT",
+        "LINKUSDT",
+        "TAOUSDT",
+        "GOLD(XAUT)USDT",
+        "STRKUSDT",
+        "AVAXUSDT",
+        "LITUSDT",
+        "INJUSDT",
+        "MEYUSDT",
+        "ETHFIUSDT",
+        "XPLUSDT",
+        "MBGUSDT",
+        "AEROUSDT",
+        "HBARUSDT",
+        "ZECUSDT",
+        "XLMUSDT",
+        "GRAMUSDT",
+        "FETUSDT",
+        "KIIUSDT",
+        "BCHUSDT",
+        "ZROUSDT",
+        "FOXSYUSDT",
+        "TRUMPUSDT",
+        "BSBUSDT",
+        "MXUSDT",
+        "ASTERUSDT",
+        "FILUSDT",
+        "DOTUSDT",
+        "BTWUSDT",
+        "CRVUSDT",
+        "VRUSDT",
+        "CTMUSDT",
+        "CTUSDT",
+        "SKYAIUSDT",
+        "COINDEPOUSDT",
+        "BRLUSDT",
+        "OZOUSDT",
+        "SPCXONUSDT",
+        "FIGHTUSDT",
+        "JGGLUSDT",
+        "TIAUSDT",
+        "PROPSUSDT",
+        "GOLD(PAXG)USDT",
+        "HANDLUSDT",
+        "GALAUSDT"
+      ],
+      "candidates": [
+        {
+          "symbol": "STRKUSDT",
+          "quote_volume": 2430483.36007,
+          "change_24h_pct": 18.27,
+          "last_price": 0.06318,
+          "in_pool": false
+        },
+        {
+          "symbol": "PUMPUSDT",
+          "quote_volume": 11629412.05076,
+          "change_24h_pct": 17.94,
+          "last_price": 0.00301,
+          "in_pool": false
+        },
+        {
+          "symbol": "ZECUSDT",
+          "quote_volume": 1387499.93,
+          "change_24h_pct": 11.8,
+          "last_price": 772.48,
+          "in_pool": false
+        }
+      ],
+      "source": "mexc:https://api.mexc.com/api/v3/ticker/24hr"
+    },
+    {
+      "at": "2026-12-24T20:08:01.592339+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "universe_size": 60,
+      "universe": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "ENAUSDT",
+        "PUMPUSDT",
+        "NEARUSDT",
+        "DOGEUSDT",
+        "TRXUSDT",
+        "HYPEUSDT",
+        "BNBUSDT",
+        "WLDUSDT",
+        "UNIUSDT",
+        "LTCUSDT",
+        "ADAUSDT",
+        "SUIUSDT",
+        "LINKUSDT",
+        "TAOUSDT",
+        "GOLD(XAUT)USDT",
+        "STRKUSDT",
+        "AVAXUSDT",
+        "LITUSDT",
+        "INJUSDT",
+        "MEYUSDT",
+        "ETHFIUSDT",
+        "XPLUSDT",
+        "AEROUSDT",
+        "MBGUSDT",
+        "HBARUSDT",
+        "XLMUSDT",
+        "ZECUSDT",
+        "BCHUSDT",
+        "GRAMUSDT",
+        "FETUSDT",
+        "KIIUSDT",
+        "ZROUSDT",
+        "FOXSYUSDT",
+        "TRUMPUSDT",
+        "BSBUSDT",
+        "MXUSDT",
+        "ASTERUSDT",
+        "FILUSDT",
+        "DOTUSDT",
+        "BTWUSDT",
+        "CRVUSDT",
+        "VRUSDT",
+        "SKYAIUSDT",
+        "CTMUSDT",
+        "CTUSDT",
+        "COINDEPOUSDT",
+        "BRLUSDT",
+        "OZOUSDT",
+        "SPCXONUSDT",
+        "FIGHTUSDT",
+        "JGGLUSDT",
+        "TIAUSDT",
+        "GOLD(PAXG)USDT",
+        "PROPSUSDT",
+        "HANDLUSDT",
+        "GALAUSDT"
+      ],
+      "candidates": [
+        {
+          "symbol": "STRKUSDT",
+          "quote_volume": 2513664.33491,
+          "change_24h_pct": 14.26,
+          "last_price": 0.0612,
+          "in_pool": false
+        },
+        {
+          "symbol": "LITUSDT",
+          "quote_volume": 2166117.2125,
+          "change_24h_pct": 11.75,
+          "last_price": 2.5139,
+          "in_pool": false
+        },
+        {
+          "symbol": "ZECUSDT",
+          "quote_volume": 1407311.5,
+          "change_24h_pct": 11.33,
+          "last_price": 778.29,
           "in_pool": false
         }
       ],
