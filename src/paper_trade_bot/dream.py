@@ -134,6 +134,11 @@ class DreamScore:
     tier: str = ""
     source: str = ""
     fetched_at: str = ""
+    # Aakhri BAND 1H candle ki pehchan (open time, ms). Ek hi candle
+    # par do execute scan hon to record duplicate nahi banna chahiye:
+    # saboot ki ginti (signal/counterfactual/pullback) isi se dedupe
+    # hoti hai, scan ke clock-hour se nahi (2026-12-24 19:56 sabak).
+    candle_open_time_ms: int | None = None
 
     def summary(self) -> str:
         layers = " ".join(
@@ -675,6 +680,42 @@ def shadow_capped_score(total: float, regime: str,
     return round(capped, 2), reasons
 
 
+def candle_dedupe_key(symbol: str, candle_open_time_ms,
+                      recorded_at: str = "") -> tuple:
+    """Ek band candle = ek record. Candle time na ho (purana/CSV
+    data) to scan ke ghantay par fallback, taake purane records se
+    takrao bhi pakra jaye."""
+    if candle_open_time_ms is not None:
+        return (symbol, "candle", int(candle_open_time_ms))
+    return (symbol, "hour", str(recorded_at)[:13])
+
+
+def already_logged(log: list, symbol: str, candle_open_time_ms,
+                   recorded_at: str = "", strategy: str | None = None) -> bool:
+    """Kya yehi symbol (+strategy) yehi band candle par pehle se
+    darj hai? Purane records jin mein candle time nahi, un ka
+    ghanta fallback key se milaya jata hai."""
+    key = candle_dedupe_key(symbol, candle_open_time_ms, recorded_at)
+    for rec in log or []:
+        if rec.get("symbol") != symbol:
+            continue
+        if strategy is not None and rec.get("strategy") != strategy:
+            continue
+        rec_key = candle_dedupe_key(
+            symbol, rec.get("candle_open_time_ms"),
+            rec.get("recorded_at") or rec.get("at") or "")
+        if rec_key == key:
+            return True
+        # Purana record (candle time nahi) aur naya scan usi ghantay
+        # mein: wohi candle honay ka imkaan hai, duplicate roko.
+        if (rec.get("candle_open_time_ms") is None
+                and candle_open_time_ms is not None
+                and str(rec.get("recorded_at") or rec.get("at") or "")[:13]
+                == str(recorded_at)[:13]):
+            return True
+    return False
+
+
 def build_pullback_shadow_record(score: "DreamScore", config: dict,
                                  now: datetime) -> dict | None:
     """80+ friction-rejected coin ke liye virtual pullback-limit record.
@@ -696,6 +737,7 @@ def build_pullback_shadow_record(score: "DreamScore", config: dict,
     stop_dist = score.price - score.stop
     return {
         "symbol": score.symbol, "recorded_at": now.isoformat(),
+        "candle_open_time_ms": score.candle_open_time_ms,
         "score": score.total,
         "shadow_capped_score": score.shadow_capped_score,
         "regime": score.regime, "price_at_scan": score.price,
@@ -761,6 +803,7 @@ def build_rejected_counterfactual(score: "DreamScore", config: dict,
     horizons = config["dream"].get("friction_logger", {}).get(
         "counterfactual_horizons_hours", [1, 4, 24])
     return {"symbol": score.symbol, "recorded_at": now.isoformat(),
+            "candle_open_time_ms": score.candle_open_time_ms,
             "score": score.total,
             "shadow_capped_score": score.shadow_capped_score,
             "regime": score.regime, "price_at_scan": score.price,
@@ -890,6 +933,7 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         volume_ratio_value=(round(vol_ratio, 3) if vol_ratio is not None else None),
         relative_strength=rs, distance_in_atr=support_dist_atr,
         signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at,
+        candle_open_time_ms=ds1h.last.open_time_ms,
         indicators={
             "obv": (round(obv_series(ds1h.closes, ds1h.volumes)[-1], 2)
                     if ds1h.closes else None),

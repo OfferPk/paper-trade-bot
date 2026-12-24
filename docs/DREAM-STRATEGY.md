@@ -127,3 +127,12 @@ python3 -m paper_trade_bot dream-report
 - **Macro label:** "intraday (1H EMA50) bullish, HTF daily unconfirmed" — live daily FAIL se takrao ka label saaf.
 
 19:05 PKT execute scan mein 6 rejected counterfactual + 6 pullback shadow records darj (LINK/BNB/XRP/ETH/DOGE/BTC), challenge 10.00 USDT band 0. Qaida badalnay wali koi suggestion nahi aayi; leverage/risk/checklist kamzor karne ki koi baat implement nahi hui.
+
+## v0.8.1 — Hourly 2026-12-24 19:56 PKT (candle dedupe; Gemini chats signed-out)
+
+19:56 scan: live paanchon FAIL (daily band candle 2026-12-23: BTC 47,070.74, ETH 1,526.29, SOL 59.23, BNB 453.95, XRP 0.7750; trend/tasdeeq/stop/FOMO adhooray). Dream 13 coins: BNB 87, LINK 87 choppy cap 75, XRP 86, ETH 84, DOGE 83, BTC 81 — sab friction 0.239-0.323R (hadd 0.20R) aur/ya choppy/scout-volume par reject, koi shadow trade nahi. Live 1,000.00 USDT band 0 win 0 lose 0; challenge 10.0000 USDT band 0 win 0 lose 0 drawdown 0.0%.
+
+Teeno Gemini chats is ghantay signed-out miliं (Agent 1 "Chief Ka Trading Bot Plan" aur Agent 2 "Trading Bot Plan" device verification par ruki, Agent 3 "Risk Critic Validation" signed-out; ghalat account ke khatray par koi message nahi bheja gaya). Report tayyar likhi hai: goal hidden_files/gemini-report-2026-12-24-1956.md. Koi nayi Gemini suggestion nahi aayi, is liye qaida badalnay wali koi cheez implement nahi hui.
+
+Asal masla jo scan ne pakra: 19:05 aur 19:56 execute scan ek hi band 1H candle par thay, qeematein/scores bilkul wohi, aur BNB rubber_band signal_log mein do dafa ginna gaya (purana duplicate record history mein barqarar hai, delete nahi kiya). Fix v0.8.1 (sirf shadow/diagnostic, live qaida nahi badla): har score aakhri band 1H candle ka open-time rakhta hai; signal, rejected counterfactual, pullback, RS ranking aur universe records usi candle time se dedupe hotay hain — ek band candle = ek record. Purane records jin mein candle time nahi, woh usi ghantay ke scan par roke jatay hain. Tests 152/152.
+20:08 PKT verification execute scan (nayi band 1H candle) par pehli shadow trade khuli: NEARUSDT score 82.75 trending, entry 2.2525, stop 2.2097, target 2.3168, risk 0.2000 USDT (challenge 2% shadow), position 4.9950 USDT, entry fee 0.0050; equity 9.9950, cash 5.0000, band 0 win 0 lose 0. ETH 93 / DOGE 92 / XRP 90 / LINK 89 choppy / BNB 85 / BTC 84 / INJ 83 / SUI 83 choppy / SOL 82 / ARB 82 friction ya scout-volume par reject; counterfactual kul 16, pullback 14, signal log 6, universe 3 — naye records candle time ke saath darj huay.

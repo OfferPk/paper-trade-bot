@@ -25,7 +25,8 @@ from .diagnostics import btc_regime, correlation_matrix, format_diagnostics
 from .report import render_report
 from .shadow import (load_tracker, record_rejection, save_tracker,
                      shadow_stats, update_outcomes)
-from .dream import (DreamError, balance as dream_balance, challenge_stats,
+from .dream import (DreamError, already_logged,
+                    balance as dream_balance, challenge_stats,
                     build_pullback_shadow_record,
                     build_rejected_counterfactual,
                     evaluate_counterfactual, evaluate_pullback_shadow,
@@ -473,12 +474,25 @@ def cmd_dream_scan(args, fetcher=None) -> int:
         print("Koi coin tamam sharaait par eligible nahi — har ghantay zabardasti trade nahi, "
               "yehi dream engine ka usool hai.")
     if args.execute:
-        # Signal log: har strategy ka signal alag darj (saboot ke liye)
+        # Signal log: har strategy ka signal alag darj (saboot ke liye).
+        # Ek band candle = ek record: wohi candle par doosra execute
+        # scan duplicate nahi banayega (2026-12-24 19:56 sabak: 19:05
+        # aur 19:56 ek hi band 1H candle par thay, BNB rubber_band
+        # do dafa ginna gaya tha).
+        skipped_dupes = 0
         for score in scores:
             for signal in score.signals:
+                if already_logged(challenge.get("signal_log", []),
+                                  score.symbol,
+                                  score.candle_open_time_ms,
+                                  now.isoformat(),
+                                  strategy=signal.get("strategy")):
+                    skipped_dupes += 1
+                    continue
                 challenge.setdefault("signal_log", []).append({
                     "at": now.isoformat(), **signal, "score": score.total,
-                    "regime": score.regime, "price": score.price})
+                    "regime": score.regime, "price": score.price,
+                    "candle_open_time_ms": score.candle_open_time_ms})
         # Gemini 18:56 hourly: friction decomposition pullback +
         # rejected counterfactual (sirf shadow, live nahi badalta).
         # Purane records pehle parkho, phir naye 80+ rejected jodo;
@@ -497,13 +511,14 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                      "high": c.high, "low": c.low, "close": c.close}
                     for c in ds15.candles
                     if c.open_time_ms is not None])
-        hour_key = now.strftime("%Y-%m-%dT%H")
-        seen = {(r["symbol"], r["recorded_at"][:13])
-                for r in challenge.get("rejected_counterfactual_log", [])}
         for sc in scores:
-            if (sc.symbol, hour_key) in seen:
-                continue
-            counter = build_rejected_counterfactual(sc, config, now)
+            counter = None
+            if already_logged(
+                    challenge.get("rejected_counterfactual_log", []),
+                    sc.symbol, sc.candle_open_time_ms, now.isoformat()):
+                skipped_dupes += 1
+            else:
+                counter = build_rejected_counterfactual(sc, config, now)
             if counter:
                 challenge.setdefault(
                     "rejected_counterfactual_log", []).append(counter)
@@ -514,23 +529,52 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                       f"(fees {sc.friction_breakdown.get('fee_r')}R + "
                       f"slippage {sc.friction_breakdown.get('slippage_r')}R, "
                       f"stop {sc.friction_breakdown.get('stop_distance_pct')}%)")
-            pullback = build_pullback_shadow_record(sc, config, now)
+            pullback = None
+            if already_logged(
+                    challenge.get("friction_pullback_log", []),
+                    sc.symbol, sc.candle_open_time_ms, now.isoformat()):
+                skipped_dupes += 1
+            else:
+                pullback = build_pullback_shadow_record(sc, config, now)
             if pullback:
                 challenge.setdefault(
                     "friction_pullback_log", []).append(pullback)
                 print(f"Pullback shadow darj: {sc.symbol} limit "
                       f"{pullback['limit_price']} fill-threshold "
                       f"{pullback['fill_threshold']} (2 ghantay, virtual)")
-        if rs_ranking:
+        # RS/universe bhi ek band candle par ek hi record.
+        scan_candle_ms = next(
+            (sc.candle_open_time_ms for sc in scores
+             if sc.symbol == "BTCUSDT"), None)
+        if scan_candle_ms is None and scores:
+            scan_candle_ms = scores[0].candle_open_time_ms
+        def _scan_already(log):
+            return any(
+                r.get("candle_open_time_ms") == scan_candle_ms
+                and scan_candle_ms is not None
+                for r in log or [])
+        if rs_ranking and not _scan_already(
+                challenge.get("rs_ranking_log", [])):
             challenge.setdefault("rs_ranking_log", []).append(
-                {"at": now.isoformat(), "ranking": rs_ranking})
-        if universe_info:
+                {"at": now.isoformat(), "ranking": rs_ranking,
+                 "candle_open_time_ms": scan_candle_ms})
+        elif rs_ranking:
+            skipped_dupes += 1
+        if universe_info and not _scan_already(
+                challenge.get("universe_log", [])):
             challenge.setdefault("universe_log", []).append({
                 "at": now.isoformat(),
+                "candle_open_time_ms": scan_candle_ms,
                 "universe_size": universe_info["universe_size"],
                 "universe": [u["symbol"] for u in universe_info["universe"]],
                 "candidates": universe_info["candidates"],
                 "source": universe_info["source"]})
+        elif universe_info:
+            skipped_dupes += 1
+        if skipped_dupes:
+            print(f"Duplicate records roke gaye: {skipped_dupes} "
+                  "(wohi band candle pehle se darj thi; ginti "
+                  "jhooti nahi hogi)")
         save_json_atomic(challenge_path, challenge)
         save_json_atomic(weights_path, weights_data)
     s = challenge_stats(challenge, config)
