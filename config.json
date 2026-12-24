@@ -243,10 +243,19 @@
       "note": "DeepSeek ladder: 50% 1R par, 30% 2R par, baqi 20% trailing. Fees/slippage har hisay par. Maujooda single target se farq: ladder on ho to 1R par aadha munafa band ho jata hai, baqi target/trailing/time-stop par. Config se band ho sakta hai."
     },
     "universe": {
-      "size": 60,
-      "candidates": 3,
+      "size": 160,
+      "candidates": 30,
       "source": "MEXC public /api/v3/ticker/24hr quoteVolume",
-      "note": "Har dream-scan mein takreeban 60 zyada volume walay USDT coins ki fehrist log, 2-3 candidate observation; score sirf maujooda watchlist par, candidate auto trade nahi. Stablecoin/leveraged token/blacklist candidate nahi."
+      "note": "Chief hukm 2026-12-24 20:22 PKT: coins double karke 150+ karo. Do marhala scan: pehle 160 zyada quote-volume USDT coins ki halki jaanch (liquidity hadd 75,000 USDT/24h (250,000 par sirf 66 coin eligible thay; tokenized-equity bahar karnay ke baad 75,000 hadd par universe ke 160 coin asal mein 87,000+ volume walay hain), blacklist/stablecoin/leveraged bahar, 24h change -2% se +20% candidate hadd), phir behtreen 30 candidate + maujooda watchlist par mukammal dream score band candles par. Candidate scout hai: volume 2 guna, funding, friction/regime/macro tamam gates aur aadha size laagu; score 80+ bhi auto buy nahi. Nayi listing ki tareekh public ticker mein nahi, is liye liquidity hadd hi hifazat hai, andaza nahi. Tokenized-equity pattern (base ON par khatam, maslan IRENON/MSTRON) bahar hai, woh crypto coin nahi.",
+      "deep_scan_candidates": 30,
+      "min_quote_volume_usdt": 75000,
+      "max_change_24h_pct": 20.0,
+      "min_change_24h_pct": -2.0,
+      "request_delay_seconds": 0.05,
+      "fetch_workers": 6,
+      "exclude_base_suffixes": [
+        "ON"
+      ]
     },
     "max_funding_rate_abs": 0.0005,
     "deepseek_note": "DeepSeek (panchwan rehnuma) GHOST-LADDER: 10->100 prediction se nahi survival aur compounding se aata hai; asal paimana account kitne din zinda rehta hai. Pehle 200 paper trades, win kam az kam 60% aur positive expectancy, tab asal paisay ki baat (maujooda sakht shartein barqarar). RSI/MACD lagging honay par DeepSeek ne nahi liye; hamaray score mein hain, ikhtilaf note hai, saboot shadow se aayega. Risk ikhtilaf: rozana hadd 1.5% barqarar (DeepSeek 10%), kill balance 8 barqarar (DeepSeek 7), challenge risk 2% shadow barqarar (DeepSeek 1%).",

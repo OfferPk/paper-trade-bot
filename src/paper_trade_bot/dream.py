@@ -357,7 +357,9 @@ def tier_for_symbol(symbol: str, config: dict) -> str:
             return label
     if symbol in [str(s).upper() for s in config["dream"].get("core_coins", [])]:
         return "core"
-    return "scout"
+    # 150+ universe se aaya ghair-watchlist coin candidate hai:
+    # scout gates (volume 2 guna, funding) aur aadha size laagu.
+    return "candidate"
 
 
 def order_flow_proxy(candle) -> dict:
@@ -1104,9 +1106,10 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
             "peak se 12% drawdown — halt mode, pehle wajah jaancho")
     risk_amount = bal * float(dcfg["risk_pct"]) / 100.0
     tier = getattr(score, "tier", "") or tier_for_symbol(score.symbol, config)
-    if tier == "tier3":
-        # DeepSeek Tier 3 (ARB/OP/INJ): aadha size, zyada se zyada ek
-        # (challenge mein ek waqt mein ek trade pehle se hai).
+    if tier in ("tier3", "candidate"):
+        # DeepSeek Tier 3 (ARB/OP/INJ) aur 150+ universe candidate:
+        # aadha size, zyada se zyada ek (challenge mein ek waqt mein
+        # ek trade pehle se hai, is liye doosri scout position nahi).
         risk_amount = risk_amount / 2.0
     slippage = float(config["fees"].get("slippage_pct", 0.0)) / 100.0
     entry_fill = score.entry * (1.0 + slippage)
@@ -1124,7 +1127,7 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
     fee_factor = 1.0 + float(config["fees"]["buy_pct"]) / 100.0
     max_qty = float(challenge["account"]["cash"]) / (entry_fill * fee_factor)
     cap_value = bal * float(dcfg.get("max_position_pct", 50.0)) / 100.0
-    if tier == "tier3":
+    if tier in ("tier3", "candidate"):
         cap_value = cap_value / 2.0
     cap_qty = cap_value / (entry_fill * fee_factor)
     quantity = min(quantity, max_qty, cap_qty)

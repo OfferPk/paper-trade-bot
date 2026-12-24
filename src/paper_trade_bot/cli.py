@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -286,44 +288,77 @@ def cmd_backtest(args) -> int:
 
 
 
-def _dream_datasets(args, config, fetcher=None):
-    """Dream pool ke tamam coins 1H + 15m + 4h + 5m (MEXC primary).
+def _dream_datasets(args, config, fetcher=None, extra_symbols=None):
+    """Dream pool + universe candidate coins 1H/15m/4h/5m.
 
     Sirf band (closed) candles aati hain — fetch par chalti
     incomplete candle gira di jati hai (lookahead mana hai).
     4h data Claude ke Healthy Dip market filter ke liye hai,
-    5m/15m DeepSeek GHOST-LADDER ke liye.
+    5m/15m DeepSeek GHOST-LADDER ke liye. Universe candidate scout
+    kind se aatay hain taake volume/funding gates laagu hon.
     """
     dcfg = config["dream"]
     fetch = fetcher or fetch_klines_with_fallback
     pool = ([(s, "macro") for s in dcfg["macro_filter"]]
             + [(s, "core") for s in dcfg["core_coins"]]
             + [(s, "scout") for s in dcfg["scout_coins"]])
+    known = {s for s, _ in pool}
+    for symbol in extra_symbols or []:
+        symbol = str(symbol).upper()
+        if symbol not in known:
+            pool.append((symbol, "scout"))
+            known.add(symbol)
+    delay = float(dcfg.get("universe", {}).get(
+        "request_delay_seconds", 0.05))
+
+    def _fetch_symbol(symbol):
+        if delay > 0 and fetcher is None:
+            time.sleep(delay)  # API rate ka khayal (config)
+        return (
+            fetch(symbol, config, min_bars=60,
+                  exchange=getattr(args, "exchange", None),
+                  interval="1h", limit=int(dcfg["klines_limit_1h"])),
+            fetch(symbol, config, min_bars=60,
+                  exchange=getattr(args, "exchange", None),
+                  interval="15m", limit=int(dcfg["klines_limit_15m"])),
+            fetch(symbol, config, min_bars=60,
+                  exchange=getattr(args, "exchange", None),
+                  interval="4h",
+                  limit=int(dcfg.get("klines_limit_4h", 260))),
+            fetch(symbol, config, min_bars=60,
+                  exchange=getattr(args, "exchange", None),
+                  interval="5m",
+                  limit=int(dcfg.get("klines_limit_5m", 160))))
+
     data_1h, data_15m, data_4h, data_5m, errors = {}, {}, {}, {}, []
-    for symbol, _kind in pool:
-        try:
-            data_1h[symbol] = fetch(
-                symbol, config, min_bars=60,
-                exchange=getattr(args, "exchange", None),
-                interval="1h", limit=int(dcfg["klines_limit_1h"]))
-            data_15m[symbol] = fetch(
-                symbol, config, min_bars=60,
-                exchange=getattr(args, "exchange", None),
-                interval="15m", limit=int(dcfg["klines_limit_15m"]))
-            data_4h[symbol] = fetch(
-                symbol, config, min_bars=60,
-                exchange=getattr(args, "exchange", None),
-                interval="4h", limit=int(dcfg.get("klines_limit_4h", 260)))
-            data_5m[symbol] = fetch(
-                symbol, config, min_bars=60,
-                exchange=getattr(args, "exchange", None),
-                interval="5m", limit=int(dcfg.get("klines_limit_5m", 160)))
-        except DataError as exc:
-            errors.append(f"{symbol}: {exc}")
+    symbols = [s for s, _ in pool]
+    if fetcher is None and len(symbols) > 1:
+        # 150+ scan mein 43 coins x 4 intervals ek ek karke sust hai;
+        # mehdood workers (config) se API bojh qaboo mein rehta hai.
+        workers = max(1, min(12, int(dcfg.get("universe", {}).get(
+            "fetch_workers", 6))))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = {s: executor.submit(_fetch_symbol, s)
+                       for s in symbols}
+            for symbol in symbols:  # natija pool ki tartib mein
+                try:
+                    (data_1h[symbol], data_15m[symbol],
+                     data_4h[symbol], data_5m[symbol]) = \
+                        futures[symbol].result()
+                except DataError as exc:
+                    errors.append(f"{symbol}: {exc}")
+    else:
+        for symbol in symbols:
+            try:
+                (data_1h[symbol], data_15m[symbol],
+                 data_4h[symbol], data_5m[symbol]) = _fetch_symbol(symbol)
+            except DataError as exc:
+                errors.append(f"{symbol}: {exc}")
     return pool, data_1h, data_15m, data_4h, data_5m, errors
 
 
-def cmd_dream_scan(args, fetcher=None) -> int:
+def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
+                   extras_fetcher=None) -> int:
     """Har ghantay dream scan: score, regime, shadow signals.
 
     Dry-run default hai — challenge ledger nahi badalti. --execute
@@ -339,11 +374,36 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     challenge = load_challenge(challenge_path, config)
     weights_data = load_weights(weights_path, config)
     now = datetime.now(PKT)
+    scan_started = time.monotonic()
     print(f"Dream scan (shadow) — {now.strftime('%Y-%m-%d %H:%M PKT')} — "
           f"challenge {dream_balance(challenge):.2f} USDT, "
           f"hadaf 100 USDT, zamanat nahi")
+    # Pehla marhala (Chief 20:22 PKT): 150+ universe ki halki
+    # jaanch, behtreen candidate doosray marhalay ke mukammal score
+    # ke liye. Universe fail ho to watchlist scan jaari rahega.
+    universe_info = None
+    candidate_symbols: list[str] = []
+    try:
+        universe_info = (universe_fetcher or fetch_mexc_universe)(config)
+        candidate_symbols = [c["symbol"]
+                             for c in universe_info["candidates"]]
+        cand_text = ", ".join(
+            f"{c['symbol']} light {c.get('light_score')} "
+            f"({c['change_24h_pct']:+.2f}%)"
+            for c in universe_info["candidates"][:5]) or "koi nahi"
+        print(f"Universe scan pehla marhala: "
+              f"{universe_info['universe_size']} coins "
+              f"(MEXC quoteVolume, liquidity hadd "
+              f"{universe_info.get('min_quote_volume_usdt', 0):,.0f} USDT, "
+              f"liquidity-eligible "
+              f"{universe_info.get('liquidity_eligible', '?')}) | "
+              f"halki jaanch se deep candidate "
+              f"{len(candidate_symbols)} | top: {cand_text}")
+    except DataError as exc:
+        print(f"Universe DATA FAIL — {exc} (andaza nahi lagaya; "
+              "maujooda watchlist scan jaari hai)")
     pool, data_1h, data_15m, data_4h, data_5m, errors = _dream_datasets(
-        args, config, fetcher)
+        args, config, fetcher, extra_symbols=candidate_symbols)
     dropped_by = {
         "1h": sum(ds.dropped_incomplete for ds in data_1h.values()),
         "15m": sum(ds.dropped_incomplete for ds in data_15m.values()),
@@ -364,21 +424,6 @@ def cmd_dream_scan(args, fetcher=None) -> int:
           f"{macro['total']} (macro_ok {macro['macro_ok']}) — "
           f"{macro.get('label', '')}")
     btc_1h = data_1h.get("BTCUSDT")
-    # DeepSeek universe scan: takreeban 60 zyada volume walay coins,
-    # 2-3 candidate observation (score watchlist par hi, auto trade nahi)
-    universe_info = None
-    try:
-        universe_info = fetch_mexc_universe(config)
-        cand = universe_info["candidates"]
-        cand_text = ", ".join(
-            f"{c['symbol']} {c['change_24h_pct']:+.2f}%"
-            for c in cand) or "koi nahi"
-        print(f"Universe scan: {universe_info['universe_size']} coins "
-              f"(MEXC quoteVolume) | candidate: {cand_text} — "
-              "observation hai, auto trade nahi")
-    except DataError as exc:
-        print(f"Universe DATA FAIL — {exc} (andaza nahi lagaya)")
-
     # Khuli shadow trade ka exit pehle jaancho (hourly candle)
     closed = None
     open_trade = challenge.get("open_trade")
@@ -410,26 +455,33 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     for symbol, kind in pool:
         if symbol not in data_1h:
             continue
-        funding_rate = None
         extras = None
-        if kind == "scout":
-            # DeepSeek: high-funding scout se bacho — funding public
-            # data se jaancho, na milay to "data nahi" log, andaza nahi.
-            extras = fetch_public_extras(symbol, config)
-            funding_rate = extras["funding_rate"]
-        score = score_coin(symbol, kind, data_1h[symbol],
-                           data_15m.get(symbol), config, macro, btc_1h,
-                           weights=weights_data["weights"],
-                           ds4h=data_4h.get(symbol),
-                           btc_4h=data_4h.get("BTCUSDT"),
-                           ds5m=data_5m.get(symbol),
-                           funding_rate=funding_rate)
+
+        def _score(funding_rate=None):
+            return score_coin(symbol, kind, data_1h[symbol],
+                              data_15m.get(symbol), config, macro, btc_1h,
+                              weights=weights_data["weights"],
+                              ds4h=data_4h.get(symbol),
+                              btc_4h=data_4h.get("BTCUSDT"),
+                              ds5m=data_5m.get(symbol),
+                              funding_rate=funding_rate)
+
+        score = _score()
+        if kind == "scout" and score.total >= float(dcfg["min_score"]):
+            # DeepSeek: high-funding scout se bacho. 150+ scan mein
+            # har scout par extras fetch API bojh hai, is liye funding
+            # sirf 80+ scout par jaancha jata hai (gate waisa hi
+            # sakht hai; 80 se kam waisay hi eligible nahi).
+            extras = (extras_fetcher or fetch_public_extras)(symbol, config)
+            if extras["funding_rate"] is not None:
+                score = _score(funding_rate=extras["funding_rate"])
         scores.append(score)
         print(score.summary())
         print(f"  Source: {score.source} | fetch {score.fetched_at}")
         if getattr(args, "extras", False) or extras is not None:
             if extras is None:
-                extras = fetch_public_extras(symbol, config)
+                extras = (extras_fetcher or fetch_public_extras)(
+                    symbol, config)
             print(f"  Extras (sirf log): funding {extras['funding_rate']} "
                   f"OI {extras['open_interest']} book imbalance "
                   f"{extras['order_book_imbalance']} | "
@@ -454,6 +506,28 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     if best is not None:
         print(f"Sab se ooncha score: {best.symbol} {best.total:.0f}/100 "
               f"regime {best.regime}")
+    # Doosra marhala khulasa: mukammal score kitnay, 80+ kitnay,
+    # gates par kitnay rukay aur kyun (exact ginti, andaza nahi).
+    over_80 = [s for s in scores
+               if s.total >= float(dcfg["min_score"])]
+    gate_counts: dict[str, int] = {}
+    for score in over_80:
+        if score.eligible:
+            continue
+        joined = " ".join(score.reasons)
+        for label, needle in (
+                ("friction", "friction"), ("choppy regime", "choppy"),
+                ("macro", "macro filter"), ("scout volume", "scout shart"),
+                ("funding", "funding"), ("blacklist", "blacklist"),
+                ("profit/cost", "expected profit")):
+            if needle in joined:
+                gate_counts[label] = gate_counts.get(label, 0) + 1
+    print(f"Doosra marhala: mukammal score {len(scores)} coins "
+          f"(watchlist + deep candidate) | 80+ {len(over_80)} | "
+          f"tamam gates pass {sum(1 for s in scores if s.eligible)} | "
+          f"80+ gates par rukay {len(over_80) - sum(1 for s in over_80 if s.eligible)}"
+          + (f" ({', '.join(f'{k} {v}' for k, v in sorted(gate_counts.items()))})"
+             if gate_counts else ""))
     eligible = [s for s in scores if s.eligible]
     if eligible and not challenge.get("open_trade"):
         chosen = eligible[0]
@@ -566,8 +640,17 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                 "at": now.isoformat(),
                 "candle_open_time_ms": scan_candle_ms,
                 "universe_size": universe_info["universe_size"],
+                "liquidity_eligible": universe_info.get(
+                    "liquidity_eligible"),
+                "min_quote_volume_usdt": universe_info.get(
+                    "min_quote_volume_usdt"),
+                "rejected": universe_info.get("rejected"),
                 "universe": [u["symbol"] for u in universe_info["universe"]],
                 "candidates": universe_info["candidates"],
+                "deep_scored": [s.symbol for s in scores],
+                "over_80": [s.symbol for s in over_80],
+                "eligible": [s.symbol for s in eligible],
+                "gate_counts": gate_counts,
                 "source": universe_info["source"]})
         elif universe_info:
             skipped_dupes += 1
@@ -585,6 +668,9 @@ def cmd_dream_scan(args, fetcher=None) -> int:
           f"{s['closed_trades']} win {s['win']} lose {s['lose']} "
           f"ratio {s['win_ratio_pct']} expectancy "
           f"{s['expectancy_per_trade']} USDT/trade")
+    print(f"Scan waqt: {time.monotonic() - scan_started:.1f} second "
+          f"({len(pool)} coins mukammal score, universe "
+          f"{universe_info['universe_size'] if universe_info else 'data nahi'})")
     return 0
 
 
@@ -628,7 +714,7 @@ def cmd_dream_report(args) -> int:
         "(rubber_band / shadow_sniper / coiled_spring / healthy_dip / "
         "ghost_ladder alag ginay jatay hain)",
         f"- Universe log records: {len(challenge.get('universe_log', []))} "
-        "(har scan takreeban 60 coins, candidate observation)",
+        "(har scan 150+ universe, 30 deep candidate mukammal score)",
         f"- Friction pullback shadow: "
         f"{len(challenge.get('friction_pullback_log', []))} records "
         f"(filled {sum(1 for r in challenge.get('friction_pullback_log', []) if r.get('filled_at'))}, "
@@ -747,7 +833,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_dream = sub.add_parser(
         "dream-scan",
-        help="hourly dream scan: 13 coins score + 60 coin universe, 80+ par shadow trade")
+        help="hourly dream scan: 150+ universe halki jaanch + 30 candidate mukammal score, 80+ aur tamam gates par shadow trade")
     p_dream.add_argument("--exchange", choices=["mexc", "binance"],
                          default=None)
     p_dream.add_argument("--challenge-file", default=None)

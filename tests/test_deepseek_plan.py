@@ -171,21 +171,21 @@ class TestTiersUniverseFunding(unittest.TestCase):
 
     def test_universe_candidates(self):
         tickers = [
-            {"symbol": "BTCUSDT", "quoteVolume": "1000",
+            {"symbol": "BTCUSDT", "quoteVolume": "1000000",
              "priceChangePercent": "0.03", "lastPrice": "100"},
-            {"symbol": "USDCUSDT", "quoteVolume": "900",
+            {"symbol": "USDCUSDT", "quoteVolume": "900000",
              "priceChangePercent": "0.0", "lastPrice": "1"},
-            {"symbol": "PEPEUSDT", "quoteVolume": "800",
+            {"symbol": "PEPEUSDT", "quoteVolume": "800000",
              "priceChangePercent": "0.10", "lastPrice": "1"},
-            {"symbol": "BTCUPUSDT", "quoteVolume": "700",
+            {"symbol": "BTCUPUSDT", "quoteVolume": "700000",
              "priceChangePercent": "0.05", "lastPrice": "1"},
-            {"symbol": "NEARUSDT", "quoteVolume": "600",
+            {"symbol": "NEARUSDT", "quoteVolume": "600000",
              "priceChangePercent": "0.04", "lastPrice": "2"},
-            {"symbol": "WLDUSDT", "quoteVolume": "500",
+            {"symbol": "WLDUSDT", "quoteVolume": "500000",
              "priceChangePercent": "0.08", "lastPrice": "2"},
-            {"symbol": "ENAUSDT", "quoteVolume": "400",
+            {"symbol": "ENAUSDT", "quoteVolume": "400000",
              "priceChangePercent": "0.06", "lastPrice": "1"},
-            {"symbol": "TAOUSDT", "quoteVolume": "300",
+            {"symbol": "TAOUSDT", "quoteVolume": "300000",
              "priceChangePercent": "-0.02", "lastPrice": "300"},
         ]
         result = select_universe(tickers, CONFIG)
@@ -194,7 +194,7 @@ class TestTiersUniverseFunding(unittest.TestCase):
         self.assertNotIn("PEPEUSDT", symbols)   # blacklist bahar
         self.assertNotIn("BTCUPUSDT", symbols)  # leveraged token bahar
         candidates = [c["symbol"] for c in result["candidates"]]
-        self.assertEqual(candidates, ["WLDUSDT", "ENAUSDT"])
+        self.assertEqual(candidates, ["WLDUSDT", "ENAUSDT", "TAOUSDT"])
         self.assertNotIn("NEARUSDT", candidates)  # pool coin candidate nahi
 
     def test_high_funding_scout_skipped(self):
