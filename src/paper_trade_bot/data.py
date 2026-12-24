@@ -453,26 +453,79 @@ STABLE_BASES = {"USDC", "FDUSD", "TUSD", "DAI", "USDE", "USD1", "PYUSD",
                 "USDP", "BUSD", "EUR", "GBP", "TRY"}
 
 
-def select_universe(tickers, config: dict) -> dict:
-    """MEXC 24hr tickers se takreeban 60 coin universe + candidate.
+def _clamp01(value: float) -> float:
+    return max(0.0, min(1.0, value))
 
-    DeepSeek rehnumai: har ghantay takreeban 60 coins scan, 2-3
-    candidate. Yahan fehrist quoteVolume (USDT volume) se banti hai;
-    candidate woh ghair-watchlist coin hain jin ki 24h harkat musbat
-    lekin hadd se zyada garam nahi. Stablecoin, leveraged token
-    (UP/DOWN/BULL/BEAR) aur blacklist candidate nahi bantay. Yeh
-    sirf observation hai — score maujooda watchlist par hi hota hai,
-    candidate auto trade kabhi nahi.
+
+def light_rank_universe(universe, config: dict) -> list:
+    """150+ universe ki halki jaanch ranking (pehla marhala).
+
+    Usool saaf aur config se hai: 24h change -2% se +20% ke andar
+    walay ghair-pool coin candidate bantay hain (+20% se zyada garam
+    coin chase nahi hota). Light score 100 mein se: momentum 40
+    (change -2..+15 par), liquidity 35 (quoteVolume percentile),
+    BTC se relative strength 25 (RS -2..+10 par). Yeh sirf doosray
+    marhalay ke liye chunaav hai — trade ka faisla mukammal dream
+    score aur tamam gates par hota hai, light score par kabhi nahi.
+    """
+    ucfg = config.get("dream", {}).get("universe", {})
+    min_change = float(ucfg.get("min_change_24h_pct", -2.0))
+    max_change = float(ucfg.get("max_change_24h_pct", 20.0))
+    btc = next((r for r in universe if r["symbol"] == "BTCUSDT"), None)
+    btc_change = float(btc["change_24h_pct"]) if btc else 0.0
+    volumes = sorted(float(r["quote_volume"]) for r in universe)
+    ranked = []
+    for row in universe:
+        if row.get("in_pool"):
+            continue
+        change = float(row["change_24h_pct"])
+        if not (min_change <= change <= max_change):
+            continue
+        volume = float(row["quote_volume"])
+        percentile = (sum(1 for v in volumes if v <= volume)
+                      / len(volumes)) if volumes else 0.0
+        rs = change - btc_change
+        light = (40.0 * _clamp01((change + 2.0) / 17.0)
+                 + 35.0 * percentile
+                 + 25.0 * _clamp01((rs + 2.0) / 12.0))
+        ranked.append({**row, "rs_24h_vs_btc_pct": round(rs, 3),
+                       "light_score": round(light, 2),
+                       "tier": "candidate"})
+    ranked.sort(key=lambda r: (r["light_score"], r["quote_volume"]),
+                reverse=True)
+    for index, row in enumerate(ranked, start=1):
+        row["light_rank"] = index
+    return ranked
+
+
+def select_universe(tickers, config: dict) -> dict:
+    """MEXC 24hr tickers se 150+ coin universe + deep candidate.
+
+    Chief hukm 2026-12-24 20:22 PKT: coins double karke 150+ karo.
+    Universe quoteVolume (USDT volume) se banta hai, liquidity ki
+    kam az kam hadd config mein hai taake ghair-mayaari coin na
+    aaye. Stablecoin, leveraged token (UP/DOWN/BULL/BEAR) aur
+    blacklist bahar hain. Nayi listing ki tareekh public ticker
+    mein nahi milti, is liye liquidity hadd hi hifazat hai.
+    Doosra marhala: halki jaanch ke behtreen candidate mukammal
+    dream score ke liye jatay hain; qaiday dheelay nahi huay.
     """
     dcfg = config.get("dream", {})
     ucfg = dcfg.get("universe", {})
-    size = int(ucfg.get("size", 60))
-    n_candidates = int(ucfg.get("candidates", 3))
+    size = int(ucfg.get("size", 160))
+    n_candidates = int(ucfg.get(
+        "deep_scan_candidates", ucfg.get("candidates", 30)))
+    min_volume = float(ucfg.get("min_quote_volume_usdt", 250000))
     blacklist = {str(s).upper() for s in dcfg.get("blacklist", [])}
     pool = {str(s).upper() for s in (
         dcfg.get("macro_filter", []) + dcfg.get("core_coins", [])
         + dcfg.get("scout_coins", []))}
     rows = []
+    rejected = {"stablecoin": 0, "blacklist": 0, "leveraged": 0,
+                "low_liquidity": 0, "not_usdt": 0,
+                "tokenized_equity": 0}
+    exclude_suffixes = tuple(str(s).upper() for s in ucfg.get(
+        "exclude_base_suffixes", []))
     for row in tickers or []:
         try:
             symbol = str(row.get("symbol", "")).upper()
@@ -481,12 +534,27 @@ def select_universe(tickers, config: dict) -> dict:
             last_price = float(row.get("lastPrice") or 0)
         except (AttributeError, TypeError, ValueError):
             continue
-        if not symbol.endswith("USDT") or quote_volume <= 0:
+        if not symbol.endswith("USDT"):
+            rejected["not_usdt"] += 1
             continue
         base = symbol[:-4]
-        if base in STABLE_BASES or symbol in blacklist:
+        if base in STABLE_BASES:
+            rejected["stablecoin"] += 1
+            continue
+        if symbol in blacklist:
+            rejected["blacklist"] += 1
             continue
         if base.endswith(("UP", "DOWN", "BULL", "BEAR")):
+            rejected["leveraged"] += 1
+            continue
+        if exclude_suffixes and len(base) >= 5 and base.endswith(
+                exclude_suffixes):
+            # MEXC tokenized-equity pattern (IRENON/MSTRON waghera):
+            # crypto coin nahi, dream pool se bahar.
+            rejected["tokenized_equity"] += 1
+            continue
+        if quote_volume < min_volume or last_price <= 0:
+            rejected["low_liquidity"] += 1
             continue
         rows.append({"symbol": symbol, "quote_volume": quote_volume,
                      "change_24h_pct": round(change_pct, 3),
@@ -494,12 +562,14 @@ def select_universe(tickers, config: dict) -> dict:
                      "in_pool": symbol in pool})
     rows.sort(key=lambda r: r["quote_volume"], reverse=True)
     universe = rows[:size]
-    candidates = [r for r in universe
-                  if not r["in_pool"] and 0 < r["change_24h_pct"] <= 20.0]
-    candidates.sort(key=lambda r: (r["change_24h_pct"], r["quote_volume"]),
-                    reverse=True)
-    return {"universe": universe, "candidates": candidates[:n_candidates],
-            "universe_size": len(universe)}
+    ranked = light_rank_universe(universe, config)
+    candidates = ranked[:n_candidates]
+    return {"universe": universe, "candidates": candidates,
+            "light_ranking": ranked,
+            "universe_size": len(universe),
+            "liquidity_eligible": len(rows),
+            "min_quote_volume_usdt": min_volume,
+            "rejected": rejected}
 
 
 def fetch_mexc_universe(config: dict, opener=None) -> dict:
