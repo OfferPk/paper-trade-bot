@@ -275,6 +275,8 @@
       "low_volume_threshold": 0.8,
       "low_volume_cap": 79,
       "note": "Sirf shadow diagnostic cap: asal score/eligibility nahi badalta. LINK 93 choppy par teeno Gemini agents ne cap/penalty research kaha; saboot 30-50 rejected shadow outcomes ke baad hi qaida parakh hoga."
-    }
+    },
+    "min_notional_usdt": 5.0,
+    "accounting_note": "Claude adaptive 2026-12-24 20:56 PKT: intended_risk aur actual_risk alag, R=fees ke baad PnL/actual_risk, accounting_version 2; partial hissa min_notional_usdt 5 se chhota ho to partial nahi, poora exit. Friction chaura-stop/pullback teen-record parakh QAIDA-TABDEELI sirf shadow note, implement nahi; alignment tag/filter 50/100 records se pehle nahi."
   }
 }

@@ -178,7 +178,8 @@ class TestChallengeLedger(unittest.TestCase):
     def test_open_and_target_win(self):
         trade = open_challenge_trade(self.challenge, good_score(), CONFIG,
                                      now=self.now)
-        self.assertAlmostEqual(trade["risk_amount"], 0.2)  # 10 ka 2%
+        self.assertAlmostEqual(trade["intended_risk"], 0.2)  # 10 ka 2%
+        self.assertLess(trade["actual_risk"], 0.2)  # 50% cap
         closed = check_challenge_exit(
             self.challenge, CONFIG, price=103.0, high=103.0, low=101.0,
             now=self.now + timedelta(hours=1))
