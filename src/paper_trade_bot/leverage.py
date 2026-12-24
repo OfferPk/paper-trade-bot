@@ -1,0 +1,583 @@
+"""Leverage shadow experiment — 1m/3m/5m scalp, 50x/100x hisaab.
+
+Chief hukm 2026-12-24 22:53 PKT: bot ki dekhne ki salahiyat tez
+karo, 5/3/1 minute chart par trade kare, 50x/100x leverage se
+daily quick profit chahiye.
+
+Sakht hadd: yeh SIRF shadow experiment hai, alag farzi ledger
+(data/leverage_experiment.json) mein. Asal paisa, asal account,
+asal order, exchange login ya API key ka koi rasta yahan hai hi
+nahi. Live 1,000 USDT spot account aur 10 USDT dream challenge
+ke qaiday apni jagah barqarar hain, unhein yeh module haath nahi
+lagata. Sirf band (closed) candles signal mein jati hain —
+lookahead mana hai. Quick profit ki zamanat nahi; maqsad asal
+natija exact ginti mein dikhana hai: liquidation, notional par
+fees, slippage aur funding samait.
+
+Liquidation hisaab (isolated margin andaza, long):
+    nuqsan = margin - maintenance margin
+    liquidation tak qeemat girnay ka % = 100/leverage
+                                         - maintenance_margin_pct
+Masalan maintenance 0.5% assumption par 50x par takreeban 1.5%
+aur 100x par takreeban 0.5% ulta move liquidation le aata hai.
+Yeh assumption hai, kisi exchange ke asal liquidation formula ka
+dawa nahi — asal exchange par maintenance tier, mark price aur
+liquidation fee isay aur sakht kar sakti hai.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .data import Candle, DataSet
+from .indicators import atr as atr_indicator
+from .indicators import ema, volume_ratio, vwap
+
+PKT = timezone(timedelta(hours=5))
+
+
+class LeverageError(Exception):
+    """Leverage experiment ki jaanch fail — trade nahi hogi."""
+
+
+def lcfg(config: dict) -> dict:
+    cfg = config.get("leverage_experiment", {})
+    if not cfg.get("shadow_only", True):
+        raise LeverageError(
+            "leverage_experiment shadow_only nahi hai — bot ruk gaya")
+    if cfg.get("real_orders"):
+        raise LeverageError(
+            "leverage_experiment mein real_orders on hai — bot ruk gaya "
+            "(mana hai)")
+    return cfg
+
+
+# ------------------------------------------------------------------
+# Candle aggregation: MEXC spot par 3m interval nahi milta, is liye
+# 3m/5m band 1m candles se banaye jatay hain (epoch-aligned bucket,
+# sirf mukammal bucket — adhoora bucket kabhi signal mein nahi).
+# ------------------------------------------------------------------
+
+def aggregate_candles(candles: list[Candle], minutes: int) -> list[Candle]:
+    """Band 1m candles ko `minutes` walay band buckets mein jodo.
+
+    Sirf woh bucket rakha jata hai jismein tamam `minutes` candles
+    maujood hon — adhoora (chal raha) bucket gira diya jata hai,
+    warna lookahead banega.
+    """
+    if minutes <= 1:
+        return list(candles)
+    bucket_ms = minutes * 60_000
+    buckets: dict[int, list[Candle]] = {}
+    for candle in candles:
+        if candle.open_time_ms is None:
+            continue
+        start = (candle.open_time_ms // bucket_ms) * bucket_ms
+        buckets.setdefault(start, []).append(candle)
+    out: list[Candle] = []
+    for start in sorted(buckets):
+        group = sorted(buckets[start], key=lambda c: c.open_time_ms or 0)
+        if len(group) < minutes:
+            continue  # adhoora bucket — band nahi, signal mein nahi
+        first, last = group[0], group[-1]
+        out.append(Candle(
+            day=first.day, symbol=first.symbol, open=first.open,
+            high=max(c.high for c in group),
+            low=min(c.low for c in group), close=last.close,
+            volume=sum(c.volume for c in group),
+            source=first.source, fetched_at=first.fetched_at,
+            open_time_ms=start,
+            close_time_ms=start + bucket_ms - 1))
+    return out
+
+
+def _dataset_from(candles: list[Candle], base: DataSet,
+                  interval: str) -> DataSet:
+    return DataSet(symbol=base.symbol, candles=candles,
+                   source=base.source, fetched_at=base.fetched_at,
+                   interval=interval,
+                   dropped_incomplete=base.dropped_incomplete)
+
+
+# ------------------------------------------------------------------
+# Scalp signal (1m/3m/5m, long only, sirf band candles)
+# ------------------------------------------------------------------
+
+def scalp_signal(symbol: str, ds1m: DataSet, config: dict) -> dict:
+    """Tez scalp signal parkho; sharaait config se aati hain.
+
+    Sharaait (tamam lazmi): 5m EMA9 > EMA21, qeemat 5m VWAP se
+    oopar, 5m momentum (aakhri chand candles ka return) hadd se
+    zyada, 5m volume spike, 3m EMA9 > EMA21, 1m EMA9 > EMA21 aur
+    qeemat 1m VWAP se oopar. Stop 5m ATR se, target RR se.
+    """
+    cfg = lcfg(config)
+    scfg = cfg.get("scalp", {})
+    ds3m = _dataset_from(aggregate_candles(ds1m.candles, 3), ds1m, "3m")
+    ds5m = _dataset_from(aggregate_candles(ds1m.candles, 5), ds1m, "5m")
+    reasons: list[str] = []
+    checks: dict[str, bool] = {}
+
+    def _ema_pair(ds: DataSet) -> tuple[float | None, float | None]:
+        return (ema(ds.closes, int(scfg.get("ema_fast", 9))),
+                ema(ds.closes, int(scfg.get("ema_slow", 21))))
+
+    price = ds1m.last.close if ds1m.last else 0.0
+    ema9_5, ema21_5 = _ema_pair(ds5m)
+    ema9_3, ema21_3 = _ema_pair(ds3m)
+    ema9_1, ema21_1 = _ema_pair(ds1m)
+    vwap_5 = vwap(ds5m.highs, ds5m.lows, ds5m.closes, ds5m.volumes,
+                  period=int(scfg.get("vwap_period", 48)))
+    vwap_1 = vwap(ds1m.highs, ds1m.lows, ds1m.closes, ds1m.volumes,
+                  period=int(scfg.get("vwap_period_1m", 60)))
+    lookback = int(scfg.get("momentum_lookback_5m", 3))
+    momentum_pct = None
+    if len(ds5m.closes) > lookback and ds5m.closes[-lookback - 1] > 0:
+        momentum_pct = ((ds5m.closes[-1] / ds5m.closes[-lookback - 1] - 1.0)
+                        * 100.0)
+    vol_ratio = volume_ratio(ds5m.volumes,
+                             int(scfg.get("volume_period", 20)))
+    atr_5 = atr_indicator(ds5m.highs, ds5m.lows, ds5m.closes, 14)
+
+    checks["5m_ema9_21"] = bool(
+        ema9_5 is not None and ema21_5 is not None and ema9_5 > ema21_5)
+    if not checks["5m_ema9_21"]:
+        reasons.append("5m EMA9 EMA21 se oopar nahi")
+    checks["5m_vwap"] = bool(vwap_5 is not None and price > vwap_5)
+    if not checks["5m_vwap"]:
+        reasons.append("qeemat 5m VWAP se oopar nahi")
+    min_momentum = float(scfg.get("min_momentum_pct", 0.15))
+    checks["5m_momentum"] = bool(
+        momentum_pct is not None and momentum_pct >= min_momentum)
+    if not checks["5m_momentum"]:
+        reasons.append(
+            f"5m momentum {momentum_pct if momentum_pct is None else round(momentum_pct, 3)}% "
+            f"< {min_momentum}%")
+    min_volume = float(scfg.get("min_volume_ratio", 1.5))
+    checks["5m_volume"] = bool(
+        vol_ratio is not None and vol_ratio >= min_volume)
+    if not checks["5m_volume"]:
+        reasons.append(
+            f"5m volume ratio {vol_ratio if vol_ratio is None else round(vol_ratio, 2)} "
+            f"< {min_volume}")
+    checks["3m_ema9_21"] = bool(
+        ema9_3 is not None and ema21_3 is not None and ema9_3 > ema21_3)
+    if not checks["3m_ema9_21"]:
+        reasons.append("3m EMA9 EMA21 se oopar nahi")
+    checks["1m_ema9_21"] = bool(
+        ema9_1 is not None and ema21_1 is not None and ema9_1 > ema21_1)
+    if not checks["1m_ema9_21"]:
+        reasons.append("1m EMA9 EMA21 se oopar nahi")
+    checks["1m_vwap"] = bool(vwap_1 is not None and price > vwap_1)
+    if not checks["1m_vwap"]:
+        reasons.append("qeemat 1m VWAP se oopar nahi")
+
+    stop = target = None
+    stop_distance_pct = None
+    if price > 0 and atr_5:
+        stop_distance = max(
+            float(scfg.get("atr_stop_multiplier", 1.0)) * atr_5,
+            price * float(scfg.get("min_stop_distance_pct", 0.25)) / 100.0)
+        stop = price - stop_distance
+        target = price + stop_distance * float(
+            scfg.get("target_risk_reward", 1.5))
+        stop_distance_pct = stop_distance / price * 100.0
+    passed = all(checks.values()) and stop is not None
+    return {
+        "symbol": symbol.upper(), "passed": passed, "checks": checks,
+        "reasons": reasons, "price": price, "stop": stop,
+        "target": target, "stop_distance_pct": (
+            round(stop_distance_pct, 4)
+            if stop_distance_pct is not None else None),
+        "momentum_5m_pct": (round(momentum_pct, 4)
+                            if momentum_pct is not None else None),
+        "volume_ratio_5m": (round(vol_ratio, 3)
+                            if vol_ratio is not None else None),
+        "atr_5m": atr_5,
+        "candles": {"1m": len(ds1m.candles), "3m": len(ds3m.candles),
+                    "5m": len(ds5m.candles)},
+        "candle_open_time_ms": (ds1m.last.open_time_ms if ds1m.last
+                                else None),
+        "source": ds1m.source, "fetched_at": ds1m.fetched_at,
+    }
+
+
+# ------------------------------------------------------------------
+# Leverage hisaab: liquidation, fees notional par, funding
+# ------------------------------------------------------------------
+
+def liquidation_price(entry: float, leverage: float,
+                      maintenance_margin_pct: float) -> float:
+    """Long isolated liquidation qeemat (andaza, assumption label).
+
+    Qeemat itna girnay par margin maintenance ke barabar reh jata
+    hai: girna % = 100/leverage - maintenance_margin_pct.
+    """
+    drop_pct = 100.0 / float(leverage) - float(maintenance_margin_pct)
+    return entry * (1.0 - drop_pct / 100.0)
+
+
+def liquidation_distance_pct(leverage: float,
+                             maintenance_margin_pct: float) -> float:
+    return 100.0 / float(leverage) - float(maintenance_margin_pct)
+
+
+def trade_costs(notional: float, margin: float, config: dict,
+                holding_minutes: float = 0.0) -> dict:
+    """Fees + slippage + funding, notional par — margin ke % mein bhi.
+
+    100x par margin 1 USDT ho to notional 100 USDT; 0.05% taker
+    fees entry+exit par 0.10 USDT, yani margin ka 10% sirf fees.
+    Yeh woh bojh hai jo quick profit ko kha jata hai.
+    """
+    cfg = lcfg(config)
+    fee_pct = float(cfg.get("taker_fee_pct", 0.05))
+    slippage_pct = float(cfg.get("slippage_pct", 0.02))
+    funding_rate_pct = float(cfg.get("funding_rate_pct_per_8h", 0.01))
+    entry_fee = notional * fee_pct / 100.0
+    exit_fee = notional * fee_pct / 100.0
+    slippage_cost = notional * slippage_pct / 100.0 * 2
+    funding_cost = (notional * funding_rate_pct / 100.0
+                    * max(0.0, holding_minutes) / 480.0)
+    total = entry_fee + exit_fee + slippage_cost + funding_cost
+    return {
+        "entry_fee": round(entry_fee, 6), "exit_fee": round(exit_fee, 6),
+        "slippage_cost": round(slippage_cost, 6),
+        "funding_cost": round(funding_cost, 6),
+        "total_cost": round(total, 6),
+        "total_cost_margin_pct": (round(total / margin * 100.0, 3)
+                                  if margin > 0 else None),
+        "assumptions": (
+            f"taker fees {fee_pct}% entry+exit notional par, slippage "
+            f"{slippage_pct}% dono taraf, funding {funding_rate_pct}% "
+            "per 8h prorated — sab farzi assumption, asal exchange "
+            "fee ka dawa nahi"),
+    }
+
+
+def leverage_plan(signal: dict, balance: float, leverage: float,
+                  config: dict) -> dict:
+    """Ek signal ka ek leverage par poora hisaab + gate jaanch.
+
+    Gates: stop liquidation se pehle aur mehfooz faaslay par ho
+    (stop distance <= liquidation distance x safety factor),
+    target round-trip cost ka tay guna ho, margin balance ka tay
+    hissa ho (martingale mana: haar ke baad margin nahi barhta).
+    """
+    cfg = lcfg(config)
+    entry = float(signal["price"])
+    stop = float(signal["stop"])
+    target = float(signal["target"])
+    maintenance = float(cfg.get("maintenance_margin_pct", 0.5))
+    margin = balance * float(cfg.get("margin_pct_of_balance", 10.0)) / 100.0
+    notional = margin * float(leverage)
+    liq_price = liquidation_price(entry, leverage, maintenance)
+    liq_distance = liquidation_distance_pct(leverage, maintenance)
+    stop_distance_pct = (entry - stop) / entry * 100.0
+    target_distance_pct = (target - entry) / entry * 100.0
+    costs = trade_costs(notional, margin, config,
+                        holding_minutes=float(
+                            cfg.get("time_stop_minutes", 60)))
+    round_trip_cost_pct = (
+        (float(cfg.get("taker_fee_pct", 0.05))
+         + float(cfg.get("slippage_pct", 0.02))) * 2)
+    reasons: list[str] = []
+    safety = float(cfg.get("stop_liquidation_safety_factor", 0.7))
+    if stop <= liq_price:
+        reasons.append(
+            f"stop {stop:.6f} liquidation {liq_price:.6f} se neechay "
+            "hai — signal reject")
+    elif stop_distance_pct > liq_distance * safety:
+        reasons.append(
+            f"stop faasla {stop_distance_pct:.3f}% liquidation faaslay "
+            f"{liq_distance:.3f}% ke {safety} guna se zyada hai — "
+            "signal reject")
+    min_multiple = float(cfg.get("min_target_cost_multiple", 3.0))
+    if target_distance_pct < round_trip_cost_pct * min_multiple:
+        reasons.append(
+            f"target faasla {target_distance_pct:.3f}% round-trip cost "
+            f"{round_trip_cost_pct:.3f}% ke {min_multiple} guna se kam "
+            "hai — fees edge kha jayengi, reject")
+    if margin <= 0 or balance <= 0:
+        reasons.append("balance/margin sifar hai — account khatam")
+    gross_win = notional * target_distance_pct / 100.0
+    gross_loss = notional * stop_distance_pct / 100.0
+    return {
+        "leverage": leverage, "entry": entry, "stop": stop,
+        "target": target, "margin": round(margin, 6),
+        "notional": round(notional, 6),
+        "liquidation_price": round(liq_price, 8),
+        "liquidation_distance_pct": round(liq_distance, 4),
+        "stop_distance_pct": round(stop_distance_pct, 4),
+        "target_distance_pct": round(target_distance_pct, 4),
+        "costs": costs,
+        "net_if_target": round(gross_win - costs["total_cost"], 6),
+        "net_if_stop": round(-gross_loss - costs["total_cost"], 6),
+        "net_if_liquidation": round(-margin, 6),
+        "eligible": not reasons, "reasons": reasons,
+    }
+
+
+# ------------------------------------------------------------------
+# Ledger: do sleeve (50x / 100x), har ek farzi 10 USDT alag
+# ------------------------------------------------------------------
+
+def new_experiment(config: dict, created: str = "") -> dict:
+    cfg = lcfg(config)
+    initial = float(cfg.get("initial_capital_per_sleeve", 10.0))
+    sleeves = {}
+    for leverage in cfg.get("leverages", [50, 100]):
+        sleeves[f"{int(leverage)}x"] = {
+            "leverage": int(leverage), "initial_capital": initial,
+            "balance": initial, "open_trade": None,
+            "closed_trades": [], "halted": False, "halt_reason": None}
+    return {
+        "paper_only": True, "shadow_only": True,
+        "warning": ("Leverage SHADOW experiment hai: sirf farzi paisa, "
+                    "asal order/login kabhi nahi. 50x/100x par chhota "
+                    "ulta move liquidation le aata hai aur fees "
+                    "notional par lagti hain. Quick profit zamanat nahi."),
+        "created": created or datetime.now(PKT).isoformat(),
+        "sleeves": sleeves, "signal_log": []}
+
+
+def load_experiment(path: str | Path, config: dict) -> dict:
+    path = Path(path)
+    if not path.exists():
+        return new_experiment(config)
+    with path.open(encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not data.get("shadow_only"):
+        raise LeverageError("leverage ledger shadow_only nahi — ruk gaya")
+    return data
+
+
+def save_experiment(path: str | Path, data: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
+    tmp.replace(path)
+
+
+def _day_loss(sleeve: dict, day: str) -> float:
+    return -sum(float(t["pnl"]) for t in sleeve["closed_trades"]
+                if str(t.get("exit_at", ""))[:10] == day
+                and float(t["pnl"]) < 0)
+
+
+def _trades_on_day(sleeve: dict, day: str) -> int:
+    return sum(1 for t in sleeve["closed_trades"]
+               if str(t.get("exit_at", ""))[:10] == day)
+
+
+def open_shadow_trade(experiment: dict, signal: dict, config: dict,
+                      now: datetime | None = None) -> list[dict]:
+    """Signal par dono sleeve mein farzi trade kholo (jo eligible ho).
+
+    Har sleeve alag parkhi jati hai: 100x gate par ruk sakti hai
+    jabke 50x khul jaye — yehi muqabla asal saboot hai.
+    """
+    cfg = lcfg(config)
+    now = now or datetime.now(PKT)
+    day = now.strftime("%Y-%m-%d")
+    opened = []
+    for key, sleeve in experiment["sleeves"].items():
+        if sleeve.get("halted") or sleeve.get("open_trade"):
+            continue
+        if sleeve["balance"] <= 0:
+            sleeve["halted"] = True
+            sleeve["halt_reason"] = "balance khatam"
+            continue
+        daily_limit = (float(sleeve["initial_capital"])
+                       * float(cfg.get("daily_loss_limit_pct", 20.0))
+                       / 100.0)
+        if _day_loss(sleeve, day) >= daily_limit:
+            continue
+        if _trades_on_day(sleeve, day) >= int(
+                cfg.get("max_trades_per_day", 10)):
+            continue
+        plan = leverage_plan(signal, float(sleeve["balance"]),
+                             float(sleeve["leverage"]), config)
+        if not plan["eligible"]:
+            continue
+        trade = {
+            "symbol": signal["symbol"], "leverage": sleeve["leverage"],
+            "entry": plan["entry"], "stop": plan["stop"],
+            "target": plan["target"],
+            "liquidation_price": plan["liquidation_price"],
+            "margin": plan["margin"], "notional": plan["notional"],
+            "quantity": plan["notional"] / plan["entry"],
+            "opened_at": now.isoformat(),
+            "entry_candle_open_time_ms": signal.get(
+                "candle_open_time_ms"),
+            "signal": {k: signal.get(k) for k in (
+                "momentum_5m_pct", "volume_ratio_5m",
+                "stop_distance_pct", "checks")},
+            "source": signal.get("source"), "shadow_only": True}
+        sleeve["open_trade"] = trade
+        opened.append({"sleeve": key, **trade, "plan": plan})
+    experiment.setdefault("signal_log", []).append({
+        "at": now.isoformat(), "symbol": signal["symbol"],
+        "price": signal["price"], "passed": signal["passed"],
+        "opened_sleeves": [o["sleeve"] for o in opened],
+        "candle_open_time_ms": signal.get("candle_open_time_ms")})
+    return opened
+
+
+def check_shadow_exit(experiment: dict, sleeve_key: str,
+                      candles_1m: list[Candle], config: dict,
+                      now: datetime | None = None) -> dict | None:
+    """Khuli shadow trade ka exit band 1m candles par parkho.
+
+    Entry candle ke BAAD wali candles hi dekhi jati hain
+    (lookahead nahi). Tartib: candle open liquidation se neechay
+    khulay (gap) to liquidation; warna low stop ko chhuay to stop;
+    high target ko chhuay to target; ek candle mein stop aur
+    target dono hon to mehfooz qaida stop pehle. Time-stop par
+    aakhri band qeemat par band.
+    """
+    cfg = lcfg(config)
+    now = now or datetime.now(PKT)
+    sleeve = experiment["sleeves"][sleeve_key]
+    trade = sleeve.get("open_trade")
+    if not trade:
+        return None
+    entry_ms = trade.get("entry_candle_open_time_ms") or 0
+    later = [c for c in candles_1m
+             if c.open_time_ms is not None and c.open_time_ms > entry_ms]
+    exit_price = exit_reason = None
+    exit_at = now
+    for candle in later:
+        if candle.open <= trade["liquidation_price"]:
+            exit_price, exit_reason = trade["liquidation_price"], "liquidation"
+        elif candle.low <= trade["stop"]:
+            exit_price, exit_reason = trade["stop"], "stop"
+        elif candle.high >= trade["target"]:
+            exit_price, exit_reason = trade["target"], "target"
+        if exit_reason:
+            exit_at = datetime.fromtimestamp(
+                (candle.open_time_ms + 60_000) / 1000, tz=PKT)
+            break
+    opened_at = datetime.fromisoformat(trade["opened_at"])
+    holding_minutes = max(
+        0.0, ((exit_at if exit_reason else now) - opened_at
+              ).total_seconds() / 60.0)
+    if exit_reason is None:
+        if holding_minutes < float(cfg.get("time_stop_minutes", 60)):
+            return None
+        if not later:
+            return None
+        exit_price, exit_reason = later[-1].close, "time_stop"
+        exit_at = now
+    margin = float(trade["margin"])
+    notional = float(trade["notional"])
+    costs = trade_costs(notional, margin, config,
+                        holding_minutes=holding_minutes)
+    if exit_reason == "liquidation":
+        pnl = -margin  # poora margin gaya; fees is ke andar ginni gayi
+        outcome = "liquidation"
+    else:
+        gross = notional * (exit_price / trade["entry"] - 1.0)
+        pnl = gross - costs["total_cost"]
+        pnl = max(pnl, -margin)
+        outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
+    closed = {**trade, "exit": exit_price, "exit_reason": exit_reason,
+              "outcome": outcome, "pnl": round(pnl, 6),
+              "costs": costs, "holding_minutes": round(holding_minutes, 2),
+              "exit_at": exit_at.isoformat()}
+    sleeve["balance"] = round(float(sleeve["balance"]) + pnl, 6)
+    sleeve["closed_trades"].append(closed)
+    sleeve["open_trade"] = None
+    if sleeve["balance"] <= 0:
+        sleeve["balance"] = 0.0
+        sleeve["halted"] = True
+        sleeve["halt_reason"] = "balance khatam (liquidation/nuqsan)"
+    return closed
+
+
+def sleeve_stats(sleeve: dict, day: str | None = None) -> dict:
+    closed = sleeve["closed_trades"]
+    wins = [t for t in closed if t["outcome"] == "win"]
+    losses = [t for t in closed if t["outcome"] == "lose"]
+    liquidations = [t for t in closed if t["outcome"] == "liquidation"]
+    total_pnl = round(sum(float(t["pnl"]) for t in closed), 6)
+    total_costs = round(sum(float(t["costs"]["total_cost"])
+                            for t in closed), 6)
+    day = day or datetime.now(PKT).strftime("%Y-%m-%d")
+    day_pnl = round(sum(float(t["pnl"]) for t in closed
+                        if str(t.get("exit_at", ""))[:10] == day), 6)
+    return {
+        "leverage": sleeve["leverage"],
+        "balance": round(float(sleeve["balance"]), 6),
+        "initial_capital": sleeve["initial_capital"],
+        "closed_trades": len(closed), "win": len(wins),
+        "lose": len(losses), "liquidation": len(liquidations),
+        "win_ratio_pct": (round(len(wins) / len(closed) * 100, 2)
+                          if closed else None),
+        "total_pnl": total_pnl, "total_costs": total_costs,
+        "expectancy_per_trade": (round(total_pnl / len(closed), 6)
+                                 if closed else None),
+        "biggest_loss": (round(min(float(t["pnl"]) for t in closed), 6)
+                         if closed else None),
+        "day": day, "day_pnl_after_fees": day_pnl,
+        "open_trade": (sleeve["open_trade"]["symbol"]
+                       if sleeve.get("open_trade") else None),
+        "alive": not sleeve.get("halted") and sleeve["balance"] > 0,
+        "halt_reason": sleeve.get("halt_reason")}
+
+
+def render_leverage_report(experiment: dict, config: dict) -> str:
+    cfg = lcfg(config)
+    lines = [
+        "# Leverage Shadow Experiment Report (50x / 100x, farzi paisa)",
+        "",
+        "Sirf shadow hai — asal paisa/order/login kabhi nahi. Live "
+        "1,000 USDT aur 10 USDT challenge alag hain. Quick profit "
+        "zamanat nahi; fees notional par lagti hain aur chhota ulta "
+        "move liquidation le aata hai.",
+        "",
+        f"- Maintenance margin assumption: "
+        f"{cfg.get('maintenance_margin_pct', 0.5)}% | taker fees "
+        f"assumption: {cfg.get('taker_fee_pct', 0.05)}% entry+exit "
+        f"notional par | slippage {cfg.get('slippage_pct', 0.02)}% "
+        f"dono taraf | funding {cfg.get('funding_rate_pct_per_8h', 0.01)}%"
+        "/8h prorated (sab farzi assumption)",
+        f"- Margin per trade: balance ka "
+        f"{cfg.get('margin_pct_of_balance', 10.0)}% (martingale mana) | "
+        f"rozana nuqsan hadd initial ka "
+        f"{cfg.get('daily_loss_limit_pct', 20.0)}% | time-stop "
+        f"{cfg.get('time_stop_minutes', 60)} minute",
+        "",
+    ]
+    for key in sorted(experiment["sleeves"]):
+        s = sleeve_stats(experiment["sleeves"][key])
+        lines += [
+            f"## {key} sleeve",
+            f"- Balance: **{s['balance']:.4f} USDT** "
+            f"(shuru {s['initial_capital']:.2f}) | haalat: "
+            f"{'zinda' if s['alive'] else 'KHATAM/HALT: ' + str(s['halt_reason'])}",
+            f"- Band trades: {s['closed_trades']} | win {s['win']} | "
+            f"lose {s['lose']} | liquidation {s['liquidation']} | "
+            f"win ratio {s['win_ratio_pct']}%",
+            f"- Net munafa/nuqsan fees ke baad: {s['total_pnl']:+.4f} USDT "
+            f"| kul costs {s['total_costs']:.4f} USDT | expectancy "
+            f"{s['expectancy_per_trade']} USDT/trade | sab se bara "
+            f"nuqsan {s['biggest_loss']} USDT",
+            f"- Aaj ({s['day']}) ka net fees ke baad: "
+            f"{s['day_pnl_after_fees']:+.4f} USDT "
+            "(daily quick profit ka asal hisaab yehi hai)",
+            f"- Khuli shadow trade: {s['open_trade']}",
+            "",
+        ]
+    lines += [
+        "## Asal paisay ki shart",
+        "- Wahi sakht pass shartein: kam az kam 150-200 paper trades, "
+        "fees ke baad positive expectancy, profit factor 1.5+, max "
+        "drawdown 12% se kam, aur Chief ka khud hukm. Is experiment "
+        "ka natija akela asal leverage ki ijazat nahi hai.",
+        "",
+    ]
+    return "\n".join(lines)

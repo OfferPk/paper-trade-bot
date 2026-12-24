@@ -278,5 +278,48 @@
     },
     "min_notional_usdt": 5.0,
     "accounting_note": "Claude adaptive 2026-12-24 20:56 PKT: intended_risk aur actual_risk alag, R=fees ke baad PnL/actual_risk, accounting_version 2; partial hissa min_notional_usdt 5 se chhota ho to partial nahi, poora exit. Friction chaura-stop/pullback teen-record parakh QAIDA-TABDEELI sirf shadow note, implement nahi; alignment tag/filter 50/100 records se pehle nahi."
+  },
+  "leverage_experiment": {
+    "note": "Chief hukm 2026-12-24 22:53 PKT: 1m/3m/5m tez scan + 50x/100x leverage SHADOW experiment alag ledger mein. Sirf farzi paisa, asal order/login kabhi nahi. Live 1000 USDT aur 10 USDT challenge qaiday barqarar. 3m MEXC spot interval nahi, band 1m candles se banta hai. Quick profit zamanat nahi.",
+    "shadow_only": true,
+    "real_orders": false,
+    "ledger_file": "data/leverage_experiment.json",
+    "initial_capital_per_sleeve": 10.0,
+    "leverages": [
+      50,
+      100
+    ],
+    "margin_pct_of_balance": 10.0,
+    "daily_loss_limit_pct": 20.0,
+    "max_trades_per_day": 10,
+    "time_stop_minutes": 60,
+    "maintenance_margin_pct": 0.5,
+    "taker_fee_pct": 0.05,
+    "slippage_pct": 0.02,
+    "funding_rate_pct_per_8h": 0.01,
+    "stop_liquidation_safety_factor": 0.7,
+    "min_target_cost_multiple": 3.0,
+    "assumptions_note": "maintenance 0.5%, taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01%/8h prorated — sab farzi assumption, asal exchange fee/liquidation formula ka dawa nahi. 100x par margin 1 USDT, notional 100, fees+slippage round trip takreeban 0.14 USDT yani margin ka 14%.",
+    "scalp": {
+      "intervals": [
+        "1m",
+        "3m",
+        "5m"
+      ],
+      "klines_limit_1m": 300,
+      "max_symbols": 30,
+      "ema_fast": 9,
+      "ema_slow": 21,
+      "vwap_period": 48,
+      "vwap_period_1m": 60,
+      "momentum_lookback_5m": 3,
+      "min_momentum_pct": 0.15,
+      "volume_period": 20,
+      "min_volume_ratio": 1.5,
+      "atr_stop_multiplier": 1.0,
+      "min_stop_distance_pct": 0.25,
+      "target_risk_reward": 1.5,
+      "note": "Sharaait tamam lazmi: 5m EMA9>EMA21, qeemat 5m VWAP se oopar, 5m momentum >=0.15%, 5m volume ratio >=1.5, 3m EMA9>EMA21, 1m EMA9>EMA21 aur qeemat 1m VWAP se oopar. Sirf band candles, long only."
+    }
   }
 }

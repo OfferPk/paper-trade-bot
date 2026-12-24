@@ -277,14 +277,14 @@ def _default_opener(request, timeout):
 # Binance 1h. Dream engine 1H/15m maangta hai, yahan tarjuma hota hai.
 INTERVAL_MAP = {
     "mexc": {"1h": "60m", "15m": "15m", "4h": "4h", "1d": "1d",
-             "5m": "5m"},
+             "5m": "5m", "1m": "1m"},
     "binance": {"1h": "1h", "15m": "15m", "4h": "4h", "1d": "1d",
-                "5m": "5m"},
+                "5m": "5m", "1m": "1m", "3m": "3m"},
 }
 
 
-INTERVAL_SECONDS = {"5m": 300, "15m": 900, "1h": 3600, "60m": 3600,
-                    "4h": 14400, "1d": 86400}
+INTERVAL_SECONDS = {"1m": 60, "3m": 180, "5m": 300, "15m": 900,
+                    "1h": 3600, "60m": 3600, "4h": 14400, "1d": 86400}
 
 
 def candle_is_closed(candle: Candle, interval: str,

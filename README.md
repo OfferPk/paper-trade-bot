@@ -5,7 +5,7 @@ Chief ke hukm (2026-12-24 17:36 PKT: "PSX py ni crypto mai trade karna hum ny me
 ## Sakht hadd
 
 - **Sirf paper trade.** Asal paisa, asal account, asal order, exchange login ya API key ka koi rasta is code mein hai hi nahi. Sirf public price data (bina login/key ke) istemal hota hai.
-- **Leverage/futures/margin bilkul nahi** — sirf spot long (khareed). Config mein leverage on ho to bot ruk jata hai.
+- **Live account mein leverage/futures/margin bilkul nahi** — sirf spot long (khareed). Config mein leverage on ho to bot ruk jata hai. Chief hukm 2026-12-24 22:53 PKT par 50x/100x sirf **alag shadow experiment** mein hai (farzi paisa, asal order kabhi nahi): [docs/LEVERAGE-EXPERIMENT.md](docs/LEVERAGE-EXPERIMENT.md)
 - Real trading ka waqt Chief khud tay karein ge; tab tak yeh bot farzi paisay par hi rahega.
 - Farzi munafa asal munafay ki zamanat nahi hai.
 
@@ -56,9 +56,13 @@ python3 -m paper_trade_bot report
 # Backtest (historical CSV par wohi checklist)
 python3 -m paper_trade_bot backtest --data data/sample_ohlcv.csv --symbol SAMPLE
 
-# Dream scan: har ghantay 13 coins score (dry-run default, shadow challenge)
+# Dream scan: har ghantay 160 universe halki jaanch + mukammal score (dry-run default)
 python3 -m paper_trade_bot dream-scan
 python3 -m paper_trade_bot dream-report
+
+# Tez scalp scan 1m/3m/5m + 50x/100x leverage SHADOW hisaab (dry-run default)
+python3 -m paper_trade_bot scalp-scan
+python3 -m paper_trade_bot leverage-report
 ```
 
 CSV data bhi chal sakta hai: `--data prices.csv` (format `date,symbol,open,high,low,close,volume`). **Note:** `data/sample_ohlcv.csv` **SYNTHETIC farzi sample** hai, asal market data nahi — sirf bot test karne ke liye hai.
@@ -70,6 +74,7 @@ config.json                  # watchlist, exchange, risk, checklist thresholds, 
 data/ledger.json             # farzi USDT account, positions, band trades, faislay, sabak, PSX history
 data/shadow_tracker.json     # FAIL setups ka 7-din farzi natija (diagnostic, trade nahi)
 data/challenge_10_to_100.json # dream shadow challenge 10 USDT (live account alag hai)
+data/leverage_experiment.json # 50x/100x leverage shadow experiment, har sleeve farzi 10 USDT
 data/dream_weights.json      # self-learning weights log (sirf shadow score)
 data/sample_ohlcv.csv        # SYNTHETIC sample (asal data nahi)
 docs/STRATEGY.md             # design v4 mukammal
@@ -84,9 +89,10 @@ src/paper_trade_bot/
   backtest.py                # historical data par checklist (lookahead nahi)
   diagnostics.py             # BTC regime + correlation logger (sirf log)
   shadow.py                  # shadow rejection tracker (7-din farzi natija)
-  dream.py                   # dream engine: regime, Market Agreement Score, RS ranking, 3 strategies, challenge ledger
+  dream.py                   # dream engine: regime, Market Agreement Score, RS ranking, strategies, challenge ledger
+  leverage.py                # 1m/3m/5m scalp + 50x/100x leverage shadow (liquidation/fees hisaab)
   report.py                  # markdown report exact ginti ke saath
-  cli.py                     # scan / scan-all / buy / check-exits / report / backtest / dream-scan / dream-report
+  cli.py                     # scan / scan-all / buy / check-exits / report / backtest / dream-scan / dream-report / scalp-scan / leverage-report
 tests/                       # unittest
 ```
 

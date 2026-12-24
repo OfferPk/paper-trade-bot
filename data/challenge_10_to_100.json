@@ -252,6 +252,50 @@
       "regime": "choppy",
       "price": 0.5917,
       "candle_open_time_ms": 1798124400000
+    },
+    {
+      "at": "2026-12-24T21:57:09.370208+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "TIAUSDT",
+      "reason": "ATR squeeze, range high 0.2478 se oopar close, volume 2.88 guna, correlation 0.6900397682649552",
+      "shadow_only": true,
+      "score": 80.75,
+      "regime": "trending",
+      "price": 0.2481,
+      "candle_open_time_ms": 1798124400000
+    },
+    {
+      "at": "2026-12-24T21:57:09.370208+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "DOTUSDT",
+      "reason": "ATR squeeze, range high 0.5714 se oopar close, volume 4.62 guna, correlation 0.6477309667813725",
+      "shadow_only": true,
+      "score": 74.75,
+      "regime": "trending",
+      "price": 0.5758,
+      "candle_open_time_ms": 1798124400000
+    },
+    {
+      "at": "2026-12-24T21:57:09.370208+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "RIVERUSDT",
+      "reason": "ATR squeeze, range high 1.2357 se oopar close, volume 4.61 guna, correlation 0.2606085983500787",
+      "shadow_only": true,
+      "score": 71.75,
+      "regime": "trending",
+      "price": 1.2525,
+      "candle_open_time_ms": 1798124400000
+    },
+    {
+      "at": "2026-12-24T21:57:09.370208+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "ZROUSDT",
+      "reason": "ATR squeeze, range high 0.6370 se oopar close, volume 2.21 guna, correlation 0.6814771831896262",
+      "shadow_only": true,
+      "score": 70.38,
+      "regime": "choppy",
+      "price": 0.6398,
+      "candle_open_time_ms": 1798124400000
     }
   ],
   "cooldown_until": null,
@@ -914,7 +958,11 @@
         "scout shart: volume 2 guna se kam, eligible nahi"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.3589,
+          "move_pct": -0.554,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -948,7 +996,11 @@
         "qeemat POC andazay se 3% se zyada oopar"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 4.479,
+          "move_pct": 0.291,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -982,7 +1034,11 @@
         "HH/HL structure tasdeeq nahi"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 170.83,
+          "move_pct": -0.245,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -1016,7 +1072,11 @@
         "24h high se chipki qeemat, position 0.96"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.138,
+          "move_pct": -0.433,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -1052,7 +1112,11 @@
         "friction 0.21R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.5758,
+          "move_pct": 1.177,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -1088,7 +1152,11 @@
         "friction 0.25R hai, hadd 0.2R se zyada — reject"
       ],
       "horizons": {
-        "1": null,
+        "1": {
+          "price": 0.1327,
+          "move_pct": 0.989,
+          "at": "2026-12-24T21:57:09.370208+05:00"
+        },
         "4": null,
         "24": null
       },
@@ -1855,6 +1923,55 @@
         "24": null
       },
       "status": "tracking"
+    },
+    {
+      "symbol": "BANKUSDT",
+      "recorded_at": "2026-12-24T21:57:09.370208+05:00",
+      "candle_open_time_ms": 1798124400000,
+      "score": 80.25,
+      "score_bucket": "80-84",
+      "shadow_capped_score": 80.25,
+      "layers": {
+        "trend": 21.25,
+        "momentum": 20.0,
+        "volume": 16.0,
+        "structure": 8.0,
+        "volatility": 15
+      },
+      "block_reasons": [
+        "scout_volume"
+      ],
+      "htf_aligned": false,
+      "htf_note": "HTF daily unconfirmed (1H macro label)",
+      "regime": "ranging",
+      "price_at_scan": 0.01323,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 2.684,
+        "fee_r": 0.075,
+        "slippage_r": 0.037,
+        "friction_r": 0.112,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 44.5
+      },
+      "reject_reasons": [
+        "ADX 16.35422977104206 kamzor",
+        "volume 1.33 guna, spike 1.5 se kam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "HH/HL structure tasdeeq nahi",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -1.418% BTC se peechay"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
     }
   ],
   "friction_pullback_log": [
@@ -1883,9 +2000,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 49.6
       },
-      "status": "tracking",
+      "status": "expired_no_fill",
       "filled_at": null,
-      "outcome": null,
+      "outcome": "no_fill",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -1943,9 +2060,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 51.0
       },
-      "status": "tracking",
+      "status": "expired_no_fill",
       "filled_at": null,
-      "outcome": null,
+      "outcome": "no_fill",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -2406,7 +2523,7 @@
         "breakeven_win_rate_pct_at_min_rr": 48.5
       },
       "status": "tracking",
-      "filled_at": null,
+      "filled_at": "2026-12-24T16:30:00+00:00",
       "outcome": null,
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
@@ -4523,6 +4640,49 @@
         "friction_r": 0.127,
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 45.1
+      },
+      "block_reason": "capacity_cap",
+      "incumbent_symbol": "NEARUSDT",
+      "htf_aligned": false,
+      "htf_note": "HTF daily unconfirmed (1H macro label)",
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "TIAUSDT",
+      "recorded_at": "2026-12-24T21:57:09.370208+05:00",
+      "candle_open_time_ms": 1798124400000,
+      "score": 80.75,
+      "score_bucket": "80-84",
+      "shadow_capped_score": 80.75,
+      "layers": {
+        "trend": 18.75,
+        "momentum": 10.0,
+        "volume": 20.0,
+        "structure": 17.0,
+        "volatility": 15
+      },
+      "regime": "trending",
+      "price_at_scan": 0.2481,
+      "entry": 0.2481,
+      "stop": 0.24344473489681245,
+      "target": 0.2550828976547813,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.876,
+        "fee_r": 0.107,
+        "slippage_r": 0.053,
+        "friction_r": 0.16,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 46.4
       },
       "block_reason": "capacity_cap",
       "incumbent_symbol": "NEARUSDT",
