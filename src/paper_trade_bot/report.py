@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .ledger import stats
+from .shadow import shadow_stats
 
 
 def _fmt(value, suffix: str = "") -> str:
@@ -12,7 +13,8 @@ def _fmt(value, suffix: str = "") -> str:
     return f"{value:,}{suffix}"
 
 
-def render_report(ledger: dict, title: str = "Paper Trade Report") -> str:
+def render_report(ledger: dict, title: str = "Paper Trade Report",
+                  shadow: dict | None = None) -> str:
     s = stats(ledger)
     lines = [
         f"# {title}",
@@ -59,6 +61,26 @@ def render_report(ledger: dict, title: str = "Paper Trade Report") -> str:
                          f"{t['exit_reason']} |")
     else:
         lines.append("Abhi koi trade band nahi hui.")
+    if shadow:
+        ss = shadow_stats(shadow)
+        lines += ["", "## Shadow Rejection Tracker (diagnostic, trade nahi)", "",
+                  f"FAIL setups kul {ss['total']}, tracking {ss['tracking']}, "
+                  f"resolved {ss['resolved']} (would-win {ss['would_win']}, "
+                  f"would-lose {ss['would_lose']}, "
+                  f"would-breakeven {ss['would_breakeven']}).",
+                  "Hindsight bias warning: yeh data sirf 30 band trades ke "
+                  "baad review ke liye hai, qaida dheela karne ke liye nahi. "
+                  "Account par is ka koi asar nahi.", ""]
+        for rec in shadow.get("records", []):
+            outcome = rec.get("outcome") or {}
+            lines.append(
+                f"- {rec['recorded_at'][:16]} {rec['symbol']} "
+                f"@ {rec['price']} FAIL {','.join(rec['failed_points'])}"
+                + (f" distance {rec['distance_in_atr']} ATR"
+                   if rec.get("distance_in_atr") is not None else "")
+                + f" — {rec['status']}"
+                + (f": {outcome.get('result')} "
+                   f"({outcome.get('exit_reason')})" if outcome else ""))
     lines += ["", "## Faislay jo trade nahi banay", ""]
     if ledger.get("decision_log"):
         for d in ledger["decision_log"]:

@@ -65,3 +65,14 @@ SMA, EMA, RSI (Wilder), MACD, **ATR (Wilder)**, support/resistance zone (haaliya
 ## Sakht hadd
 
 Sirf paper trade, farzi paisa. Asal paisa/account/order ya exchange login/API key kabhi nahi, jab tak Chief khud real trading ka hukm na dein. Real trading ka waqt Chief tay karein ge.
+
+## Gemini suggestions — hourly report loop (2026-12-24 18:19 PKT hukm)
+
+Chief ka hukm: bot ki tafseeli report har ghantay Gemini ko jayegi, Gemini research karke suggestions dega, durust suggestions code mein implement hongi. Sirf shukriya wala chakkar nahi chalega.
+
+Pehli hourly report (2026-12-24 takreeban 18:20 PKT) par Gemini ki 4 suggestions aayeen, chaaron **v0.3.0 mein implement** hain. Gemini ne khud kaha ke yeh live qawaid nahi badaltin — checklist, risk 0.5%, 8-point aur 80/20 hadaf barqarar hain, qawaid pehli 30 band trades tak band hain:
+
+1. **BTC Regime & Correlation Logger** (`diagnostics.py`): har scan par `btc_regime` flag (BTC 20-din SMA se oopar/neechay, SMA slope, ATR%) aur watchlist correlation matrix (30 din daily returns) log hota hai. Wajah: BTC girnay par baqi coins aam tor par saath girtay hain, do positions ek hi move par dohra correlated risk ban sakti hain. Yeh sirf diagnostic hai, trade block nahi karta.
+2. **Shadow Rejection Tracker** (`shadow.py`, `data/shadow_tracker.json`): jo setup checklist par FAIL ho woh record hota hai (symbol, waqt, qeemat, adhooray point, farzi entry/stop/target, distance-in-ATR, BTC regime) aur aglay 7 din farzi natija track hota hai — would-win, would-lose ya time-stop, fees+slippage ke saath. **Hindsight bias warning:** yeh data sirf 30 band trades ke baad review ke liye hai; do-teen rejected trades oopar chali jayen to jazbaati ho kar qaida dheela karna mana hai. Shadow record trade nahi hai, account par asar nahi. Pehle records 2026-12-24 17:39 PKT scan ke 5 FAIL coins hain.
+3. **Simulated Slippage + Fees:** config `fees.slippage_pct` default **0.05% entry aur exit dono par**, fees 0.1% + 0.1% ke saath paper execution, backtest aur shadow math mein lagta hai. Yeh farzi assumption hai, kisi exchange ki asal fee/slippage ka dawa nahi. Maqsad expectancy haqeeqat ke qareeb rakhna hai; numbers thore kam dikhenge, yehi sach hai.
+4. **Distance-in-ATR Metric:** scan output mein support se doori % ke saath `distance_in_atr = (qeemat − support) / ATR(14)` bhi print/log hota hai, kyunke 4.7% doori BTC ke liye bohat zyada aur SOL ke liye mamooli ho sakti hai. Sirf display/log hai, live filter nahi; 30 trades ke baad evaluate hoga.

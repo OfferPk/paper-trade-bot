@@ -23,7 +23,8 @@
   "fees": {
     "buy_pct": 0.1,
     "sell_pct": 0.1,
-    "note": "farzi assumption hai, kisi exchange ki asal fee ka dawa nahi"
+    "note": "farzi assumption hai: fees 0.1%+0.1% aur slippage 0.05% entry/exit dono par; kisi exchange ki asal fee ka dawa nahi",
+    "slippage_pct": 0.05
   },
   "risk": {
     "first_trades_count": 30,
@@ -67,5 +68,11 @@
     "timeout_seconds": 20,
     "price_url_template": ""
   },
-  "entry_zones": {}
+  "entry_zones": {},
+  "diagnostics": {
+    "correlation_lookback_days": 30,
+    "shadow_track_days": 7,
+    "shadow_file": "data/shadow_tracker.json",
+    "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
+  }
 }

@@ -40,7 +40,8 @@ class TestRisk(unittest.TestCase):
         # entry 100 par fees mila kar hadd ke andar.
         qty = position_size(100.0, 98.0, 5.0, CONFIG)
         self.assertLess(qty, 2.5)
-        self.assertAlmostEqual(qty * 100 * 1.001, 250.0, places=4)
+        # Fees 0.1% + slippage 0.05% mila kar hadd 250 ke andar.
+        self.assertAlmostEqual(qty * 100 * 1.0015, 250.0, places=3)
 
     def test_position_size_btc_price_fractional(self):
         # BTC jaisi bari qeemat par bhi fractional quantity banti hai.
@@ -73,8 +74,12 @@ class TestLedger(unittest.TestCase):
         ledger = new_ledger(1000)
         pos = buy(ledger)
         self.assertGreater(pos["quantity"], 0)
-        # cost fees mila kar 250 USDT hadd par, cash takreeban 750
-        self.assertAlmostEqual(ledger["account"]["cash"], 750.0, places=4)
+        # Slippage se fill 100.05, quantity risk faaslay se kam, cost
+        # 250 hadd ke andar — cash 750 se oopar rehta hai.
+        self.assertEqual(pos["quoted_entry"], 100.0)
+        self.assertAlmostEqual(pos["entry"], 100.05, places=6)
+        self.assertGreater(ledger["account"]["cash"], 750.0)
+        self.assertLess(ledger["account"]["cash"], 760.0)
         trade = paper_close(ledger, CONFIG, symbol="BTCUSDT", exit_price=103.0,
                             exit_date=date(2026, 12, 28), exit_reason="target")
         self.assertEqual(trade["outcome"], "win")
@@ -120,7 +125,9 @@ class TestLedger(unittest.TestCase):
                              date(2026, 12, 26))
         self.assertEqual(len(closed), 1)
         self.assertEqual(closed[0]["exit_reason"], "stop-loss")
-        self.assertEqual(closed[0]["exit"], 98.0)
+        self.assertEqual(closed[0]["quoted_exit"], 98.0)
+        # Slippage 0.05% ke baad fill stop se thora neechay.
+        self.assertAlmostEqual(closed[0]["exit"], 97.951, places=6)
 
         ledger = new_ledger(1000)
         buy(ledger)

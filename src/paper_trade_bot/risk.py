@@ -32,7 +32,10 @@ def position_size(entry: float, stop: float, risk: float,
         raise ValueError("risk raqam sifar ya manfi hai")
     qty = risk / (entry - stop)
     max_value = float(config["risk"]["max_position_value"])
-    fee_factor = 1.0 + float(config["fees"]["buy_pct"]) / 100.0
+    # Fees + slippage mila kar hadd: asal fill qeemat se thora oopar
+    # milti hai (farzi slippage, config se).
+    fee_factor = (1.0 + float(config["fees"]["buy_pct"]) / 100.0
+                  + float(config["fees"].get("slippage_pct", 0.0)) / 100.0)
     qty = min(qty, max_value / (entry * fee_factor))
     # Floor, round nahi — quantity hadd se oopar kabhi na jaye.
     return math.floor(max(qty, 0.0) * 1e8) / 1e8

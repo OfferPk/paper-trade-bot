@@ -115,11 +115,15 @@ def paper_buy(ledger: dict, config: dict, *, symbol: str, entry: float,
     if any(p["symbol"] == symbol for p in ledger["positions"]):
         raise LedgerError(
             f"{symbol} ki position pehle se khuli hai — averaging down mana hai")
-    quantity = position_size(entry, stop, risk_amount, config)
+    # Farzi slippage: fill quoted qeemat se thora oopar milti hai
+    # (Gemini suggestion — expectancy haqeeqat ke qareeb rahe).
+    slippage_pct = float(config["fees"].get("slippage_pct", 0.0))
+    fill_entry = entry * (1.0 + slippage_pct / 100.0)
+    quantity = position_size(fill_entry, stop, risk_amount, config)
     if quantity <= 0:
         raise LedgerError("position size sifar hai — risk/entry/stop jaancho")
-    fee = entry * quantity * float(config["fees"]["buy_pct"]) / 100.0
-    cost = entry * quantity + fee
+    fee = fill_entry * quantity * float(config["fees"]["buy_pct"]) / 100.0
+    cost = fill_entry * quantity + fee
     capital = float(ledger["account"]["initial_capital"])
     problems = check_limits(
         cash=float(ledger["account"]["cash"]), capital=capital,
@@ -133,7 +137,8 @@ def paper_buy(ledger: dict, config: dict, *, symbol: str, entry: float,
     if problems:
         raise LedgerError("trade roki gayi: " + "; ".join(problems))
     position = {
-        "symbol": symbol, "quantity": quantity, "entry": entry,
+        "symbol": symbol, "quantity": quantity, "entry": fill_entry,
+        "quoted_entry": entry, "slippage_pct": slippage_pct,
         "stop": stop, "target": target, "risk_amount": risk_amount,
         "entry_fee": round(fee, 6),
         "entry_date": entry_date.isoformat(), "reason": reason,
@@ -163,15 +168,19 @@ def paper_close(ledger: dict, config: dict, *, symbol: str, exit_price: float,
     if position is None:
         raise LedgerError(f"{symbol} ki khuli position nahi hai")
     quantity = float(position["quantity"])
-    fee = exit_price * quantity * float(config["fees"]["sell_pct"]) / 100.0
-    proceeds = exit_price * quantity - fee
+    # Farzi slippage exit par bhi: fill quoted qeemat se thora neechay.
+    slippage_pct = float(config["fees"].get("slippage_pct", 0.0))
+    fill_exit = exit_price * (1.0 - slippage_pct / 100.0)
+    fee = fill_exit * quantity * float(config["fees"]["sell_pct"]) / 100.0
+    proceeds = fill_exit * quantity - fee
     cost = position["entry"] * quantity + float(position["entry_fee"])
     pnl = proceeds - cost
     outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
     currency = str(ledger["account"].get("currency", "USDT"))
     trade = {
         **position,
-        "exit": exit_price, "exit_date": exit_date.isoformat(),
+        "exit": fill_exit, "quoted_exit": exit_price,
+        "exit_date": exit_date.isoformat(),
         "exit_reason": exit_reason, "exit_fee": round(fee, 6),
         "pnl": round(pnl, 6), "outcome": outcome,
         "r_multiple": round(pnl / float(position["risk_amount"]), 4)

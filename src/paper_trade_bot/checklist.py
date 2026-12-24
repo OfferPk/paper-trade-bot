@@ -30,6 +30,10 @@ class ChecklistResult:
     risk_amount: float
     currency: str = "USDT"
     atr: float | None = None
+    support_low: float | None = None
+    support_high: float | None = None
+    distance_above_support_pct: float | None = None
+    distance_in_atr: float | None = None
     points: list[Point] = field(default_factory=list)
     confirmations: list[str] = field(default_factory=list)
 
@@ -48,6 +52,14 @@ class ChecklistResult:
                  f"risk {self.currency} {self.risk_amount:,.2f}"]
         for p in self.points:
             lines.append(f"  ({p.key}) {p.name}: {'PASS' if p.passed else 'FAIL'} — {p.reason}")
+        if self.support_low is not None:
+            dist = (f"{self.distance_above_support_pct:.1f}% oopar"
+                    if self.distance_above_support_pct is not None else "?")
+            atr_txt = (f", distance {self.distance_in_atr:.2f} ATR"
+                       if self.distance_in_atr is not None else "")
+            lines.append(f"  Support zone {self.support_low:.4f}-"
+                         f"{self.support_high:.4f} | qeemat {dist}{atr_txt}"
+                         " (sirf metric, live filter nahi)")
         lines.append(f"  Tasdeeq ({len(self.confirmations)}): "
                      + (", ".join(self.confirmations) or "koi nahi"))
         return "\n".join(lines)
@@ -178,7 +190,7 @@ def evaluate(dataset: DataSet, config: dict, *, capital: float,
 
     # (d) Stop/Target: RR hadd aur stop ka faasla munasib.
     d_problems = []
-    if rr < float(cfg["min_risk_reward"]):
+    if rr < float(cfg["min_risk_reward"]) - 1e-9:  # float rounding par jhoota fail na ho
         d_problems.append(f"RR 1:{rr:.2f} hadd 1:{cfg['min_risk_reward']} se kam hai")
     if stop_distance_pct < float(cfg["min_stop_distance_pct"]):
         d_problems.append(f"stop bohat qareeb hai ({stop_distance_pct:.1f}%)")
@@ -224,10 +236,18 @@ def evaluate(dataset: DataSet, config: dict, *, capital: float,
             "h", "FOMO nahi", above_pct <= fomo_limit,
             f"qeemat zone se {above_pct:.1f}% oopar hai, hadd {fomo_limit}%"))
 
-    return ChecklistResult(symbol=dataset.symbol, entry=entry, stop=stop,
-                           target=target, risk_reward=rr, risk_amount=risk_amt,
-                           currency=currency, atr=atr_now,
-                           points=points, confirmations=confirmations)
+    support_low = zone[0] if zone else None
+    support_high = zone[1] if zone else None
+    dist_pct = ((entry - support_high) / support_high * 100.0
+                if support_high else None)
+    return ChecklistResult(
+        symbol=dataset.symbol, entry=entry, stop=stop, target=target,
+        risk_reward=rr, risk_amount=risk_amt, currency=currency,
+        atr=atr_now, support_low=support_low, support_high=support_high,
+        distance_above_support_pct=dist_pct,
+        distance_in_atr=indicators.distance_in_atr(entry, support_high, atr_now)
+        if support_high else None,
+        points=points, confirmations=confirmations)
 
 
 def _config_zone(config: dict, symbol: str) -> tuple[float, float] | None:
