@@ -114,3 +114,16 @@ python3 -m paper_trade_bot dream-scan            # dry-run, ledger nahi badalti
 python3 -m paper_trade_bot dream-scan --execute  # sirf challenge shadow ledger
 python3 -m paper_trade_bot dream-report
 ```
+
+## v0.8.0 — Gemini hourly 2026-12-24 18:56 PKT (teeno agents)
+
+18:56 scan: live paanchon FAIL, dream LINK 93 choppy, XRP 91, BNB 81, ETH/SOL 80 — sab friction 0.24-0.32R (hadd 0.20R) par reject, koi trade nahi. Agent 1 (Neon, "Chief Ka Trading Bot Plan"), Agent 2 (Helium High, "Trading Bot Plan") aur Agent 3 Risk Critic (Neon High) teeno ka mutafiq faisla: **friction gate 0.20R sakhti sahi hai, kamzor nahi hoga** (0.24R par breakeven win rate 49.6%, 0.32R par 52.8%, RR 1:1.5 par). Implement hua, sirf shadow/diagnostic, live qawaid barqarar:
+
+- **Friction decomposition:** har score ke saath fees R + slippage R + stop % alag; spread ka public data nahi to `spread_pct: null` ("data nahi"), andaza nahi. Breakeven win rate bhi gini jati hai.
+- **Virtual pullback-limit shadow logger:** 80+ friction-rejected coin par limit = qeemat - 0.5 ATR, fill sirf limit se 0.05% neechay janay par (wick touch fill nahi), 2 ghantay window, phir would-win/would-lose/no-fill. Koi order nahi lagta.
+- **Rejected 80+ counterfactual:** 1H/4H/24H move record; 30-50 records ke baad hi gate ka saboot bane ga, hindsight warning barqarar.
+- **Shadow score cap:** choppy cap 75, volume 0.8 guna se kam par cap 79 — sirf diagnostic, asal score/eligibility nahi badaltay (choppy pehle hi no-trade hai).
+- **Dropped-candle breakdown:** har interval (1h/15m/4h/5m) alag ginti; 18:56 ke 30 = 10 coins x 3 intervals, har coin/interval 1 forming candle aam hai.
+- **Macro label:** "intraday (1H EMA50) bullish, HTF daily unconfirmed" — live daily FAIL se takrao ka label saaf.
+
+19:05 PKT execute scan mein 6 rejected counterfactual + 6 pullback shadow records darj (LINK/BNB/XRP/ETH/DOGE/BTC), challenge 10.00 USDT band 0. Qaida badalnay wali koi suggestion nahi aayi; leverage/risk/checklist kamzor karne ki koi baat implement nahi hui.

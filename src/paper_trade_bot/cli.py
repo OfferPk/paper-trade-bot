@@ -26,6 +26,9 @@ from .report import render_report
 from .shadow import (load_tracker, record_rejection, save_tracker,
                      shadow_stats, update_outcomes)
 from .dream import (DreamError, balance as dream_balance, challenge_stats,
+                    build_pullback_shadow_record,
+                    build_rejected_counterfactual,
+                    evaluate_counterfactual, evaluate_pullback_shadow,
                     check_challenge_exit, load_challenge, load_weights,
                     macro_direction, open_challenge_trade,
                     rank_relative_strength, save_json_atomic,
@@ -340,16 +343,25 @@ def cmd_dream_scan(args, fetcher=None) -> int:
           f"hadaf 100 USDT, zamanat nahi")
     pool, data_1h, data_15m, data_4h, data_5m, errors = _dream_datasets(
         args, config, fetcher)
-    dropped = sum(ds.dropped_incomplete for ds in
-                  list(data_1h.values()) + list(data_15m.values())
-                  + list(data_4h.values()) + list(data_5m.values()))
+    dropped_by = {
+        "1h": sum(ds.dropped_incomplete for ds in data_1h.values()),
+        "15m": sum(ds.dropped_incomplete for ds in data_15m.values()),
+        "4h": sum(ds.dropped_incomplete for ds in data_4h.values()),
+        "5m": sum(ds.dropped_incomplete for ds in data_5m.values())}
+    dropped = sum(dropped_by.values())
+    # Agent 2/3 (18:56 hourly): 30 dropped ka root-cause breakdown.
+    # Har coin x har interval aam tor par 1 forming candle girti hai.
     print(f"Band candles hi istemal hongi — incomplete candles girayi: "
-          f"{dropped} (lookahead mana hai)")
+          f"{dropped} (lookahead mana hai) | breakdown "
+          + ", ".join(f"{k} {v}" for k, v in dropped_by.items())
+          + f" | pool {len(pool)} coins x 4 intervals; har coin/interval "
+            "1 forming candle aam hai, is se zyada ho to feed jaanch")
     for err in errors:
         print(f"DATA FAIL — {err}")
     macro = macro_direction(data_1h, config)
     print(f"Macro compass BTC/ETH: bullish {macro['bullish_count']}/"
-          f"{macro['total']} (macro_ok {macro['macro_ok']})")
+          f"{macro['total']} (macro_ok {macro['macro_ok']}) — "
+          f"{macro.get('label', '')}")
     btc_1h = data_1h.get("BTCUSDT")
     # DeepSeek universe scan: takreeban 60 zyada volume walay coins,
     # 2-3 candidate observation (score watchlist par hi, auto trade nahi)
@@ -467,6 +479,48 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                 challenge.setdefault("signal_log", []).append({
                     "at": now.isoformat(), **signal, "score": score.total,
                     "regime": score.regime, "price": score.price})
+        # Gemini 18:56 hourly: friction decomposition pullback +
+        # rejected counterfactual (sirf shadow, live nahi badalta).
+        # Purane records pehle parkho, phir naye 80+ rejected jodo;
+        # ek hi ghantay mein ek symbol ka duplicate record nahi.
+        price_by_symbol = {sc.symbol: sc.price for sc in scores}
+        for rec in challenge.get("rejected_counterfactual_log", []):
+            if rec["symbol"] in price_by_symbol:
+                evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now)
+        for rec in challenge.get("friction_pullback_log", []):
+            ds15 = data_15m.get(rec["symbol"])
+            if ds15 is not None:
+                evaluate_pullback_shadow(rec, [
+                    {"at": datetime.fromtimestamp(
+                        c.open_time_ms / 1000, tz=timezone.utc),
+                     "high": c.high, "low": c.low, "close": c.close}
+                    for c in ds15.candles
+                    if c.open_time_ms is not None])
+        hour_key = now.strftime("%Y-%m-%dT%H")
+        seen = {(r["symbol"], r["recorded_at"][:13])
+                for r in challenge.get("rejected_counterfactual_log", [])}
+        for sc in scores:
+            if (sc.symbol, hour_key) in seen:
+                continue
+            counter = build_rejected_counterfactual(sc, config, now)
+            if counter:
+                challenge.setdefault(
+                    "rejected_counterfactual_log", []).append(counter)
+                print(f"Rejected counterfactual darj: {sc.symbol} "
+                      f"score {sc.total:.0f} shadow-cap "
+                      f"{sc.shadow_capped_score} friction "
+                      f"{sc.friction_breakdown.get('friction_r')}R "
+                      f"(fees {sc.friction_breakdown.get('fee_r')}R + "
+                      f"slippage {sc.friction_breakdown.get('slippage_r')}R, "
+                      f"stop {sc.friction_breakdown.get('stop_distance_pct')}%)")
+            pullback = build_pullback_shadow_record(sc, config, now)
+            if pullback:
+                challenge.setdefault(
+                    "friction_pullback_log", []).append(pullback)
+                print(f"Pullback shadow darj: {sc.symbol} limit "
+                      f"{pullback['limit_price']} fill-threshold "
+                      f"{pullback['fill_threshold']} (2 ghantay, virtual)")
         if rs_ranking:
             challenge.setdefault("rs_ranking_log", []).append(
                 {"at": now.isoformat(), "ranking": rs_ranking})
@@ -531,6 +585,15 @@ def cmd_dream_report(args) -> int:
         "ghost_ladder alag ginay jatay hain)",
         f"- Universe log records: {len(challenge.get('universe_log', []))} "
         "(har scan takreeban 60 coins, candidate observation)",
+        f"- Friction pullback shadow: "
+        f"{len(challenge.get('friction_pullback_log', []))} records "
+        f"(filled {sum(1 for r in challenge.get('friction_pullback_log', []) if r.get('filled_at'))}, "
+        f"no-fill {sum(1 for r in challenge.get('friction_pullback_log', []) if r.get('outcome') == 'no_fill')}) "
+        "— virtual, koi order nahi; gate 0.20R barqarar",
+        f"- Rejected 80+ counterfactual: "
+        f"{len(challenge.get('rejected_counterfactual_log', []))} records "
+        f"(resolved {sum(1 for r in challenge.get('rejected_counterfactual_log', []) if r.get('status') == 'resolved')}) "
+        "— 30-50 records ke baad gate ka saboot, hindsight warning",
         "",
         "## Asal paisay se pehle ki sharaait (RAMS)",
         f"- Paper trades kam az kam {gate['min_paper_trades']} "
