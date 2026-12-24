@@ -1,0 +1,27 @@
+{
+ "paper_only": true,
+ "shadow_only": true,
+ "warning": "Leverage SHADOW experiment hai: sirf farzi paisa, asal order/login kabhi nahi. 50x/100x par chhota ulta move liquidation le aata hai aur fees notional par lagti hain. Quick profit zamanat nahi.",
+ "created": "2026-12-24T22:53:00+05:00",
+ "sleeves": {
+  "50x": {
+   "leverage": 50,
+   "initial_capital": 10.0,
+   "balance": 10.0,
+   "open_trade": null,
+   "closed_trades": [],
+   "halted": false,
+   "halt_reason": null
+  },
+  "100x": {
+   "leverage": 100,
+   "initial_capital": 10.0,
+   "balance": 10.0,
+   "open_trade": null,
+   "closed_trades": [],
+   "halted": false,
+   "halt_reason": null
+  }
+ },
+ "signal_log": []
+}

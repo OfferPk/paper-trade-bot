@@ -39,6 +39,10 @@ from .dream import (DreamError, already_logged,
                     score_coin, update_weights_after_trade)
 from .data import fetch_mexc_universe, fetch_public_extras
 from .indicators import atr as atr_indicator
+from .leverage import (LeverageError, check_shadow_exit, lcfg,
+                       leverage_plan, load_experiment, open_shadow_trade,
+                       render_leverage_report, save_experiment,
+                       scalp_signal, sleeve_stats)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
@@ -830,6 +834,183 @@ def cmd_dream_report(args) -> int:
     return 0
 
 
+def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
+    """Tez 1m/3m/5m scalp scan + 50x/100x leverage shadow hisaab.
+
+    Dry-run default hai — koi ledger nahi badalti. --execute sirf
+    alag leverage shadow ledger badalta hai; live 1,000 USDT aur
+    10 USDT challenge ko haath nahi lagta. Asal order kabhi nahi.
+    3m/5m band 1m candles se bantay hain (MEXC spot par 3m nahi).
+    """
+    config = _load_config(args.config)
+    cfg = lcfg(config)
+    scfg = cfg.get("scalp", {})
+    ledger_path = getattr(args, "leverage_file", None) or str(
+        REPO_ROOT / cfg.get("ledger_file", "data/leverage_experiment.json"))
+    experiment = load_experiment(ledger_path, config)
+    now = datetime.now(PKT)
+    started = time.monotonic()
+    print(f"Scalp scan 1m/3m/5m (leverage SHADOW) — "
+          f"{now.strftime('%Y-%m-%d %H:%M PKT')} — sirf farzi paisa, "
+          "asal order nahi, quick profit zamanat nahi")
+    dcfg = config["dream"]
+    symbols: list[str] = []
+    for symbol in (dcfg["macro_filter"] + dcfg["core_coins"]
+                   + dcfg["scout_coins"]):
+        if symbol not in symbols:
+            symbols.append(symbol)
+    try:
+        universe_info = (universe_fetcher or fetch_mexc_universe)(config)
+        for cand in universe_info["candidates"]:
+            if cand["symbol"] not in symbols:
+                symbols.append(cand["symbol"])
+        print(f"Universe {universe_info['universe_size']} coins, "
+              f"candidate {len(universe_info['candidates'])}")
+    except DataError as exc:
+        print(f"Universe DATA FAIL — {exc} (watchlist scan jaari hai)")
+    symbols = symbols[:int(scfg.get("max_symbols", 30))]
+    fetch = fetcher or fetch_klines_with_fallback
+    delay = float(dcfg.get("universe", {}).get(
+        "request_delay_seconds", 0.05))
+
+    def _fetch_1m(symbol):
+        if delay > 0 and fetcher is None:
+            time.sleep(delay)
+        return fetch(symbol, config, min_bars=120,
+                     exchange=getattr(args, "exchange", None),
+                     interval="1m",
+                     limit=int(scfg.get("klines_limit_1m", 300)))
+
+    datasets: dict = {}
+    errors: list[str] = []
+    if fetcher is None and len(symbols) > 1:
+        workers = max(1, min(12, int(dcfg.get("universe", {}).get(
+            "fetch_workers", 6))))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = {s: executor.submit(_fetch_1m, s) for s in symbols}
+            for symbol in symbols:
+                try:
+                    datasets[symbol] = futures[symbol].result()
+                except DataError as exc:
+                    errors.append(f"{symbol}: {exc}")
+    else:
+        for symbol in symbols:
+            try:
+                datasets[symbol] = _fetch_1m(symbol)
+            except DataError as exc:
+                errors.append(f"{symbol}: {exc}")
+    dropped = sum(ds.dropped_incomplete for ds in datasets.values())
+    print(f"Band candles hi istemal hongi — incomplete 1m girayi: "
+          f"{dropped} (lookahead mana hai) | scan coins {len(datasets)}")
+    for err in errors:
+        print(f"DATA FAIL — {err}")
+    # Khuli shadow trades ka exit pehle (band 1m candles par)
+    for key, sleeve in experiment["sleeves"].items():
+        trade = sleeve.get("open_trade")
+        if not trade:
+            continue
+        ds = datasets.get(trade["symbol"])
+        if ds is None:
+            print(f"{key} khuli {trade['symbol']}: data nahi, exit nahi parkha")
+            continue
+        if args.execute:
+            closed = check_shadow_exit(experiment, key, ds.candles,
+                                       config, now=now)
+            if closed:
+                print(f"{key} band: {closed['symbol']} "
+                      f"{closed['outcome']} {closed['pnl']:+.4f} USDT "
+                      f"({closed['exit_reason']}, costs "
+                      f"{closed['costs']['total_cost']:.4f})")
+            else:
+                print(f"{key} khuli {trade['symbol']} entry "
+                      f"{trade['entry']:.6f} stop {trade['stop']:.6f} "
+                      f"liquidation {trade['liquidation_price']:.6f}")
+        else:
+            print(f"{key} khuli {trade['symbol']} entry "
+                  f"{trade['entry']:.6f} stop {trade['stop']:.6f} "
+                  f"liquidation {trade['liquidation_price']:.6f} "
+                  "(dry-run, exit nahi likha)")
+    signals = []
+    for symbol in symbols:
+        if symbol not in datasets:
+            continue
+        signal = scalp_signal(symbol, datasets[symbol], config)
+        signals.append(signal)
+        status = "SIGNAL" if signal["passed"] else "no"
+        print(f"{symbol}: {status} qeemat {signal['price']:.6f} "
+              f"momentum5m {signal['momentum_5m_pct']}% volume "
+              f"{signal['volume_ratio_5m']}x stop-faasa "
+              f"{signal['stop_distance_pct']}%"
+              + ("" if signal["passed"]
+                 else " | " + "; ".join(signal["reasons"][:3])))
+    passed = [s for s in signals if s["passed"]]
+    print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana")
+    # Har signal par dono leverage ka hisaab saaf dikhao
+    example = passed[0] if passed else (signals[0] if signals else None)
+    if example and example.get("stop"):
+        print(f"Leverage hisaab misaal ({example['symbol']} entry "
+              f"{example['price']:.6f} stop {example['stop']:.6f} "
+              f"target {example['target']:.6f}):")
+        for key, sleeve in sorted(experiment["sleeves"].items()):
+            plan = leverage_plan(example, float(sleeve["balance"]),
+                                 float(sleeve["leverage"]), config)
+            print(f"  {key}: margin {plan['margin']:.4f} notional "
+                  f"{plan['notional']:.2f} liquidation "
+                  f"{plan['liquidation_price']:.6f} "
+                  f"({plan['liquidation_distance_pct']:.3f}% neechay) "
+                  f"costs {plan['costs']['total_cost']:.4f} USDT "
+                  f"(margin ka {plan['costs']['total_cost_margin_pct']}%) "
+                  f"target par net {plan['net_if_target']:+.4f} stop par "
+                  f"net {plan['net_if_stop']:+.4f} liquidation par "
+                  f"{plan['net_if_liquidation']:+.4f} | eligible "
+                  f"{plan['eligible']}"
+                  + ("" if plan["eligible"]
+                     else " | " + "; ".join(plan["reasons"])))
+    if passed:
+        chosen = passed[0]
+        if args.execute:
+            opened = open_shadow_trade(experiment, chosen, config, now=now)
+            if opened:
+                for item in opened:
+                    print(f"Shadow trade khuli {item['sleeve']}: "
+                          f"{item['symbol']} margin {item['margin']:.4f} "
+                          f"notional {item['notional']:.2f} liquidation "
+                          f"{item['liquidation_price']:.6f}")
+            else:
+                print("Signal bana lekin koi sleeve eligible nahi "
+                      "(gate/hadd/khuli trade) — trade nahi khuli.")
+            save_experiment(ledger_path, experiment)
+        else:
+            print(f"DRY-RUN: {chosen['symbol']} signal hai, --execute "
+                  "hota to shadow trade khulti; koi ledger nahi badli.")
+    elif args.execute:
+        save_experiment(ledger_path, experiment)
+    for key in sorted(experiment["sleeves"]):
+        s = sleeve_stats(experiment["sleeves"][key])
+        print(f"{key}: balance {s['balance']:.4f} USDT band "
+              f"{s['closed_trades']} win {s['win']} lose {s['lose']} "
+              f"liquidation {s['liquidation']} aaj net "
+              f"{s['day_pnl_after_fees']:+.4f} haalat "
+              f"{'zinda' if s['alive'] else 'KHATAM'}")
+    print(f"Scan waqt: {time.monotonic() - started:.1f} second")
+    return 0
+
+
+def cmd_leverage_report(args) -> int:
+    config = _load_config(args.config)
+    cfg = lcfg(config)
+    ledger_path = getattr(args, "leverage_file", None) or str(
+        REPO_ROOT / cfg.get("ledger_file", "data/leverage_experiment.json"))
+    experiment = load_experiment(ledger_path, config)
+    text = render_leverage_report(experiment, config)
+    if getattr(args, "output", None):
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(f"Leverage report likh di: {args.output}")
+    else:
+        print(text)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="paper-trade-bot",
@@ -915,6 +1096,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_dream_report.add_argument("--weights-file", default=None)
     p_dream_report.add_argument("--output", default=None)
     p_dream_report.set_defaults(func=cmd_dream_report)
+
+    p_scalp = sub.add_parser(
+        "scalp-scan",
+        help="tez 1m/3m/5m scalp scan + 50x/100x leverage SHADOW hisaab "
+             "(dry-run default, asal order kabhi nahi)")
+    p_scalp.add_argument("--exchange", choices=["mexc", "binance"],
+                         default=None)
+    p_scalp.add_argument("--leverage-file", default=None)
+    p_scalp.add_argument("--execute", action="store_true",
+                         help="leverage shadow ledger mein darj karo "
+                              "(dry-run default hai)")
+    p_scalp.set_defaults(func=cmd_scalp_scan)
+
+    p_lev_report = sub.add_parser(
+        "leverage-report", help="50x/100x shadow experiment exact report")
+    p_lev_report.add_argument("--leverage-file", default=None)
+    p_lev_report.add_argument("--output", default=None)
+    p_lev_report.set_defaults(func=cmd_leverage_report)
     return parser
 
 
@@ -922,7 +1121,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (DataError, LedgerError, DreamError, ValueError) as exc:
+    except (DataError, LedgerError, DreamError, LeverageError,
+            ValueError) as exc:
         print(f"Ruka: {exc}", file=sys.stderr)
         return 1
 
