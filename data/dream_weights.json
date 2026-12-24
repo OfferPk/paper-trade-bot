@@ -1,10 +1,11 @@
 {
   "weights": {
-    "trend": 30,
-    "momentum": 25,
-    "volume": 25,
-    "volatility": 20
+    "trend": 25,
+    "momentum": 20,
+    "volume": 20,
+    "structure": 20,
+    "volatility": 15
   },
   "log": [],
-  "warning": "Weights sirf shadow score mein badaltay hain, live qawaid nahi. Overfitting ka khatra hai — chhoti tabdeeli, hadd ke andar, wajah ke saath."
+  "warning": "Weights sirf shadow score mein badaltay hain, live qawaid nahi. Blueprint weights trend 25/momentum 20/volume 20/structure 20/volatility 15. Overfitting ka khatra hai — chhoti tabdeeli, hadd ke andar, wajah ke saath."
 }

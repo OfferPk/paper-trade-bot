@@ -283,3 +283,92 @@ def vwap(highs: list[float], lows: list[float], closes: list[float],
         return None
     return sum(((highs[i] + lows[i] + closes[i]) / 3.0) * volumes[i]
                for i in window) / total_volume
+
+
+def obv_series(closes: list[float], volumes: list[float]) -> list[float]:
+    """On-Balance Volume series.
+
+    Qeemat oopar band ho to us candle ka volume jama, neechay band
+    ho to manfi, barabar ho to koi tabdeeli nahi. Pehli candle ka
+    OBV sifar se shuru hota hai (us se pehle simt maloom nahi).
+    """
+    if len(closes) != len(volumes):
+        return []
+    out: list[float] = []
+    total = 0.0
+    for i, (close, volume) in enumerate(zip(closes, volumes)):
+        if i > 0:
+            if close > closes[i - 1]:
+                total += float(volume)
+            elif close < closes[i - 1]:
+                total -= float(volume)
+        out.append(total)
+    return out
+
+
+def obv(closes: list[float], volumes: list[float]) -> float | None:
+    """Aakhri OBV value; khaali/mismatch data par None."""
+    series = obv_series(closes, volumes)
+    return series[-1] if series else None
+
+
+def volume_profile(highs: list[float], lows: list[float],
+                   closes: list[float], volumes: list[float],
+                   period: int = 72, bins: int = 12) -> dict | None:
+    """Volume Profile ka saada ANDAZA (asal tick profile nahi).
+
+    Tareeqa: aakhri `period` candles ki typical price (H+L+C)/3 ko
+    qeemat ki range ke `bins` khano mein rakha jata hai, har khane
+    mein us candle ka poora volume jama hota hai. Sab se zyada
+    volume wala khana POC (point of control) andaza hai; value area
+    woh sab se chhota lagataar khano ka hissa hai jismein kul volume
+    ka kam az kam 70% aa jaye (POC se dono taraf barh kar).
+    Yeh candle data se bana andaza hai — exchange ka asal volume
+    profile nahi, is liye natijay mein "estimate" saaf likha hai.
+    """
+    n = len(closes)
+    if period <= 0 or bins <= 0 or n == 0:
+        return None
+    if not (len(highs) == len(lows) == len(volumes) == n):
+        return None
+    start = max(0, n - period)
+    window = range(start, n)
+    price_low = min(lows[i] for i in window)
+    price_high = max(highs[i] for i in window)
+    if price_high <= price_low:
+        return None
+    width = (price_high - price_low) / bins
+    bucket_volume = [0.0] * bins
+    for i in window:
+        typical = (highs[i] + lows[i] + closes[i]) / 3.0
+        idx = int((typical - price_low) / width)
+        idx = min(max(idx, 0), bins - 1)
+        bucket_volume[idx] += float(volumes[i])
+    total_volume = sum(bucket_volume)
+    if total_volume <= 0:
+        return None
+    poc_idx = max(range(bins), key=lambda i: bucket_volume[i])
+    # Value area: POC se shuru karke zyada volume wali taraf barho
+    lo = hi = poc_idx
+    covered = bucket_volume[poc_idx]
+    while covered < 0.70 * total_volume and (lo > 0 or hi < bins - 1):
+        next_lo = bucket_volume[lo - 1] if lo > 0 else -1.0
+        next_hi = bucket_volume[hi + 1] if hi < bins - 1 else -1.0
+        if next_hi >= next_lo:
+            hi += 1
+            covered += bucket_volume[hi]
+        else:
+            lo -= 1
+            covered += bucket_volume[lo]
+    poc_price = price_low + (poc_idx + 0.5) * width
+    return {
+        "estimate": True,
+        "method": "typical-price bins, candle volume (andaza)",
+        "poc": poc_price,
+        "poc_volume_pct": bucket_volume[poc_idx] / total_volume * 100.0,
+        "value_area_low": price_low + lo * width,
+        "value_area_high": price_low + (hi + 1) * width,
+        "value_area_volume_pct": covered / total_volume * 100.0,
+        "bins": bins,
+        "period": n - start,
+    }

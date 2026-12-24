@@ -46,8 +46,10 @@ def good_score(symbol="SOLUSDT", total=85.0):
     return DreamScore(
         symbol=symbol, kind="core", price=100.0, regime="trending",
         total=total,
-        layers={"trend": 27, "momentum": 22, "volume": 20, "volatility": 16},
-        layer_max={"trend": 30, "momentum": 25, "volume": 25, "volatility": 20},
+        layers={"trend": 22, "momentum": 17, "volume": 17,
+                "structure": 16, "volatility": 13},
+        layer_max={"trend": 25, "momentum": 20, "volume": 20,
+                   "structure": 20, "volatility": 15},
         eligible=True, entry=100.0, stop=98.0, target=103.0,
         risk_reward=1.5, profit_cost_multiple=10.0, source="test")
 
@@ -96,7 +98,8 @@ class TestRegimeAndScore(unittest.TestCase):
                            macro_ok(), btc)
         self.assertGreaterEqual(score.total, 70)
         self.assertEqual(set(score.layers),
-                         {"trend", "momentum", "volume", "volatility"})
+                         {"trend", "momentum", "volume", "structure",
+                          "volatility"})
 
     def test_downtrend_coin_not_eligible(self):
         closes = [200.0 - i * 0.4 for i in range(260)]
@@ -241,7 +244,7 @@ class TestChallengeLedger(unittest.TestCase):
                 self.challenge["open_trade"]["trailing_stop"], 98.0)
 
     def test_daily_loss_limit(self):
-        # Rozana 5% hadd: din ka nuqsan hadd se zyada ho to trade band
+        # Rozana 1.5% hadd: din ka nuqsan hadd se zyada ho to trade band
         self.challenge["closed_trades"].append({
             "symbol": "SOLUSDT", "outcome": "lose", "pnl": -0.6,
             "exit_at": "2026-12-24T10:00:00+05:00", "r_multiple": -3.0})
@@ -268,14 +271,16 @@ class TestWeightsAndData(unittest.TestCase):
         weights = load_weights("/nonexistent/dream_weights.json", CONFIG)
         closed = {"outcome": "win", "symbol": "SOLUSDT",
                   "exit_at": "2026-12-24T20:00:00+05:00",
-                  "layers": {"trend": 30, "momentum": 10,
-                             "volume": 20, "volatility": 15}}
+                  "layers": {"trend": 25, "momentum": 8, "volume": 16,
+                             "structure": 14, "volatility": 12},
+                  "layer_max": {"trend": 25, "momentum": 20, "volume": 20,
+                                "structure": 20, "volatility": 15}}
         update_weights_after_trade(weights, closed, CONFIG)
         self.assertAlmostEqual(sum(weights["weights"].values()), 100.0,
                                places=1)
         for value in weights["weights"].values():
-            self.assertGreaterEqual(value, 9.0)
-            self.assertLessEqual(value, 41.0)
+            self.assertGreaterEqual(value, 4.0)
+            self.assertLessEqual(value, 36.0)
         self.assertEqual(len(weights["log"]), 1)
 
     def test_intraday_candles_same_day_valid(self):

@@ -76,7 +76,7 @@
     "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
   },
   "dream": {
-    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai. 10x zamanat nahi.",
+    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. 10x zamanat nahi.",
     "challenge_file": "data/challenge_10_to_100.json",
     "weights_file": "data/dream_weights.json",
     "initial_capital": 10.0,
@@ -114,14 +114,15 @@
     "klines_limit_15m": 200,
     "min_score": 80,
     "weights": {
-      "trend": 30,
-      "momentum": 25,
-      "volume": 25,
-      "volatility": 20
+      "trend": 25,
+      "momentum": 20,
+      "volume": 20,
+      "structure": 20,
+      "volatility": 15
     },
     "weight_bounds": {
-      "min": 10,
-      "max": 40,
+      "min": 5,
+      "max": 35,
       "max_step": 2
     },
     "adx_trending_min": 25,
@@ -136,7 +137,7 @@
     "max_open_trades": 1,
     "cooldown_after_2_losses_hours": 2,
     "cooldown_after_3_losses_hours": 6,
-    "daily_loss_limit_pct": 2.0,
+    "daily_loss_limit_pct": 1.5,
     "time_stop_hours": 4,
     "phases": [
       {
@@ -166,6 +167,9 @@
     "max_drawdown_halt_pct": 12.0,
     "max_friction_r": 0.2,
     "correlated_portfolio_cap_pct": 1.5,
-    "kill_switch_note": "Agent 3 sakht wala: rozana 2% (Agent2 5% tha), haftawar 5%, peak se 12% drawdown par halt. Correlated cap 1.5% live paper ke liye note hai, challenge shadow risk 2% ek trade hai."
+    "kill_switch_note": "Sakht wala: rozana 1.5% (ChatGPT; Agent 3 ne 2%, Agent 2 ne 5% kaha tha), haftawar 5%, peak se 12% drawdown par halt. Correlated cap 1.5% aur zyada se zyada 2 khuli positions live paper ke liye note hain, challenge mein 1 trade hai. Revenge trading mana hai.",
+    "weights_note": "ChatGPT Blueprint V1.0 Market Agreement Score: trend 25, momentum 20, volume 20, structure 20, volatility 15 = 100. 80+ sirf high-priority observation hai, auto buy nahi; shadow trade tamam gates pass honay par.",
+    "max_open_positions_live_note": 2,
+    "revenge_trading": "mana hai: haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai"
   }
 }
