@@ -24,7 +24,7 @@ Chief ke hukm (2026-12-24 17:36 PKT: "PSX py ni crypto mai trade karna hum ny me
 - Qawaid pehli 30 band trades tak nahi badlay jayenge; ratio ki pehli parakh 30 par hogi.
 - **Hourly Gemini loop (v0.3.0):** har ghantay tafseeli report Gemini ko, research suggestions durust hon to code mein implement. Pehli 4 suggestions lag chuki hain: BTC regime/correlation logger, shadow rejection tracker (FAIL setups ka 7-din farzi natija, `data/shadow_tracker.json`), slippage+fees math, distance-in-ATR metric. Yeh sab diagnostic/accounting hain, live qawaid nahi badaltay.
 - Watchlist: BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT. Farzi sarmaya **1,000 USDT**. PSX phase (PKR 100,000, 0 band trades) band karke record `data/ledger.json` ki `history` mein mehfooz hai.
-- **Dream engine (v0.6.0, shadow challenge):** Chief ka hadaf 10 dollar se 100 dollar. Usool: **Profit se pehle Survival, Survival ke baad Consistency.** Gemini Agent 1 (Regime-Adaptive Confluence Engine) + Agent 2 (RAMS) + 3 regime strategies (Rubber-Band, Shadow Sniper, Coiled Spring) + Agent 3 Risk Critic + ChatGPT Blueprint V1.0 (Market Agreement Score, OBV/MACD, RS rotation, rozana 1.5% hadd) + Claude plan (Healthy Dip signal, band-candle-only lookahead jaanch, position cap 50%, stop 3.5% hadd, 2 haar par din band, balance 8 USDT halt) mila kar ek engine hai: har ghantay 10 coins ko 100 mein se score, 80+ sirf high-priority observation hai (auto buy nahi), tamam gates pass honay par alag farzi **10 USDT challenge ledger** mein shadow trade. Live account/qawaid nahi badaltay, 10x zamanat nahi. Tafseel: [docs/DREAM-STRATEGY.md](docs/DREAM-STRATEGY.md)
+- **Dream engine (v0.7.0, shadow challenge):** Chief ka hadaf 10 dollar se 100 dollar. Usool: **Profit se pehle Survival, Survival ke baad Consistency.** Gemini Agent 1 (Regime-Adaptive Confluence Engine) + Agent 2 (RAMS) + 3 regime strategies (Rubber-Band, Shadow Sniper, Coiled Spring) + Agent 3 Risk Critic + ChatGPT Blueprint V1.0 (Market Agreement Score, OBV/MACD, RS rotation, rozana 1.5% hadd) + Claude plan (Healthy Dip, band-candle-only lookahead jaanch, sakht risk) + DeepSeek GHOST-LADDER (sirf ranging wick sweep, partial exit ladder, coin tiers, 60 coin universe) mila kar ek engine hai: har ghantay 13 coins ko 100 mein se score, 80+ sirf high-priority observation hai (auto buy nahi), tamam gates pass honay par alag farzi **10 USDT challenge ledger** mein shadow trade. Live account/qawaid nahi badaltay, 10x zamanat nahi. Tafseel: [docs/DREAM-STRATEGY.md](docs/DREAM-STRATEGY.md)
 
 Poori tafseel: [docs/STRATEGY.md](docs/STRATEGY.md) · Seekhay huay sabak: [docs/LESSONS.md](docs/LESSONS.md) · Report: [docs/REPORT-2026-12-24.md](docs/REPORT-2026-12-24.md)
 
@@ -56,7 +56,7 @@ python3 -m paper_trade_bot report
 # Backtest (historical CSV par wohi checklist)
 python3 -m paper_trade_bot backtest --data data/sample_ohlcv.csv --symbol SAMPLE
 
-# Dream scan: har ghantay 10 coins score (dry-run default, shadow challenge)
+# Dream scan: har ghantay 13 coins score (dry-run default, shadow challenge)
 python3 -m paper_trade_bot dream-scan
 python3 -m paper_trade_bot dream-report
 ```

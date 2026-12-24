@@ -1,6 +1,6 @@
 # Dream Strategy — 10 Dollar se 100 Dollar (Shadow Challenge)
 
-Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT aur Claude mil kar ek trading agent train karein jo **10 dollar se 100 dollar** bana sakay, har ghantay multiple coins dekhay samjhay, aisi dream strategy banaye jo ab tak kisi ne na banayi ho.
+Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT, Claude aur DeepSeek mil kar ek trading agent train karein jo **10 dollar se 100 dollar** bana sakay, har ghantay multiple coins dekhay samjhay, aisi dream strategy banaye jo ab tak kisi ne na banayi ho.
 
 **Khuli warning pehle:** $10→$100 (10x) aur 80/20 dono baray hadaf hain, **zamanat koi nahi**. Win rate se zyada **positive expectancy** ahem hai. Claude ki warning bhi record hai: **80% win ratio fees ke baad bhi nuqsan de sakta hai** — asal paimana fees ke baad ausat munafa per trade hai. Us ka andaza: 0.4% ausat munafa per trade par 10 guna ke liye takreeban **575 trades**. Har ghantay zabardasti trade (mahinay takreeban 720 trades) fees/spread/slippage se $10 kha jayegi — is liye **scan har ghantay, trade sirf quality setup par**. 80% win + chhota target ek jaal hai: bari haar chhoti jeeton ko kha sakti hai.
 
@@ -8,7 +8,7 @@ Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT aur Claude m
 
 **Sakht hadd:** yeh engine **SHADOW/CHALLENGE mode** mein hai — alag farzi **10 USDT** ledger (`data/challenge_10_to_100.json`). Live paper account (1,000 USDT, 8-point checklist, risk 0.5%) ko haath nahi lagta aur qawaid pehli 30 band trades tak nahi badaltay. Challenge risk 2% **sirf shadow hisaab** mein hai, live mein nahi. Asal paisa/exchange login kabhi nahi jab tak Chief khud real ka hukm na dein. Leverage nahi.
 
-## Charon rehnumaon ka mila hua engine
+## Panchon rehnumaon ka mila hua engine
 
 1. **Gemini Agent 1 (Neon)** — chat "Chief Ka Trading Bot Plan" (https://gemini.google.com/app/951d246d283cc4ba): **Regime-Adaptive Confluence Engine** — pehle market regime (trending/ranging/choppy), har ghantay har coin ko 100 mein se score, sirf 80+ par trade, 4 indicator layer, self-learning weights.
 2. **Gemini Agent 2** — chat "Trading Bot Plan" (https://gemini.google.com/app/76253e9782d8fb9b; Neon high demand ki wajah se jawab **Helium High** model se aaya, yeh record yahan rakha hai): **RAMS** — regime gatekeeper, liquidity-sweep trap entry, cross-coin relative strength, sakht risk aur asal paisay se pehle ki sharaait.
@@ -16,6 +16,7 @@ Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT aur Claude m
 4. **Gemini Agent 3 (Risk Critic, Neon)** — chat "Risk Critic Validation" (https://gemini.google.com/app/aa90e233353f27c5): red-team sakht qawaid — friction gate, correlated cap, kill-switch, proof lock.
 5. **ChatGPT (teesra rehnuma, Free plan)** — chat "Trading Strategy Plan" (https://chatgpt.com/c/6b2d1f58-f1ec-83e8-98e1-9f9ce77461ea): **"Chief's Dream Strategy — Blueprint V1.0"** Hybrid Multi-Coin Adaptive Strategy — Market Agreement Score weights, OBV/MACD/Volume Profile, Cross-Coin Relative Strength Rotation, rozana 1.5% sakht hadd. **v0.5.0 mein is ka behtreen hissa mila diya gaya hai.**
 6. **Claude (chautha rehnuma, Free plan)** — chat "Dream trading strategy plan" (https://claude.ai/chat/c4a7b411-7596-3a23-9362-d08d4c85a401): bunyad **"market healthy, strong coin, entry on a dip"** — 4h market filter, Healthy Dip entry, sakht risk haddain, aur sab se ahem **incomplete candle/lookahead jaanch** jo 80% win jhoota dikha sakta hai. **v0.6.0 mein is ka behtreen hissa mila diya gaya hai.**
+7. **DeepSeek (panchwan rehnuma)** — chat "Trading Bot Plan" (https://chat.deepseek.com/a/chat/s/175735d6-f738-4d33-9f5e-25e4fbab7b7d): **GHOST-LADDER** — sirf ranging/consolidation regime mein wick sweep, trending mein bot bahar; partial exit ladder; coin tiers; universe scan. Nazariya: **$10→$100 prediction se nahi, survival aur compounding se aata hai; asal paimana account kitne din zinda rehta hai.** **v0.7.0 mein is ka behtreen hissa mila diya gaya hai.**
 
 **Rehnuma tartib (Chief):** Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana **95% limit istemal, 5% bachi** rahe.
 
@@ -39,11 +40,17 @@ Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT aur Claude m
 | Balance halt | drawdown 12% halt | balance $8 par ruk kar jaanch (Claude) | **dono** — 12% drawdown (10 se 8.8) pehle aata hai, 8 USDT halt bhi hai |
 | Profit factor (Claude) | — | 1.3 se oopar (Claude) | sakht **1.5 barqarar** |
 | Max drawdown (Claude) | — | 15% se kam (Claude) | sakht **12% barqarar** |
+| Rozana hadd (DeepSeek) | 1.5% (ChatGPT) | $1 yani 10%, phir 24 ghantay band (DeepSeek) | sakht **1.5% barqarar** |
+| Kill switch (DeepSeek) | balance $8 halt (Claude) | $7 se neechay kill + Chief alert (DeepSeek) | sakht **$8 barqarar** |
+| Challenge risk (DeepSeek) | 2% shadow | 1% ($0.10) (DeepSeek) | **2% shadow barqarar**, ikhtilaf note hai |
+| Indicators (DeepSeek) | RSI/MACD score mein hain | sirf chaar: ATR, ADX+EMA slope, VWAP/volume profile, order-flow proxy; RSI/MACD lagging, jaan boojh kar nahi | RSI/MACD **abhi nahi hataye** — saboot shadow se aayega; order-flow proxy score/log mein shamil |
+| Exit (DeepSeek) | single target | partial ladder 50% 1R, 30% 2R, 20% trailing | **ladder default on**, config se band ho sakta hai; fees har hisay par |
 
 ## Engine kaisay chalta hai (`src/paper_trade_bot/dream.py`)
 
-- **Coins pool:** BTC/ETH macro compass (direction filter); core **SOL, BNB, XRP, LINK, AVAX**; momentum scout **SUI, DOGE, NEAR** sirf jab volume aam se **2 guna** ho. Low-cap meme/hype **blacklist** config mein hai (PEPE, SHIB, FLOKI, BONK, WIF).
-- **Data:** MEXC public klines **1H + 15m + 4h** (bina login/key), source+waqt record.
+- **Coins pool aur tiers (DeepSeek):** **Tier 1 BTC/ETH** regime tasdeeq/macro compass; **Tier 2 SOL, BNB, XRP, LINK** core (AVAX maujooda core barqarar); **Tier 3 ARB, OP, INJ** scout **aadha size, zyada se zyada ek**; momentum scout **SUI, DOGE, NEAR** barqarar, sirf jab volume aam se **2 guna** ho. Tier label config/score/log mein hai. Low-cap meme/hype **blacklist** config mein hai (PEPE, SHIB, FLOKI, BONK, WIF); nayi listing/low-cap/**high-funding** se bacho — scout ka funding rate public data se jaancha jata hai, hadd (0.05%) se zyada ho to scout skip, data na milay to "data nahi" log, andaza nahi.
+- **Universe scan (DeepSeek):** har dream-scan mein MEXC public 24hr tickers se takreeban **60 zyada volume walay USDT coins** ki fehrist log hoti hai aur **2–3 candidate** chunay jatay hain (musbat lekin hadd se zyada garam nahi 24h harkat; stablecoin/leveraged token/blacklist candidate nahi). Score sirf maujooda watchlist par hota hai, candidate sirf observation hai, auto trade nahi. API fail ho to saaf log, andaza nahi.
+- **Data:** MEXC public klines **1H + 15m + 4h + 5m** (bina login/key), source+waqt record.
 - **LOOKAHEAD JAANCH (Claude, v0.6.0):** tamam scan/signal/backtest sirf **BAND (closed) candles** istemal kartay hain. Exchange fetch par chalti hui **incomplete candle gira di jati hai** (`data.py` `closed_candles`: band honay ka waqt close_time ya open_time+interval se naapa jata hai) aur girayi gayi ginti print hoti hai. Incomplete candle ka high/low/close dekh kar faisla karna jhoota 80% win dikha sakta hai — test sabit karta hai ke extreme incomplete candle score/signal nahi badalti. Backtest mein faisla band candle ke close par, entry aglay open par hota hai. CSV historical data band candles samjha jata hai. Funding rate / order-book imbalance sirf public data milay to log hota hai, warna **"data nahi" saaf log**, andaza nahi. Open interest ka tasdeeq-shuda public source tay nahi, is liye woh bhi "data nahi" log hota hai.
 - **Regime gatekeeper:** trending mein pullback/breakout-retest, sideways (ranging) mein mean-reversion/liquidity sweep, **choppy/khabar/kam liquidity mein no-trade**. Regime ADX + EMA slope + ATR% se pehchana jata hai.
 - **Market Agreement Score 100 mein se, 5 hisay** (ChatGPT Blueprint weights, config mein, har hissa alag print/log): **trend 25** (EMA 20/50/200 1H+15m, ADX), **momentum 20** (VWAP, RSI 14, MACD histogram), **volume 20** (relative volume spike kam az kam 1.5 guna, OBV simt, volume delta andaza), **structure 20** (pichlay 24h high-low zone, HH/HL structure, volume profile POC andaza, BTC ke muqablay relative strength), **volatility 15** (ATR hadd).
@@ -54,14 +61,15 @@ Chief ka hadaf (2026-12-24 18:29 PKT): Muse, Gemini agents, ChatGPT aur Claude m
 - **Friction gate (Agent 3):** expected target round-trip cost (fees+slippage, kul 0.30%) ka kam az kam **5 guna** ho, **aur** friction **0.20R se zyada ho to reject** — stop itna tight na ho ke fees hi edge kha jayen. Pehlay asal scan (2026-12-24 18:33 PKT) mein XRP 80 score par bhi friction 0.27R ki wajah se reject hua — yehi sakhti asal hai.
 - **Self-learning weights:** har band shadow trade ke baad layer weights ka log aur hadd ke andar chhoti tabdeeli (`data/dream_weights.json`), sirf shadow score mein, wajah ke saath. **Overfitting warning:** chhoti ginti par weights badalna khud ko dhoka hai; live qawaid is se kabhi nahi badaltay.
 
-## Char regime strategies (shadow signals)
+## Panch regime strategies (shadow signals)
 
-Regime dekh kar sahi strategy chunti hai; har signal/score alag log hota hai taake saboot bane kaun si asal mein kaam karti hai. Yeh charon abhi **shadow signals** hain — challenge trade sirf 80+ score aur tamam risk sharaait par hoti hai.
+Regime dekh kar sahi strategy chunti hai; har signal/score alag log hota hai taake saboot bane kaun si asal mein kaam karti hai. Yeh panchon abhi **shadow signals** hain — challenge trade sirf 80+ score aur tamam risk sharaait par hoti hai.
 
 1. **Rubber-Band Engine (BTC bullish/trend):** BTC mazboot move de to lagging altcoin (correlation high, distance-in-ATR kam, volume barh raha ho) catch-up entry signal.
 2. **Shadow Sniper (sideways/range):** coin VWAP/EMA20 se 2.0–2.5 ATR neechay, BTC crash na ho, lambi neeche wick ke baad wapas close = liquidity sweep entry, target mean.
 3. **Coiled Spring (squeeze/breakout):** ATR 20 ghantay ki kam tareen satah par, BTC correlation kam, 1.8 guna volume ke saath range se oopar close = entry signal, ATR trailing stop.
 4. **Healthy Dip (Claude):** market filter 4h BTC EMA200 ke oopar aur EMA50 barh raha ho, warna signal nahi; coin 4h EMA50 ke oopar; 1h dip EMA20/50 tak aaya ho aur qeemat EMA20 wapas paar karay; RSI(14) 35–45 se wapas 45 ke oopar; volume 20-candle ausat se zyada; 7 din mein BTC se behtar coin pasand hai (RS 7d musbat log hota hai). Exit khaaka: stop 1.5×ATR, target stop ka 2 guna.
+5. **GHOST-LADDER (DeepSeek):** **sirf ranging/consolidation regime mein trade, trending regime mein bot bahar — ye no-trade filter hi 80/20 ka asal raaz hai.** 15m range/session high-low pehchano, wick sweep ka intezaar karo baghair body close ke (body close range ke andar wapas), phir 5m displacement candle (mazboot green body), entry us ke retest par (range low ke qareeb, close oopar). Tamam candles band honi chahiyein. **Order-flow proxy** (candle body vs wick ratio) score/log mein hai — asal order-flow data public nahi milta, yeh candle ki shakal se bana andaza hai. DeepSeek ke sirf chaar indicators: ATR(14), ADX(14) + EMA 50/200 slope, Volume Profile/session VWAP, order-flow proxy; RSI/MACD jaan boojh kar nahi liye kyunke lagging hain — hamaray score mein hain, ikhtilaf note hai, abhi hataye nahi, saboot shadow se aayega.
 
 ## Challenge risk aur kill-switch
 
@@ -71,7 +79,9 @@ Regime dekh kar sahi strategy chunti hai; har signal/score alag log hota hai taa
 - **Circuit breaker:** **2 haar ke baad din band** (Claude sakht qaida; purana 2 ghantay cooldown is se kam sakht tha), 3 haar par kam az kam 6 ghantay — jo waqt zyada door ho wohi cooldown. **Balance 8 USDT par halt** karke jaanch (drawdown 12% halt 10 se 8.8 par pehle aata hai, dono rakhe hain).
 - **Kill-switch (sakht wala):** rozana nuqsan **1.5%** par rukna (ChatGPT; Agent 3 ne 2% aur Agent 2 ne 5% kaha tha), haftawar **5%**, peak se max drawdown **12%** par halt mode jab tak wajah jaanch na ho. **Revenge trading mana hai** — haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai.
 - **Correlated portfolio cap:** kul khula risk kabhi **1.5%** se zyada nahi; BTC regime volatile/bearish ho to zyada se zyada 1 trade. **Zyada se zyada 2 khuli positions** (ChatGPT) live paper ke liye note hai (qawaid abhi nahi badlay); challenge mein ek trade pehle se hai.
+- **Partial exit ladder (DeepSeek, config se on/off, default on):** **50% 1R par, 30% 2R par, baqi 20% trailing** — fees/slippage har hisay par lagti hai. Maujooda single target se farq: 1R par aadha munafa band ho jata hai, baqi hissa target (2R se pehle aaye to), trailing ya time-stop par band hota hai. Stop aur partial ek hi candle mein hon to mehfooz qaida stop pehle hai.
 - **Phase:** $10→$25 calibration, $25→$50 compounding, $50→$100 trailing stop (trailing sirf challenge shadow mein, stop sirf oopar jata hai).
+- **Zinda rehna asal paimana hai (DeepSeek):** `dream-report` mein challenge ki **umar din** aur zinda/halt haalat gini jati hai. Pehle **200 paper trades**, win ratio kam az kam **60%** aur positive expectancy, tab asal paisay ki baat — maujooda sakht shartein is ke oopar barqarar hain.
 - Paper fees/slippage kul **0.30%** (fees 0.1+0.1, slippage 0.05+0.05) config se, 0.15–0.30% hadd ke andar.
 
 ## 10x ka saaf hisaab (zamanat nahi)

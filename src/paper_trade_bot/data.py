@@ -276,12 +276,14 @@ def _default_opener(request, timeout):
 # Interval naam dono exchanges par alag hain: MEXC 60m kehta hai,
 # Binance 1h. Dream engine 1H/15m maangta hai, yahan tarjuma hota hai.
 INTERVAL_MAP = {
-    "mexc": {"1h": "60m", "15m": "15m", "4h": "4h", "1d": "1d"},
-    "binance": {"1h": "1h", "15m": "15m", "4h": "4h", "1d": "1d"},
+    "mexc": {"1h": "60m", "15m": "15m", "4h": "4h", "1d": "1d",
+             "5m": "5m"},
+    "binance": {"1h": "1h", "15m": "15m", "4h": "4h", "1d": "1d",
+                "5m": "5m"},
 }
 
 
-INTERVAL_SECONDS = {"15m": 900, "1h": 3600, "60m": 3600,
+INTERVAL_SECONDS = {"5m": 300, "15m": 900, "1h": 3600, "60m": 3600,
                     "4h": 14400, "1d": 86400}
 
 
@@ -444,4 +446,85 @@ def fetch_public_extras(symbol: str, config: dict, opener=None) -> dict:
     # Open interest ke liye koi tasdeeq-shuda public spot endpoint
     # nahi rakha — andaza lagane ke bajaye saaf "data nahi" log hota hai.
     result["notes"].append("open interest data nahi (public source tay nahi)")
+    return result
+
+
+STABLE_BASES = {"USDC", "FDUSD", "TUSD", "DAI", "USDE", "USD1", "PYUSD",
+                "USDP", "BUSD", "EUR", "GBP", "TRY"}
+
+
+def select_universe(tickers, config: dict) -> dict:
+    """MEXC 24hr tickers se takreeban 60 coin universe + candidate.
+
+    DeepSeek rehnumai: har ghantay takreeban 60 coins scan, 2-3
+    candidate. Yahan fehrist quoteVolume (USDT volume) se banti hai;
+    candidate woh ghair-watchlist coin hain jin ki 24h harkat musbat
+    lekin hadd se zyada garam nahi. Stablecoin, leveraged token
+    (UP/DOWN/BULL/BEAR) aur blacklist candidate nahi bantay. Yeh
+    sirf observation hai — score maujooda watchlist par hi hota hai,
+    candidate auto trade kabhi nahi.
+    """
+    dcfg = config.get("dream", {})
+    ucfg = dcfg.get("universe", {})
+    size = int(ucfg.get("size", 60))
+    n_candidates = int(ucfg.get("candidates", 3))
+    blacklist = {str(s).upper() for s in dcfg.get("blacklist", [])}
+    pool = {str(s).upper() for s in (
+        dcfg.get("macro_filter", []) + dcfg.get("core_coins", [])
+        + dcfg.get("scout_coins", []))}
+    rows = []
+    for row in tickers or []:
+        try:
+            symbol = str(row.get("symbol", "")).upper()
+            quote_volume = float(row.get("quoteVolume") or 0)
+            change_pct = float(row.get("priceChangePercent") or 0) * 100.0
+            last_price = float(row.get("lastPrice") or 0)
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if not symbol.endswith("USDT") or quote_volume <= 0:
+            continue
+        base = symbol[:-4]
+        if base in STABLE_BASES or symbol in blacklist:
+            continue
+        if base.endswith(("UP", "DOWN", "BULL", "BEAR")):
+            continue
+        rows.append({"symbol": symbol, "quote_volume": quote_volume,
+                     "change_24h_pct": round(change_pct, 3),
+                     "last_price": last_price,
+                     "in_pool": symbol in pool})
+    rows.sort(key=lambda r: r["quote_volume"], reverse=True)
+    universe = rows[:size]
+    candidates = [r for r in universe
+                  if not r["in_pool"] and 0 < r["change_24h_pct"] <= 20.0]
+    candidates.sort(key=lambda r: (r["change_24h_pct"], r["quote_volume"]),
+                    reverse=True)
+    return {"universe": universe, "candidates": candidates[:n_candidates],
+            "universe_size": len(universe)}
+
+
+def fetch_mexc_universe(config: dict, opener=None) -> dict:
+    """MEXC public 24hr tickers se universe fehrist (bina key/login).
+
+    Fail ho to DataError — caller saaf log karay, andaza kabhi nahi.
+    """
+    base = str(config.get("exchange", {}).get(
+        "mexc_base_url", "https://api.mexc.com")).rstrip("/")
+    url = f"{base}/api/v3/ticker/24hr"
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+    timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    try:
+        with (opener or _default_opener)(request, timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise DataError(f"mexc universe HTTP {exc.code} ({url})") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise DataError(f"mexc universe se rabta nahi hua: {exc}") from exc
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise DataError("mexc universe jawab JSON nahi hai") from exc
+    if not isinstance(payload, list):
+        raise DataError("mexc universe jawab list nahi hai")
+    result = select_universe(payload, config)
+    result["source"] = f"mexc:{url}"
+    result["fetched_at"] = datetime.now(timezone.utc).isoformat()
     return result
