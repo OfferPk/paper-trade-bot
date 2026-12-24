@@ -1,0 +1,145 @@
+"""Technical indicators — pure standard library, no external data.
+
+Har function sirf numbers ki list leta hai taake test karna asaan ho.
+Qeematein kahan se aayi, yeh data.py ki zimmedari hai.
+"""
+from __future__ import annotations
+
+
+def sma(values: list[float], period: int) -> float | None:
+    """Simple moving average of the last `period` values."""
+    if period <= 0 or len(values) < period:
+        return None
+    return sum(values[-period:]) / period
+
+
+def ema_series(values: list[float], period: int) -> list[float]:
+    """Exponential moving average series (seeded with first value)."""
+    if period <= 0 or not values:
+        return []
+    k = 2.0 / (period + 1)
+    out = [float(values[0])]
+    for v in values[1:]:
+        out.append(out[-1] + k * (float(v) - out[-1]))
+    return out
+
+
+def ema(values: list[float], period: int) -> float | None:
+    series = ema_series(values, period)
+    return series[-1] if series else None
+
+
+def rsi(values: list[float], period: int = 14) -> float | None:
+    """Wilder's RSI. Needs at least period+1 closes."""
+    if period <= 0 or len(values) < period + 1:
+        return None
+    gains, losses = [], []
+    for prev, cur in zip(values, values[1:]):
+        diff = cur - prev
+        gains.append(max(diff, 0.0))
+        losses.append(max(-diff, 0.0))
+    avg_gain = sum(gains[:period]) / period
+    avg_loss = sum(losses[:period]) / period
+    for i in range(period, len(gains)):
+        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
+        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
+    if avg_loss == 0:
+        return 100.0 if avg_gain > 0 else 50.0
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
+def macd(values: list[float], fast: int = 12, slow: int = 26,
+         signal: int = 9) -> dict | None:
+    """MACD line, signal line aur histogram (aakhri value + pichli histogram)."""
+    if len(values) < slow + signal:
+        return None
+    fast_ema = ema_series(values, fast)
+    slow_ema = ema_series(values, slow)
+    macd_line = [f - s for f, s in zip(fast_ema, slow_ema)]
+    signal_line = ema_series(macd_line, signal)
+    histogram = [m - s for m, s in zip(macd_line, signal_line)]
+    return {
+        "macd": macd_line[-1],
+        "signal": signal_line[-1],
+        "histogram": histogram[-1],
+        "prev_histogram": histogram[-2] if len(histogram) > 1 else histogram[-1],
+    }
+
+
+def support_resistance(highs: list[float], lows: list[float],
+                       lookback: int = 30) -> dict | None:
+    """Recent support/resistance zone from swing lows/highs.
+
+    Support zone = lookback ke sab se neechay walay lows ka cluster,
+    resistance = sab se oopar wala high. Yeh andaza nahi, data se nikla
+    hua zone hai; checklist isay entry zone ke tor par parkhti hai.
+    """
+    if not highs or not lows or len(highs) != len(lows):
+        return None
+    window_highs = highs[-lookback:]
+    window_lows = lows[-lookback:]
+    # Support = haaliya swing low (aakhri pullback ki teh), poori window
+    # ka sab se neechay wala low nahi — uptrend mein woh bohat door hota hai.
+    swing_lows = _swing_points(window_lows, "low")
+    support_low = swing_lows[-1] if swing_lows else min(window_lows)
+    near = [x for x in window_lows if support_low <= x <= support_low * 1.02]
+    support_high = max(near) if near else support_low * 1.01
+    resistance = max(window_highs)
+    return {
+        "support_low": support_low,
+        "support_high": support_high,
+        "resistance": resistance,
+    }
+
+
+def volume_ratio(volumes: list[float], period: int = 20) -> float | None:
+    """Aakhri volume / pichlay `period` din ki ausat volume (aakhri din shamil nahi)."""
+    if len(volumes) < period + 1:
+        return None
+    avg = sum(volumes[-period - 1:-1]) / period
+    if avg <= 0:
+        return None
+    return volumes[-1] / avg
+
+
+def _swing_points(values: list[float], kind: str) -> list[float]:
+    points = []
+    for i in range(1, len(values) - 1):
+        if kind == "high" and values[i] > values[i - 1] and values[i] >= values[i + 1]:
+            points.append(values[i])
+        if kind == "low" and values[i] < values[i - 1] and values[i] <= values[i + 1]:
+            points.append(values[i])
+    return points
+
+
+def structure_uptrend(highs: list[float], lows: list[float],
+                      lookback: int = 30) -> bool:
+    """Higher-high + higher-low structure, ya support qaim (aakhri low pehlay se oopar)."""
+    window_highs = highs[-lookback:]
+    window_lows = lows[-lookback:]
+    swing_highs = _swing_points(window_highs, "high")
+    swing_lows = _swing_points(window_lows, "low")
+    if len(swing_highs) >= 2 and len(swing_lows) >= 2:
+        return swing_highs[-1] > swing_highs[-2] and swing_lows[-1] > swing_lows[-2]
+    if len(swing_lows) >= 2:
+        return swing_lows[-1] > swing_lows[-2]
+    return False
+
+
+def bullish_rsi_divergence(closes: list[float], period: int = 14,
+                           lookback: int = 20) -> bool:
+    """Qeemat neechay ka naya low banaye lekin RSI oopar rahe to divergence."""
+    if len(closes) < lookback + period:
+        return False
+    window = closes[-lookback:]
+    half = lookback // 2
+    first_low = min(window[:half])
+    second_low = min(window[half:])
+    if second_low >= first_low:
+        return False
+    rsi_first = rsi(closes[:-half], period)
+    rsi_now = rsi(closes, period)
+    if rsi_first is None or rsi_now is None:
+        return False
+    return rsi_now > rsi_first
