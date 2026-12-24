@@ -3,6 +3,13 @@
 Sakht qaida: sirf public price data, bina login/API key ke. Kharab ya
 purana (stale) data ho to trade ruk jati hai. Har candle ke saath
 source aur waqt record hota hai; andaza kabhi nahi.
+
+LOOKAHEAD QAIDA (Claude rehnumai): exchange se aayi chalti hui
+incomplete candle signal/scan/backtest mein kabhi istemal nahi hoti.
+Fetch par woh candle gira di jati hai jis ka band honay ka waqt abhi
+nahi aaya; sirf BAND (closed) candles aagay jati hain. Incomplete
+candle ka high/low/close dekh kar faisla karna jhoota win ratio
+dikha sakta hai, is liye yeh sakhti code mein hai, sirf docs mein nahi.
 """
 from __future__ import annotations
 
@@ -31,6 +38,7 @@ class Candle:
     source: str = ""
     fetched_at: str = ""
     open_time_ms: int | None = None
+    close_time_ms: int | None = None
 
 
 @dataclass
@@ -39,6 +47,8 @@ class DataSet:
     candles: list[Candle] = field(default_factory=list)
     source: str = ""
     fetched_at: str = ""
+    interval: str = ""
+    dropped_incomplete: int = 0
 
     @property
     def closes(self) -> list[float]:
@@ -250,7 +260,9 @@ def parse_exchange_klines(payload, symbol: str, exchange: str,
                 low=float(row[3]), close=float(row[4]),
                 volume=float(row[5]),
                 source=source, fetched_at=fetched_at,
-                open_time_ms=open_ms))
+                open_time_ms=open_ms,
+                close_time_ms=(int(row[6]) if len(row) > 6 and row[6]
+                               else None)))
         except (IndexError, TypeError, ValueError) as exc:
             raise DataError(f"{exchange} kline kharab hai: {row}") from exc
     candles.sort(key=lambda c: c.open_time_ms or 0)
@@ -269,6 +281,41 @@ INTERVAL_MAP = {
 }
 
 
+INTERVAL_SECONDS = {"15m": 900, "1h": 3600, "60m": 3600,
+                    "4h": 14400, "1d": 86400}
+
+
+def candle_is_closed(candle: Candle, interval: str,
+                     now: datetime | None = None) -> bool:
+    """Candle band ho chuki hai ya abhi chal rahi hai?
+
+    Band honay ka waqt close_time_ms se, warna open_time + interval
+    se naapa jata hai. Jis candle ka waqt maloom hi nahi (CSV
+    historical data), woh band samjhi jati hai — CSV mein sirf
+    mukammal tareekhi candles dena data dene walay ki zimmedari hai.
+    """
+    now = now or datetime.now(timezone.utc)
+    now_ms = int(now.timestamp() * 1000)
+    if candle.close_time_ms:
+        return candle.close_time_ms <= now_ms
+    if candle.open_time_ms is not None:
+        seconds = INTERVAL_SECONDS.get(str(interval).lower())
+        if seconds is None:
+            return False
+        return candle.open_time_ms + seconds * 1000 <= now_ms
+    return True
+
+
+def closed_candles(candles: list[Candle], interval: str,
+                   now: datetime | None = None) -> tuple[list[Candle], int]:
+    """Sirf band candles rakho; incomplete gira do (lookahead mana).
+
+    Wapsi: (band candles, kitni incomplete girayi gayin).
+    """
+    kept = [c for c in candles if candle_is_closed(c, interval, now)]
+    return kept, len(candles) - len(kept)
+
+
 def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
                           min_bars: int = 1, opener=None,
                           interval: str | None = None,
@@ -281,10 +328,12 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
     if not base:
         raise DataError(f"config mein {exchange}_base_url nahi hai")
-    interval = INTERVAL_MAP[exchange].get(
-        str(interval or ex_cfg.get("interval", "1d")).lower(),
-        str(interval or ex_cfg.get("interval", "1d")))
-    limit = int(limit or ex_cfg.get("klines_limit", 120))
+    requested_interval = str(interval or ex_cfg.get("interval", "1d")).lower()
+    interval = INTERVAL_MAP[exchange].get(requested_interval,
+                                          requested_interval)
+    # Ek extra candle maango: aakhri chalti incomplete candle girayi
+    # jayegi, taake band candles ki ginti limit ke barabar rahe.
+    limit = int(limit or ex_cfg.get("klines_limit", 120)) + 1
     url = (f"{base}{EXCHANGE_PATHS[exchange]}"
            f"?symbol={symbol.upper()}&interval={interval}&limit={limit}")
     request = urllib.request.Request(
@@ -304,9 +353,12 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     source = f"{exchange}:{url}"
     candles = parse_exchange_klines(payload, symbol, exchange,
                                     source, fetched_at)
+    candles, dropped = closed_candles(candles, requested_interval)
     validate_candles(candles, min_bars=min_bars)
     return DataSet(symbol=symbol.upper(), candles=candles,
-                   source=source, fetched_at=fetched_at)
+                   source=source, fetched_at=fetched_at,
+                   interval=requested_interval,
+                   dropped_incomplete=dropped)
 
 
 def fetch_klines_with_fallback(symbol: str, config: dict,

@@ -10,7 +10,11 @@ Agreement Score weights (trend 25, momentum 20, volume 20,
 structure 20, volatility 15), OBV/MACD, volume profile andaza,
 RS rotation ranking aur rozana 1.5% sakht hadd mili hai.
 Usool: Profit se pehle Survival, Survival ke baad Consistency.
-80+ sirf high-priority observation hai, auto buy nahi.
+80+ sirf high-priority observation hai, auto buy nahi. Claude
+(chautha rehnuma) se "Healthy Dip" signal, band-candle-only
+lookahead jaanch aur sakht risk haddain mili hain: 80% win fees
+ke baad bhi nuqsan de sakta hai, asal paimana fees ke baad ausat
+munafa per trade (expectancy) hai.
 
 SAKHT HADD: yeh SHADOW/CHALLENGE mode hai. Alag farzi 10 USDT
 challenge ledger hai; live paper account (1,000 USDT, 8-point
@@ -304,7 +308,7 @@ def _layer_volatility(ds1h: DataSet, weight: float,
 
 def relative_strength(ds1h: DataSet, btc_1h: DataSet | None,
                       lookback: int = 24) -> float | None:
-    """Coin ki 24h harkat minus BTC ki — RAMS cross-coin RS."""
+    """Coin ki harkat minus BTC ki — RAMS RS (lookback ghantay, 168 = 7 din)."""
     if btc_1h is None or len(ds1h.closes) <= lookback or len(btc_1h.closes) <= lookback:
         return None
     coin = ds1h.closes[-1] / ds1h.closes[-lookback - 1] - 1.0
@@ -314,11 +318,85 @@ def relative_strength(ds1h: DataSet, btc_1h: DataSet | None,
 
 # --- Teen regime strategies (shadow signals) ------------------------
 
+def healthy_dip_signal(symbol: str, ds1h: DataSet,
+                       ds4h: DataSet | None, btc_4h: DataSet | None,
+                       btc_1h: DataSet | None, config: dict,
+                       regime_info: dict,
+                       vol_ratio: float | None) -> dict | None:
+    """Claude ka Healthy Dip: market healthy, strong coin, dip entry.
+
+    Tamam candles band (closed) honi chahiyein — data fetch par
+    incomplete candle gira di jati hai. Sharaait: 4h BTC EMA200 ke
+    oopar aur EMA50 barh raha ho; coin 4h EMA50 ke oopar; 1h dip
+    EMA20/50 tak aaya ho aur qeemat EMA20 wapas paar karay; RSI
+    35-45 se wapas 45 ke oopar; volume 20-candle ausat se zyada;
+    7 din mein BTC se behtar coin pasand hai (RS 7d musbat, BTC
+    khud ho to yeh shart laagu nahi). Exit khaaka: stop 1.5xATR,
+    target stop ka 2 guna. Sirf shadow signal hai.
+    """
+    if ds4h is None or btc_4h is None:
+        return None
+    if len(ds1h.closes) < 60 or len(ds4h.closes) < 60 or len(btc_4h.closes) < 60:
+        return None
+    hcfg = config["dream"].get("healthy_dip", {})
+    btc_ema200 = ema(btc_4h.closes, 200)
+    btc_ema50 = ema(btc_4h.closes, 50)
+    btc_ema50_prev = ema(btc_4h.closes[:-5], 50)
+    if not (btc_ema200 and btc_4h.closes[-1] > btc_ema200):
+        return None
+    if not (btc_ema50 and btc_ema50_prev and btc_ema50 > btc_ema50_prev):
+        return None
+    coin_ema50_4h = ema(ds4h.closes, 50)
+    if not (coin_ema50_4h and ds4h.closes[-1] > coin_ema50_4h):
+        return None
+    closes = ds1h.closes
+    price = closes[-1]
+    e20, e50 = ema(closes, 20), ema(closes, 50)
+    if not (e20 and e50 and price > e20):
+        return None
+    dip_low = min(ds1h.lows[-3:])
+    dip_zone_high = max(e20, e50) * 1.002
+    dip_zone_low = min(e20, e50) * 0.98
+    if not (dip_zone_low <= dip_low <= dip_zone_high):
+        return None
+    rsi_now = rsi(closes, 14)
+    rsi_recent = [rsi(closes[:len(closes) - k], 14) for k in (1, 2, 3)]
+    rsi_recent = [r for r in rsi_recent if r is not None]
+    if rsi_now is None or rsi_now <= float(hcfg.get("rsi_reclaim_above", 45)):
+        return None
+    if not any(float(hcfg.get("rsi_dip_low", 35)) <= r
+               <= float(hcfg.get("rsi_dip_high", 45)) for r in rsi_recent):
+        return None
+    if vol_ratio is None or vol_ratio <= float(hcfg.get("volume_ratio_min", 1.0)):
+        return None
+    rs_7d = relative_strength(ds1h, btc_1h, lookback=168)
+    if symbol.upper() != "BTCUSDT" and (rs_7d is None or rs_7d <= 0):
+        return None
+    atr_value = regime_info.get("atr")
+    stop = target = None
+    if atr_value:
+        stop = price - float(hcfg.get("atr_stop_multiplier", 1.5)) * atr_value
+        target = price + float(hcfg.get("target_risk_reward", 2.0)) * (price - stop)
+    return {
+        "strategy": "healthy_dip", "symbol": symbol,
+        "reason": (f"4h BTC EMA200 ke oopar, EMA50 barh raha hai; coin "
+                   f"4h EMA50 ke oopar; 1h dip EMA20/50 tak "
+                   f"({dip_low:.4f}), RSI {min(rsi_recent):.0f} se wapas "
+                   f"{rsi_now:.0f}, volume {vol_ratio:.2f} guna, "
+                   f"RS 7d {rs_7d}%"),
+        "rs_7d_pct": rs_7d, "rsi": round(rsi_now, 2),
+        "stop": round(stop, 8) if stop else None,
+        "target": round(target, 8) if target else None,
+        "shadow_only": True}
+
+
 def regime_signals(symbol: str, ds1h: DataSet, config: dict,
                    regime_info: dict, macro: dict,
                    btc_1h: DataSet | None,
-                   vol_ratio: float | None) -> list[dict]:
-    """Rubber-Band / Shadow Sniper / Coiled Spring — sirf shadow log.
+                   vol_ratio: float | None,
+                   ds4h: DataSet | None = None,
+                   btc_4h: DataSet | None = None) -> list[dict]:
+    """Rubber-Band / Shadow Sniper / Coiled Spring / Healthy Dip — shadow log.
 
     Regime dekh kar sahi strategy chunti hai; har signal alag log
     hota hai taake saboot bane kaun si asal mein kaam karti hai.
@@ -390,13 +468,21 @@ def regime_signals(symbol: str, ds1h: DataSet, config: dict,
                            f"oopar close, volume {vol_ratio:.2f} guna, "
                            f"correlation {corr}"),
                 "shadow_only": True})
+
+    # 4. Healthy Dip (Claude): healthy market mein strong coin ki dip
+    dip = healthy_dip_signal(symbol, ds1h, ds4h, btc_4h, btc_1h,
+                             config, regime_info, vol_ratio)
+    if dip is not None:
+        signals.append(dip)
     return signals
 
 
 def score_coin(symbol: str, kind: str, ds1h: DataSet,
                ds15m: DataSet | None, config: dict, macro: dict,
                btc_1h: DataSet | None,
-               weights: dict | None = None) -> DreamScore:
+               weights: dict | None = None,
+               ds4h: DataSet | None = None,
+               btc_4h: DataSet | None = None) -> DreamScore:
     dcfg = config["dream"]
     weights = weights or dict(dcfg["weights"])
     total_weight = sum(weights.values()) or 100.0
@@ -433,7 +519,7 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
                             if cost_pct > 0 else 0.0)
 
     signals = regime_signals(symbol, ds1h, config, regime_info, macro,
-                             btc_1h, vol_ratio)
+                             btc_1h, vol_ratio, ds4h=ds4h, btc_4h=btc_4h)
     eligible = total >= float(dcfg["min_score"])
     if kind == "scout" and (vol_ratio is None
                             or vol_ratio < float(dcfg["scout_volume_min"])):
@@ -482,6 +568,7 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
                                if macd(ds1h.closes, 12, 26, 9) else None),
             "rsi": (round(rsi(ds1h.closes, 14), 2)
                     if rsi(ds1h.closes, 14) is not None else None),
+            "rs_7d_pct": relative_strength(ds1h, btc_1h, lookback=168),
             **profile_info,
         })
 
@@ -600,7 +687,20 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
     if cooldown and now < datetime.fromisoformat(cooldown):
         raise DreamError(f"circuit breaker cooldown {cooldown} tak hai")
     bal = balance(challenge)
+    # Claude halt: balance 8 USDT par ruk kar jaanch. Drawdown 12%
+    # halt (10 se 8.8) is se pehle aata hai; dono rakhe hain, sakht pehle.
+    if bal <= float(dcfg.get("halt_balance_usdt", 8.0)):
+        raise DreamError(
+            f"balance {bal:.2f} USDT hai, {dcfg.get('halt_balance_usdt', 8.0)} "
+            "par halt hai — pehle wajah jaancho, nayi trade nahi")
     day = now.date().isoformat()
+    losses_today = sum(1 for tr in challenge["closed_trades"]
+                       if tr.get("outcome") == "lose"
+                       and tr.get("exit_at", "")[:10] == day)
+    if losses_today >= int(dcfg.get("losses_day_band", 2)):
+        raise DreamError(
+            "aaj 2 haar ho chuki hain — din band hai (Claude sakht qaida), "
+            "revenge trading mana hai")
     day_start = challenge.setdefault("day_start", {"day": day, "balance": bal})
     if day_start.get("day") != day:
         day_start.update({"day": day, "balance": bal})
@@ -629,11 +729,19 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
     stop_dist = entry_fill - score.stop
     if stop_dist <= 0:
         raise DreamError("stop entry se oopar hai — trade nahi")
+    stop_pct = stop_dist / entry_fill * 100.0
+    if stop_pct > float(dcfg.get("max_stop_distance_pct", 3.5)):
+        raise DreamError(
+            f"stop {stop_pct:.2f}% door hai, hadd "
+            f"{dcfg.get('max_stop_distance_pct', 3.5)}% se zyada — skip")
     quantity = risk_amount / stop_dist
-    # Leverage nahi: position ki qeemat cash se zyada nahi ho sakti.
-    max_qty = float(challenge["account"]["cash"]) / (
-        entry_fill * (1.0 + float(config["fees"]["buy_pct"]) / 100.0))
-    quantity = min(quantity, max_qty)
+    # Leverage nahi + Claude position cap: position challenge
+    # balance ka zyada se zyada 50% (10 USDT par takreeban 5 USDT).
+    fee_factor = 1.0 + float(config["fees"]["buy_pct"]) / 100.0
+    max_qty = float(challenge["account"]["cash"]) / (entry_fill * fee_factor)
+    cap_value = bal * float(dcfg.get("max_position_pct", 50.0)) / 100.0
+    cap_qty = cap_value / (entry_fill * fee_factor)
+    quantity = min(quantity, max_qty, cap_qty)
     if quantity <= 0:
         raise DreamError("quantity sifar hai")
     fee = entry_fill * quantity * float(config["fees"]["buy_pct"]) / 100.0
@@ -647,6 +755,8 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         "stop": score.stop, "target": score.target,
         "trailing_stop": score.stop if phase_for(bal, config) == "trailing" else None,
         "quantity": round(quantity, 8), "risk_amount": round(risk_amount, 6),
+        "position_value": round(entry_fill * quantity, 6),
+        "stop_distance_pct": round(stop_pct, 4),
         "entry_fee": round(fee, 6), "phase": phase_for(bal, config),
         "opened_at": now.isoformat(), "source": score.source,
         "shadow_only": True,
@@ -710,14 +820,17 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
     bal = balance(challenge)
     challenge["peak_balance"] = max(float(challenge.get("peak_balance", bal)), bal)
     losses = consecutive_losses(challenge)
-    if losses >= 3:
-        challenge["cooldown_until"] = (
-            now + timedelta(hours=float(
-                dcfg["cooldown_after_3_losses_hours"]))).isoformat()
-    elif losses >= 2:
-        challenge["cooldown_until"] = (
-            now + timedelta(hours=float(
-                dcfg["cooldown_after_2_losses_hours"]))).isoformat()
+    if losses >= 2:
+        # Claude sakht qaida: 2 haar ke baad din band (purana 2 ghantay
+        # cooldown is se kam sakht tha). 3 haar par kam az kam 6 ghantay
+        # bhi — jo waqt zyada door ho, wohi cooldown hai.
+        next_midnight = (now + timedelta(days=1)).replace(
+            hour=0, minute=0, second=0, microsecond=0)
+        until = next_midnight
+        if losses >= 3:
+            until = max(until, now + timedelta(hours=float(
+                dcfg["cooldown_after_3_losses_hours"])))
+        challenge["cooldown_until"] = until.isoformat()
     return closed
 
 

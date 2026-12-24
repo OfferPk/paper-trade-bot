@@ -76,7 +76,7 @@
     "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
   },
   "dream": {
-    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. 10x zamanat nahi.",
+    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT/Claude ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. Sirf BAND (closed) candles signal mein jati hain, incomplete candle kabhi nahi. 10x zamanat nahi.",
     "challenge_file": "data/challenge_10_to_100.json",
     "weights_file": "data/dream_weights.json",
     "initial_capital": 10.0,
@@ -108,7 +108,8 @@
     "blacklist_note": "low-cap meme/hype coins dream pool se bahar hain",
     "intervals": [
       "1h",
-      "15m"
+      "15m",
+      "4h"
     ],
     "klines_limit_1h": 300,
     "klines_limit_15m": 200,
@@ -167,9 +168,28 @@
     "max_drawdown_halt_pct": 12.0,
     "max_friction_r": 0.2,
     "correlated_portfolio_cap_pct": 1.5,
-    "kill_switch_note": "Sakht wala: rozana 1.5% (ChatGPT; Agent 3 ne 2%, Agent 2 ne 5% kaha tha), haftawar 5%, peak se 12% drawdown par halt. Correlated cap 1.5% aur zyada se zyada 2 khuli positions live paper ke liye note hain, challenge mein 1 trade hai. Revenge trading mana hai.",
+    "kill_switch_note": "Sakht wala: rozana 1.5% (ChatGPT), 2 haar ke baad din band (Claude; purana 2 ghantay cooldown is se kam sakht tha), 3 haar par kam az kam 6 ghantay, haftawar 5%, peak se 12% drawdown par halt, balance 8 USDT par halt (12% drawdown 10 se 8.8 par pehle aata hai, dono rakhe hain). Position challenge balance ka zyada se zyada 50% (10 par takreeban 5 USDT), stop 3.5% se door ho to skip. Revenge trading mana hai.",
     "weights_note": "ChatGPT Blueprint V1.0 Market Agreement Score: trend 25, momentum 20, volume 20, structure 20, volatility 15 = 100. 80+ sirf high-priority observation hai, auto buy nahi; shadow trade tamam gates pass honay par.",
     "max_open_positions_live_note": 2,
-    "revenge_trading": "mana hai: haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai"
+    "revenge_trading": "mana hai: haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai",
+    "klines_limit_4h": 260,
+    "max_position_pct": 50.0,
+    "max_stop_distance_pct": 3.5,
+    "halt_balance_usdt": 8.0,
+    "losses_day_band": 2,
+    "closed_candles_only": true,
+    "healthy_dip": {
+      "market_btc_4h_ema200_above": true,
+      "coin_4h_ema50_above": true,
+      "rsi_dip_low": 35,
+      "rsi_dip_high": 45,
+      "rsi_reclaim_above": 45,
+      "volume_ratio_min": 1.0,
+      "rs_7d_prefer_positive": true,
+      "atr_stop_multiplier": 1.5,
+      "target_risk_reward": 2.0
+    },
+    "claude_note": "Claude (chautha rehnuma, Free): market healthy, strong coin, entry on a dip. 80% win fees ke baad bhi nuqsan de sakta hai; asal paimana fees ke baad ausat munafa per trade hai. 0.4% ausat munafa par 10x ke liye takreeban 575 trades. Time-stop Claude 24 ghantay, challenge sakht 4 ghantay barqarar. Balance 8 USDT par halt, 2 haar ke baad din band.",
+    "guide_order_note": "Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana 95% limit istemal, 5% bachi."
   }
 }

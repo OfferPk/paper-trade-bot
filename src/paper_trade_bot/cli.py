@@ -91,7 +91,9 @@ def _print_scan(dataset, result) -> None:
         except ValueError:
             fetched_pkt = dataset.fetched_at
     print(f"  Qeemat {dataset.last.close:.4f} | Source: {dataset.source} "
-          f"| aakhri candle {dataset.last.day} | fetch waqt {fetched_pkt}")
+          f"| aakhri BAND candle {dataset.last.day} "
+          f"(incomplete girayi: {dataset.dropped_incomplete}) "
+          f"| fetch waqt {fetched_pkt}")
 
 
 def cmd_scan(args, fetcher=None) -> int:
@@ -281,13 +283,18 @@ def cmd_backtest(args) -> int:
 
 
 def _dream_datasets(args, config, fetcher=None):
-    """Dream pool ke tamam coins 1H + 15m (MEXC primary)."""
+    """Dream pool ke tamam coins 1H + 15m + 4h (MEXC primary).
+
+    Sirf band (closed) candles aati hain — fetch par chalti
+    incomplete candle gira di jati hai (lookahead mana hai).
+    4h data Claude ke Healthy Dip market filter ke liye hai.
+    """
     dcfg = config["dream"]
     fetch = fetcher or fetch_klines_with_fallback
     pool = ([(s, "macro") for s in dcfg["macro_filter"]]
             + [(s, "core") for s in dcfg["core_coins"]]
             + [(s, "scout") for s in dcfg["scout_coins"]])
-    data_1h, data_15m, errors = {}, {}, []
+    data_1h, data_15m, data_4h, errors = {}, {}, {}, []
     for symbol, _kind in pool:
         try:
             data_1h[symbol] = fetch(
@@ -298,9 +305,13 @@ def _dream_datasets(args, config, fetcher=None):
                 symbol, config, min_bars=60,
                 exchange=getattr(args, "exchange", None),
                 interval="15m", limit=int(dcfg["klines_limit_15m"]))
+            data_4h[symbol] = fetch(
+                symbol, config, min_bars=60,
+                exchange=getattr(args, "exchange", None),
+                interval="4h", limit=int(dcfg.get("klines_limit_4h", 260)))
         except DataError as exc:
             errors.append(f"{symbol}: {exc}")
-    return pool, data_1h, data_15m, errors
+    return pool, data_1h, data_15m, data_4h, errors
 
 
 def cmd_dream_scan(args, fetcher=None) -> int:
@@ -322,7 +333,13 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     print(f"Dream scan (shadow) — {now.strftime('%Y-%m-%d %H:%M PKT')} — "
           f"challenge {dream_balance(challenge):.2f} USDT, "
           f"hadaf 100 USDT, zamanat nahi")
-    pool, data_1h, data_15m, errors = _dream_datasets(args, config, fetcher)
+    pool, data_1h, data_15m, data_4h, errors = _dream_datasets(
+        args, config, fetcher)
+    dropped = sum(ds.dropped_incomplete for ds in
+                  list(data_1h.values()) + list(data_15m.values())
+                  + list(data_4h.values()))
+    print(f"Band candles hi istemal hongi — incomplete candles girayi: "
+          f"{dropped} (lookahead mana hai)")
     for err in errors:
         print(f"DATA FAIL — {err}")
     macro = macro_direction(data_1h, config)
@@ -357,7 +374,9 @@ def cmd_dream_scan(args, fetcher=None) -> int:
             continue
         score = score_coin(symbol, kind, data_1h[symbol],
                            data_15m.get(symbol), config, macro, btc_1h,
-                           weights=weights_data["weights"])
+                           weights=weights_data["weights"],
+                           ds4h=data_4h.get(symbol),
+                           btc_4h=data_4h.get("BTCUSDT"))
         scores.append(score)
         print(score.summary())
         print(f"  Source: {score.source} | fetch {score.fetched_at}")
@@ -460,7 +479,8 @@ def cmd_dream_report(args) -> int:
         f"- Cooldown: {s['cooldown_until']}",
         f"- Weights (sirf shadow): {weights_data['weights']}",
         f"- Signal log records: {len(challenge.get('signal_log', []))} "
-        "(rubber_band / shadow_sniper / coiled_spring alag ginay jatay hain)",
+        "(rubber_band / shadow_sniper / coiled_spring / healthy_dip "
+        "alag ginay jatay hain)",
         "",
         "## Asal paisay se pehle ki sharaait (RAMS)",
         f"- Paper trades kam az kam {gate['min_paper_trades']} "
