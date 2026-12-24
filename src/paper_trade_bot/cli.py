@@ -27,7 +27,8 @@ from .shadow import (load_tracker, record_rejection, save_tracker,
                      shadow_stats, update_outcomes)
 from .dream import (DreamError, balance as dream_balance, challenge_stats,
                     check_challenge_exit, load_challenge, load_weights,
-                    macro_direction, open_challenge_trade, save_json_atomic,
+                    macro_direction, open_challenge_trade,
+                    rank_relative_strength, save_json_atomic,
                     score_coin, update_weights_after_trade)
 from .data import fetch_public_extras
 from .indicators import atr as atr_indicator
@@ -366,6 +367,21 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                   f"OI {extras['open_interest']} book imbalance "
                   f"{extras['order_book_imbalance']} | "
                   + "; ".join(extras["notes"]))
+    # Cross-Coin Relative Strength Rotation ranking (Blueprint):
+    # sirf observation hai, akeli buy signal nahi.
+    rs_ranking = rank_relative_strength(scores)
+    if rs_ranking:
+        top = ", ".join(
+            f"#{r['rank']} {r['symbol']} RS {r['relative_strength']}% "
+            f"score {r['score']:.0f}" for r in rs_ranking[:3])
+        candidate = next((r for r in rs_ranking
+                          if r["rotation_candidate"]), None)
+        print(f"RS rotation ranking (BTC ke muqablay 24h): {top}")
+        if candidate:
+            print(f"Rotation umeedwar: {candidate['symbol']} "
+                  f"(RS {candidate['relative_strength']}%, score "
+                  f"{candidate['score']:.0f}) — observation hai, "
+                  "trade sirf 80+ aur tamam gates par")
     scores.sort(key=lambda s: s.total, reverse=True)
     best = scores[0] if scores else None
     if best is not None:
@@ -397,6 +413,9 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                 challenge.setdefault("signal_log", []).append({
                     "at": now.isoformat(), **signal, "score": score.total,
                     "regime": score.regime, "price": score.price})
+        if rs_ranking:
+            challenge.setdefault("rs_ranking_log", []).append(
+                {"at": now.isoformat(), "ranking": rs_ranking})
         save_json_atomic(challenge_path, challenge)
         save_json_atomic(weights_path, weights_data)
     s = challenge_stats(challenge, config)

@@ -4,7 +4,13 @@ Chief ka hadaf: 10 dollar se 100 dollar wala agent, har ghantay
 multiple coins, dream strategy. Gemini Agent 1 (Neon) ka plan
 "Regime-Adaptive Confluence Engine", Agent 2 ka "RAMS" aur Agent 2
 profile ki 3 regime strategies (Rubber-Band, Shadow Sniper, Coiled
-Spring) mila kar EK engine banaya gaya hai.
+Spring) mila kar EK engine banaya gaya hai. ChatGPT (teesra
+rehnuma) ke "Chief's Dream Strategy — Blueprint V1.0" se Market
+Agreement Score weights (trend 25, momentum 20, volume 20,
+structure 20, volatility 15), OBV/MACD, volume profile andaza,
+RS rotation ranking aur rozana 1.5% sakht hadd mili hai.
+Usool: Profit se pehle Survival, Survival ke baad Consistency.
+80+ sirf high-priority observation hai, auto buy nahi.
 
 SAKHT HADD: yeh SHADOW/CHALLENGE mode hai. Alag farzi 10 USDT
 challenge ledger hai; live paper account (1,000 USDT, 8-point
@@ -25,7 +31,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .data import DataSet
-from .indicators import adx, atr, correlation, ema, rsi, volume_ratio, vwap
+from .indicators import (adx, atr, correlation, ema, macd, obv_series,
+                         rsi, structure_uptrend, volume_profile,
+                         volume_ratio, vwap)
 
 WARNING = ("Dream challenge shadow hai: 10x zamanat nahi, win rate se "
            "zyada positive expectancy ahem hai. Asal paisa tab hi jab "
@@ -104,6 +112,8 @@ class DreamScore:
     relative_strength: float | None = None
     distance_in_atr: float | None = None
     signals: list = field(default_factory=list)     # regime strategies
+    indicators: dict = field(default_factory=dict)  # OBV/MACD/POC waghera
+    rs_rank: int | None = None
     source: str = ""
     fetched_at: str = ""
 
@@ -111,7 +121,9 @@ class DreamScore:
         layers = " ".join(
             f"{k} {v:.0f}/{self.layer_max[k]:.0f}"
             for k, v in self.layers.items())
-        state = "80+ SHADOW TRADE KE QABIL" if self.eligible else "trade nahi"
+        state = ("80+ high-priority observation, tamam gates pass — "
+                 "shadow trade ke qabil" if self.eligible else
+                 "trade nahi (80+ bhi auto buy nahi)")
         sig = ", ".join(s["strategy"] for s in self.signals) or "koi nahi"
         return (f"{self.symbol} [{self.kind}] score {self.total:.0f}/100 "
                 f"({layers}) regime {self.regime} qeemat {self.price:.4f} "
@@ -152,63 +164,130 @@ def _layer_trend(ds1h: DataSet, ds15m: DataSet | None, weight: float,
 
 
 def _layer_momentum(ds1h: DataSet, weight: float) -> tuple[float, list[str]]:
+    """Momentum 20: VWAP, RSI(14), MACD histogram (Blueprint)."""
     closes, highs, lows, vols = ds1h.closes, ds1h.highs, ds1h.lows, ds1h.volumes
     price = closes[-1]
     score, notes = 0.0, []
     vwap_value = vwap(highs, lows, closes, vols, 24)
     if vwap_value and price > vwap_value:
-        score += weight * 0.45
+        score += weight * 0.35
     else:
         notes.append("qeemat VWAP se neechay")
     rsi_value = rsi(closes, 14)
     if rsi_value is not None and 50 <= rsi_value <= 70:
-        score += weight * 0.40
+        score += weight * 0.35
     elif rsi_value is not None and 45 <= rsi_value < 50:
-        score += weight * 0.20
+        score += weight * 0.175
         notes.append(f"RSI {rsi_value:.0f} ubhar raha hai")
     else:
         notes.append(f"RSI {rsi_value} zone se bahar" if rsi_value is not None
                      else "RSI data kam")
-    # Pichlay 1H/4H high-low zone (RAMS): qeemat zone ke oopar walay
-    # hissay mein ho lekin high se chipki na ho.
-    recent_high = max(highs[-24:]) if highs else price
-    recent_low = min(lows[-24:]) if lows else price
-    if recent_high > recent_low:
-        pos = (price - recent_low) / (recent_high - recent_low)
-        if 0.55 <= pos <= 0.92:
-            score += weight * 0.15
-        else:
-            notes.append(f"24h zone position {pos:.2f}")
+    macd_info = macd(closes, 12, 26, 9)
+    if macd_info is None:
+        notes.append("MACD data kam")
+    elif macd_info["histogram"] > 0 and macd_info["histogram"] >= macd_info["prev_histogram"]:
+        score += weight * 0.30
+    elif macd_info["histogram"] > 0:
+        score += weight * 0.15
+        notes.append("MACD histogram musbat lekin kam ho raha hai")
+    else:
+        notes.append("MACD histogram manfi")
     return min(score, weight), notes
 
 
 def _layer_volume(ds1h: DataSet, weight: float, config: dict,
                   kind: str) -> tuple[float, float | None, list[str]]:
+    """Volume 20: relative volume spike, OBV simt, volume delta andaza."""
     ratio = volume_ratio(ds1h.volumes, 20)
     notes = []
     if ratio is None:
         return 0.0, None, ["volume data kam"]
     spike = float(config["dream"]["volume_spike_min"])
     if ratio >= spike:
-        score = weight
+        score = weight * 0.55
     elif ratio >= 1.2:
-        score = weight * 0.6
+        score = weight * 0.35
         notes.append(f"volume {ratio:.2f} guna, spike {spike} se kam")
     elif ratio >= 1.0:
-        score = weight * 0.35
+        score = weight * 0.20
         notes.append(f"volume {ratio:.2f} guna aam")
     else:
-        score = weight * 0.1
+        score = weight * 0.05
         notes.append(f"volume {ratio:.2f} guna kam")
+    # OBV: aakhri OBV apni 20-candle ausat se oopar aur barh raha ho
+    obv_values = obv_series(ds1h.closes, ds1h.volumes)
+    if len(obv_values) >= 21:
+        obv_avg = sum(obv_values[-21:-1]) / 20.0
+        if obv_values[-1] > obv_avg and obv_values[-1] >= obv_values[-2]:
+            score += weight * 0.30
+        elif obv_values[-1] > obv_avg:
+            score += weight * 0.15
+            notes.append("OBV ausat se oopar lekin aakhri candle manfi")
+        else:
+            notes.append("OBV apni ausat se neechay")
+    else:
+        notes.append("OBV data kam")
     # Volume delta andaza: candle green ho to volume ka zyada hissa
     # khareed samjha jata hai (asal buy/sell data public nahi milta).
     last = ds1h.last
-    if last is not None and last.close < last.open:
-        score *= 0.6
+    if last is not None and last.close >= last.open:
+        score += weight * 0.15
+    else:
         notes.append("aakhri candle red, volume delta manfi andaza")
     if kind == "scout" and ratio < float(config["dream"]["scout_volume_min"]):
         notes.append("scout shart: volume 2 guna se kam, eligible nahi")
     return min(score, weight), ratio, notes
+
+
+def _layer_structure(ds1h: DataSet, weight: float,
+                     rs: float | None) -> tuple[float, list[str], dict]:
+    """Structure 20: 24h zone, HH/HL structure, volume profile POC
+    andaza, aur BTC ke muqablay relative strength (Blueprint)."""
+    closes, highs, lows, vols = ds1h.closes, ds1h.highs, ds1h.lows, ds1h.volumes
+    price = closes[-1]
+    score, notes = 0.0, []
+    recent_high = max(highs[-24:]) if highs else price
+    recent_low = min(lows[-24:]) if lows else price
+    if recent_high > recent_low:
+        pos = (price - recent_low) / (recent_high - recent_low)
+        if 0.55 <= pos <= 0.92:
+            score += weight * 0.30
+        elif pos > 0.92:
+            score += weight * 0.10
+            notes.append(f"24h high se chipki qeemat, position {pos:.2f}")
+        else:
+            notes.append(f"24h zone position {pos:.2f}")
+    if structure_uptrend(highs, lows, 30):
+        score += weight * 0.25
+    else:
+        notes.append("HH/HL structure tasdeeq nahi")
+    profile = volume_profile(highs, lows, closes, vols, period=72, bins=12)
+    profile_info = {}
+    if profile is None:
+        notes.append("volume profile andaza data kam")
+    else:
+        poc = profile["poc"]
+        profile_info = {"poc_estimate": round(poc, 6),
+                        "poc_volume_pct": round(profile["poc_volume_pct"], 2),
+                        "value_area_low": round(profile["value_area_low"], 6),
+                        "value_area_high": round(profile["value_area_high"], 6)}
+        if poc <= price <= poc * 1.03:
+            score += weight * 0.25
+        elif price > poc:
+            score += weight * 0.10
+            notes.append("qeemat POC andazay se 3% se zyada oopar")
+        else:
+            notes.append("qeemat POC andazay se neechay")
+    if rs is None:
+        notes.append("relative strength data kam")
+    elif rs > 0:
+        score += weight * 0.20
+    elif rs > -1.0:
+        score += weight * 0.10
+        notes.append(f"RS {rs}% BTC se halka peechay")
+    else:
+        notes.append(f"RS {rs}% BTC se peechay")
+    return min(score, weight), notes, profile_info
 
 
 def _layer_volatility(ds1h: DataSet, weight: float,
@@ -329,10 +408,13 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         ds1h, weights["volume"], config, kind)
     volatility, vola_notes = _layer_volatility(
         ds1h, weights["volatility"], regime_info)
-    layers = {"trend": trend, "momentum": momentum,
-              "volume": volume, "volatility": volatility}
+    rs = relative_strength(ds1h, btc_1h)
+    structure, struct_notes, profile_info = _layer_structure(
+        ds1h, weights["structure"], rs)
+    layers = {"trend": trend, "momentum": momentum, "volume": volume,
+              "structure": structure, "volatility": volatility}
     total = sum(layers.values()) / total_weight * 100.0
-    reasons = trend_notes + mom_notes + vol_notes + vola_notes
+    reasons = trend_notes + mom_notes + vol_notes + struct_notes + vola_notes
 
     # ATR dynamic stop/target + fees ka 5 guna shart (RAMS sakht wala)
     atr_value = regime_info.get("atr") or price * 0.01
@@ -350,7 +432,6 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
     profit_cost_multiple = ((target_dist / price * 100.0) / cost_pct
                             if cost_pct > 0 else 0.0)
 
-    rs = relative_strength(ds1h, btc_1h)
     signals = regime_signals(symbol, ds1h, config, regime_info, macro,
                              btc_1h, vol_ratio)
     eligible = total >= float(dcfg["min_score"])
@@ -393,7 +474,40 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         friction_r=round(friction_r, 3),
         volume_ratio_value=(round(vol_ratio, 3) if vol_ratio is not None else None),
         relative_strength=rs, distance_in_atr=support_dist_atr,
-        signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at)
+        signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at,
+        indicators={
+            "obv": (round(obv_series(ds1h.closes, ds1h.volumes)[-1], 2)
+                    if ds1h.closes else None),
+            "macd_histogram": (round(macd(ds1h.closes, 12, 26, 9)["histogram"], 6)
+                               if macd(ds1h.closes, 12, 26, 9) else None),
+            "rsi": (round(rsi(ds1h.closes, 14), 2)
+                    if rsi(ds1h.closes, 14) is not None else None),
+            **profile_info,
+        })
+
+
+def rank_relative_strength(scores: list[DreamScore]) -> list[dict]:
+    """Cross-Coin Relative Strength Rotation ranking (Blueprint).
+
+    Tamam scored coins RS ke hisaab se rank hotay hain; rotation
+    umeedwar woh ghair-macro coin hai jis ki RS sab se zyada ho.
+    Ranking sirf observation hai — trade phir bhi 80+ score aur
+    tamam gates par hai, ranking akeli buy signal nahi.
+    """
+    ranked = sorted(
+        [s for s in scores if s.relative_strength is not None],
+        key=lambda s: s.relative_strength, reverse=True)
+    out = []
+    for i, score in enumerate(ranked, start=1):
+        score.rs_rank = i
+        out.append({"rank": i, "symbol": score.symbol, "kind": score.kind,
+                    "relative_strength": score.relative_strength,
+                    "score": score.total, "eligible": score.eligible,
+                    "rotation_candidate": bool(
+                        score.kind != "macro" and i == min(
+                            (j for j, s in enumerate(ranked, start=1)
+                             if s.kind != "macro"), default=None))})
+    return out
 
 
 # --- Challenge ledger (10 -> 100, shadow) ---------------------------
@@ -494,7 +608,9 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
                     if t["exit_at"][:10] == day)
     if today_pnl <= -float(dcfg["daily_loss_limit_pct"]) / 100.0 * float(
             day_start["balance"]):
-        raise DreamError("rozana nuqsan hadd poori — aaj rukna hai (Agent 3 sakht 2%)")
+        raise DreamError(
+            f"rozana nuqsan hadd {dcfg['daily_loss_limit_pct']}% poori — "
+            "aaj rukna hai (ChatGPT sakht 1.5%); revenge trading mana hai")
     # Kill-switch (Agent 3): haftawar nuqsan 5% ya peak se 12%
     # drawdown ho to halt — wajah jaanch ke baghair nayi trade nahi.
     week_ago = (now - timedelta(days=7)).date().isoformat()
@@ -524,7 +640,8 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
     cost = entry_fill * quantity + fee
     trade = {
         "symbol": score.symbol, "kind": score.kind, "score": score.total,
-        "layers": score.layers, "regime": score.regime,
+        "layers": score.layers, "layer_max": score.layer_max,
+        "indicators": score.indicators, "regime": score.regime,
         "signals": [s["strategy"] for s in score.signals],
         "entry": score.entry, "entry_fill": round(entry_fill, 8),
         "stop": score.stop, "target": score.target,
@@ -655,6 +772,17 @@ def load_weights(path: str | Path, config: dict) -> dict:
             data = json.load(fh)
         data.setdefault("weights", dict(config["dream"]["weights"]))
         data.setdefault("log", [])
+        if set(data["weights"]) != set(config["dream"]["weights"]):
+            # Purana 4-layer khaaka Blueprint 5-component mein badla
+            # gaya hai; purani weights ka koi band trade saboot nahi
+            # tha, is liye blueprint weights se nayi shuruaat, log ke saath.
+            data["log"].append({
+                "note": "weights khaaka Blueprint V1.0 mein migrate hua "
+                        "(trend 25/momentum 20/volume 20/structure 20/"
+                        "volatility 15); purani weights mehfooz nahi ki "
+                        "gayin kyunke band shadow trade koi nahi thi",
+                "before": data["weights"]})
+            data["weights"] = dict(config["dream"]["weights"])
         return data
     return {"weights": dict(config["dream"]["weights"]), "log": [],
             "warning": ("Weights sirf shadow score mein badaltay hain, "
@@ -676,7 +804,7 @@ def update_weights_after_trade(weights_data: dict, closed_trade: dict,
     layers = closed_trade.get("layers") or {}
     if not layers:
         return weights_data
-    layer_max = config["dream"]["weights"]
+    layer_max = closed_trade.get("layer_max") or config["dream"]["weights"]
     ratios = {k: (layers.get(k, 0) / layer_max[k] if layer_max.get(k) else 0)
               for k in weights}
     strongest = max(ratios, key=ratios.get)
