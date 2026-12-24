@@ -149,7 +149,7 @@ class DreamScore:
                  "trade nahi (80+ bhi auto buy nahi)")
         sig = ", ".join(s["strategy"] for s in self.signals) or "koi nahi"
         of = self.indicators.get("order_flow_body_ratio")
-        cap = (f" shadow-cap {self.shadow_capped_score:.0f}"
+        cap = (f" shadow-cap {self.shadow_capped_score:.2f}"
                if self.shadow_capped_score is not None
                and self.shadow_capped_score < self.total else "")
         fb = self.friction_breakdown or {}
@@ -158,7 +158,7 @@ class DreamScore:
                 f"{fb.get('slippage_r')}R, stop "
                 f"{fb.get('stop_distance_pct')}%, spread data nahi)"
                 if fb else "")
-        return (f"{self.symbol} [{self.kind}/{self.tier}] score {self.total:.0f}/100{cap}{fric} "
+        return (f"{self.symbol} [{self.kind}/{self.tier}] score {self.total:.2f}/100{cap}{fric} "
                 f"OF-body {of} "
                 f"({layers}) regime {self.regime} qeemat {self.price:.4f} "
                 f"vol {self.volume_ratio_value} RS {self.relative_strength} "
@@ -790,6 +790,70 @@ def evaluate_pullback_shadow(record: dict, candles: list) -> dict:
     return record
 
 
+
+def score_bucket(total: float) -> str:
+    """Score calibration bucket (Gemini hourly 20:56, sirf diagnostic)."""
+    if total >= 90:
+        return "90+"
+    if total >= 85:
+        return "85-89"
+    if total >= 80:
+        return "80-84"
+    if total >= 70:
+        return "70-79"
+    if total >= 60:
+        return "60-69"
+    return "60-"
+
+
+def block_reasons(score: "DreamScore") -> list[str]:
+    """Gate block wajahen tag ki shakal mein (diagnostic sirf)."""
+    joined = " ".join(score.reasons)
+    tags = []
+    for label, needle in (("friction", "friction"),
+                          ("choppy", "choppy"),
+                          ("scout_volume", "scout shart"),
+                          ("macro", "macro filter"),
+                          ("funding", "funding"),
+                          ("blacklist", "blacklist"),
+                          ("profit_cost", "expected profit")):
+        if needle in joined:
+            tags.append(label)
+    return tags
+
+
+def build_capacity_blocked_counterfactual(
+        score: "DreamScore", config: dict, now: datetime,
+        incumbent_symbol: str | None) -> dict | None:
+    """Gates pass lekin 1-position cap ki wajah se ruka setup.
+
+    Gemini teeno agents 2026-12-24 20:56: yeh rejected_gate se
+    alag bucket hai — opportunity cost naapna hai, position hadd
+    barhana nahi. Hindsight warning barqarar, kam az kam 30
+    resolved pairs se pehle koi qaida nahi badlega.
+    """
+    if not score.eligible or not incumbent_symbol:
+        return None
+    if score.symbol == incumbent_symbol:
+        return None
+    horizons = config["dream"].get("friction_logger", {}).get(
+        "counterfactual_horizons_hours", [1, 4, 24])
+    return {"symbol": score.symbol, "recorded_at": now.isoformat(),
+            "candle_open_time_ms": score.candle_open_time_ms,
+            "score": score.total, "score_bucket": score_bucket(score.total),
+            "shadow_capped_score": score.shadow_capped_score,
+            "layers": dict(score.layers), "regime": score.regime,
+            "price_at_scan": score.price, "entry": score.entry,
+            "stop": score.stop, "target": score.target,
+            "friction_breakdown": score.friction_breakdown,
+            "block_reason": "capacity_cap",
+            "incumbent_symbol": incumbent_symbol,
+            "htf_aligned": False,
+            "htf_note": "HTF daily unconfirmed (1H macro label)",
+            "horizons": {str(h): None for h in horizons},
+            "status": "tracking"}
+
+
 def build_rejected_counterfactual(score: "DreamScore", config: dict,
                                   now: datetime) -> dict | None:
     """80+ rejected setup ka 1H/4H/24H counterfactual record.
@@ -806,8 +870,12 @@ def build_rejected_counterfactual(score: "DreamScore", config: dict,
         "counterfactual_horizons_hours", [1, 4, 24])
     return {"symbol": score.symbol, "recorded_at": now.isoformat(),
             "candle_open_time_ms": score.candle_open_time_ms,
-            "score": score.total,
+            "score": score.total, "score_bucket": score_bucket(score.total),
             "shadow_capped_score": score.shadow_capped_score,
+            "layers": dict(score.layers),
+            "block_reasons": block_reasons(score),
+            "htf_aligned": False,
+            "htf_note": "HTF daily unconfirmed (1H macro label)",
             "regime": score.regime, "price_at_scan": score.price,
             "friction_breakdown": score.friction_breakdown,
             "reject_reasons": list(score.reasons),
