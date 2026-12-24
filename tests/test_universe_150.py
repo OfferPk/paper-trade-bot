@@ -109,7 +109,8 @@ class TestCandidateGates(unittest.TestCase):
         trade = open_challenge_trade(
             challenge, score, CONFIG,
             now=datetime(2026, 12, 24, 21, 0, tzinfo=PKT))
-        self.assertAlmostEqual(trade["risk_amount"], 0.1)  # 2% ka aadha
+        self.assertAlmostEqual(trade["intended_risk"], 0.1)  # 2% ka aadha
+        self.assertLess(trade["actual_risk"], trade["intended_risk"])
         self.assertLessEqual(trade["position_value"], 2.5)
 
     def test_candidate_scout_volume_gate(self):

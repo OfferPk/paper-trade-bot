@@ -129,6 +129,28 @@
       "regime": "choppy",
       "price": 61.06,
       "candle_open_time_ms": 1798120800000
+    },
+    {
+      "at": "2026-12-24T20:57:03.496397+05:00",
+      "strategy": "rubber_band",
+      "symbol": "ADAUSDT",
+      "reason": "BTC macro mazboot, correlation 0.74, RS -0.146% peechay, volume 2.78 guna",
+      "shadow_only": true,
+      "score": 81.0,
+      "regime": "trending",
+      "price": 0.1314,
+      "candle_open_time_ms": 1798120800000
+    },
+    {
+      "at": "2026-12-24T20:57:03.496397+05:00",
+      "strategy": "coiled_spring",
+      "symbol": "XLMUSDT",
+      "reason": "ATR squeeze, range high 0.1178 se oopar close, volume 2.83 guna, correlation 0.6136232752683101",
+      "shadow_only": true,
+      "score": 79.75,
+      "regime": "trending",
+      "price": 0.1196,
+      "candle_open_time_ms": 1798120800000
     }
   ],
   "cooldown_until": null,
@@ -723,6 +745,213 @@
         "24": null
       },
       "status": "tracking"
+    },
+    {
+      "symbol": "ETHFIUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 90.75,
+      "shadow_capped_score": 90.75,
+      "regime": "trending",
+      "price_at_scan": 0.3609,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 2.197,
+        "fee_r": 0.091,
+        "slippage_r": 0.046,
+        "friction_r": 0.137,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 45.5
+      },
+      "reject_reasons": [
+        "EMA50>EMA200 (1H) nahi",
+        "MACD histogram musbat lekin kam ho raha hai",
+        "scout shart: volume 2 guna se kam, eligible nahi"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "UNIUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 86.0,
+      "shadow_capped_score": 86.0,
+      "regime": "trending",
+      "price_at_scan": 4.466,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.748,
+        "fee_r": 0.114,
+        "slippage_r": 0.057,
+        "friction_r": 0.172,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 46.9
+      },
+      "reject_reasons": [
+        "MACD histogram manfi",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "HH/HL structure tasdeeq nahi",
+        "qeemat POC andazay se 3% se zyada oopar"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "TAOUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 85.0,
+      "shadow_capped_score": 85.0,
+      "regime": "trending",
+      "price_at_scan": 171.25,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.632,
+        "fee_r": 0.123,
+        "slippage_r": 0.061,
+        "friction_r": 0.184,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 47.4
+      },
+      "reject_reasons": [
+        "MACD histogram manfi",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "24h high se chipki qeemat, position 0.94",
+        "HH/HL structure tasdeeq nahi"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "CRVUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 82.0,
+      "shadow_capped_score": 82.0,
+      "regime": "trending",
+      "price_at_scan": 0.1386,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.737,
+        "fee_r": 0.115,
+        "slippage_r": 0.058,
+        "friction_r": 0.173,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 46.9
+      },
+      "reject_reasons": [
+        "RSI 78.77025143640276 zone se bahar",
+        "volume 1.15 guna aam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "24h high se chipki qeemat, position 0.96"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "DOTUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 81.75,
+      "shadow_capped_score": 81.75,
+      "regime": "trending",
+      "price_at_scan": 0.5691,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.403,
+        "fee_r": 0.143,
+        "slippage_r": 0.071,
+        "friction_r": 0.214,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 48.6
+      },
+      "reject_reasons": [
+        "EMA50>EMA200 (1H) nahi",
+        "MACD histogram musbat lekin kam ho raha hai",
+        "24h high se chipki qeemat, position 0.93",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -0.344% BTC se halka peechay",
+        "friction 0.21R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 81.0,
+      "shadow_capped_score": 81.0,
+      "regime": "trending",
+      "price_at_scan": 0.1314,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.178,
+        "fee_r": 0.17,
+        "slippage_r": 0.085,
+        "friction_r": 0.255,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.2
+      },
+      "reject_reasons": [
+        "RSI 70.16246187313374 zone se bahar",
+        "MACD histogram musbat lekin kam ho raha hai",
+        "24h high se chipki qeemat, position 0.93",
+        "qeemat POC andazay se 3% se zyada oopar",
+        "RS -0.146% BTC se halka peechay",
+        "friction 0.25R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking"
     }
   ],
   "friction_pullback_log": [
@@ -781,9 +1010,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 52.9
       },
-      "status": "tracking",
+      "status": "closed",
       "filled_at": "2026-12-24T14:30:00+00:00",
-      "outcome": null,
+      "outcome": "would_win",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -841,9 +1070,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 49.8
       },
-      "status": "tracking",
+      "status": "closed",
       "filled_at": "2026-12-24T14:30:00+00:00",
-      "outcome": null,
+      "outcome": "would_win",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -871,9 +1100,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 50.8
       },
-      "status": "tracking",
+      "status": "closed",
       "filled_at": "2026-12-24T14:30:00+00:00",
-      "outcome": null,
+      "outcome": "would_win",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -901,9 +1130,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 50.5
       },
-      "status": "tracking",
+      "status": "closed",
       "filled_at": "2026-12-24T14:15:00+00:00",
-      "outcome": null,
+      "outcome": "would_win",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -1148,6 +1377,68 @@
         "friction_r": 0.234,
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 49.4
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "DOTUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 81.75,
+      "shadow_capped_score": 81.75,
+      "regime": "trending",
+      "price_at_scan": 0.5691,
+      "limit_price": 0.56643926,
+      "fill_threshold": 0.56615604,
+      "fill_window_hours": 2.0,
+      "stop": 0.55845704,
+      "target": 0.57841259,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.403,
+        "fee_r": 0.143,
+        "slippage_r": 0.071,
+        "friction_r": 0.214,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 48.6
+      },
+      "status": "tracking",
+      "filled_at": null,
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "recorded_at": "2026-12-24T20:57:03.496397+05:00",
+      "candle_open_time_ms": 1798120800000,
+      "score": 81.0,
+      "shadow_capped_score": 81.0,
+      "regime": "trending",
+      "price_at_scan": 0.1314,
+      "limit_price": 0.13088405,
+      "fill_threshold": 0.13081861,
+      "fill_window_hours": 2.0,
+      "stop": 0.1293362,
+      "target": 0.13320583,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.178,
+        "fee_r": 0.17,
+        "slippage_r": 0.085,
+        "friction_r": 0.255,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.2
       },
       "status": "tracking",
       "filled_at": null,

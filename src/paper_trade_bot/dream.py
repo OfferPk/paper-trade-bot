@@ -1055,6 +1055,23 @@ def consecutive_losses(challenge: dict) -> int:
     return count
 
 
+
+def actual_risk_amount(trade: dict, config: dict) -> float:
+    """Asal risk: cap ke baad quantity x stop doori + entry fee +
+    stop par exit fee/slippage ka andaza. Claude 2026-12-24: intended
+    2% risk cap se ghata to R intended par ginna ghalat hai."""
+    if trade.get("actual_risk"):
+        return float(trade["actual_risk"])
+    qty = float(trade.get("quantity", 0.0))
+    entry_fill = float(trade.get("entry_fill", trade.get("entry", 0.0)))
+    stop = float(trade.get("stop", entry_fill))
+    slippage = float(config["fees"].get("slippage_pct", 0.0)) / 100.0
+    exit_fill = stop * (1.0 - slippage)
+    exit_fee = exit_fill * qty * float(config["fees"]["sell_pct"]) / 100.0
+    entry_fee = float(trade.get("entry_fee", 0.0))
+    return round(qty * max(entry_fill - stop, 0.0) + entry_fee
+                 + qty * max(stop - exit_fill, 0.0) + exit_fee, 6)
+
 def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
                          *, now: datetime) -> dict:
     """80+ score par shadow trade — tamam risk sharaait ke saath."""
@@ -1135,6 +1152,10 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         raise DreamError("quantity sifar hai")
     fee = entry_fill * quantity * float(config["fees"]["buy_pct"]) / 100.0
     cost = entry_fill * quantity + fee
+    intended_risk = risk_amount
+    _probe = {"quantity": quantity, "entry_fill": entry_fill,
+              "stop": score.stop, "entry_fee": fee}
+    actual_risk = actual_risk_amount(_probe, config)
     partial_cfg = dcfg.get("partial_exit", {})
     trade = {
         "symbol": score.symbol, "kind": score.kind, "tier": tier,
@@ -1145,7 +1166,12 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         "entry": score.entry, "entry_fill": round(entry_fill, 8),
         "stop": score.stop, "target": score.target,
         "trailing_stop": score.stop if phase_for(bal, config) == "trailing" else None,
-        "quantity": round(quantity, 8), "risk_amount": round(risk_amount, 6),
+        "quantity": round(quantity, 8),
+        "intended_risk": round(intended_risk, 6),
+        "actual_risk": round(actual_risk, 6),
+        "risk_amount": round(actual_risk, 6),
+        "accounting_version": 2,
+        "position_cap_applied": bool(actual_risk < intended_risk * 0.999),
         "position_value": round(entry_fill * quantity, 6),
         "stop_distance_pct": round(stop_pct, 4),
         "entry_fee": round(fee, 6),
@@ -1253,8 +1279,13 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                   "pnl": round(pnl, 6),
                   "outcome": "win" if pnl > 0 else (
                       "lose" if pnl < 0 else "breakeven"),
-                  "r_multiple": round(pnl / float(trade["risk_amount"]), 4)
-                  if trade["risk_amount"] else 0.0,
+                  "intended_risk": trade.get("intended_risk",
+                                             trade.get("risk_amount")),
+                  "actual_risk": actual_risk_amount(trade, config),
+                  "accounting_version": trade.get("accounting_version", 1),
+                  "r_multiple": round(
+                      pnl / actual_risk_amount(trade, config), 4)
+                  if actual_risk_amount(trade, config) else 0.0,
                   "partial": False}
         challenge["open_trade"] = None
         challenge["closed_trades"].append(closed)
@@ -1291,6 +1322,12 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
             if high < level_price:
                 break
             qty = float(trade["quantity"]) * float(level["fraction"])
+            # Claude 2026-12-24: hissa min-notional se chhota ho to
+            # asal market mein sale nahi hogi — partial simulate mat
+            # karo, poora exit stop/target/time par hoga.
+            if qty * level_price < float(
+                    dcfg.get("min_notional_usdt", 0.0)):
+                break
             qty = min(qty, float(trade.get(
                 "remaining_quantity", trade["quantity"])))
             if qty <= 0:

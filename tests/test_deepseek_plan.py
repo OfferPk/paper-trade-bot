@@ -94,13 +94,15 @@ class TestPartialExitLadder(unittest.TestCase):
         self.now = datetime(2026, 12, 24, 19, 0, tzinfo=PKT)
 
     def test_partial_ladder_1r_2r_trailing_fees(self):
-        trade = open_challenge_trade(self.challenge, good_score(), CONFIG,
+        config = copy.deepcopy(CONFIG)
+        config["dream"]["min_notional_usdt"] = 0.0  # ladder mechanics
+        trade = open_challenge_trade(self.challenge, good_score(), config,
                                      now=self.now)
         original_qty = trade["quantity"]
         cash_after_open = self.challenge["account"]["cash"]
         # 1R = entry_fill 100.05 + 2.05 = 102.10
         partial = check_challenge_exit(
-            self.challenge, CONFIG, price=102.0, high=102.2, low=100.5,
+            self.challenge, config, price=102.0, high=102.2, low=100.5,
             now=self.now + timedelta(hours=1))
         self.assertTrue(partial["partial"])
         self.assertAlmostEqual(partial["remaining_quantity"],
@@ -110,14 +112,14 @@ class TestPartialExitLadder(unittest.TestCase):
         self.assertIsNotNone(self.challenge["open_trade"])
         # 2R = 104.15
         partial2 = check_challenge_exit(
-            self.challenge, CONFIG, price=104.0, high=104.3, low=102.5,
+            self.challenge, config, price=104.0, high=104.3, low=102.5,
             atr_value=1.0, now=self.now + timedelta(hours=2))
         self.assertTrue(partial2["partial"])
         self.assertAlmostEqual(partial2["remaining_quantity"],
                                original_qty * 0.2, places=6)
         # Baqi 20% trailing stop par band
         closed = check_challenge_exit(
-            self.challenge, CONFIG, price=104.0, high=105.0, low=103.4,
+            self.challenge, config, price=104.0, high=105.0, low=103.4,
             atr_value=1.0, now=self.now + timedelta(hours=3))
         self.assertFalse(closed["partial"])
         self.assertEqual(closed["exit_reason"], "trailing-stop")
@@ -166,7 +168,8 @@ class TestTiersUniverseFunding(unittest.TestCase):
             challenge, good_score("ARBUSDT", kind="scout", stop=99.0),
             CONFIG, now=datetime(2026, 12, 24, 19, 0, tzinfo=PKT))
         self.assertEqual(trade["tier"], "tier3")
-        self.assertAlmostEqual(trade["risk_amount"], 0.1)  # 2% ka aadha
+        self.assertAlmostEqual(trade["intended_risk"], 0.1)  # 2% ka aadha
+        self.assertLess(trade["actual_risk"], trade["intended_risk"])
         self.assertLessEqual(trade["position_value"], 2.5)  # cap ka aadha
 
     def test_universe_candidates(self):
