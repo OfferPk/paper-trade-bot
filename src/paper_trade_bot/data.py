@@ -77,14 +77,17 @@ def validate_candles(candles: list[Candle], min_bars: int = 1) -> None:
         raise DataError(
             f"data kam hai: {len(candles)} bars, kam az kam {min_bars} chahiye")
     seen = set()
-    prev_day = None
+    prev_key = None
     for c in candles:
-        if c.day in seen:
-            raise DataError(f"dohri tareekh: {c.day} ({c.symbol})")
-        seen.add(c.day)
-        if prev_day is not None and c.day < prev_day:
-            raise DataError("candles tareekh ki tartib mein nahi hain")
-        prev_day = c.day
+        # Intraday (1H/15m) candles ek hi din mein kai hoti hain —
+        # pehchan open_time_ms se hai, sirf tareekh se nahi.
+        key = c.open_time_ms if c.open_time_ms is not None else c.day.toordinal()
+        if key in seen:
+            raise DataError(f"dohri candle: {c.day} ({c.symbol})")
+        seen.add(key)
+        if prev_key is not None and key < prev_key:
+            raise DataError("candles waqt ki tartib mein nahi hain")
+        prev_key = key
         for name, value in (("open", c.open), ("high", c.high),
                             ("low", c.low), ("close", c.close)):
             if value is None or value <= 0:
@@ -258,9 +261,19 @@ def _default_opener(request, timeout):
     return urllib.request.urlopen(request, timeout=timeout)
 
 
+# Interval naam dono exchanges par alag hain: MEXC 60m kehta hai,
+# Binance 1h. Dream engine 1H/15m maangta hai, yahan tarjuma hota hai.
+INTERVAL_MAP = {
+    "mexc": {"1h": "60m", "15m": "15m", "4h": "4h", "1d": "1d"},
+    "binance": {"1h": "1h", "15m": "15m", "4h": "4h", "1d": "1d"},
+}
+
+
 def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
-                          min_bars: int = 1, opener=None) -> DataSet:
-    """Ek exchange se public daily klines fetch karo (bina key/login)."""
+                          min_bars: int = 1, opener=None,
+                          interval: str | None = None,
+                          limit: int | None = None) -> DataSet:
+    """Ek exchange se public klines fetch karo (bina key/login)."""
     exchange = exchange.lower()
     if exchange not in EXCHANGE_PATHS:
         raise DataError(f"exchange maloom nahi: {exchange} (mexc/binance)")
@@ -268,8 +281,10 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
     if not base:
         raise DataError(f"config mein {exchange}_base_url nahi hai")
-    interval = str(ex_cfg.get("interval", "1d"))
-    limit = int(ex_cfg.get("klines_limit", 120))
+    interval = INTERVAL_MAP[exchange].get(
+        str(interval or ex_cfg.get("interval", "1d")).lower(),
+        str(interval or ex_cfg.get("interval", "1d")))
+    limit = int(limit or ex_cfg.get("klines_limit", 120))
     url = (f"{base}{EXCHANGE_PATHS[exchange]}"
            f"?symbol={symbol.upper()}&interval={interval}&limit={limit}")
     request = urllib.request.Request(
@@ -296,7 +311,9 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
 
 def fetch_klines_with_fallback(symbol: str, config: dict,
                                min_bars: int = 1, opener=None,
-                               exchange: str | None = None) -> DataSet:
+                               exchange: str | None = None,
+                               interval: str | None = None,
+                               limit: int | None = None) -> DataSet:
     """Primary exchange (MEXC) pehle; fail ho to fallback (Binance).
 
     Dono fail hon to saaf DataError — andazay se qeemat kabhi nahi.
@@ -312,9 +329,67 @@ def fetch_klines_with_fallback(symbol: str, config: dict,
     for name in order:
         try:
             return fetch_exchange_klines(name, symbol, config,
-                                         min_bars=min_bars, opener=opener)
+                                         min_bars=min_bars, opener=opener,
+                                         interval=interval, limit=limit)
         except DataError as exc:
             errors.append(str(exc))
             if exchange:
                 break
     raise DataError("qeemat kisi source se nahi mili: " + " | ".join(errors))
+
+
+def fetch_public_extras(symbol: str, config: dict, opener=None) -> dict:
+    """Funding rate / open interest / order-book imbalance — sirf log.
+
+    Gemini Agent 2 (RAMS) ki shart: yeh data sirf tab istemal ho jab
+    public, bina key ke milay; warna "data nahi" saaf log ho, andaza
+    kabhi nahi. Yeh score ya trade ka faisla nahi badalta — sirf
+    hourly report ka market context hai.
+    """
+    symbol = symbol.upper()
+    timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    result: dict = {"symbol": symbol, "funding_rate": None,
+                    "open_interest": None, "order_book_imbalance": None,
+                    "notes": []}
+
+    def _get_json(url: str):
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+        with (opener or _default_opener)(request, timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    # Order-book depth (MEXC spot public)
+    try:
+        payload = _get_json(
+            f"https://api.mexc.com/api/v3/depth?symbol={symbol}&limit=20")
+        bids = payload.get("bids") or []
+        asks = payload.get("asks") or []
+        bid_qty = sum(float(q) for _, q in bids)
+        ask_qty = sum(float(q) for _, q in asks)
+        if bid_qty + ask_qty > 0:
+            result["order_book_imbalance"] = round(
+                (bid_qty - ask_qty) / (bid_qty + ask_qty), 4)
+        else:
+            result["notes"].append("order-book data nahi (khaali depth)")
+    except Exception as exc:  # public data na milay to skip, trade nahi rukti
+        result["notes"].append(f"order-book data nahi ({type(exc).__name__})")
+
+    # Funding rate (MEXC contract public, symbol BTC_USDT format)
+    contract_symbol = symbol[:-4] + "_USDT" if symbol.endswith("USDT") else symbol
+    try:
+        payload = _get_json(
+            "https://contract.mexc.com/api/v1/contract/funding_rate/"
+            + contract_symbol)
+        data = payload.get("data") or {}
+        rate = data.get("fundingRate")
+        if rate is not None:
+            result["funding_rate"] = float(rate)
+        else:
+            result["notes"].append("funding rate data nahi")
+    except Exception as exc:
+        result["notes"].append(f"funding rate data nahi ({type(exc).__name__})")
+
+    # Open interest ke liye koi tasdeeq-shuda public spot endpoint
+    # nahi rakha — andaza lagane ke bajaye saaf "data nahi" log hota hai.
+    result["notes"].append("open interest data nahi (public source tay nahi)")
+    return result

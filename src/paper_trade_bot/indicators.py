@@ -209,3 +209,77 @@ def distance_in_atr(price: float, support: float,
     if atr_value is None or atr_value <= 0:
         return None
     return (price - support) / atr_value
+
+def adx(highs: list[float], lows: list[float], closes: list[float],
+        period: int = 14) -> dict | None:
+    """ADX (Wilder) + +DI/-DI — trend ki taqat naapna (simt nahi).
+
+    Dream engine regime pehchan ke liye istemal karta hai:
+    ADX zyada = trending, kam = ranging/choppy. Kam az kam
+    2*period+1 candles chahiye taake smoothing mustahkam ho.
+    """
+    n = len(closes)
+    if period <= 0 or n < 2 * period + 1:
+        return None
+    if not (len(highs) == len(lows) == n):
+        return None
+    trs, plus_dm, minus_dm = [], [], []
+    for i in range(1, n):
+        up = highs[i] - highs[i - 1]
+        down = lows[i - 1] - lows[i]
+        plus_dm.append(up if (up > down and up > 0) else 0.0)
+        minus_dm.append(down if (down > up and down > 0) else 0.0)
+        trs.append(max(highs[i] - lows[i],
+                       abs(highs[i] - closes[i - 1]),
+                       abs(lows[i] - closes[i - 1])))
+
+    def _wilder_sum(values: list[float]) -> list[float]:
+        out = [sum(values[:period])]
+        for v in values[period:]:
+            out.append(out[-1] - out[-1] / period + v)
+        return out
+
+    tr_s = _wilder_sum(trs)
+    plus_s = _wilder_sum(plus_dm)
+    minus_s = _wilder_sum(minus_dm)
+    dx_values = []
+    plus_di = minus_di = 0.0
+    for tr, pdm, mdm in zip(tr_s, plus_s, minus_s):
+        if tr <= 0:
+            plus_di = minus_di = 0.0
+            dx_values.append(0.0)
+            continue
+        plus_di = 100.0 * pdm / tr
+        minus_di = 100.0 * mdm / tr
+        denom = plus_di + minus_di
+        # Bilkul flat market mein dono DI sifar ke qareeb hotay hain;
+        # wahan DX ka hisaab jhoota 100 de sakta hai — woh trend nahi.
+        dx_values.append(100.0 * abs(plus_di - minus_di) / denom
+                         if denom > 0.01 else 0.0)
+    if len(dx_values) < period:
+        return None
+    value = sum(dx_values[:period]) / period
+    for dx in dx_values[period:]:
+        value = (value * (period - 1) + dx) / period
+    return {"adx": value, "plus_di": plus_di, "minus_di": minus_di}
+
+
+def vwap(highs: list[float], lows: list[float], closes: list[float],
+         volumes: list[float], period: int = 24) -> float | None:
+    """Volume Weighted Average Price — aakhri `period` candles par.
+
+    Typical price (H+L+C)/3 ko volume se wazan diya jata hai.
+    Qeemat VWAP se oopar ho to khareednay walay haavi samjhay
+    jatay hain (dream engine momentum layer).
+    """
+    n = len(closes)
+    if period <= 0 or n == 0:
+        return None
+    if not (len(highs) == len(lows) == len(volumes) == n):
+        return None
+    window = range(max(0, n - period), n)
+    total_volume = sum(volumes[i] for i in window)
+    if total_volume <= 0:
+        return None
+    return sum(((highs[i] + lows[i] + closes[i]) / 3.0) * volumes[i]
+               for i in window) / total_volume

@@ -25,6 +25,12 @@ from .diagnostics import btc_regime, correlation_matrix, format_diagnostics
 from .report import render_report
 from .shadow import (load_tracker, record_rejection, save_tracker,
                      shadow_stats, update_outcomes)
+from .dream import (DreamError, balance as dream_balance, challenge_stats,
+                    check_challenge_exit, load_challenge, load_weights,
+                    macro_direction, open_challenge_trade, save_json_atomic,
+                    score_coin, update_weights_after_trade)
+from .data import fetch_public_extras
+from .indicators import atr as atr_indicator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
@@ -272,6 +278,212 @@ def cmd_backtest(args) -> int:
     return 0
 
 
+
+def _dream_datasets(args, config, fetcher=None):
+    """Dream pool ke tamam coins 1H + 15m (MEXC primary)."""
+    dcfg = config["dream"]
+    fetch = fetcher or fetch_klines_with_fallback
+    pool = ([(s, "macro") for s in dcfg["macro_filter"]]
+            + [(s, "core") for s in dcfg["core_coins"]]
+            + [(s, "scout") for s in dcfg["scout_coins"]])
+    data_1h, data_15m, errors = {}, {}, []
+    for symbol, _kind in pool:
+        try:
+            data_1h[symbol] = fetch(
+                symbol, config, min_bars=60,
+                exchange=getattr(args, "exchange", None),
+                interval="1h", limit=int(dcfg["klines_limit_1h"]))
+            data_15m[symbol] = fetch(
+                symbol, config, min_bars=60,
+                exchange=getattr(args, "exchange", None),
+                interval="15m", limit=int(dcfg["klines_limit_15m"]))
+        except DataError as exc:
+            errors.append(f"{symbol}: {exc}")
+    return pool, data_1h, data_15m, errors
+
+
+def cmd_dream_scan(args, fetcher=None) -> int:
+    """Har ghantay dream scan: score, regime, shadow signals.
+
+    Dry-run default hai — challenge ledger nahi badalti. --execute
+    sirf farzi 10 USDT challenge ledger badalta hai, live 1,000
+    USDT account ko haath nahi lagta.
+    """
+    config = _load_config(args.config)
+    dcfg = config["dream"]
+    challenge_path = getattr(args, "challenge_file", None) or str(
+        REPO_ROOT / dcfg["challenge_file"])
+    weights_path = getattr(args, "weights_file", None) or str(
+        REPO_ROOT / dcfg["weights_file"])
+    challenge = load_challenge(challenge_path, config)
+    weights_data = load_weights(weights_path, config)
+    now = datetime.now(PKT)
+    print(f"Dream scan (shadow) — {now.strftime('%Y-%m-%d %H:%M PKT')} — "
+          f"challenge {dream_balance(challenge):.2f} USDT, "
+          f"hadaf 100 USDT, zamanat nahi")
+    pool, data_1h, data_15m, errors = _dream_datasets(args, config, fetcher)
+    for err in errors:
+        print(f"DATA FAIL — {err}")
+    macro = macro_direction(data_1h, config)
+    print(f"Macro compass BTC/ETH: bullish {macro['bullish_count']}/"
+          f"{macro['total']} (macro_ok {macro['macro_ok']})")
+    btc_1h = data_1h.get("BTCUSDT")
+
+    # Khuli shadow trade ka exit pehle jaancho (hourly candle)
+    closed = None
+    open_trade = challenge.get("open_trade")
+    if open_trade and open_trade["symbol"] in data_1h:
+        ds = data_1h[open_trade["symbol"]]
+        atr_value = atr_indicator(ds.highs, ds.lows, ds.closes, 14)
+        if args.execute:
+            closed = check_challenge_exit(
+                challenge, config, price=ds.last.close,
+                high=ds.last.high, low=ds.last.low,
+                atr_value=atr_value, now=now)
+            if closed:
+                print(f"Shadow band: {closed['symbol']} {closed['outcome']} "
+                      f"{closed['pnl']:+.4f} USDT ({closed['exit_reason']})")
+                update_weights_after_trade(weights_data, closed, config)
+        else:
+            print(f"Khuli shadow trade {open_trade['symbol']} "
+                  f"entry {open_trade['entry']:.4f} stop "
+                  f"{open_trade['stop']:.4f} target "
+                  f"{open_trade['target']:.4f} (dry-run, exit nahi likha)")
+
+    scores = []
+    for symbol, kind in pool:
+        if symbol not in data_1h:
+            continue
+        score = score_coin(symbol, kind, data_1h[symbol],
+                           data_15m.get(symbol), config, macro, btc_1h,
+                           weights=weights_data["weights"])
+        scores.append(score)
+        print(score.summary())
+        print(f"  Source: {score.source} | fetch {score.fetched_at}")
+        if getattr(args, "extras", False):
+            extras = fetch_public_extras(symbol, config)
+            print(f"  Extras (sirf log): funding {extras['funding_rate']} "
+                  f"OI {extras['open_interest']} book imbalance "
+                  f"{extras['order_book_imbalance']} | "
+                  + "; ".join(extras["notes"]))
+    scores.sort(key=lambda s: s.total, reverse=True)
+    best = scores[0] if scores else None
+    if best is not None:
+        print(f"Sab se ooncha score: {best.symbol} {best.total:.0f}/100 "
+              f"regime {best.regime}")
+    eligible = [s for s in scores if s.eligible]
+    if eligible and not challenge.get("open_trade"):
+        chosen = eligible[0]
+        if args.execute:
+            try:
+                trade = open_challenge_trade(challenge, chosen, config, now=now)
+                print(f"Shadow trade khuli: {trade['symbol']} score "
+                      f"{trade['score']:.0f} entry {trade['entry']:.4f} "
+                      f"stop {trade['stop']:.4f} target "
+                      f"{trade['target']:.4f} risk {trade['risk_amount']:.4f} "
+                      f"USDT (challenge ka {dcfg['risk_pct']}%, live nahi)")
+            except DreamError as exc:
+                print(f"Shadow trade roki gayi: {exc}")
+        else:
+            print(f"DRY-RUN: {chosen.symbol} 80+ hai, --execute hota to "
+                  "shadow trade khulti; challenge ledger nahi badli.")
+    elif not eligible:
+        print("Koi coin tamam sharaait par eligible nahi — har ghantay zabardasti trade nahi, "
+              "yehi dream engine ka usool hai.")
+    if args.execute:
+        # Signal log: har strategy ka signal alag darj (saboot ke liye)
+        for score in scores:
+            for signal in score.signals:
+                challenge.setdefault("signal_log", []).append({
+                    "at": now.isoformat(), **signal, "score": score.total,
+                    "regime": score.regime, "price": score.price})
+        save_json_atomic(challenge_path, challenge)
+        save_json_atomic(weights_path, weights_data)
+    s = challenge_stats(challenge, config)
+    print(f"Challenge: {s['balance']:.2f} USDT (phase {s['phase']}, "
+          f"100 tak faasla {s['distance_to_target']:.2f}) band "
+          f"{s['closed_trades']} win {s['win']} lose {s['lose']} "
+          f"ratio {s['win_ratio_pct']} expectancy "
+          f"{s['expectancy_per_trade']} USDT/trade")
+    return 0
+
+
+def cmd_dream_report(args) -> int:
+    config = _load_config(args.config)
+    dcfg = config["dream"]
+    challenge_path = getattr(args, "challenge_file", None) or str(
+        REPO_ROOT / dcfg["challenge_file"])
+    weights_path = getattr(args, "weights_file", None) or str(
+        REPO_ROOT / dcfg["weights_file"])
+    challenge = load_challenge(challenge_path, config)
+    weights_data = load_weights(weights_path, config)
+    s = challenge_stats(challenge, config)
+    gate = dcfg["real_money_gate"]
+    lines = [
+        "# Dream Challenge Report (10 -> 100 USDT, shadow)",
+        "",
+        "Sirf farzi paisa. 10x zamanat nahi; win rate se zyada "
+        "positive expectancy ahem hai. Live 1,000 USDT account alag hai.",
+        "",
+        f"- Equity (fees ke baad): **{s['balance']:.4f} USDT** "
+        f"(cash {s['cash']:.4f}, phase {s['phase']}, "
+        f"progress {s['progress_pct']}%, 100 tak faasla "
+        f"{s['distance_to_target']:.4f})",
+        f"- Band trades: {s['closed_trades']} | win {s['win']} | "
+        f"lose {s['lose']} | breakeven {s['breakeven']} | "
+        f"win ratio {s['win_ratio_pct']}%",
+        f"- Ausat jeet {s['avg_win']} USDT | ausat haar {s['avg_loss']} USDT",
+        f"- Expectancy {s['expectancy_per_trade']} USDT/trade "
+        f"({s['expectancy_r']}R) | kul {s['total_pnl']} USDT",
+        f"- Profit factor {s['profit_factor']} | max drawdown "
+        f"{s['max_drawdown_pct']}% | peak {s['peak_balance']:.4f} USDT",
+        f"- Khuli shadow trade: {s['open_trade']}",
+        f"- Cooldown: {s['cooldown_until']}",
+        f"- Weights (sirf shadow): {weights_data['weights']}",
+        f"- Signal log records: {len(challenge.get('signal_log', []))} "
+        "(rubber_band / shadow_sniper / coiled_spring alag ginay jatay hain)",
+        "",
+        "## Asal paisay se pehle ki sharaait (RAMS)",
+        f"- Paper trades kam az kam {gate['min_paper_trades']} "
+        f"(abhi {s['closed_trades']})",
+        f"- Profit factor kam az kam {gate['min_profit_factor']} "
+        f"(abhi {s['profit_factor']}; Agent 3 ne 1.35 kaha tha, "
+        "sakht 1.5 rakha hai)",
+        f"- Net expectancy +{gate.get('min_expectancy_r', 0.15)}R se oopar "
+        f"(abhi {s['expectancy_r']}R) — proof lock: 100-150 band trades "
+        "(2-3 BTC regime samait) se pehle core parameters nahi badlay jayenge",
+        f"- Max drawdown {gate['max_drawdown_pct']}% se kam "
+        f"(abhi {s['max_drawdown_pct']}%)",
+        "- Aakhri manzoori Chief ki; asal paisa tab hi jab Chief khud hukm dein.",
+        "",
+        "## Band shadow trades",
+    ]
+    if challenge["closed_trades"]:
+        for trade in challenge["closed_trades"]:
+            lines.append(
+                f"- {trade['exit_at'][:16]} {trade['symbol']} "
+                f"{trade['outcome']} {trade['pnl']:+.4f} USDT "
+                f"({trade['exit_reason']}, score {trade['score']:.0f}, "
+                f"regime {trade['regime']})")
+    else:
+        lines.append("- Abhi koi band shadow trade nahi.")
+    lines.append("")
+    lines.append("## Rejected / signal log (aakhri 10)")
+    for rec in challenge.get("signal_log", [])[-10:]:
+        lines.append(f"- {rec.get('at', '')[:16]} {rec.get('strategy')} "
+                     f"{rec.get('symbol')} score {rec.get('score')} — "
+                     f"{rec.get('reason')}")
+    if not challenge.get("signal_log"):
+        lines.append("- Abhi koi shadow signal darj nahi.")
+    text = "\n".join(lines) + "\n"
+    if getattr(args, "output", None):
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(f"Dream report likh di: {args.output}")
+    else:
+        print(text)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="paper-trade-bot",
@@ -336,6 +548,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_bt.add_argument("--data", required=True)
     p_bt.add_argument("--symbol", default=None)
     p_bt.set_defaults(func=cmd_backtest)
+
+    p_dream = sub.add_parser(
+        "dream-scan",
+        help="hourly dream scan: tamam coins score, 80+ par shadow trade")
+    p_dream.add_argument("--exchange", choices=["mexc", "binance"],
+                         default=None)
+    p_dream.add_argument("--challenge-file", default=None)
+    p_dream.add_argument("--weights-file", default=None)
+    p_dream.add_argument("--extras", action="store_true",
+                         help="funding/order-book public extras bhi log karo")
+    p_dream.add_argument("--execute", action="store_true",
+                         help="challenge shadow ledger mein darj karo "
+                              "(dry-run default hai)")
+    p_dream.set_defaults(func=cmd_dream_scan)
+
+    p_dream_report = sub.add_parser(
+        "dream-report", help="10->100 challenge exact report")
+    p_dream_report.add_argument("--challenge-file", default=None)
+    p_dream_report.add_argument("--weights-file", default=None)
+    p_dream_report.add_argument("--output", default=None)
+    p_dream_report.set_defaults(func=cmd_dream_report)
     return parser
 
 
@@ -343,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (DataError, LedgerError, ValueError) as exc:
+    except (DataError, LedgerError, DreamError, ValueError) as exc:
         print(f"Ruka: {exc}", file=sys.stderr)
         return 1
 
