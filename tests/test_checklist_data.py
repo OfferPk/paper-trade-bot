@@ -40,27 +40,27 @@ def passing_window():
     candles = synthetic_candles()
     for i in range(35, len(candles)):
         window = DataSet("SAMPLE", candles[:i + 1])
-        if evaluate(window, CONFIG, capital_pkr=100000).passed:
+        if evaluate(window, CONFIG, capital=1000).passed:
             return window
     raise AssertionError("synthetic data mein koi passing window nahi mila")
 
 
 class TestChecklist(unittest.TestCase):
     def test_passing_setup_exists_and_passes_all_8(self):
-        result = evaluate(passing_window(), CONFIG, capital_pkr=100000)
+        result = evaluate(passing_window(), CONFIG, capital=1000)
         self.assertTrue(result.passed)
         self.assertEqual(len(result.points), 8)
         self.assertGreaterEqual(len(result.confirmations), 3)
         self.assertGreaterEqual(result.risk_reward, 1.5)
 
     def test_major_news_blocks_trade(self):
-        result = evaluate(passing_window(), CONFIG, capital_pkr=100000,
+        result = evaluate(passing_window(), CONFIG, capital=1000,
                           major_news=True)
         self.assertFalse(result.passed)
         self.assertIn("f", result.failed_keys)
 
     def test_consecutive_losses_block_trade(self):
-        result = evaluate(passing_window(), CONFIG, capital_pkr=100000,
+        result = evaluate(passing_window(), CONFIG, capital=1000,
                           consecutive_losses=2)
         self.assertFalse(result.passed)
         self.assertIn("g", result.failed_keys)
@@ -75,14 +75,14 @@ class TestChecklist(unittest.TestCase):
                 price = close
             day += timedelta(days=1)
         result = evaluate(DataSet("SAMPLE", candles), CONFIG,
-                          capital_pkr=100000)
+                          capital=1000)
         self.assertFalse(result.passed)
         self.assertIn("a", result.failed_keys)
 
     def test_fomo_zone_blocks_trade(self):
         window = passing_window()
         entry = window.closes[-1]
-        result = evaluate(window, CONFIG, capital_pkr=100000,
+        result = evaluate(window, CONFIG, capital=1000,
                           entry_zone=(entry * 0.90, entry * 0.92))
         self.assertFalse(result.passed)
         self.assertIn("h", result.failed_keys)
@@ -90,23 +90,23 @@ class TestChecklist(unittest.TestCase):
 
 class TestData(unittest.TestCase):
     def test_validate_rejects_bad_ohlc(self):
-        bad = [Candle(date(2026, 12, 24), "OGDC", 100, 99, 98, 100, 1000)]
+        bad = [Candle(date(2026, 12, 24), "BTCUSDT", 100, 99, 98, 100, 1000)]
         with self.assertRaises(DataError):
             validate_candles(bad)
 
     def test_validate_rejects_duplicate_dates(self):
-        rows = [Candle(date(2026, 12, 24), "OGDC", 100, 101, 99, 100, 1000),
-                Candle(date(2026, 12, 24), "OGDC", 100, 101, 99, 100, 1000)]
+        rows = [Candle(date(2026, 12, 24), "BTCUSDT", 100, 101, 99, 100, 1000),
+                Candle(date(2026, 12, 24), "BTCUSDT", 100, 101, 99, 100, 1000)]
         with self.assertRaises(DataError):
             validate_candles(rows)
 
     def test_stale_data_rejected(self):
-        rows = [Candle(date(2026, 12, 1), "OGDC", 100, 101, 99, 100, 1000)]
+        rows = [Candle(date(2026, 12, 1), "BTCUSDT", 100, 101, 99, 100, 1000)]
         with self.assertRaises(DataError):
             check_fresh(rows, max_age_days=4, today=date(2026, 12, 24))
 
     def test_fresh_data_ok(self):
-        rows = [Candle(date(2026, 12, 24), "OGDC", 100, 101, 99, 100, 1000)]
+        rows = [Candle(date(2026, 12, 24), "BTCUSDT", 100, 101, 99, 100, 1000)]
         check_fresh(rows, max_age_days=4, today=date(2026, 12, 24))
 
     def test_load_csv_skips_synthetic_comment(self):

@@ -16,8 +16,8 @@ from .ledger import (check_exits, consecutive_losses, new_ledger,
 
 def run_backtest(dataset: DataSet, config: dict) -> dict:
     cfg = copy.deepcopy(config)
-    capital = float(cfg["initial_capital_pkr"])
-    ledger = new_ledger(capital, created="backtest")
+    capital = float(cfg["initial_capital"])
+    ledger = new_ledger(capital, currency=str(cfg.get("currency", "USDT")), created="backtest")
     min_bars = int(cfg["checklist"]["min_bars"])
     candles = dataset.candles
     decisions = []
@@ -42,7 +42,7 @@ def run_backtest(dataset: DataSet, config: dict) -> dict:
         window = DataSet(symbol=dataset.symbol, candles=candles[:i + 1],
                          source=dataset.source)
         result = evaluate(
-            window, cfg, capital_pkr=capital,
+            window, cfg, capital=capital,
             closed_trades=len(ledger["closed_trades"]),
             consecutive_losses=consecutive_losses(ledger))
         decisions.append({"date": today.day.isoformat(),
@@ -58,7 +58,7 @@ def run_backtest(dataset: DataSet, config: dict) -> dict:
         try:
             paper_buy(
                 ledger, cfg, symbol=dataset.symbol, entry=entry, stop=stop,
-                target=target, risk_pkr=result.risk_pkr,
+                target=target, risk_amount=result.risk_amount,
                 reason="backtest: 8-point checklist pass",
                 checklist_summary=result.summary(), source="backtest",
                 entry_date=next_day.day)

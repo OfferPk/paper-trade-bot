@@ -1,1 +1,71 @@
-{"checklist":{"fomo_max_above_zone_pct":2.0,"macd_fast":12,"macd_signal":9,"macd_slow":26,"max_stop_distance_pct":4.0,"min_bars":35,"min_confirmations":3,"min_risk_reward":1.5,"min_stop_distance_pct":1.0,"rsi_max":72,"rsi_min":50,"rsi_period":14,"sma_period":20,"sma_slope_lookback":5,"stop_buffer_pct":0.5,"support_lookback_bars":30,"support_tolerance_pct":3.0,"target_risk_reward":1.5,"volume_average_period":20,"volume_ratio_min":1.0},"data":{"max_data_age_days":4,"price_url_template":"","timeout_seconds":20},"direction":"long_only","entry_zones":{},"fees":{"buy_pct":0.25,"sell_pct":0.25},"initial_capital_pkr":100000,"leverage":false,"market":"PSX","paper_only":true,"risk":{"first_trades_count":30,"max_consecutive_losses":2,"max_new_trades_per_week":1,"max_position_value_pkr":25000,"max_positions":2,"min_cash_pct":50,"risk_pct_before_holiday":0.25,"risk_pct_first_trades":0.5,"risk_pct_max_after_review":1.0,"time_stop_trading_days":10,"weekly_loss_limit_pct":2.0},"watchlist":["OGDC","PPL","MEBL","LUCK","ENGROH"]}
+{
+  "paper_only": true,
+  "market": "CRYPTO_SPOT",
+  "direction": "long_only",
+  "leverage": false,
+  "currency": "USDT",
+  "initial_capital": 1000,
+  "watchlist": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT"
+  ],
+  "exchange": {
+    "primary": "mexc",
+    "fallback": "binance",
+    "interval": "1d",
+    "klines_limit": 120,
+    "mexc_base_url": "https://api.mexc.com",
+    "binance_base_url": "https://api.binance.com"
+  },
+  "fees": {
+    "buy_pct": 0.1,
+    "sell_pct": 0.1,
+    "note": "farzi assumption hai, kisi exchange ki asal fee ka dawa nahi"
+  },
+  "risk": {
+    "first_trades_count": 30,
+    "risk_pct_first_trades": 0.5,
+    "risk_pct_max_after_review": 1.0,
+    "max_new_trades_per_day": 1,
+    "max_positions": 2,
+    "min_cash_pct": 50,
+    "max_position_value": 250,
+    "time_stop_days": 7,
+    "weekly_loss_limit_pct": 2.0,
+    "max_consecutive_losses": 2
+  },
+  "checklist": {
+    "min_bars": 35,
+    "sma_period": 20,
+    "sma_slope_lookback": 5,
+    "support_lookback_bars": 30,
+    "support_tolerance_pct": 4.0,
+    "fomo_max_above_zone_pct": 2.5,
+    "min_confirmations": 3,
+    "rsi_period": 14,
+    "rsi_min": 50,
+    "rsi_max": 72,
+    "macd_fast": 12,
+    "macd_slow": 26,
+    "macd_signal": 9,
+    "volume_average_period": 20,
+    "volume_ratio_min": 1.0,
+    "atr_period": 14,
+    "atr_stop_multiplier": 1.5,
+    "stop_buffer_pct": 0.5,
+    "min_stop_distance_pct": 1.5,
+    "max_stop_distance_pct": 6.0,
+    "min_risk_reward": 1.5,
+    "target_risk_reward": 1.5
+  },
+  "data": {
+    "max_data_age_hours": 48,
+    "max_data_age_days": 2,
+    "timeout_seconds": 20,
+    "price_url_template": ""
+  },
+  "entry_zones": {}
+}

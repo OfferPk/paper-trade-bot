@@ -62,5 +62,23 @@ class TestIndicators(unittest.TestCase):
         self.assertFalse(indicators.structure_uptrend(highs, lows, lookback=8))
 
 
+    def test_atr_known_value(self):
+        # Har candle range 2, close darmiyan mein: TR har dafa 2, ATR 2.
+        highs = [11.0] * 20
+        lows = [9.0] * 20
+        closes = [10.0] * 20
+        self.assertAlmostEqual(indicators.atr(highs, lows, closes, 14), 2.0)
+
+    def test_atr_gap_counts(self):
+        highs = [11.0] * 15 + [21.0]
+        lows = [9.0] * 15 + [19.0]
+        closes = [10.0] * 15 + [20.0]
+        # Aakhri TR = max(2, |21-10|, |19-10|) = 11, ATR 2 se barh jayega.
+        self.assertGreater(indicators.atr(highs, lows, closes, 14), 2.0)
+
+    def test_atr_needs_enough_data(self):
+        self.assertIsNone(indicators.atr([1.0] * 5, [1.0] * 5, [1.0] * 5, 14))
+
+
 if __name__ == "__main__":
     unittest.main()

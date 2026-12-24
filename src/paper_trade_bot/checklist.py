@@ -1,4 +1,4 @@
-"""8-point checklist (design v3) — tamam 8 lazmi, ek adhoora = trade nahi.
+"""8-point checklist (design v4, crypto spot) — tamam 8 lazmi, ek adhoora = trade nahi.
 
 Har point ka pass/fail aur wajah wapas aati hai taake ledger aur report
 mein exact likha ja sakay ke trade kyun hui ya kyun nahi hui.
@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 from . import indicators
 from .data import DataSet
-from .risk import risk_amount_pkr, risk_reward
+from .risk import risk_amount, risk_reward
 
 
 @dataclass
@@ -27,7 +27,9 @@ class ChecklistResult:
     stop: float
     target: float
     risk_reward: float
-    risk_pkr: float
+    risk_amount: float
+    currency: str = "USDT"
+    atr: float | None = None
     points: list[Point] = field(default_factory=list)
     confirmations: list[str] = field(default_factory=list)
 
@@ -41,9 +43,9 @@ class ChecklistResult:
 
     def summary(self) -> str:
         lines = [f"{self.symbol}: {'PASS — trade jaiz' if self.passed else 'FAIL — trade nahi'}"
-                 f" | entry {self.entry:.2f} stop {self.stop:.2f} "
-                 f"target {self.target:.2f} RR 1:{self.risk_reward:.2f} "
-                 f"risk PKR {self.risk_pkr:,.0f}"]
+                 f" | entry {self.entry:.4f} stop {self.stop:.4f} "
+                 f"target {self.target:.4f} RR 1:{self.risk_reward:.2f} "
+                 f"risk {self.currency} {self.risk_amount:,.2f}"]
         for p in self.points:
             lines.append(f"  ({p.key}) {p.name}: {'PASS' if p.passed else 'FAIL'} — {p.reason}")
         lines.append(f"  Tasdeeq ({len(self.confirmations)}): "
@@ -51,12 +53,12 @@ class ChecklistResult:
         return "\n".join(lines)
 
 
-def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
+def evaluate(dataset: DataSet, config: dict, *, capital: float,
              closed_trades: int = 0, major_news: bool = False,
              consecutive_losses: int = 0, losses_today: int = 0,
-             before_holiday: bool = False, sector_strong: bool = False,
+             market_strong: bool = False,
              entry_zone: tuple[float, float] | None = None) -> ChecklistResult:
-    """Watchlist share ko 8-point checklist par parkho.
+    """Watchlist pair ko 8-point checklist par parkho.
 
     major_news / losses jaisi maloomat bahir se aati hain (khabar code
     andazay se nahi parh sakta) — agent/Chief inhein tay karke deta hai.
@@ -77,17 +79,25 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
         zone = (sr["support_low"], sr["support_high"])
     resistance = sr["resistance"] if sr else None
 
-    # Stop support ke neechay, target risk-reward se.
+    # Stop: support ke neechay ya ATR volatility ke mutabiq, jo zyada
+    # mehfooz (neechay) ho — crypto ki aam harkat stop ko na chhu le.
+    atr_now = indicators.atr(highs, lows, closes, int(cfg["atr_period"]))
+    candidates = []
     if zone is not None:
-        stop = zone[0] * (1 - float(cfg["stop_buffer_pct"]) / 100.0)
-    else:
-        stop = entry * 0.97
+        candidates.append(zone[0] * (1 - float(cfg["stop_buffer_pct"]) / 100.0))
+    if atr_now:
+        candidates.append(entry - float(cfg["atr_stop_multiplier"]) * atr_now)
+    stop = min(candidates) if candidates else entry * 0.97
     if stop >= entry:
         stop = entry * (1 - float(cfg["min_stop_distance_pct"]) / 100.0)
+    # Stop bohat qareeb ho to kam az kam hadd tak door karo.
+    min_stop = entry * (1 - float(cfg["min_stop_distance_pct"]) / 100.0)
+    if stop > min_stop:
+        stop = min_stop
     stop_distance_pct = (entry - stop) / entry * 100.0
     target = entry + float(cfg["target_risk_reward"]) * (entry - stop)
     rr = risk_reward(entry, stop, target)
-    risk_pkr = risk_amount_pkr(capital_pkr, closed_trades, config, before_holiday)
+    risk_amt = risk_amount(capital, closed_trades, config)
 
     # (a) Trend: 20-din ausat se oopar aur ausat oopar ja rahi ho.
     sma_now = indicators.sma(closes, int(cfg["sma_period"]))
@@ -99,14 +109,14 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
                             f"data kam hai, {cfg['sma_period']}-din ausat nahi ban sakti"))
     elif entry <= sma_now:
         points.append(Point("a", "Trend", False,
-                            f"qeemat {entry:.2f} {cfg['sma_period']}-din ausat "
-                            f"{sma_now:.2f} se neechay hai"))
+                            f"qeemat {entry:.4f} {cfg['sma_period']}-din ausat "
+                            f"{sma_now:.4f} se neechay hai"))
     elif sma_prev is not None and sma_now <= sma_prev:
         points.append(Point("a", "Trend", False,
                             f"{cfg['sma_period']}-din ausat neechay ja rahi hai"))
     else:
         points.append(Point("a", "Trend", True,
-                            f"qeemat {entry:.2f} ausat {sma_now:.2f} se oopar, ausat barh rahi hai"))
+                            f"qeemat {entry:.4f} ausat {sma_now:.4f} se oopar, ausat barh rahi hai"))
 
     # (b) Jagah: support/demand zone ke qareeb.
     if zone is None:
@@ -116,15 +126,15 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
         above_pct = (entry - zone[1]) / zone[1] * 100.0
         if entry < zone[0]:
             points.append(Point("b", "Support zone", False,
-                                f"qeemat {entry:.2f} support zone {zone[0]:.2f}-{zone[1]:.2f} se neechay toot gayi hai"))
+                                f"qeemat {entry:.4f} support zone {zone[0]:.4f}-{zone[1]:.4f} se neechay toot gayi hai"))
         elif above_pct <= float(cfg["support_tolerance_pct"]):
             points.append(Point("b", "Support zone", True,
-                                f"qeemat zone {zone[0]:.2f}-{zone[1]:.2f} ke qareeb hai ({above_pct:.1f}% oopar)"))
+                                f"qeemat zone {zone[0]:.4f}-{zone[1]:.4f} ke qareeb hai ({above_pct:.1f}% oopar)"))
         else:
             points.append(Point("b", "Support zone", False,
                                 f"qeemat zone se {above_pct:.1f}% oopar hai, darmiyan mein latki hai"))
 
-    # (c) Teen tasdeeq: structure, momentum, volume (+ sector izafi).
+    # (c) Teen tasdeeq: structure, momentum, volume (+ market izafi).
     if indicators.structure_uptrend(highs, lows, int(cfg["support_lookback_bars"])):
         confirmations.append("structure HH/HL ya support qaim")
     rsi_now = indicators.rsi(closes, int(cfg["rsi_period"]))
@@ -159,8 +169,8 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
             break
     if vol_ratio is not None:
         confirmations.append(f"volume green candle par (ausat ka {vol_ratio:.2f} guna)")
-    if sector_strong:
-        confirmations.append("sector mustahkam")
+    if market_strong:
+        confirmations.append("poora crypto market mustahkam")
     need = int(cfg["min_confirmations"])
     points.append(Point(
         "c", "Teen tasdeeq", len(confirmations) >= need,
@@ -179,21 +189,23 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
         if room_pct < stop_distance_pct:
             # Rukawat entry ke bohat qareeb hai — target se pehle hi deewar hai.
             d_problems.append(
-                f"resistance {resistance:.2f} entry se sirf {room_pct:.1f}% oopar hai")
+                f"resistance {resistance:.4f} entry se sirf {room_pct:.1f}% oopar hai")
     points.append(Point("d", "Stop/Target", not d_problems,
                         "; ".join(d_problems) if d_problems else
-                        f"stop {stop:.2f} ({stop_distance_pct:.1f}% neechay), "
-                        f"target {target:.2f}, RR 1:{rr:.2f}"))
+                        f"stop {stop:.4f} ({stop_distance_pct:.1f}% neechay"
+                        + (f", ATR {atr_now:.4f}" if atr_now else "")
+                        + f"), target {target:.4f}, RR 1:{rr:.2f}"))
 
     # (e) Risk hadd ke andar.
-    risk_pct = risk_pkr / capital_pkr * 100.0 if capital_pkr else 0.0
+    risk_pct = risk_amt / capital * 100.0 if capital else 0.0
     risk_cap = float(config["risk"]["risk_pct_max_after_review"])
+    currency = str(config.get("currency", "USDT"))
     points.append(Point("e", "Risk", risk_pct <= risk_cap,
-                        f"risk PKR {risk_pkr:,.0f} ({risk_pct:.2f}% sarmaya)"))
+                        f"risk {currency} {risk_amt:,.2f} ({risk_pct:.2f}% sarmaya)"))
 
     # (f) Khabar.
     points.append(Point("f", "Khabar nahi", not major_news,
-                        "bari khabar/SBP policy/result hai" if major_news
+                        "bari khabar hai (Fed/CPI/exchange hack/listing-delisting)" if major_news
                         else "bari khabar nahi hai"))
 
     # (g) Haar ki hadd.
@@ -213,7 +225,8 @@ def evaluate(dataset: DataSet, config: dict, *, capital_pkr: float,
             f"qeemat zone se {above_pct:.1f}% oopar hai, hadd {fomo_limit}%"))
 
     return ChecklistResult(symbol=dataset.symbol, entry=entry, stop=stop,
-                           target=target, risk_reward=rr, risk_pkr=risk_pkr,
+                           target=target, risk_reward=rr, risk_amount=risk_amt,
+                           currency=currency, atr=atr_now,
                            points=points, confirmations=confirmations)
 
 

@@ -1,1 +1,68 @@
-{"account":{"cash_pkr":100000,"created":"2026-12-24T03:48:00+05:00","initial_capital_pkr":100000},"closed_trades":[],"decision_log":[{"date":"2026-12-24T03:48+05:00","decision":"koi trade nahi","reason":"Market band thi, KSE-100 167,471.17 (-0.02%, 2026-12-23 close), mahinay mein -5.24%. Raat ko purani qeemat par farzi trade asal seekhna nahi hota."},{"date":"2026-12-24T10:21+05:00","decision":"pehla session: koi trade nahi, 8-point checklist kisi share par poori nahi hui","reason":"KSE-100 167,539.05 (+0.04%) 10:19 PKT. Watchlist 10:21 PKT: OGDC 277.38, PPL 199.65, MEBL 540.00, LUCK 405.98, ENGROH 295.70. Adhooray point: (a) trend kamzor, share 20-din ausat se neechay; (b) support zone tay nahi tha; (c) volume ausat ka sirf ~6%, teen tasdeeq nahi; (f) security khabar ka bojh; (h) entry zone tay nahi tha. Kal 25 Dec market band + weekend gap khatra alag. Farzi account PKR 100,000 barqarar, band trades 0, win 0, lose 0."}],"lessons":["2026-12-24: Market chunnay mein qanoon aur waqt pehle, munafay ka khwab baad mein — offshore forex Pakistan ke rehne walay ke liye ijazat-shuda nahi, crypto ka licence nizam abhi adhoora hai, PSX din ke waqt aur rupay mein hai.","2026-12-24: Chhutti se pehle wala din (25 Dec band + weekend) gap ka khatra rakhta hai — size aadha ya trade Peer tak multavi.","2026-12-24: Gemini ki rehnumai bhi PSX ke haq mein hai; watchlist mein LUCK aur ENGROH shamil. Symbol hamesha tasdeeq karo — ENGRO ka maujooda PSX symbol ENGROH (Engro Holdings) hai. Har band trade ka post-mortem Gemini chat PSX Paper Trading mein jayega.","2026-12-24: Chief ka hadaf win ratio 80/20 hai. Design v3 (Gemini rehnumai shamil): mahinay mein 2-3 chuninda trades, 8-point checklist tamam lazmi (trend, support zone, 3 tasdeeq, stop:target kam az kam 1:1.5, risk 0.5%, khabar nahi, haar ki hadd, FOMO nahi), time stop 10 din. Ratio ke saath expectancy bhi gini jayegi; qawaid pehli 30 band trades tak nahi badlay jayenge.","2026-12-24 (pehla session 10:21 PKT): Open ki +0.15% taizi pehlay ghantay mein +0.04% par aa gayi — open ke pehlay 30 minute trade na karne ka qaida kaam ka hai. Checklist ke point (b) support zone aur (h) entry zone tab hi parkhay ja saktay hain jab zone pehle se likha ho; agli session se pehle zone likhna lazmi tayari hai, warna har dafa yehi do point adhooray rahenge."],"paper_only":true,"positions":[]}
+{
+  "paper_only": true,
+  "market": "CRYPTO_SPOT",
+  "account": {
+    "currency": "USDT",
+    "initial_capital": 1000,
+    "cash": 1000,
+    "created": "2026-12-24T17:36:00+05:00"
+  },
+  "positions": [],
+  "closed_trades": [],
+  "decision_log": [
+    {
+      "date": "2026-12-24T03:48+05:00",
+      "decision": "koi trade nahi",
+      "reason": "Market band thi, KSE-100 167,471.17 (-0.02%, 2026-12-23 close), mahinay mein -5.24%. Raat ko purani qeemat par farzi trade asal seekhna nahi hota."
+    },
+    {
+      "date": "2026-12-24T10:21+05:00",
+      "decision": "pehla session: koi trade nahi, 8-point checklist kisi share par poori nahi hui",
+      "reason": "KSE-100 167,539.05 (+0.04%) 10:19 PKT. Watchlist 10:21 PKT: OGDC 277.38, PPL 199.65, MEBL 540.00, LUCK 405.98, ENGROH 295.70. Adhooray point: (a) trend kamzor, share 20-din ausat se neechay; (b) support zone tay nahi tha; (c) volume ausat ka sirf ~6%, teen tasdeeq nahi; (f) security khabar ka bojh; (h) entry zone tay nahi tha. Kal 25 Dec market band + weekend gap khatra alag. Farzi account PKR 100,000 barqarar, band trades 0, win 0, lose 0."
+    },
+    {
+      "date": "2026-12-24T16:45+05:00",
+      "decision": "session review: koi trade nahi, bot scan mein paanchon FAIL, khuli position koi nahi",
+      "reason": "KSE-100 close 167,226.65 (-244.52, -0.15%) 24 Dec 2026 (Mettis Global/Business Recorder). Watchlist close (PSX Lens API, PSX market summary, fetch 2026-12-24 16:44 PKT): OGDC 279.12 (+0.73%), PPL 199.51 (-0.14%), MEBL 535.67 (-0.58%), LUCK 402.33 (-0.76%), ENGROH 296.91 (+0.27%). Bot scan (60-din OHLCV CSV, before-holiday risk PKR 250, major-news): (a) trend paanchon par fail, qeemat 20-din ausat se neechay (OGDC 279.12<291.91, PPL 199.51<208.29, MEBL 535.67<540.99, LUCK 402.33<414.67, ENGROH 296.91<300.35); (c) teen tasdeeq kisi par poori nahi (OGDC 2/3, PPL 2/3, MEBL/LUCK/ENGROH 0/3); (f) security khabar ka bojh. Kal 25 Dec band + weekend gap khatra. Farzi account PKR 100,000 barqarar, band trades 0, win 0, lose 0, expectancy abhi ginti ke qabil nahi. Agla plan: Peer 28 Dec taaza qeemat par dobara bot scan, trade sirf tamam 8 point poora honay par."
+    },
+    {
+      "date": "2026-12-24T17:36+05:00",
+      "decision": "Chief hukm: PSX phase band, crypto spot paper trade shuru (MEXC primary, Binance fallback, daily scan)",
+      "reason": "Chief ke alfaz: 'PSX py ni crypto mai trade karna hum ny mexc ya binance mai our daily trade karna hai'. PSX phase: farzi PKR 100,000 barqarar, band trades 0, win 0, lose 0, munafa/nuqsan 0. Naya farzi crypto account 1,000 USDT, risk 0.5% (5 USDT) pehli 30 band trades tak, fees farzi 0.1%+0.1%, leverage nahi, sirf spot long, asal paisa/exchange login kabhi nahi jab tak Chief real ka hukm na dein."
+    },
+    {
+      "date": "2026-12-24T17:39+05:00",
+      "decision": "pehla crypto daily scan (MEXC asal qeematein, dry-run): koi trade nahi, paanchon pair checklist FAIL",
+      "reason": "MEXC public klines, fetch 2026-12-24 17:39-17:40 PKT: BTCUSDT 48454.01, ETHUSDT 1566.97, SOLUSDT 60.55, BNBUSDT 463.36, XRPUSDT 0.7872. Adhooray point paanchon par: (a) 20-din ausat neechay ja rahi hai; (b) qeemat support zone se 4.7-7.5% oopar, darmiyan mein latki; (c) teen tasdeeq nahi (BTC/SOL 2/3, ETH/BNB/XRP 1/3); (d) stop bohat door 7.4-9.3% (hadd 6%); (h) FOMO hadd 2.5% se oopar. Farzi account 1,000 USDT barqarar, band trades 0, win 0, lose 0, ratio/expectancy abhi ginti ke qabil nahi. Ledger dry-run mein nahi badli."
+    }
+  ],
+  "lessons": [
+    "2026-12-24: Market chunnay mein qanoon aur waqt pehle, munafay ka khwab baad mein — offshore forex Pakistan ke rehne walay ke liye ijazat-shuda nahi, crypto ka licence nizam abhi adhoora hai, PSX din ke waqt aur rupay mein hai.",
+    "2026-12-24: Chhutti se pehle wala din (25 Dec band + weekend) gap ka khatra rakhta hai — size aadha ya trade Peer tak multavi.",
+    "2026-12-24: Gemini ki rehnumai bhi PSX ke haq mein hai; watchlist mein LUCK aur ENGROH shamil. Symbol hamesha tasdeeq karo — ENGRO ka maujooda PSX symbol ENGROH (Engro Holdings) hai. Har band trade ka post-mortem Gemini chat PSX Paper Trading mein jayega.",
+    "2026-12-24: Chief ka hadaf win ratio 80/20 hai. Design v3 (Gemini rehnumai shamil): mahinay mein 2-3 chuninda trades, 8-point checklist tamam lazmi (trend, support zone, 3 tasdeeq, stop:target kam az kam 1:1.5, risk 0.5%, khabar nahi, haar ki hadd, FOMO nahi), time stop 10 din. Ratio ke saath expectancy bhi gini jayegi; qawaid pehli 30 band trades tak nahi badlay jayenge.",
+    "2026-12-24 (pehla session 10:21 PKT): Open ki +0.15% taizi pehlay ghantay mein +0.04% par aa gayi — open ke pehlay 30 minute trade na karne ka qaida kaam ka hai. Checklist ke point (b) support zone aur (h) entry zone tab hi parkhay ja saktay hain jab zone pehle se likha ho; agli session se pehle zone likhna lazmi tayari hai, warna har dafa yehi do point adhooray rahenge.",
+    "6. 2026-12-24 (session review 16:45 PKT): KSE-100 167,226.65 (−0.15%) par band hua aur watchlist ke paanchon share apni 20-din ausat se neechay rahe — bot scan mein trend point paanchon par fail, teen tasdeeq kisi par poori nahi (OGDC/PPL 2/3, baqi 0/3). Volume/RSI ki palat nishani akeli entry ki wajah nahi banti jab tak trend saath na de; chhutti + weekend se pehle position na lena hi sahi raha. Farzi account PKR 100,000 barqarar, band trades 0, win 0, lose 0, expectancy abhi ginti ke qabil nahi.",
+    "7. 2026-12-24 17:36 PKT (Chief hukm): PSX band, ab crypto spot par paper trade hogi — MEXC ya Binance ki asal public qeematein, daily scan. MEXC public API bina login/key ke live verified hai; Binance api.binance.com is server se HTTP 451 (geo-block) deta hai, is liye woh sirf fallback hai. Leverage bilkul nahi, sirf spot long; crypto 24/7 aur tez harkat wali hai is liye ATR stop aur 0.5% risk ki sakhti barqarar. Naya farzi account 1,000 USDT; PSX phase 0 band trades, 0 munafa/nuqsan par band, purana record history mein mehfooz hai."
+  ],
+  "history": {
+    "psx_phase": {
+      "market": "PSX",
+      "currency": "PKR",
+      "initial_capital_pkr": 100000,
+      "cash_pkr": 100000,
+      "closed_trades": 0,
+      "win": 0,
+      "lose": 0,
+      "total_pnl_pkr": 0,
+      "watchlist": [
+        "OGDC",
+        "PPL",
+        "MEBL",
+        "LUCK",
+        "ENGROH"
+      ],
+      "note": "Chief hukm 2026-12-24 17:36 PKT par PSX phase band; pehla session aur session review ke faislay decision_log mein mehfooz hain, kuch delete nahi hua."
+    }
+  }
+}

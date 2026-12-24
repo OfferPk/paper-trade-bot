@@ -21,18 +21,18 @@ def render_report(ledger: dict, title: str = "Paper Trade Report") -> str:
         "",
         "## Account",
         "",
-        f"- Ibtadai farzi sarmaya: PKR {_fmt(float(ledger['account']['initial_capital_pkr']))}",
-        f"- Cash: PKR {_fmt(s['cash_pkr'])}",
+        f"- Ibtadai farzi sarmaya: {s['currency']} {_fmt(float(ledger['account']['initial_capital']))}",
+        f"- Cash: {s['currency']} {_fmt(s['cash'])}",
         f"- Khuli positions: {s['open_positions']}",
-        f"- Kul farzi munafa/nuqsan (band trades): PKR {_fmt(s['total_pnl_pkr'])}",
+        f"- Kul farzi munafa/nuqsan (band trades): {s['currency']} {_fmt(s['total_pnl'])}",
         "",
         "## Win Ratio 80/20 — exact ginti",
         "",
         "| Kul band trades | Win | Lose | Breakeven | Win ratio | Ausat munafa | Ausat nuqsan | Expectancy |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
         f"| {s['closed_trades']} | {s['win']} | {s['lose']} | {s['breakeven']} | "
-        f"{_fmt(s['win_ratio_pct'], '%')} | {_fmt(s['avg_win_pkr'])} | "
-        f"{_fmt(s['avg_loss_pkr'])} | {_fmt(s['expectancy_pkr_per_trade'])} PKR/trade "
+        f"{_fmt(s['win_ratio_pct'], '%')} | {_fmt(s['avg_win'])} | "
+        f"{_fmt(s['avg_loss'])} | {_fmt(s['expectancy_per_trade'])} {s['currency']}/trade "
         f"({_fmt(s['expectancy_r'])}R) |",
         "",
         "Ratio ki pehli parakh 30 band trades par hogi; us se pehle chhoti ginti "
@@ -42,20 +42,20 @@ def render_report(ledger: dict, title: str = "Paper Trade Report") -> str:
         "",
     ]
     if ledger["positions"]:
-        lines.append("| Symbol | Shares | Entry | Stop | Target | Entry tareekh |")
+        lines.append("| Symbol | Quantity | Entry | Stop | Target | Entry tareekh |")
         lines.append("|---|---:|---:|---:|---:|---|")
         for p in ledger["positions"]:
-            lines.append(f"| {p['symbol']} | {p['shares']} | {p['entry']:.2f} | "
-                         f"{p['stop']:.2f} | {p['target']:.2f} | {p['entry_date']} |")
+            lines.append(f"| {p['symbol']} | {p['quantity']} | {p['entry']:.4f} | "
+                         f"{p['stop']:.4f} | {p['target']:.4f} | {p['entry_date']} |")
     else:
         lines.append("Abhi koi position nahi.")
     lines += ["", "## Band trades", ""]
     if ledger["closed_trades"]:
-        lines.append("| Symbol | Entry | Exit | Natija | Munafa/Nuqsan (PKR) | R | Wajah-e-bandish |")
+        lines.append(f"| Symbol | Entry | Exit | Natija | Munafa/Nuqsan ({s['currency']}) | R | Wajah-e-bandish |")
         lines.append("|---|---:|---:|---|---:|---:|---|")
         for t in ledger["closed_trades"]:
-            lines.append(f"| {t['symbol']} | {t['entry']:.2f} | {t['exit']:.2f} | "
-                         f"{t['outcome']} | {t['pnl_pkr']:,.2f} | {t['r_multiple']:.2f} | "
+            lines.append(f"| {t['symbol']} | {t['entry']:.4f} | {t['exit']:.4f} | "
+                         f"{t['outcome']} | {t['pnl']:,.2f} | {t['r_multiple']:.2f} | "
                          f"{t['exit_reason']} |")
     else:
         lines.append("Abhi koi trade band nahi hui.")
