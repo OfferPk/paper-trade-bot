@@ -30,7 +30,7 @@ from .dream import (DreamError, balance as dream_balance, challenge_stats,
                     macro_direction, open_challenge_trade,
                     rank_relative_strength, save_json_atomic,
                     score_coin, update_weights_after_trade)
-from .data import fetch_public_extras
+from .data import fetch_mexc_universe, fetch_public_extras
 from .indicators import atr as atr_indicator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -283,18 +283,19 @@ def cmd_backtest(args) -> int:
 
 
 def _dream_datasets(args, config, fetcher=None):
-    """Dream pool ke tamam coins 1H + 15m + 4h (MEXC primary).
+    """Dream pool ke tamam coins 1H + 15m + 4h + 5m (MEXC primary).
 
     Sirf band (closed) candles aati hain — fetch par chalti
     incomplete candle gira di jati hai (lookahead mana hai).
-    4h data Claude ke Healthy Dip market filter ke liye hai.
+    4h data Claude ke Healthy Dip market filter ke liye hai,
+    5m/15m DeepSeek GHOST-LADDER ke liye.
     """
     dcfg = config["dream"]
     fetch = fetcher or fetch_klines_with_fallback
     pool = ([(s, "macro") for s in dcfg["macro_filter"]]
             + [(s, "core") for s in dcfg["core_coins"]]
             + [(s, "scout") for s in dcfg["scout_coins"]])
-    data_1h, data_15m, data_4h, errors = {}, {}, {}, []
+    data_1h, data_15m, data_4h, data_5m, errors = {}, {}, {}, {}, []
     for symbol, _kind in pool:
         try:
             data_1h[symbol] = fetch(
@@ -309,9 +310,13 @@ def _dream_datasets(args, config, fetcher=None):
                 symbol, config, min_bars=60,
                 exchange=getattr(args, "exchange", None),
                 interval="4h", limit=int(dcfg.get("klines_limit_4h", 260)))
+            data_5m[symbol] = fetch(
+                symbol, config, min_bars=60,
+                exchange=getattr(args, "exchange", None),
+                interval="5m", limit=int(dcfg.get("klines_limit_5m", 160)))
         except DataError as exc:
             errors.append(f"{symbol}: {exc}")
-    return pool, data_1h, data_15m, data_4h, errors
+    return pool, data_1h, data_15m, data_4h, data_5m, errors
 
 
 def cmd_dream_scan(args, fetcher=None) -> int:
@@ -333,11 +338,11 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     print(f"Dream scan (shadow) — {now.strftime('%Y-%m-%d %H:%M PKT')} — "
           f"challenge {dream_balance(challenge):.2f} USDT, "
           f"hadaf 100 USDT, zamanat nahi")
-    pool, data_1h, data_15m, data_4h, errors = _dream_datasets(
+    pool, data_1h, data_15m, data_4h, data_5m, errors = _dream_datasets(
         args, config, fetcher)
     dropped = sum(ds.dropped_incomplete for ds in
                   list(data_1h.values()) + list(data_15m.values())
-                  + list(data_4h.values()))
+                  + list(data_4h.values()) + list(data_5m.values()))
     print(f"Band candles hi istemal hongi — incomplete candles girayi: "
           f"{dropped} (lookahead mana hai)")
     for err in errors:
@@ -346,6 +351,20 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     print(f"Macro compass BTC/ETH: bullish {macro['bullish_count']}/"
           f"{macro['total']} (macro_ok {macro['macro_ok']})")
     btc_1h = data_1h.get("BTCUSDT")
+    # DeepSeek universe scan: takreeban 60 zyada volume walay coins,
+    # 2-3 candidate observation (score watchlist par hi, auto trade nahi)
+    universe_info = None
+    try:
+        universe_info = fetch_mexc_universe(config)
+        cand = universe_info["candidates"]
+        cand_text = ", ".join(
+            f"{c['symbol']} {c['change_24h_pct']:+.2f}%"
+            for c in cand) or "koi nahi"
+        print(f"Universe scan: {universe_info['universe_size']} coins "
+              f"(MEXC quoteVolume) | candidate: {cand_text} — "
+              "observation hai, auto trade nahi")
+    except DataError as exc:
+        print(f"Universe DATA FAIL — {exc} (andaza nahi lagaya)")
 
     # Khuli shadow trade ka exit pehle jaancho (hourly candle)
     closed = None
@@ -358,7 +377,13 @@ def cmd_dream_scan(args, fetcher=None) -> int:
                 challenge, config, price=ds.last.close,
                 high=ds.last.high, low=ds.last.low,
                 atr_value=atr_value, now=now)
-            if closed:
+            if closed and closed.get("partial"):
+                print(f"Shadow partial exit: {closed['symbol']} "
+                      f"realized {closed['realized_pnl']:+.4f} USDT "
+                      f"({closed['exit_reason']}), baqi quantity "
+                      f"{closed['remaining_quantity']} khuli hai")
+                closed = None
+            elif closed:
                 print(f"Shadow band: {closed['symbol']} {closed['outcome']} "
                       f"{closed['pnl']:+.4f} USDT ({closed['exit_reason']})")
                 update_weights_after_trade(weights_data, closed, config)
@@ -372,16 +397,26 @@ def cmd_dream_scan(args, fetcher=None) -> int:
     for symbol, kind in pool:
         if symbol not in data_1h:
             continue
+        funding_rate = None
+        extras = None
+        if kind == "scout":
+            # DeepSeek: high-funding scout se bacho — funding public
+            # data se jaancho, na milay to "data nahi" log, andaza nahi.
+            extras = fetch_public_extras(symbol, config)
+            funding_rate = extras["funding_rate"]
         score = score_coin(symbol, kind, data_1h[symbol],
                            data_15m.get(symbol), config, macro, btc_1h,
                            weights=weights_data["weights"],
                            ds4h=data_4h.get(symbol),
-                           btc_4h=data_4h.get("BTCUSDT"))
+                           btc_4h=data_4h.get("BTCUSDT"),
+                           ds5m=data_5m.get(symbol),
+                           funding_rate=funding_rate)
         scores.append(score)
         print(score.summary())
         print(f"  Source: {score.source} | fetch {score.fetched_at}")
-        if getattr(args, "extras", False):
-            extras = fetch_public_extras(symbol, config)
+        if getattr(args, "extras", False) or extras is not None:
+            if extras is None:
+                extras = fetch_public_extras(symbol, config)
             print(f"  Extras (sirf log): funding {extras['funding_rate']} "
                   f"OI {extras['open_interest']} book imbalance "
                   f"{extras['order_book_imbalance']} | "
@@ -435,9 +470,18 @@ def cmd_dream_scan(args, fetcher=None) -> int:
         if rs_ranking:
             challenge.setdefault("rs_ranking_log", []).append(
                 {"at": now.isoformat(), "ranking": rs_ranking})
+        if universe_info:
+            challenge.setdefault("universe_log", []).append({
+                "at": now.isoformat(),
+                "universe_size": universe_info["universe_size"],
+                "universe": [u["symbol"] for u in universe_info["universe"]],
+                "candidates": universe_info["candidates"],
+                "source": universe_info["source"]})
         save_json_atomic(challenge_path, challenge)
         save_json_atomic(weights_path, weights_data)
     s = challenge_stats(challenge, config)
+    print(f"Challenge umar {s['age_days']} din, haalat {s['alive_status']} "
+          f"(asal paimana zinda rehna hai)")
     print(f"Challenge: {s['balance']:.2f} USDT (phase {s['phase']}, "
           f"100 tak faasla {s['distance_to_target']:.2f}) band "
           f"{s['closed_trades']} win {s['win']} lose {s['lose']} "
@@ -477,10 +521,16 @@ def cmd_dream_report(args) -> int:
         f"{s['max_drawdown_pct']}% | peak {s['peak_balance']:.4f} USDT",
         f"- Khuli shadow trade: {s['open_trade']}",
         f"- Cooldown: {s['cooldown_until']}",
+        f"- Challenge umar: {s['age_days']} din | haalat: "
+        f"{s['alive_status']} (DeepSeek nazariya: asal paimana account "
+        "kitne din zinda rehta hai; 10->100 prediction se nahi, "
+        "survival aur compounding se aata hai)",
         f"- Weights (sirf shadow): {weights_data['weights']}",
         f"- Signal log records: {len(challenge.get('signal_log', []))} "
-        "(rubber_band / shadow_sniper / coiled_spring / healthy_dip "
-        "alag ginay jatay hain)",
+        "(rubber_band / shadow_sniper / coiled_spring / healthy_dip / "
+        "ghost_ladder alag ginay jatay hain)",
+        f"- Universe log records: {len(challenge.get('universe_log', []))} "
+        "(har scan takreeban 60 coins, candidate observation)",
         "",
         "## Asal paisay se pehle ki sharaait (RAMS)",
         f"- Paper trades kam az kam {gate['min_paper_trades']} "
@@ -590,7 +640,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_dream = sub.add_parser(
         "dream-scan",
-        help="hourly dream scan: tamam coins score, 80+ par shadow trade")
+        help="hourly dream scan: 13 coins score + 60 coin universe, 80+ par shadow trade")
     p_dream.add_argument("--exchange", choices=["mexc", "binance"],
                          default=None)
     p_dream.add_argument("--challenge-file", default=None)

@@ -76,7 +76,7 @@
     "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
   },
   "dream": {
-    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT/Claude ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. Sirf BAND (closed) candles signal mein jati hain, incomplete candle kabhi nahi. 10x zamanat nahi.",
+    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT/Claude ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. Sirf BAND (closed) candles signal mein jati hain, incomplete candle kabhi nahi. 10x zamanat nahi. DeepSeek GHOST-LADDER: sirf ranging mein wick sweep, partial exit ladder, survival/compounding nazariya.",
     "challenge_file": "data/challenge_10_to_100.json",
     "weights_file": "data/dream_weights.json",
     "initial_capital": 10.0,
@@ -96,7 +96,10 @@
     "scout_coins": [
       "SUIUSDT",
       "DOGEUSDT",
-      "NEARUSDT"
+      "NEARUSDT",
+      "ARBUSDT",
+      "OPUSDT",
+      "INJUSDT"
     ],
     "blacklist": [
       "PEPEUSDT",
@@ -109,7 +112,8 @@
     "intervals": [
       "1h",
       "15m",
-      "4h"
+      "4h",
+      "5m"
     ],
     "klines_limit_1h": 300,
     "klines_limit_15m": 200,
@@ -190,6 +194,61 @@
       "target_risk_reward": 2.0
     },
     "claude_note": "Claude (chautha rehnuma, Free): market healthy, strong coin, entry on a dip. 80% win fees ke baad bhi nuqsan de sakta hai; asal paimana fees ke baad ausat munafa per trade hai. 0.4% ausat munafa par 10x ke liye takreeban 575 trades. Time-stop Claude 24 ghantay, challenge sakht 4 ghantay barqarar. Balance 8 USDT par halt, 2 haar ke baad din band.",
-    "guide_order_note": "Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana 95% limit istemal, 5% bachi."
+    "guide_order_note": "Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana 95% limit istemal, 5% bachi.",
+    "tiers": {
+      "tier1_macro": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "tier2_core": [
+        "SOLUSDT",
+        "BNBUSDT",
+        "XRPUSDT",
+        "LINKUSDT"
+      ],
+      "tier3_scout_half_size": [
+        "ARBUSDT",
+        "OPUSDT",
+        "INJUSDT"
+      ],
+      "scout_extra": [
+        "SUIUSDT",
+        "DOGEUSDT",
+        "NEARUSDT"
+      ],
+      "note": "DeepSeek tiers: Tier1 BTC/ETH regime tasdeeq, Tier2 SOL/BNB/XRP/LINK core (AVAX maujooda core barqarar), Tier3 ARB/OP/INJ aadha size zyada se zyada ek; SUI/DOGE/NEAR scout barqarar. Nayi listing/low-cap/high-funding se bacho."
+    },
+    "klines_limit_5m": 160,
+    "ghost_ladder": {
+      "range_lookback_15m": 32,
+      "sweep_recent_15m": 4,
+      "displacement_lookback_5m": 12,
+      "displacement_body_ratio_min": 0.6,
+      "retest_tolerance_pct": 0.3,
+      "note": "Sirf ranging/consolidation regime mein; trending mein signal nahi — no-trade filter hi 80/20 ka asal raaz hai (DeepSeek). 15m range, wick sweep baghair body close ke, 5m displacement, entry retest par. Sirf band candles."
+    },
+    "partial_exit": {
+      "enabled": true,
+      "levels": [
+        {
+          "r": 1.0,
+          "fraction": 0.5
+        },
+        {
+          "r": 2.0,
+          "fraction": 0.3
+        }
+      ],
+      "trailing_fraction": 0.2,
+      "note": "DeepSeek ladder: 50% 1R par, 30% 2R par, baqi 20% trailing. Fees/slippage har hisay par. Maujooda single target se farq: ladder on ho to 1R par aadha munafa band ho jata hai, baqi target/trailing/time-stop par. Config se band ho sakta hai."
+    },
+    "universe": {
+      "size": 60,
+      "candidates": 3,
+      "source": "MEXC public /api/v3/ticker/24hr quoteVolume",
+      "note": "Har dream-scan mein takreeban 60 zyada volume walay USDT coins ki fehrist log, 2-3 candidate observation; score sirf maujooda watchlist par, candidate auto trade nahi. Stablecoin/leveraged token/blacklist candidate nahi."
+    },
+    "max_funding_rate_abs": 0.0005,
+    "deepseek_note": "DeepSeek (panchwan rehnuma) GHOST-LADDER: 10->100 prediction se nahi survival aur compounding se aata hai; asal paimana account kitne din zinda rehta hai. Pehle 200 paper trades, win kam az kam 60% aur positive expectancy, tab asal paisay ki baat (maujooda sakht shartein barqarar). RSI/MACD lagging honay par DeepSeek ne nahi liye; hamaray score mein hain, ikhtilaf note hai, saboot shadow se aayega. Risk ikhtilaf: rozana hadd 1.5% barqarar (DeepSeek 10%), kill balance 8 barqarar (DeepSeek 7), challenge risk 2% shadow barqarar (DeepSeek 1%)."
   }
 }
