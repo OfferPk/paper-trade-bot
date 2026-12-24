@@ -74,5 +74,98 @@
     "shadow_track_days": 7,
     "shadow_file": "data/shadow_tracker.json",
     "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
+  },
+  "dream": {
+    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai. 10x zamanat nahi.",
+    "challenge_file": "data/challenge_10_to_100.json",
+    "weights_file": "data/dream_weights.json",
+    "initial_capital": 10.0,
+    "target_capital": 100.0,
+    "currency": "USDT",
+    "macro_filter": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "core_coins": [
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "LINKUSDT",
+      "AVAXUSDT"
+    ],
+    "scout_coins": [
+      "SUIUSDT",
+      "DOGEUSDT",
+      "NEARUSDT"
+    ],
+    "blacklist": [
+      "PEPEUSDT",
+      "SHIBUSDT",
+      "FLOKIUSDT",
+      "BONKUSDT",
+      "WIFUSDT"
+    ],
+    "blacklist_note": "low-cap meme/hype coins dream pool se bahar hain",
+    "intervals": [
+      "1h",
+      "15m"
+    ],
+    "klines_limit_1h": 300,
+    "klines_limit_15m": 200,
+    "min_score": 80,
+    "weights": {
+      "trend": 30,
+      "momentum": 25,
+      "volume": 25,
+      "volatility": 20
+    },
+    "weight_bounds": {
+      "min": 10,
+      "max": 40,
+      "max_step": 2
+    },
+    "adx_trending_min": 25,
+    "adx_ranging_max": 20,
+    "atr_pct_choppy_min": 2.5,
+    "volume_spike_min": 1.5,
+    "scout_volume_min": 2.0,
+    "atr_stop_multiplier": 1.5,
+    "min_risk_reward": 1.5,
+    "min_profit_cost_multiple": 5.0,
+    "risk_pct": 2.0,
+    "max_open_trades": 1,
+    "cooldown_after_2_losses_hours": 2,
+    "cooldown_after_3_losses_hours": 6,
+    "daily_loss_limit_pct": 2.0,
+    "time_stop_hours": 4,
+    "phases": [
+      {
+        "name": "calibration",
+        "from": 10,
+        "to": 25
+      },
+      {
+        "name": "compounding",
+        "from": 25,
+        "to": 50
+      },
+      {
+        "name": "trailing",
+        "from": 50,
+        "to": 100
+      }
+    ],
+    "trailing_atr_multiplier": 1.5,
+    "real_money_gate": {
+      "min_paper_trades": 150,
+      "min_expectancy_r": 0.15,
+      "min_profit_factor": 1.5,
+      "max_drawdown_pct": 12
+    },
+    "weekly_loss_limit_pct": 5.0,
+    "max_drawdown_halt_pct": 12.0,
+    "max_friction_r": 0.2,
+    "correlated_portfolio_cap_pct": 1.5,
+    "kill_switch_note": "Agent 3 sakht wala: rozana 2% (Agent2 5% tha), haftawar 5%, peak se 12% drawdown par halt. Correlated cap 1.5% live paper ke liye note hai, challenge shadow risk 2% ek trade hai."
   }
 }

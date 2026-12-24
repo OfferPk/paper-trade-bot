@@ -1,0 +1,705 @@
+"""Dream engine — Regime-Adaptive Confluence Engine + RAMS (shadow).
+
+Chief ka hadaf: 10 dollar se 100 dollar wala agent, har ghantay
+multiple coins, dream strategy. Gemini Agent 1 (Neon) ka plan
+"Regime-Adaptive Confluence Engine", Agent 2 ka "RAMS" aur Agent 2
+profile ki 3 regime strategies (Rubber-Band, Shadow Sniper, Coiled
+Spring) mila kar EK engine banaya gaya hai.
+
+SAKHT HADD: yeh SHADOW/CHALLENGE mode hai. Alag farzi 10 USDT
+challenge ledger hai; live paper account (1,000 USDT, 8-point
+checklist, risk 0.5%) ko yeh haath nahi lagata aur qawaid pehli
+30 band trades tak nahi badaltay. Risk 2% sirf challenge shadow
+hisaab mein hai, live mein nahi. Asal paisa/exchange login ka koi
+rasta nahi, leverage nahi. 10x ki zamanat koi nahi — har ghantay
+zabardasti trade (mahinay ~720) fees/slippage se chhota account
+kha jayegi, is liye scan har ghantay, trade sirf 80+ score par.
+"""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .data import DataSet
+from .indicators import adx, atr, correlation, ema, rsi, volume_ratio, vwap
+
+WARNING = ("Dream challenge shadow hai: 10x zamanat nahi, win rate se "
+           "zyada positive expectancy ahem hai. Asal paisa tab hi jab "
+           "Chief khud kahen aur saboot ki sharaait poori hon.")
+
+
+# --- Regime pehchan -------------------------------------------------
+
+def detect_regime(dataset_1h: DataSet, config: dict) -> dict:
+    """Trending / ranging / choppy — ADX + EMA slope + ATR% se."""
+    dcfg = config["dream"]
+    closes, highs, lows = dataset_1h.closes, dataset_1h.highs, dataset_1h.lows
+    adx_info = adx(highs, lows, closes, 14)
+    atr_value = atr(highs, lows, closes, 14)
+    price = closes[-1] if closes else 0.0
+    atr_pct = (atr_value / price * 100.0) if atr_value and price else None
+    ema20_now = ema(closes, 20)
+    ema20_prev = ema(closes[:-5], 20) if len(closes) > 25 else None
+    slope_pct = None
+    if ema20_now and ema20_prev:
+        slope_pct = (ema20_now - ema20_prev) / ema20_prev * 100.0
+    adx_value = adx_info["adx"] if adx_info else None
+    if adx_value is not None and adx_value >= float(dcfg["adx_trending_min"]):
+        regime = "trending"
+    elif (adx_value is not None and adx_value < float(dcfg["adx_ranging_max"])
+          and (atr_pct is None or atr_pct < float(dcfg["atr_pct_choppy_min"]))):
+        regime = "ranging"
+    else:
+        regime = "choppy"
+    return {"regime": regime, "adx": adx_value, "atr": atr_value,
+            "atr_pct": atr_pct, "ema20_slope_pct": slope_pct,
+            "plus_di": adx_info["plus_di"] if adx_info else None,
+            "minus_di": adx_info["minus_di"] if adx_info else None}
+
+
+def macro_direction(datasets_1h: dict[str, DataSet], config: dict) -> dict:
+    """BTC/ETH compass: dono EMA50 se oopar hon to macro bullish."""
+    detail = {}
+    bullish = 0
+    for symbol in config["dream"]["macro_filter"]:
+        ds = datasets_1h.get(symbol)
+        if ds is None or not ds.candles:
+            detail[symbol] = None
+            continue
+        ema50 = ema(ds.closes, 50)
+        above = bool(ema50 and ds.last.close > ema50)
+        detail[symbol] = {"price": ds.last.close, "ema50": ema50,
+                          "above_ema50": above}
+        bullish += 1 if above else 0
+    total = len([v for v in detail.values() if v is not None])
+    return {"detail": detail, "bullish_count": bullish, "total": total,
+            "macro_ok": total > 0 and bullish >= 1,
+            "macro_strong": total > 0 and bullish == total}
+
+
+# --- Scoring (100 mein se, 4 layer) ---------------------------------
+
+@dataclass
+class DreamScore:
+    symbol: str
+    kind: str                      # core / scout / macro
+    price: float
+    regime: str
+    total: float
+    layers: dict = field(default_factory=dict)      # layer -> score
+    layer_max: dict = field(default_factory=dict)   # layer -> max
+    eligible: bool = False
+    reasons: list = field(default_factory=list)
+    entry: float = 0.0
+    stop: float = 0.0
+    target: float = 0.0
+    risk_reward: float = 0.0
+    profit_cost_multiple: float = 0.0
+    friction_r: float = 0.0
+    volume_ratio_value: float | None = None
+    relative_strength: float | None = None
+    distance_in_atr: float | None = None
+    signals: list = field(default_factory=list)     # regime strategies
+    source: str = ""
+    fetched_at: str = ""
+
+    def summary(self) -> str:
+        layers = " ".join(
+            f"{k} {v:.0f}/{self.layer_max[k]:.0f}"
+            for k, v in self.layers.items())
+        state = "80+ SHADOW TRADE KE QABIL" if self.eligible else "trade nahi"
+        sig = ", ".join(s["strategy"] for s in self.signals) or "koi nahi"
+        return (f"{self.symbol} [{self.kind}] score {self.total:.0f}/100 "
+                f"({layers}) regime {self.regime} qeemat {self.price:.4f} "
+                f"vol {self.volume_ratio_value} RS {self.relative_strength} "
+                f"signals: {sig} -> {state}; " + "; ".join(self.reasons))
+
+
+def _layer_trend(ds1h: DataSet, ds15m: DataSet | None, weight: float,
+                 regime_info: dict) -> tuple[float, list[str]]:
+    closes = ds1h.closes
+    price = closes[-1]
+    e20, e50, e200 = ema(closes, 20), ema(closes, 50), ema(closes, 200)
+    score, notes = 0.0, []
+    checks = [
+        (bool(e20 and e50 and e20 > e50), 0.30, "EMA20>EMA50 (1H)"),
+        (bool(e50 and e200 and e50 > e200), 0.25, "EMA50>EMA200 (1H)"),
+        (bool(e20 and price > e20), 0.20, "qeemat EMA20 se oopar"),
+    ]
+    if ds15m is not None and ds15m.candles:
+        e20_15, e50_15 = ema(ds15m.closes, 20), ema(ds15m.closes, 50)
+        checks.append((bool(e20_15 and e50_15 and e20_15 > e50_15),
+                       0.10, "EMA20>EMA50 (15m)"))
+    adx_value = regime_info.get("adx")
+    if adx_value is not None and adx_value >= 25:
+        checks.append((True, 0.15, f"ADX {adx_value:.0f} trending"))
+    elif adx_value is not None and adx_value >= 20:
+        score += weight * 0.075
+        notes.append(f"ADX {adx_value:.0f} darmiyana")
+    else:
+        notes.append(f"ADX {adx_value} kamzor" if adx_value is not None
+                     else "ADX data kam")
+    for ok, frac, label in checks:
+        if ok:
+            score += weight * frac
+        else:
+            notes.append(f"{label} nahi")
+    return min(score, weight), notes
+
+
+def _layer_momentum(ds1h: DataSet, weight: float) -> tuple[float, list[str]]:
+    closes, highs, lows, vols = ds1h.closes, ds1h.highs, ds1h.lows, ds1h.volumes
+    price = closes[-1]
+    score, notes = 0.0, []
+    vwap_value = vwap(highs, lows, closes, vols, 24)
+    if vwap_value and price > vwap_value:
+        score += weight * 0.45
+    else:
+        notes.append("qeemat VWAP se neechay")
+    rsi_value = rsi(closes, 14)
+    if rsi_value is not None and 50 <= rsi_value <= 70:
+        score += weight * 0.40
+    elif rsi_value is not None and 45 <= rsi_value < 50:
+        score += weight * 0.20
+        notes.append(f"RSI {rsi_value:.0f} ubhar raha hai")
+    else:
+        notes.append(f"RSI {rsi_value} zone se bahar" if rsi_value is not None
+                     else "RSI data kam")
+    # Pichlay 1H/4H high-low zone (RAMS): qeemat zone ke oopar walay
+    # hissay mein ho lekin high se chipki na ho.
+    recent_high = max(highs[-24:]) if highs else price
+    recent_low = min(lows[-24:]) if lows else price
+    if recent_high > recent_low:
+        pos = (price - recent_low) / (recent_high - recent_low)
+        if 0.55 <= pos <= 0.92:
+            score += weight * 0.15
+        else:
+            notes.append(f"24h zone position {pos:.2f}")
+    return min(score, weight), notes
+
+
+def _layer_volume(ds1h: DataSet, weight: float, config: dict,
+                  kind: str) -> tuple[float, float | None, list[str]]:
+    ratio = volume_ratio(ds1h.volumes, 20)
+    notes = []
+    if ratio is None:
+        return 0.0, None, ["volume data kam"]
+    spike = float(config["dream"]["volume_spike_min"])
+    if ratio >= spike:
+        score = weight
+    elif ratio >= 1.2:
+        score = weight * 0.6
+        notes.append(f"volume {ratio:.2f} guna, spike {spike} se kam")
+    elif ratio >= 1.0:
+        score = weight * 0.35
+        notes.append(f"volume {ratio:.2f} guna aam")
+    else:
+        score = weight * 0.1
+        notes.append(f"volume {ratio:.2f} guna kam")
+    # Volume delta andaza: candle green ho to volume ka zyada hissa
+    # khareed samjha jata hai (asal buy/sell data public nahi milta).
+    last = ds1h.last
+    if last is not None and last.close < last.open:
+        score *= 0.6
+        notes.append("aakhri candle red, volume delta manfi andaza")
+    if kind == "scout" and ratio < float(config["dream"]["scout_volume_min"]):
+        notes.append("scout shart: volume 2 guna se kam, eligible nahi")
+    return min(score, weight), ratio, notes
+
+
+def _layer_volatility(ds1h: DataSet, weight: float,
+                      regime_info: dict) -> tuple[float, list[str]]:
+    atr_pct = regime_info.get("atr_pct")
+    if atr_pct is None:
+        return 0.0, ["ATR data kam"]
+    if 0.3 <= atr_pct <= 2.0:
+        return weight, []
+    if 0.15 <= atr_pct < 0.3 or 2.0 < atr_pct <= 3.0:
+        return weight * 0.6, [f"ATR {atr_pct:.2f}% darmiyana"]
+    return weight * 0.25, [f"ATR {atr_pct:.2f}% hadd se bahar"]
+
+
+def relative_strength(ds1h: DataSet, btc_1h: DataSet | None,
+                      lookback: int = 24) -> float | None:
+    """Coin ki 24h harkat minus BTC ki — RAMS cross-coin RS."""
+    if btc_1h is None or len(ds1h.closes) <= lookback or len(btc_1h.closes) <= lookback:
+        return None
+    coin = ds1h.closes[-1] / ds1h.closes[-lookback - 1] - 1.0
+    btc = btc_1h.closes[-1] / btc_1h.closes[-lookback - 1] - 1.0
+    return round((coin - btc) * 100.0, 3)
+
+
+# --- Teen regime strategies (shadow signals) ------------------------
+
+def regime_signals(symbol: str, ds1h: DataSet, config: dict,
+                   regime_info: dict, macro: dict,
+                   btc_1h: DataSet | None,
+                   vol_ratio: float | None) -> list[dict]:
+    """Rubber-Band / Shadow Sniper / Coiled Spring — sirf shadow log.
+
+    Regime dekh kar sahi strategy chunti hai; har signal alag log
+    hota hai taake saboot bane kaun si asal mein kaam karti hai.
+    Challenge trade phir bhi sirf 80+ score par hoti hai.
+    """
+    signals = []
+    closes, highs, lows, vols = ds1h.closes, ds1h.highs, ds1h.lows, ds1h.volumes
+    if len(closes) < 30:
+        return signals
+    price = closes[-1]
+    atr_value = regime_info.get("atr")
+    corr = correlation(closes, btc_1h.closes, 30) if btc_1h else None
+    rs = relative_strength(ds1h, btc_1h)
+    e20 = ema(closes, 20)
+    vwap_value = vwap(highs, lows, closes, vols, 24)
+    regime = regime_info["regime"]
+
+    # 1. Rubber-Band: BTC bullish, lagging alt catch-up
+    if (macro.get("macro_strong") and corr is not None and corr >= 0.7
+            and rs is not None and rs < 0
+            and vol_ratio is not None and vol_ratio >= 1.2
+            and e20 and price > e20):
+        signals.append({
+            "strategy": "rubber_band", "symbol": symbol,
+            "reason": (f"BTC macro mazboot, correlation {corr:.2f}, "
+                       f"RS {rs}% peechay, volume {vol_ratio:.2f} guna"),
+            "shadow_only": True})
+
+    # 2. Shadow Sniper: sideways mein VWAP/EMA20 se 2-2.5 ATR neechay,
+    #    lambi neeche wick ke baad wapas close (liquidity sweep)
+    if atr_value and vwap_value and e20:
+        mean_level = (vwap_value + e20) / 2.0
+        dist_atr = (mean_level - price) / atr_value
+        last = ds1h.last
+        body = abs(last.close - last.open) if last else 0.0
+        lower_wick = (min(last.open, last.close) - last.low) if last else 0.0
+        sweep = lower_wick > max(body, atr_value * 0.3) and last.close > last.open
+        btc_crash = False
+        if btc_1h is not None and len(btc_1h.closes) >= 2:
+            btc_crash = (btc_1h.closes[-1] / btc_1h.closes[-2] - 1.0) < -0.03
+        if 1.8 <= dist_atr <= 2.8 and sweep and not btc_crash:
+            signals.append({
+                "strategy": "shadow_sniper", "symbol": symbol,
+                "reason": (f"mean se {dist_atr:.2f} ATR neechay, "
+                           f"liquidity sweep wick, target mean {mean_level:.4f}"),
+                "target_mean": round(mean_level, 6), "shadow_only": True})
+
+    # 3. Coiled Spring: ATR 20 ghantay ki kam tareen satah par squeeze,
+    #    1.8 guna volume ke saath range se oopar close
+    if atr_value and len(closes) >= 40:
+        # Squeeze breakout candle se PEHLE ki haalat hai — breakout
+        # candle khud ATR barha deti hai, usay shamil karna ghalat hoga.
+        atr_series = []
+        for end in range(len(closes) - 21, len(closes) - 1):
+            value = atr(highs[:end + 1], lows[:end + 1], closes[:end + 1], 14)
+            if value is not None:
+                atr_series.append(value)
+        atr_before = atr(highs[:-1], lows[:-1], closes[:-1], 14)
+        squeeze = bool(atr_series and atr_before is not None
+                       and atr_before <= min(atr_series) * 1.05)
+        range_high = max(highs[-21:-1]) if len(highs) > 21 else price
+        breakout = price > range_high
+        if (squeeze and breakout and vol_ratio is not None
+                and vol_ratio >= 1.8
+                and (corr is None or corr < 0.7)):
+            signals.append({
+                "strategy": "coiled_spring", "symbol": symbol,
+                "reason": (f"ATR squeeze, range high {range_high:.4f} se "
+                           f"oopar close, volume {vol_ratio:.2f} guna, "
+                           f"correlation {corr}"),
+                "shadow_only": True})
+    return signals
+
+
+def score_coin(symbol: str, kind: str, ds1h: DataSet,
+               ds15m: DataSet | None, config: dict, macro: dict,
+               btc_1h: DataSet | None,
+               weights: dict | None = None) -> DreamScore:
+    dcfg = config["dream"]
+    weights = weights or dict(dcfg["weights"])
+    total_weight = sum(weights.values()) or 100.0
+    regime_info = detect_regime(ds1h, config)
+    price = ds1h.last.close
+    trend, trend_notes = _layer_trend(ds1h, ds15m, weights["trend"], regime_info)
+    momentum, mom_notes = _layer_momentum(ds1h, weights["momentum"])
+    volume, vol_ratio, vol_notes = _layer_volume(
+        ds1h, weights["volume"], config, kind)
+    volatility, vola_notes = _layer_volatility(
+        ds1h, weights["volatility"], regime_info)
+    layers = {"trend": trend, "momentum": momentum,
+              "volume": volume, "volatility": volatility}
+    total = sum(layers.values()) / total_weight * 100.0
+    reasons = trend_notes + mom_notes + vol_notes + vola_notes
+
+    # ATR dynamic stop/target + fees ka 5 guna shart (RAMS sakht wala)
+    atr_value = regime_info.get("atr") or price * 0.01
+    stop_dist = float(dcfg["atr_stop_multiplier"]) * atr_value
+    stop = price - stop_dist
+    cost_pct = (float(config["fees"]["buy_pct"])
+                + float(config["fees"]["sell_pct"])
+                + 2.0 * float(config["fees"].get("slippage_pct", 0.0)))
+    min_target_dist = price * cost_pct / 100.0 * float(
+        dcfg["min_profit_cost_multiple"])
+    target_dist = max(float(dcfg["min_risk_reward"]) * stop_dist,
+                      min_target_dist * 1.05)
+    target = price + target_dist
+    rr = target_dist / stop_dist if stop_dist > 0 else 0.0
+    profit_cost_multiple = ((target_dist / price * 100.0) / cost_pct
+                            if cost_pct > 0 else 0.0)
+
+    rs = relative_strength(ds1h, btc_1h)
+    signals = regime_signals(symbol, ds1h, config, regime_info, macro,
+                             btc_1h, vol_ratio)
+    eligible = total >= float(dcfg["min_score"])
+    if kind == "scout" and (vol_ratio is None
+                            or vol_ratio < float(dcfg["scout_volume_min"])):
+        eligible = False
+    if regime_info["regime"] == "choppy":
+        eligible = False
+        reasons.append("regime choppy — no-trade (RAMS gatekeeper)")
+    if not macro.get("macro_ok"):
+        eligible = False
+        reasons.append("BTC/ETH macro filter fail")
+    # Friction gate (Agent 3): round-trip cost risk ka 0.20R se zyada
+    # ho to stop itna tight hai ke fees hi edge kha jayengi — reject.
+    friction_r = ((price * cost_pct / 100.0) / stop_dist
+                  if stop_dist > 0 else 999.0)
+    if friction_r > float(dcfg.get("max_friction_r", 0.20)):
+        eligible = False
+        reasons.append(
+            f"friction {friction_r:.2f}R hai, hadd "
+            f"{dcfg.get('max_friction_r', 0.20)}R se zyada — reject")
+    if profit_cost_multiple < float(dcfg["min_profit_cost_multiple"]):
+        eligible = False
+        reasons.append(
+            f"expected profit fees ka {profit_cost_multiple:.1f} guna, "
+            f"{dcfg['min_profit_cost_multiple']} se kam — reject")
+    if symbol in [s.upper() for s in dcfg.get("blacklist", [])]:
+        eligible = False
+        reasons.append("blacklist coin (meme/hype) — trade nahi")
+    support_dist_atr = None
+    if atr_value:
+        recent_low = min(ds1h.lows[-30:])
+        support_dist_atr = round((price - recent_low) / atr_value, 3)
+    return DreamScore(
+        symbol=symbol, kind=kind, price=price, regime=regime_info["regime"],
+        total=round(total, 2), layers={k: round(v, 2) for k, v in layers.items()},
+        layer_max=dict(weights), eligible=eligible, reasons=reasons,
+        entry=price, stop=stop, target=target, risk_reward=round(rr, 3),
+        profit_cost_multiple=round(profit_cost_multiple, 2),
+        friction_r=round(friction_r, 3),
+        volume_ratio_value=(round(vol_ratio, 3) if vol_ratio is not None else None),
+        relative_strength=rs, distance_in_atr=support_dist_atr,
+        signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at)
+
+
+# --- Challenge ledger (10 -> 100, shadow) ---------------------------
+
+class DreamError(ValueError):
+    pass
+
+
+def phase_for(balance: float, config: dict) -> str:
+    for phase in config["dream"]["phases"]:
+        if float(phase["from"]) <= balance < float(phase["to"]):
+            return phase["name"]
+    return "target_poora" if balance >= float(
+        config["dream"]["target_capital"]) else "calibration"
+
+
+def new_challenge(config: dict, created: str = "") -> dict:
+    capital = float(config["dream"]["initial_capital"])
+    return {
+        "paper_only": True, "shadow_only": True, "warning": WARNING,
+        "account": {"currency": "USDT", "initial_capital": capital,
+                    "target_capital": float(config["dream"]["target_capital"]),
+                    "cash": capital, "created": created,
+                    "note": "challenge shadow hai, live 1000 USDT account alag hai"},
+        "open_trade": None, "closed_trades": [], "signal_log": [],
+        "cooldown_until": None, "day_start": {"day": None, "balance": capital},
+        "peak_balance": capital,
+    }
+
+
+def load_challenge(path: str | Path, config: dict) -> dict:
+    path = Path(path)
+    if not path.exists():
+        return new_challenge(config)
+    with path.open(encoding="utf-8") as fh:
+        data = json.load(fh)
+    for key in ("account", "closed_trades"):
+        if key not in data:
+            raise DreamError(f"challenge file mein '{key}' nahi hai")
+    data.setdefault("open_trade", None)
+    data.setdefault("signal_log", [])
+    data.setdefault("cooldown_until", None)
+    data.setdefault("peak_balance", float(data["account"]["cash"]))
+    return data
+
+
+def save_json_atomic(path: str | Path, data: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        os.replace(tmp_name, path)
+    except BaseException:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def balance(challenge: dict) -> float:
+    cash = float(challenge["account"]["cash"])
+    trade = challenge.get("open_trade")
+    if trade:
+        cash += float(trade["entry_fill"]) * float(trade["quantity"])
+    return round(cash, 6)
+
+
+def consecutive_losses(challenge: dict) -> int:
+    count = 0
+    for trade in reversed(challenge["closed_trades"]):
+        if trade["outcome"] == "lose":
+            count += 1
+        else:
+            break
+    return count
+
+
+def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
+                         *, now: datetime) -> dict:
+    """80+ score par shadow trade — tamam risk sharaait ke saath."""
+    dcfg = config["dream"]
+    if not score.eligible or score.total < float(dcfg["min_score"]):
+        raise DreamError(
+            f"score {score.total} hai, {dcfg['min_score']}+ chahiye — trade nahi")
+    if challenge.get("open_trade"):
+        raise DreamError("ek shadow trade pehle se khuli hai (hadd 1)")
+    cooldown = challenge.get("cooldown_until")
+    if cooldown and now < datetime.fromisoformat(cooldown):
+        raise DreamError(f"circuit breaker cooldown {cooldown} tak hai")
+    bal = balance(challenge)
+    day = now.date().isoformat()
+    day_start = challenge.setdefault("day_start", {"day": day, "balance": bal})
+    if day_start.get("day") != day:
+        day_start.update({"day": day, "balance": bal})
+    today_pnl = sum(t["pnl"] for t in challenge["closed_trades"]
+                    if t["exit_at"][:10] == day)
+    if today_pnl <= -float(dcfg["daily_loss_limit_pct"]) / 100.0 * float(
+            day_start["balance"]):
+        raise DreamError("rozana nuqsan hadd poori — aaj rukna hai (Agent 3 sakht 2%)")
+    # Kill-switch (Agent 3): haftawar nuqsan 5% ya peak se 12%
+    # drawdown ho to halt — wajah jaanch ke baghair nayi trade nahi.
+    week_ago = (now - timedelta(days=7)).date().isoformat()
+    weekly_pnl = sum(t["pnl"] for t in challenge["closed_trades"]
+                     if t["exit_at"][:10] >= week_ago)
+    if weekly_pnl <= -float(dcfg.get("weekly_loss_limit_pct", 5.0)) / 100.0 * bal:
+        raise DreamError("haftawar nuqsan hadd 5% poori — kill-switch halt")
+    peak = max(float(challenge.get("peak_balance", bal)), bal)
+    if peak > 0 and (peak - bal) / peak * 100.0 >= float(
+            dcfg.get("max_drawdown_halt_pct", 12.0)):
+        raise DreamError(
+            "peak se 12% drawdown — halt mode, pehle wajah jaancho")
+    risk_amount = bal * float(dcfg["risk_pct"]) / 100.0
+    slippage = float(config["fees"].get("slippage_pct", 0.0)) / 100.0
+    entry_fill = score.entry * (1.0 + slippage)
+    stop_dist = entry_fill - score.stop
+    if stop_dist <= 0:
+        raise DreamError("stop entry se oopar hai — trade nahi")
+    quantity = risk_amount / stop_dist
+    # Leverage nahi: position ki qeemat cash se zyada nahi ho sakti.
+    max_qty = float(challenge["account"]["cash"]) / (
+        entry_fill * (1.0 + float(config["fees"]["buy_pct"]) / 100.0))
+    quantity = min(quantity, max_qty)
+    if quantity <= 0:
+        raise DreamError("quantity sifar hai")
+    fee = entry_fill * quantity * float(config["fees"]["buy_pct"]) / 100.0
+    cost = entry_fill * quantity + fee
+    trade = {
+        "symbol": score.symbol, "kind": score.kind, "score": score.total,
+        "layers": score.layers, "regime": score.regime,
+        "signals": [s["strategy"] for s in score.signals],
+        "entry": score.entry, "entry_fill": round(entry_fill, 8),
+        "stop": score.stop, "target": score.target,
+        "trailing_stop": score.stop if phase_for(bal, config) == "trailing" else None,
+        "quantity": round(quantity, 8), "risk_amount": round(risk_amount, 6),
+        "entry_fee": round(fee, 6), "phase": phase_for(bal, config),
+        "opened_at": now.isoformat(), "source": score.source,
+        "shadow_only": True,
+    }
+    challenge["account"]["cash"] = round(
+        float(challenge["account"]["cash"]) - cost, 6)
+    challenge["open_trade"] = trade
+    return trade
+
+
+def check_challenge_exit(challenge: dict, config: dict, *, price: float,
+                         high: float | None = None,
+                         low: float | None = None,
+                         atr_value: float | None = None,
+                         now: datetime) -> dict | None:
+    """Stop/target/trailing/time-stop (4 ghantay) jaancho."""
+    trade = challenge.get("open_trade")
+    if not trade:
+        return None
+    high = high if high is not None else price
+    low = low if low is not None else price
+    dcfg = config["dream"]
+    # Trailing phase: stop sirf oopar jata hai, peechay kabhi nahi.
+    if trade.get("trailing_stop") is not None and atr_value:
+        candidate = high - float(dcfg["trailing_atr_multiplier"]) * atr_value
+        if candidate > float(trade["trailing_stop"]):
+            trade["trailing_stop"] = round(candidate, 8)
+    effective_stop = float(trade["trailing_stop"]
+                           if trade.get("trailing_stop") is not None
+                           else trade["stop"])
+    opened = datetime.fromisoformat(trade["opened_at"])
+    held_hours = (now - opened).total_seconds() / 3600.0
+    exit_price = reason = None
+    if low <= effective_stop:
+        exit_price, reason = effective_stop, (
+            "trailing-stop" if trade.get("trailing_stop") is not None
+            else "stop-loss")
+    elif high >= float(trade["target"]):
+        exit_price, reason = float(trade["target"]), "target"
+    elif held_hours >= float(dcfg["time_stop_hours"]):
+        exit_price, reason = price, f"time-stop ({held_hours:.1f} ghantay)"
+    if exit_price is None:
+        return None
+    slippage = float(config["fees"].get("slippage_pct", 0.0)) / 100.0
+    exit_fill = exit_price * (1.0 - slippage)
+    quantity = float(trade["quantity"])
+    fee = exit_fill * quantity * float(config["fees"]["sell_pct"]) / 100.0
+    proceeds = exit_fill * quantity - fee
+    cost = float(trade["entry_fill"]) * quantity + float(trade["entry_fee"])
+    pnl = proceeds - cost
+    closed = {**trade, "exit": exit_price, "exit_fill": round(exit_fill, 8),
+              "exit_fee": round(fee, 6), "exit_at": now.isoformat(),
+              "exit_reason": reason, "pnl": round(pnl, 6),
+              "outcome": "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven"),
+              "r_multiple": round(pnl / float(trade["risk_amount"]), 4)
+              if trade["risk_amount"] else 0.0}
+    challenge["account"]["cash"] = round(
+        float(challenge["account"]["cash"]) + proceeds, 6)
+    challenge["open_trade"] = None
+    challenge["closed_trades"].append(closed)
+    bal = balance(challenge)
+    challenge["peak_balance"] = max(float(challenge.get("peak_balance", bal)), bal)
+    losses = consecutive_losses(challenge)
+    if losses >= 3:
+        challenge["cooldown_until"] = (
+            now + timedelta(hours=float(
+                dcfg["cooldown_after_3_losses_hours"]))).isoformat()
+    elif losses >= 2:
+        challenge["cooldown_until"] = (
+            now + timedelta(hours=float(
+                dcfg["cooldown_after_2_losses_hours"]))).isoformat()
+    return closed
+
+
+def challenge_stats(challenge: dict, config: dict) -> dict:
+    closed = challenge["closed_trades"]
+    wins = [t for t in closed if t["outcome"] == "win"]
+    losses = [t for t in closed if t["outcome"] == "lose"]
+    breakeven = [t for t in closed if t["outcome"] == "breakeven"]
+    total_pnl = sum(t["pnl"] for t in closed)
+    gross_win = sum(t["pnl"] for t in wins)
+    gross_loss = abs(sum(t["pnl"] for t in losses))
+    bal = balance(challenge)
+    peak = max(float(challenge.get("peak_balance", bal)), bal)
+    # Max drawdown band trades ki equity curve se
+    equity = float(challenge["account"]["initial_capital"])
+    run_peak, max_dd = equity, 0.0
+    for trade in closed:
+        equity += trade["pnl"]
+        run_peak = max(run_peak, equity)
+        if run_peak > 0:
+            max_dd = max(max_dd, (run_peak - equity) / run_peak * 100.0)
+    target = float(config["dream"]["target_capital"])
+    return {
+        "balance": bal, "cash": float(challenge["account"]["cash"]),
+        "phase": phase_for(bal, config),
+        "closed_trades": len(closed), "win": len(wins),
+        "lose": len(losses), "breakeven": len(breakeven),
+        "win_ratio_pct": round(len(wins) / len(closed) * 100, 2) if closed else None,
+        "avg_win": round(gross_win / len(wins), 4) if wins else None,
+        "avg_loss": round(-gross_loss / len(losses), 4) if losses else None,
+        "expectancy_per_trade": round(total_pnl / len(closed), 4) if closed else None,
+        "expectancy_r": (round(sum(t["r_multiple"] for t in closed) / len(closed), 4)
+                         if closed else None),
+        "total_pnl": round(total_pnl, 4),
+        "profit_factor": (round(gross_win / gross_loss, 3)
+                          if gross_loss > 0 else None),
+        "max_drawdown_pct": round(max_dd, 2),
+        "peak_balance": peak,
+        "distance_to_target": round(target - bal, 4),
+        "progress_pct": round(bal / target * 100, 2),
+        "open_trade": challenge.get("open_trade"),
+        "cooldown_until": challenge.get("cooldown_until"),
+    }
+
+
+# --- Self-learning weights (sirf shadow, hadd ke andar) --------------
+
+def load_weights(path: str | Path, config: dict) -> dict:
+    path = Path(path)
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            data = json.load(fh)
+        data.setdefault("weights", dict(config["dream"]["weights"]))
+        data.setdefault("log", [])
+        return data
+    return {"weights": dict(config["dream"]["weights"]), "log": [],
+            "warning": ("Weights sirf shadow score mein badaltay hain, "
+                        "live qawaid nahi. Overfitting ka khatra hai — "
+                        "chhoti tabdeeli, hadd ke andar, wajah ke saath.")}
+
+
+def update_weights_after_trade(weights_data: dict, closed_trade: dict,
+                               config: dict) -> dict:
+    """Band shadow trade ke baad layer weights ki tajweez + chhoti tabdeeli.
+
+    Jeet par woh layer mazboot jis ka score zyada tha, haar par woh
+    layer kamzor jis ne dhoka diya — lekin tabdeeli hadd (max_step)
+    ke andar aur sirf shadow score ke liye. Live checklist is se
+    bilkul nahi badalti.
+    """
+    bounds = config["dream"]["weight_bounds"]
+    weights = dict(weights_data["weights"])
+    layers = closed_trade.get("layers") or {}
+    if not layers:
+        return weights_data
+    layer_max = config["dream"]["weights"]
+    ratios = {k: (layers.get(k, 0) / layer_max[k] if layer_max.get(k) else 0)
+              for k in weights}
+    strongest = max(ratios, key=ratios.get)
+    weakest = min(ratios, key=ratios.get)
+    step = float(bounds["max_step"])
+    before = dict(weights)
+    if closed_trade["outcome"] == "win":
+        weights[strongest] = min(float(bounds["max"]), weights[strongest] + step)
+        weights[weakest] = max(float(bounds["min"]), weights[weakest] - step)
+        reason = f"jeet: {strongest} layer mazboot, {weakest} kamzor"
+    elif closed_trade["outcome"] == "lose":
+        weights[strongest] = max(float(bounds["min"]), weights[strongest] - step)
+        weights[weakest] = min(float(bounds["max"]), weights[weakest] + step)
+        reason = f"haar: {strongest} layer ne dhoka diya, {weakest} ko wazan do"
+    else:
+        reason = "breakeven: weights barqarar"
+    # Kul 100 par renormalize
+    total = sum(weights.values()) or 100.0
+    weights = {k: round(v / total * 100.0, 2) for k, v in weights.items()}
+    weights_data["weights"] = weights
+    weights_data.setdefault("log", []).append({
+        "at": closed_trade.get("exit_at"), "symbol": closed_trade.get("symbol"),
+        "outcome": closed_trade.get("outcome"), "reason": reason,
+        "before": before, "after": weights,
+        "note": "sirf shadow score; live qawaid nahi badlay"})
+    return weights_data

@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "shadow_only": true,
+  "warning": "Dream challenge shadow hai: 10x zamanat nahi, win rate se zyada positive expectancy ahem hai. Asal paisa tab hi jab Chief khud kahen aur saboot ki sharaait poori hon.",
+  "account": {
+    "currency": "USDT",
+    "initial_capital": 10.0,
+    "target_capital": 100.0,
+    "cash": 10.0,
+    "created": "2026-12-24T18:30:00+05:00",
+    "note": "challenge shadow hai, live 1000 USDT account alag hai"
+  },
+  "open_trade": null,
+  "closed_trades": [],
+  "signal_log": [],
+  "cooldown_until": null,
+  "day_start": {
+    "day": null,
+    "balance": 10.0
+  },
+  "peak_balance": 10.0,
+  "decision_log": [
+    {
+      "date": "2026-12-24T18:29+05:00",
+      "decision": "Chief dream hadaf 10 dollar se 100 dollar, hourly multiple coins, dream strategy; shadow challenge shuru 10 USDT",
+      "reason": "Gemini Agent 1 Regime-Adaptive Confluence Engine + Agent 2 RAMS + 3 regime strategies mila kar ek engine. Live 1000 USDT account aur 0.5% risk qaida barqarar, challenge risk 2% sirf shadow hisaab mein. Zamanat nahi."
+    }
+  ]
+}

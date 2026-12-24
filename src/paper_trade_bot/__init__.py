@@ -4,4 +4,4 @@ Sakht hadd: asal paisa, asal account, asal order ya exchange login/API key ka
 koi rasta is package mein hai hi nahi.
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

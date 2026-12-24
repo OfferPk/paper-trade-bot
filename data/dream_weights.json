@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "trend": 30,
+    "momentum": 25,
+    "volume": 25,
+    "volatility": 20
+  },
+  "log": [],
+  "warning": "Weights sirf shadow score mein badaltay hain, live qawaid nahi. Overfitting ka khatra hai — chhoti tabdeeli, hadd ke andar, wajah ke saath."
+}
