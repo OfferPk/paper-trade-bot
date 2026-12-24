@@ -30,7 +30,8 @@ from .shadow import (load_tracker, record_rejection, save_tracker,
 from .dream import (DreamError, already_logged,
                     balance as dream_balance, challenge_stats,
                     build_pullback_shadow_record,
-                    build_rejected_counterfactual,
+                    build_capacity_blocked_counterfactual,
+                    build_rejected_counterfactual, score_bucket,
                     evaluate_counterfactual, evaluate_pullback_shadow,
                     check_challenge_exit, load_challenge, load_weights,
                     macro_direction, open_challenge_trade,
@@ -492,19 +493,19 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
     if rs_ranking:
         top = ", ".join(
             f"#{r['rank']} {r['symbol']} RS {r['relative_strength']}% "
-            f"score {r['score']:.0f}" for r in rs_ranking[:3])
+            f"score {r['score']:.2f}" for r in rs_ranking[:3])
         candidate = next((r for r in rs_ranking
                           if r["rotation_candidate"]), None)
         print(f"RS rotation ranking (BTC ke muqablay 24h): {top}")
         if candidate:
             print(f"Rotation umeedwar: {candidate['symbol']} "
                   f"(RS {candidate['relative_strength']}%, score "
-                  f"{candidate['score']:.0f}) — observation hai, "
+                  f"{candidate['score']:.2f}) — observation hai, "
                   "trade sirf 80+ aur tamam gates par")
     scores.sort(key=lambda s: s.total, reverse=True)
     best = scores[0] if scores else None
     if best is not None:
-        print(f"Sab se ooncha score: {best.symbol} {best.total:.0f}/100 "
+        print(f"Sab se ooncha score: {best.symbol} {best.total:.2f}/100 "
               f"regime {best.regime}")
     # Doosra marhala khulasa: mukammal score kitnay, 80+ kitnay,
     # gates par kitnay rukay aur kyun (exact ginti, andaza nahi).
@@ -528,6 +529,13 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
           f"80+ gates par rukay {len(over_80) - sum(1 for s in over_80 if s.eligible)}"
           + (f" ({', '.join(f'{k} {v}' for k, v in sorted(gate_counts.items()))})"
              if gate_counts else ""))
+    buckets: dict[str, int] = {}
+    for sc in scores:
+        buckets[score_bucket(sc.total)] = buckets.get(score_bucket(sc.total), 0) + 1
+    print("Score buckets (diagnostic, qaida nahi): "
+          + ", ".join(f"{k} {buckets.get(k, 0)}" for k in
+                      ("90+", "85-89", "80-84", "70-79", "60-69", "60-"))
+          + " | exact score 2-decimal print hota hai, 79.75 ko 80 nahi ginna jayega")
     eligible = [s for s in scores if s.eligible]
     if eligible and not challenge.get("open_trade"):
         chosen = eligible[0]
@@ -535,7 +543,7 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
             try:
                 trade = open_challenge_trade(challenge, chosen, config, now=now)
                 print(f"Shadow trade khuli: {trade['symbol']} score "
-                      f"{trade['score']:.0f} entry {trade['entry']:.4f} "
+                      f"{trade['score']:.2f} entry {trade['entry']:.4f} "
                       f"stop {trade['stop']:.4f} target "
                       f"{trade['target']:.4f} risk {trade['risk_amount']:.4f} "
                       f"USDT (challenge ka {dcfg['risk_pct']}%, live nahi)")
@@ -597,7 +605,7 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 challenge.setdefault(
                     "rejected_counterfactual_log", []).append(counter)
                 print(f"Rejected counterfactual darj: {sc.symbol} "
-                      f"score {sc.total:.0f} shadow-cap "
+                      f"score {sc.total:.2f} shadow-cap "
                       f"{sc.shadow_capped_score} friction "
                       f"{sc.friction_breakdown.get('friction_r')}R "
                       f"(fees {sc.friction_breakdown.get('fee_r')}R + "
@@ -616,6 +624,56 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 print(f"Pullback shadow darj: {sc.symbol} limit "
                       f"{pullback['limit_price']} fill-threshold "
                       f"{pullback['fill_threshold']} (2 ghantay, virtual)")
+        # Gemini 20:56: gates pass lekin 1-position cap par rukay
+        # setup alag capacity_blocked bucket mein (rejected_gate se
+        # mix nahi), incumbent ke saath head-to-head saboot ke liye.
+        incumbent = (challenge.get("open_trade") or {}).get("symbol")
+        for rec in challenge.get("capacity_blocked_log", []):
+            if rec["symbol"] in price_by_symbol:
+                evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now)
+        if incumbent:
+            for sc in scores:
+                if already_logged(challenge.get("capacity_blocked_log", []),
+                                  sc.symbol, sc.candle_open_time_ms,
+                                  now.isoformat()):
+                    if sc.eligible and sc.symbol != incumbent:
+                        skipped_dupes += 1
+                    continue
+                cap_rec = build_capacity_blocked_counterfactual(
+                    sc, config, now, incumbent)
+                if cap_rec:
+                    challenge.setdefault("capacity_blocked_log", []).append(cap_rec)
+                    print(f"Capacity-blocked counterfactual darj: {sc.symbol} "
+                          f"score {sc.total:.2f} bucket {cap_rec['score_bucket']} "
+                          f"incumbent {incumbent} (1-position hadd barqarar)")
+        # Khuli trade nigrani: MFE/MAE/hours_open/macro sirf log,
+        # dast-andazi nahi (Gemini 20:56).
+        ot = challenge.get("open_trade")
+        if ot and ot["symbol"] in data_1h:
+            ds_ot = data_1h[ot["symbol"]]
+            entry_fill = float(ot.get("entry_fill", ot["entry"]))
+            risk_dist = entry_fill - float(ot["stop"])
+            if risk_dist > 0:
+                mfe = round((ds_ot.last.high - entry_fill) / risk_dist, 4)
+                mae = round((entry_fill - ds_ot.last.low) / risk_dist, 4)
+                ot["mfe_r"] = max(float(ot.get("mfe_r", mfe)), mfe)
+                ot["mae_r"] = max(float(ot.get("mae_r", mae)), mae)
+                opened = datetime.fromisoformat(ot["opened_at"])
+                hours_open = round((now - opened).total_seconds() / 3600, 2)
+                candle_ms = ds_ot.last.open_time_ms
+                if not already_logged(challenge.get("open_trade_monitor_log", []),
+                                      ot["symbol"], candle_ms, now.isoformat()):
+                    challenge.setdefault("open_trade_monitor_log", []).append({
+                        "symbol": ot["symbol"], "at": now.isoformat(),
+                        "candle_open_time_ms": candle_ms,
+                        "price": ds_ot.last.close, "hours_open": hours_open,
+                        "mfe_r": ot["mfe_r"], "mae_r": ot["mae_r"],
+                        "macro_bullish": f"{macro['bullish_count']}/{macro['total']}",
+                        "htf_aligned": False})
+                print(f"Khuli trade nigrani {ot['symbol']}: qeemat {ds_ot.last.close:.4f} "
+                      f"hours_open {hours_open} MFE {ot['mfe_r']}R MAE {ot['mae_r']}R "
+                      f"macro {macro['bullish_count']}/{macro['total']} (sirf log)")
         # RS/universe bhi ek band candle par ek hi record.
         scan_candle_ms = next(
             (sc.candle_open_time_ms for sc in scores
@@ -649,6 +707,8 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 "candidates": universe_info["candidates"],
                 "deep_scored": [s.symbol for s in scores],
                 "over_80": [s.symbol for s in over_80],
+                "over_80_exact_scores": {s.symbol: s.total for s in over_80},
+                "score_buckets": buckets,
                 "eligible": [s.symbol for s in eligible],
                 "gate_counts": gate_counts,
                 "source": universe_info["source"]})
@@ -720,6 +780,10 @@ def cmd_dream_report(args) -> int:
         f"(filled {sum(1 for r in challenge.get('friction_pullback_log', []) if r.get('filled_at'))}, "
         f"no-fill {sum(1 for r in challenge.get('friction_pullback_log', []) if r.get('outcome') == 'no_fill')}) "
         "— virtual, koi order nahi; gate 0.20R barqarar",
+        f"- Capacity-blocked counterfactual: "
+        f"{len(challenge.get('capacity_blocked_log', []))} records "
+        f"(resolved {sum(1 for r in challenge.get('capacity_blocked_log', []) if r.get('status') == 'resolved')}) "
+        "— gates pass, sirf 1-position cap; hindsight warning, hadd barqarar",
         f"- Rejected 80+ counterfactual: "
         f"{len(challenge.get('rejected_counterfactual_log', []))} records "
         f"(resolved {sum(1 for r in challenge.get('rejected_counterfactual_log', []) if r.get('status') == 'resolved')}) "
