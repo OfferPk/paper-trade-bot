@@ -141,6 +141,147 @@
       "btc_regime": null,
       "status": "tracking",
       "outcome": null
+    },
+    {
+      "symbol": "BTCUSDT",
+      "recorded_at": "2026-12-25T00:57:02.250646+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=121",
+      "price": 47070.74,
+      "failed_points": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 47070.74,
+      "hypothetical_stop": 42726.63679250722,
+      "hypothetical_target": 53586.894811239166,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 44511.0,
+      "support_high": 45084.75,
+      "distance_above_support_pct": 4.41,
+      "distance_in_atr": 0.686,
+      "btc_regime": "mixed",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "recorded_at": "2026-12-25T00:57:02.250646+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=121",
+      "price": 1526.29,
+      "failed_points": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 1526.29,
+      "hypothetical_stop": 1378.6229008988214,
+      "hypothetical_target": 1747.7906486517677,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 1448.39,
+      "support_high": 1459.65,
+      "distance_above_support_pct": 4.57,
+      "distance_in_atr": 0.677,
+      "btc_regime": "mixed",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "recorded_at": "2026-12-25T00:57:02.250646+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=121",
+      "price": 59.23,
+      "failed_points": [
+        "a",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim",
+        "momentum (RSI 43.3)"
+      ],
+      "hypothetical_entry": 59.23,
+      "hypothetical_stop": 53.409722967453476,
+      "hypothetical_target": 67.96041554881978,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 56.5,
+      "support_high": 57.06,
+      "distance_above_support_pct": 3.8,
+      "distance_in_atr": 0.559,
+      "btc_regime": "mixed",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "BNBUSDT",
+      "recorded_at": "2026-12-25T00:57:02.250646+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BNBUSDT&interval=1d&limit=121",
+      "price": 453.95,
+      "failed_points": [
+        "a",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 453.95,
+      "hypothetical_stop": 418.5430428148369,
+      "hypothetical_target": 507.0604357777446,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 435.7,
+      "support_high": 442.69,
+      "distance_above_support_pct": 2.54,
+      "distance_in_atr": 0.477,
+      "btc_regime": "mixed",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "XRPUSDT",
+      "recorded_at": "2026-12-25T00:57:02.250646+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=XRPUSDT&interval=1d&limit=121",
+      "price": 0.775,
+      "failed_points": [
+        "a",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [
+        "momentum (RSI 40.9)"
+      ],
+      "hypothetical_entry": 0.775,
+      "hypothetical_stop": 0.7064864248663982,
+      "hypothetical_target": 0.8777703627004028,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 0.7356,
+      "support_high": 0.7484,
+      "distance_above_support_pct": 3.55,
+      "distance_in_atr": 0.582,
+      "btc_regime": "mixed",
+      "status": "tracking",
+      "outcome": null
     }
   ]
 }

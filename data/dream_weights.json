@@ -1,11 +1,117 @@
 {
   "weights": {
-    "trend": 25,
-    "momentum": 20,
-    "volume": 20,
-    "structure": 20,
-    "volatility": 15
+    "trend": 25.0,
+    "momentum": 18.0,
+    "volume": 18.0,
+    "structure": 24.0,
+    "volatility": 15.0
   },
-  "log": [],
+  "log": [
+    {
+      "at": "2026-12-24T18:20:00+00:00",
+      "symbol": "NEARUSDT",
+      "outcome": "lose",
+      "reason": "haar: volume layer ne dhoka diya, structure ko wazan do",
+      "before": {
+        "trend": 25,
+        "momentum": 20,
+        "volume": 20,
+        "structure": 20,
+        "volatility": 15
+      },
+      "after": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    },
+    {
+      "at": "2026-12-25T03:58:00+00:00",
+      "symbol": "AEROUSDT",
+      "outcome": "win",
+      "reason": "jeet: trend layer mazboot, structure kamzor",
+      "before": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "after": {
+        "trend": 27.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 20.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    },
+    {
+      "at": "2026-12-25T07:59:00+00:00",
+      "symbol": "HYPEUSDT",
+      "outcome": "lose",
+      "reason": "haar: trend layer ne dhoka diya, structure ko wazan do",
+      "before": {
+        "trend": 27.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 20.0,
+        "volatility": 15.0
+      },
+      "after": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    },
+    {
+      "at": "2026-12-25T09:32:00+00:00",
+      "symbol": "RUNEUSDT",
+      "outcome": "win",
+      "reason": "jeet: trend layer mazboot, momentum kamzor",
+      "before": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "after": {
+        "trend": 27.0,
+        "momentum": 18.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    },
+    {
+      "at": "2026-12-25T12:48:00+00:00",
+      "symbol": "AEROUSDT",
+      "outcome": "lose",
+      "reason": "haar: trend layer ne dhoka diya, structure ko wazan do",
+      "before": {
+        "trend": 27.0,
+        "momentum": 18.0,
+        "volume": 18.0,
+        "structure": 22.0,
+        "volatility": 15.0
+      },
+      "after": {
+        "trend": 25.0,
+        "momentum": 18.0,
+        "volume": 18.0,
+        "structure": 24.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    }
+  ],
   "warning": "Weights sirf shadow score mein badaltay hain, live qawaid nahi. Blueprint weights trend 25/momentum 20/volume 20/structure 20/volatility 15. Overfitting ka khatra hai — chhoti tabdeeli, hadd ke andar, wajah ke saath."
 }

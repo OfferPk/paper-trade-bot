@@ -135,8 +135,11 @@ class TestLedger(unittest.TestCase):
         candle = Candle(
             day=self.now.date(), symbol="TESTUSDT", open=100.1,
             high=100.5, low=100.0, close=100.45, volume=100,
-            open_time_ms=BASE_MS + 60_000,
-            close_time_ms=BASE_MS + 120_000 - 1)
+            # Claude 2026-12-25: exit candle entry ke baad khuli ho
+            open_time_ms=int((self.now + timedelta(minutes=1))
+                             .timestamp() * 1000),
+            close_time_ms=int((self.now + timedelta(minutes=2))
+                              .timestamp() * 1000) - 1)
         closed = check_shadow_exit(exp, "50x", [candle], self.config,
                                    now=self.now + timedelta(minutes=2))
         self.assertEqual(closed["outcome"], "win")
@@ -154,8 +157,11 @@ class TestLedger(unittest.TestCase):
         candle = Candle(
             day=self.now.date(), symbol="TESTUSDT", open=99.4,
             high=99.45, low=99.3, close=99.35, volume=100,
-            open_time_ms=BASE_MS + 60_000,
-            close_time_ms=BASE_MS + 120_000 - 1)
+            # Claude 2026-12-25: exit candle entry ke baad khuli ho
+            open_time_ms=int((self.now + timedelta(minutes=1))
+                             .timestamp() * 1000),
+            close_time_ms=int((self.now + timedelta(minutes=2))
+                              .timestamp() * 1000) - 1)
         closed = check_shadow_exit(exp, "100x", [candle], self.config,
                                    now=self.now + timedelta(minutes=2))
         self.assertEqual(closed["outcome"], "liquidation")
