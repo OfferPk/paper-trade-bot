@@ -1,336 +1,352 @@
 {
-  "paper_only": true,
-  "market": "CRYPTO_SPOT",
-  "direction": "long_only",
-  "leverage": false,
+ "paper_only": true,
+ "market": "CRYPTO_SPOT",
+ "direction": "long_only",
+ "leverage": false,
+ "currency": "USDT",
+ "initial_capital": 1000,
+ "watchlist": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT"
+ ],
+ "exchange": {
+  "primary": "mexc",
+  "fallback": "binance",
+  "interval": "1d",
+  "klines_limit": 120,
+  "mexc_base_url": "https://api.mexc.com",
+  "binance_base_url": "https://data-api.binance.vision",
+  "okx_base_url": "https://www.okx.com",
+  "sources": [
+   "mexc",
+   "binance",
+   "okx"
+  ],
+  "cross_exchange": {
+   "confirm_source": "binance",
+   "max_spread_pct": 0.5,
+   "note": "signal par doosri exchange qeemat se farq; zyada farq reject. Sirf public data, key/login nahi. Bybit is server se 403 geo-block 2026-12-25."
+  }
+ },
+ "fees": {
+  "buy_pct": 0.1,
+  "sell_pct": 0.1,
+  "note": "farzi assumption hai: fees 0.1%+0.1% aur slippage 0.05% entry/exit dono par; kisi exchange ki asal fee ka dawa nahi",
+  "slippage_pct": 0.05
+ },
+ "risk": {
+  "first_trades_count": 30,
+  "risk_pct_first_trades": 0.5,
+  "risk_pct_max_after_review": 1.0,
+  "max_new_trades_per_day": 1,
+  "max_positions": 2,
+  "min_cash_pct": 50,
+  "max_position_value": 250,
+  "time_stop_days": 7,
+  "weekly_loss_limit_pct": 2.0,
+  "max_consecutive_losses": 2
+ },
+ "checklist": {
+  "min_bars": 35,
+  "sma_period": 20,
+  "sma_slope_lookback": 5,
+  "support_lookback_bars": 30,
+  "support_tolerance_pct": 4.0,
+  "fomo_max_above_zone_pct": 2.5,
+  "min_confirmations": 3,
+  "rsi_period": 14,
+  "rsi_min": 50,
+  "rsi_max": 72,
+  "macd_fast": 12,
+  "macd_slow": 26,
+  "macd_signal": 9,
+  "volume_average_period": 20,
+  "volume_ratio_min": 1.0,
+  "atr_period": 14,
+  "atr_stop_multiplier": 1.5,
+  "stop_buffer_pct": 0.5,
+  "min_stop_distance_pct": 1.5,
+  "max_stop_distance_pct": 6.0,
+  "min_risk_reward": 1.5,
+  "target_risk_reward": 1.5
+ },
+ "data": {
+  "max_data_age_hours": 48,
+  "max_data_age_days": 2,
+  "timeout_seconds": 20,
+  "price_url_template": ""
+ },
+ "entry_zones": {},
+ "diagnostics": {
+  "correlation_lookback_days": 30,
+  "shadow_track_days": 7,
+  "shadow_file": "data/shadow_tracker.json",
+  "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
+ },
+ "dream": {
+  "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT/Claude ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. Sirf BAND (closed) candles signal mein jati hain, incomplete candle kabhi nahi. 10x zamanat nahi. DeepSeek GHOST-LADDER: sirf ranging mein wick sweep, partial exit ladder, survival/compounding nazariya.",
+  "challenge_file": "data/challenge_10_to_100.json",
+  "weights_file": "data/dream_weights.json",
+  "initial_capital": 10.0,
+  "target_capital": 100.0,
   "currency": "USDT",
-  "initial_capital": 1000,
-  "watchlist": [
+  "macro_filter": [
+   "BTCUSDT",
+   "ETHUSDT"
+  ],
+  "core_coins": [
+   "SOLUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "LINKUSDT",
+   "AVAXUSDT"
+  ],
+  "scout_coins": [
+   "SUIUSDT",
+   "DOGEUSDT",
+   "NEARUSDT",
+   "ARBUSDT",
+   "OPUSDT",
+   "INJUSDT"
+  ],
+  "blacklist": [
+   "PEPEUSDT",
+   "SHIBUSDT",
+   "FLOKIUSDT",
+   "BONKUSDT",
+   "WIFUSDT"
+  ],
+  "blacklist_note": "low-cap meme/hype coins dream pool se bahar hain",
+  "intervals": [
+   "1h",
+   "15m",
+   "4h",
+   "5m"
+  ],
+  "klines_limit_1h": 300,
+  "klines_limit_15m": 200,
+  "min_score": 80,
+  "weights": {
+   "trend": 25,
+   "momentum": 20,
+   "volume": 20,
+   "structure": 20,
+   "volatility": 15
+  },
+  "weight_bounds": {
+   "min": 5,
+   "max": 35,
+   "max_step": 2
+  },
+  "adx_trending_min": 25,
+  "adx_ranging_max": 20,
+  "atr_pct_choppy_min": 2.5,
+  "volume_spike_min": 1.5,
+  "scout_volume_min": 2.0,
+  "atr_stop_multiplier": 1.5,
+  "min_risk_reward": 1.5,
+  "min_profit_cost_multiple": 5.0,
+  "risk_pct": 2.0,
+  "max_open_trades": 1,
+  "cooldown_after_2_losses_hours": 2,
+  "cooldown_after_3_losses_hours": 6,
+  "daily_loss_limit_pct": 1.5,
+  "time_stop_hours": 4,
+  "phases": [
+   {
+    "name": "calibration",
+    "from": 10,
+    "to": 25
+   },
+   {
+    "name": "compounding",
+    "from": 25,
+    "to": 50
+   },
+   {
+    "name": "trailing",
+    "from": 50,
+    "to": 100
+   }
+  ],
+  "trailing_atr_multiplier": 1.5,
+  "real_money_gate": {
+   "min_paper_trades": 150,
+   "min_expectancy_r": 0.15,
+   "min_profit_factor": 1.5,
+   "max_drawdown_pct": 12
+  },
+  "weekly_loss_limit_pct": 5.0,
+  "max_drawdown_halt_pct": 12.0,
+  "max_friction_r": 0.2,
+  "correlated_portfolio_cap_pct": 1.5,
+  "kill_switch_note": "Sakht wala: rozana 1.5% (ChatGPT), 2 haar ke baad din band (Claude; purana 2 ghantay cooldown is se kam sakht tha), 3 haar par kam az kam 6 ghantay, haftawar 5%, peak se 12% drawdown par halt, balance 8 USDT par halt (12% drawdown 10 se 8.8 par pehle aata hai, dono rakhe hain). Position challenge balance ka zyada se zyada 50% (10 par takreeban 5 USDT), stop 3.5% se door ho to skip. Revenge trading mana hai.",
+  "weights_note": "ChatGPT Blueprint V1.0 Market Agreement Score: trend 25, momentum 20, volume 20, structure 20, volatility 15 = 100. 80+ sirf high-priority observation hai, auto buy nahi; shadow trade tamam gates pass honay par.",
+  "max_open_positions_live_note": 2,
+  "revenge_trading": "mana hai: haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai",
+  "klines_limit_4h": 260,
+  "max_position_pct": 50.0,
+  "max_stop_distance_pct": 3.5,
+  "halt_balance_usdt": 8.0,
+  "losses_day_band": 2,
+  "closed_candles_only": true,
+  "healthy_dip": {
+   "market_btc_4h_ema200_above": true,
+   "coin_4h_ema50_above": true,
+   "rsi_dip_low": 35,
+   "rsi_dip_high": 45,
+   "rsi_reclaim_above": 45,
+   "volume_ratio_min": 1.0,
+   "rs_7d_prefer_positive": true,
+   "atr_stop_multiplier": 1.5,
+   "target_risk_reward": 2.0
+  },
+  "claude_note": "Claude (chautha rehnuma, Free): market healthy, strong coin, entry on a dip. 80% win fees ke baad bhi nuqsan de sakta hai; asal paimana fees ke baad ausat munafa per trade hai. 0.4% ausat munafa par 10x ke liye takreeban 575 trades. Time-stop Claude 24 ghantay, challenge sakht 4 ghantay barqarar. Balance 8 USDT par halt, 2 haar ke baad din band.",
+  "guide_order_note": "Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana 95% limit istemal, 5% bachi.",
+  "tiers": {
+   "tier1_macro": [
     "BTCUSDT",
-    "ETHUSDT",
+    "ETHUSDT"
+   ],
+   "tier2_core": [
     "SOLUSDT",
     "BNBUSDT",
-    "XRPUSDT"
+    "XRPUSDT",
+    "LINKUSDT"
+   ],
+   "tier3_scout_half_size": [
+    "ARBUSDT",
+    "OPUSDT",
+    "INJUSDT"
+   ],
+   "scout_extra": [
+    "SUIUSDT",
+    "DOGEUSDT",
+    "NEARUSDT"
+   ],
+   "note": "DeepSeek tiers: Tier1 BTC/ETH regime tasdeeq, Tier2 SOL/BNB/XRP/LINK core (AVAX maujooda core barqarar), Tier3 ARB/OP/INJ aadha size zyada se zyada ek; SUI/DOGE/NEAR scout barqarar. Nayi listing/low-cap/high-funding se bacho."
+  },
+  "klines_limit_5m": 160,
+  "ghost_ladder": {
+   "range_lookback_15m": 32,
+   "sweep_recent_15m": 4,
+   "displacement_lookback_5m": 12,
+   "displacement_body_ratio_min": 0.6,
+   "retest_tolerance_pct": 0.3,
+   "note": "Sirf ranging/consolidation regime mein; trending mein signal nahi — no-trade filter hi 80/20 ka asal raaz hai (DeepSeek). 15m range, wick sweep baghair body close ke, 5m displacement, entry retest par. Sirf band candles."
+  },
+  "partial_exit": {
+   "enabled": true,
+   "levels": [
+    {
+     "r": 1.0,
+     "fraction": 0.5
+    },
+    {
+     "r": 2.0,
+     "fraction": 0.3
+    }
+   ],
+   "trailing_fraction": 0.2,
+   "note": "DeepSeek ladder: 50% 1R par, 30% 2R par, baqi 20% trailing. Fees/slippage har hisay par. Maujooda single target se farq: ladder on ho to 1R par aadha munafa band ho jata hai, baqi target/trailing/time-stop par. Config se band ho sakta hai."
+  },
+  "universe": {
+   "size": 160,
+   "candidates": 60,
+   "source": "MEXC public /api/v3/ticker/24hr quoteVolume",
+   "note": "Chief hukm 2026-12-24 20:22 PKT: coins double karke 150+ karo. Do marhala scan: pehle 160 zyada quote-volume USDT coins ki halki jaanch (liquidity hadd 75,000 USDT/24h (250,000 par sirf 66 coin eligible thay; tokenized-equity bahar karnay ke baad 75,000 hadd par universe ke 160 coin asal mein 87,000+ volume walay hain), blacklist/stablecoin/leveraged bahar, 24h change -2% se +20% candidate hadd), phir behtreen 30 candidate + maujooda watchlist par mukammal dream score band candles par. Candidate scout hai: volume 2 guna, funding, friction/regime/macro tamam gates aur aadha size laagu; score 80+ bhi auto buy nahi. Nayi listing ki tareekh public ticker mein nahi, is liye liquidity hadd hi hifazat hai, andaza nahi. Tokenized-equity pattern (base ON par khatam, maslan IRENON/MSTRON) bahar hai, woh crypto coin nahi.",
+   "deep_scan_candidates": 60,
+   "min_quote_volume_usdt": 75000,
+   "max_change_24h_pct": 20.0,
+   "min_change_24h_pct": -2.0,
+   "request_delay_seconds": 0.05,
+   "fetch_workers": 6,
+   "exclude_base_suffixes": [
+    "ON"
+   ]
+  },
+  "max_funding_rate_abs": 0.0005,
+  "deepseek_note": "DeepSeek (panchwan rehnuma) GHOST-LADDER: 10->100 prediction se nahi survival aur compounding se aata hai; asal paimana account kitne din zinda rehta hai. Pehle 200 paper trades, win kam az kam 60% aur positive expectancy, tab asal paisay ki baat (maujooda sakht shartein barqarar). RSI/MACD lagging honay par DeepSeek ne nahi liye; hamaray score mein hain, ikhtilaf note hai, saboot shadow se aayega. Risk ikhtilaf: rozana hadd 1.5% barqarar (DeepSeek 10%), kill balance 8 barqarar (DeepSeek 7), challenge risk 2% shadow barqarar (DeepSeek 1%).",
+  "friction_logger": {
+   "pullback_atr": 0.5,
+   "fill_below_limit_pct": 0.05,
+   "fill_window_hours": 2,
+   "counterfactual_horizons_hours": [
+    1,
+    4,
+    24
+   ],
+   "note": "Gemini hourly 2026-12-24 18:56 PKT teeno agents: friction gate 0.20R barqarar, sirf decomposition + virtual pullback-limit shadow logger + rejected 80+ counterfactual. Live qawaid nahi badaltay. Spread ka public data nahi to spread_pct null (data nahi), andaza nahi."
+  },
+  "shadow_score_cap": {
+   "choppy_cap": 75,
+   "low_volume_threshold": 0.8,
+   "low_volume_cap": 79,
+   "note": "Sirf shadow diagnostic cap: asal score/eligibility nahi badalta. LINK 93 choppy par teeno Gemini agents ne cap/penalty research kaha; saboot 30-50 rejected shadow outcomes ke baad hi qaida parakh hoga."
+  },
+  "min_notional_usdt": 5.0,
+  "accounting_note": "Claude adaptive 2026-12-24 20:56 PKT: intended_risk aur actual_risk alag, R=fees ke baad PnL/actual_risk, accounting_version 2; partial hissa min_notional_usdt 5 se chhota ho to partial nahi, poora exit. Friction chaura-stop/pullback teen-record parakh QAIDA-TABDEELI sirf shadow note, implement nahi; alignment tag/filter 50/100 records se pehle nahi."
+ },
+ "leverage_experiment": {
+  "note": "Chief hukm 2026-12-24 22:53 PKT: 1m/3m/5m tez scan + 50x/100x leverage SHADOW experiment alag ledger mein. Sirf farzi paisa, asal order/login kabhi nahi. Live 1000 USDT aur 10 USDT challenge qaiday barqarar. 3m MEXC spot interval nahi, band 1m candles se banta hai. Quick profit zamanat nahi.",
+  "shadow_only": true,
+  "real_orders": false,
+  "ledger_file": "data/leverage_experiment.json",
+  "initial_capital_per_sleeve": 10.0,
+  "leverages": [
+   50,
+   100
   ],
-  "exchange": {
-    "primary": "mexc",
-    "fallback": "binance",
-    "interval": "1d",
-    "klines_limit": 120,
-    "mexc_base_url": "https://api.mexc.com",
-    "binance_base_url": "https://data-api.binance.vision",
-    "okx_base_url": "https://www.okx.com",
-    "sources": [
-      "mexc",
-      "binance",
-      "okx"
-    ],
-    "cross_exchange": {
-      "confirm_source": "binance",
-      "max_spread_pct": 0.5,
-      "note": "signal par doosri exchange qeemat se farq; zyada farq reject. Sirf public data, key/login nahi. Bybit is server se 403 geo-block 2026-12-25."
-    }
-  },
-  "fees": {
-    "buy_pct": 0.1,
-    "sell_pct": 0.1,
-    "note": "farzi assumption hai: fees 0.1%+0.1% aur slippage 0.05% entry/exit dono par; kisi exchange ki asal fee ka dawa nahi",
-    "slippage_pct": 0.05
-  },
-  "risk": {
-    "first_trades_count": 30,
-    "risk_pct_first_trades": 0.5,
-    "risk_pct_max_after_review": 1.0,
-    "max_new_trades_per_day": 1,
-    "max_positions": 2,
-    "min_cash_pct": 50,
-    "max_position_value": 250,
-    "time_stop_days": 7,
-    "weekly_loss_limit_pct": 2.0,
-    "max_consecutive_losses": 2
-  },
-  "checklist": {
-    "min_bars": 35,
-    "sma_period": 20,
-    "sma_slope_lookback": 5,
-    "support_lookback_bars": 30,
-    "support_tolerance_pct": 4.0,
-    "fomo_max_above_zone_pct": 2.5,
-    "min_confirmations": 3,
-    "rsi_period": 14,
-    "rsi_min": 50,
-    "rsi_max": 72,
-    "macd_fast": 12,
-    "macd_slow": 26,
-    "macd_signal": 9,
-    "volume_average_period": 20,
-    "volume_ratio_min": 1.0,
-    "atr_period": 14,
-    "atr_stop_multiplier": 1.5,
-    "stop_buffer_pct": 0.5,
-    "min_stop_distance_pct": 1.5,
-    "max_stop_distance_pct": 6.0,
-    "min_risk_reward": 1.5,
-    "target_risk_reward": 1.5
-  },
-  "data": {
-    "max_data_age_hours": 48,
-    "max_data_age_days": 2,
-    "timeout_seconds": 20,
-    "price_url_template": ""
-  },
-  "entry_zones": {},
-  "diagnostics": {
-    "correlation_lookback_days": 30,
-    "shadow_track_days": 7,
-    "shadow_file": "data/shadow_tracker.json",
-    "note": "Gemini suggestions 2026-12-24: sirf logging/analytics, live qawaid nahi badaltay"
-  },
-  "dream": {
-    "note": "Dream engine SHADOW/CHALLENGE mode hai: alag farzi 10 USDT ledger, live 1000 USDT account aur 0.5% risk qaida nahi badalta. Risk 2% sirf challenge shadow hisaab mein hai (ChatGPT/Claude ne 0.5% kaha tha, live par wahi hai). Usool: Profit se pehle Survival, Survival ke baad Consistency. Sirf BAND (closed) candles signal mein jati hain, incomplete candle kabhi nahi. 10x zamanat nahi. DeepSeek GHOST-LADDER: sirf ranging mein wick sweep, partial exit ladder, survival/compounding nazariya.",
-    "challenge_file": "data/challenge_10_to_100.json",
-    "weights_file": "data/dream_weights.json",
-    "initial_capital": 10.0,
-    "target_capital": 100.0,
-    "currency": "USDT",
-    "macro_filter": [
-      "BTCUSDT",
-      "ETHUSDT"
-    ],
-    "core_coins": [
-      "SOLUSDT",
-      "BNBUSDT",
-      "XRPUSDT",
-      "LINKUSDT",
-      "AVAXUSDT"
-    ],
-    "scout_coins": [
-      "SUIUSDT",
-      "DOGEUSDT",
-      "NEARUSDT",
-      "ARBUSDT",
-      "OPUSDT",
-      "INJUSDT"
-    ],
-    "blacklist": [
-      "PEPEUSDT",
-      "SHIBUSDT",
-      "FLOKIUSDT",
-      "BONKUSDT",
-      "WIFUSDT"
-    ],
-    "blacklist_note": "low-cap meme/hype coins dream pool se bahar hain",
-    "intervals": [
-      "1h",
-      "15m",
-      "4h",
-      "5m"
-    ],
-    "klines_limit_1h": 300,
-    "klines_limit_15m": 200,
-    "min_score": 80,
-    "weights": {
-      "trend": 25,
-      "momentum": 20,
-      "volume": 20,
-      "structure": 20,
-      "volatility": 15
-    },
-    "weight_bounds": {
-      "min": 5,
-      "max": 35,
-      "max_step": 2
-    },
-    "adx_trending_min": 25,
-    "adx_ranging_max": 20,
-    "atr_pct_choppy_min": 2.5,
-    "volume_spike_min": 1.5,
-    "scout_volume_min": 2.0,
-    "atr_stop_multiplier": 1.5,
-    "min_risk_reward": 1.5,
-    "min_profit_cost_multiple": 5.0,
-    "risk_pct": 2.0,
-    "max_open_trades": 1,
-    "cooldown_after_2_losses_hours": 2,
-    "cooldown_after_3_losses_hours": 6,
-    "daily_loss_limit_pct": 1.5,
-    "time_stop_hours": 4,
-    "phases": [
-      {
-        "name": "calibration",
-        "from": 10,
-        "to": 25
-      },
-      {
-        "name": "compounding",
-        "from": 25,
-        "to": 50
-      },
-      {
-        "name": "trailing",
-        "from": 50,
-        "to": 100
-      }
-    ],
-    "trailing_atr_multiplier": 1.5,
-    "real_money_gate": {
-      "min_paper_trades": 150,
-      "min_expectancy_r": 0.15,
-      "min_profit_factor": 1.5,
-      "max_drawdown_pct": 12
-    },
-    "weekly_loss_limit_pct": 5.0,
-    "max_drawdown_halt_pct": 12.0,
-    "max_friction_r": 0.2,
-    "correlated_portfolio_cap_pct": 1.5,
-    "kill_switch_note": "Sakht wala: rozana 1.5% (ChatGPT), 2 haar ke baad din band (Claude; purana 2 ghantay cooldown is se kam sakht tha), 3 haar par kam az kam 6 ghantay, haftawar 5%, peak se 12% drawdown par halt, balance 8 USDT par halt (12% drawdown 10 se 8.8 par pehle aata hai, dono rakhe hain). Position challenge balance ka zyada se zyada 50% (10 par takreeban 5 USDT), stop 3.5% se door ho to skip. Revenge trading mana hai.",
-    "weights_note": "ChatGPT Blueprint V1.0 Market Agreement Score: trend 25, momentum 20, volume 20, structure 20, volatility 15 = 100. 80+ sirf high-priority observation hai, auto buy nahi; shadow trade tamam gates pass honay par.",
-    "max_open_positions_live_note": 2,
-    "revenge_trading": "mana hai: haar ke baad badla lene wali trade kabhi nahi, cooldown lazmi hai",
-    "klines_limit_4h": 260,
-    "max_position_pct": 50.0,
-    "max_stop_distance_pct": 3.5,
-    "halt_balance_usdt": 8.0,
-    "losses_day_band": 2,
-    "closed_candles_only": true,
-    "healthy_dip": {
-      "market_btc_4h_ema200_above": true,
-      "coin_4h_ema50_above": true,
-      "rsi_dip_low": 35,
-      "rsi_dip_high": 45,
-      "rsi_reclaim_above": 45,
-      "volume_ratio_min": 1.0,
-      "rs_7d_prefer_positive": true,
-      "atr_stop_multiplier": 1.5,
-      "target_risk_reward": 2.0
-    },
-    "claude_note": "Claude (chautha rehnuma, Free): market healthy, strong coin, entry on a dip. 80% win fees ke baad bhi nuqsan de sakta hai; asal paimana fees ke baad ausat munafa per trade hai. 0.4% ausat munafa par 10x ke liye takreeban 575 trades. Time-stop Claude 24 ghantay, challenge sakht 4 ghantay barqarar. Balance 8 USDT par halt, 2 haar ke baad din band.",
-    "guide_order_note": "Gemini dono agents zyada credit, har ghantay report; ChatGPT/Claude/DeepSeek normal account, hisaab walay doraniye par rozana 95% limit istemal, 5% bachi.",
-    "tiers": {
-      "tier1_macro": [
-        "BTCUSDT",
-        "ETHUSDT"
-      ],
-      "tier2_core": [
-        "SOLUSDT",
-        "BNBUSDT",
-        "XRPUSDT",
-        "LINKUSDT"
-      ],
-      "tier3_scout_half_size": [
-        "ARBUSDT",
-        "OPUSDT",
-        "INJUSDT"
-      ],
-      "scout_extra": [
-        "SUIUSDT",
-        "DOGEUSDT",
-        "NEARUSDT"
-      ],
-      "note": "DeepSeek tiers: Tier1 BTC/ETH regime tasdeeq, Tier2 SOL/BNB/XRP/LINK core (AVAX maujooda core barqarar), Tier3 ARB/OP/INJ aadha size zyada se zyada ek; SUI/DOGE/NEAR scout barqarar. Nayi listing/low-cap/high-funding se bacho."
-    },
-    "klines_limit_5m": 160,
-    "ghost_ladder": {
-      "range_lookback_15m": 32,
-      "sweep_recent_15m": 4,
-      "displacement_lookback_5m": 12,
-      "displacement_body_ratio_min": 0.6,
-      "retest_tolerance_pct": 0.3,
-      "note": "Sirf ranging/consolidation regime mein; trending mein signal nahi — no-trade filter hi 80/20 ka asal raaz hai (DeepSeek). 15m range, wick sweep baghair body close ke, 5m displacement, entry retest par. Sirf band candles."
-    },
-    "partial_exit": {
-      "enabled": true,
-      "levels": [
-        {
-          "r": 1.0,
-          "fraction": 0.5
-        },
-        {
-          "r": 2.0,
-          "fraction": 0.3
-        }
-      ],
-      "trailing_fraction": 0.2,
-      "note": "DeepSeek ladder: 50% 1R par, 30% 2R par, baqi 20% trailing. Fees/slippage har hisay par. Maujooda single target se farq: ladder on ho to 1R par aadha munafa band ho jata hai, baqi target/trailing/time-stop par. Config se band ho sakta hai."
-    },
-    "universe": {
-      "size": 160,
-      "candidates": 60,
-      "source": "MEXC public /api/v3/ticker/24hr quoteVolume",
-      "note": "Chief hukm 2026-12-24 20:22 PKT: coins double karke 150+ karo. Do marhala scan: pehle 160 zyada quote-volume USDT coins ki halki jaanch (liquidity hadd 75,000 USDT/24h (250,000 par sirf 66 coin eligible thay; tokenized-equity bahar karnay ke baad 75,000 hadd par universe ke 160 coin asal mein 87,000+ volume walay hain), blacklist/stablecoin/leveraged bahar, 24h change -2% se +20% candidate hadd), phir behtreen 30 candidate + maujooda watchlist par mukammal dream score band candles par. Candidate scout hai: volume 2 guna, funding, friction/regime/macro tamam gates aur aadha size laagu; score 80+ bhi auto buy nahi. Nayi listing ki tareekh public ticker mein nahi, is liye liquidity hadd hi hifazat hai, andaza nahi. Tokenized-equity pattern (base ON par khatam, maslan IRENON/MSTRON) bahar hai, woh crypto coin nahi.",
-      "deep_scan_candidates": 60,
-      "min_quote_volume_usdt": 75000,
-      "max_change_24h_pct": 20.0,
-      "min_change_24h_pct": -2.0,
-      "request_delay_seconds": 0.05,
-      "fetch_workers": 6,
-      "exclude_base_suffixes": [
-        "ON"
-      ]
-    },
-    "max_funding_rate_abs": 0.0005,
-    "deepseek_note": "DeepSeek (panchwan rehnuma) GHOST-LADDER: 10->100 prediction se nahi survival aur compounding se aata hai; asal paimana account kitne din zinda rehta hai. Pehle 200 paper trades, win kam az kam 60% aur positive expectancy, tab asal paisay ki baat (maujooda sakht shartein barqarar). RSI/MACD lagging honay par DeepSeek ne nahi liye; hamaray score mein hain, ikhtilaf note hai, saboot shadow se aayega. Risk ikhtilaf: rozana hadd 1.5% barqarar (DeepSeek 10%), kill balance 8 barqarar (DeepSeek 7), challenge risk 2% shadow barqarar (DeepSeek 1%).",
-    "friction_logger": {
-      "pullback_atr": 0.5,
-      "fill_below_limit_pct": 0.05,
-      "fill_window_hours": 2,
-      "counterfactual_horizons_hours": [
-        1,
-        4,
-        24
-      ],
-      "note": "Gemini hourly 2026-12-24 18:56 PKT teeno agents: friction gate 0.20R barqarar, sirf decomposition + virtual pullback-limit shadow logger + rejected 80+ counterfactual. Live qawaid nahi badaltay. Spread ka public data nahi to spread_pct null (data nahi), andaza nahi."
-    },
-    "shadow_score_cap": {
-      "choppy_cap": 75,
-      "low_volume_threshold": 0.8,
-      "low_volume_cap": 79,
-      "note": "Sirf shadow diagnostic cap: asal score/eligibility nahi badalta. LINK 93 choppy par teeno Gemini agents ne cap/penalty research kaha; saboot 30-50 rejected shadow outcomes ke baad hi qaida parakh hoga."
-    },
-    "min_notional_usdt": 5.0,
-    "accounting_note": "Claude adaptive 2026-12-24 20:56 PKT: intended_risk aur actual_risk alag, R=fees ke baad PnL/actual_risk, accounting_version 2; partial hissa min_notional_usdt 5 se chhota ho to partial nahi, poora exit. Friction chaura-stop/pullback teen-record parakh QAIDA-TABDEELI sirf shadow note, implement nahi; alignment tag/filter 50/100 records se pehle nahi."
-  },
-  "leverage_experiment": {
-    "note": "Chief hukm 2026-12-24 22:53 PKT: 1m/3m/5m tez scan + 50x/100x leverage SHADOW experiment alag ledger mein. Sirf farzi paisa, asal order/login kabhi nahi. Live 1000 USDT aur 10 USDT challenge qaiday barqarar. 3m MEXC spot interval nahi, band 1m candles se banta hai. Quick profit zamanat nahi.",
-    "shadow_only": true,
-    "real_orders": false,
-    "ledger_file": "data/leverage_experiment.json",
-    "initial_capital_per_sleeve": 10.0,
-    "leverages": [
-      50,
-      100
-    ],
-    "margin_pct_of_balance": 10.0,
-    "daily_loss_limit_pct": 20.0,
-    "max_trades_per_day": 10,
-    "time_stop_minutes": 60,
-    "maintenance_margin_pct": 0.5,
-    "taker_fee_pct": 0.05,
-    "slippage_pct": 0.02,
-    "funding_rate_pct_per_8h": 0.01,
-    "stop_liquidation_safety_factor": 0.7,
-    "min_target_cost_multiple": 3.0,
-    "assumptions_note": "maintenance 0.5%, taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01%/8h prorated — sab farzi assumption, asal exchange fee/liquidation formula ka dawa nahi. 100x par margin 1 USDT, notional 100, fees+slippage round trip takreeban 0.14 USDT yani margin ka 14%.",
-    "scalp": {
-      "intervals": [
-        "1m",
-        "3m",
-        "5m"
-      ],
-      "klines_limit_1m": 300,
-      "max_symbols": 60,
-      "ema_fast": 9,
-      "ema_slow": 21,
-      "vwap_period": 48,
-      "vwap_period_1m": 60,
-      "momentum_lookback_5m": 3,
-      "min_momentum_pct": 0.15,
-      "volume_period": 20,
-      "min_volume_ratio": 1.5,
-      "atr_stop_multiplier": 1.0,
-      "min_stop_distance_pct": 0.25,
-      "target_risk_reward": 1.5,
-      "note": "Sharaait tamam lazmi: 5m EMA9>EMA21, qeemat 5m VWAP se oopar, 5m momentum >=0.15%, 5m volume ratio >=1.5, 3m EMA9>EMA21, 1m EMA9>EMA21 aur qeemat 1m VWAP se oopar. Sirf band candles, long only."
-    }
+  "margin_pct_of_balance": 10.0,
+  "daily_loss_limit_pct": 20.0,
+  "max_trades_per_day": 10,
+  "time_stop_minutes": 60,
+  "maintenance_margin_pct": 0.5,
+  "taker_fee_pct": 0.05,
+  "slippage_pct": 0.02,
+  "funding_rate_pct_per_8h": 0.01,
+  "stop_liquidation_safety_factor": 0.7,
+  "min_target_cost_multiple": 3.0,
+  "assumptions_note": "maintenance 0.5%, taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01%/8h prorated — sab farzi assumption, asal exchange fee/liquidation formula ka dawa nahi. 100x par margin 1 USDT, notional 100, fees+slippage round trip takreeban 0.14 USDT yani margin ka 14%.",
+  "scalp": {
+   "intervals": [
+    "1m",
+    "3m",
+    "5m"
+   ],
+   "klines_limit_1m": 300,
+   "max_symbols": 60,
+   "ema_fast": 9,
+   "ema_slow": 21,
+   "vwap_period": 48,
+   "vwap_period_1m": 60,
+   "momentum_lookback_5m": 3,
+   "min_momentum_pct": 0.15,
+   "volume_period": 20,
+   "min_volume_ratio": 1.5,
+   "atr_stop_multiplier": 1.0,
+   "min_stop_distance_pct": 0.25,
+   "target_risk_reward": 1.5,
+   "note": "Sharaait tamam lazmi, simt 5m EMA9/21 se tay: long mein EMA9>EMA21, qeemat VWAP oopar, momentum >=0.15%; short mein sab mirror (EMA9<EMA21, qeemat VWAP neechay, momentum <=-0.15%); volume ratio >=1.5 dono simt. Sirf band candles. Chief hukm 2026-12-26 short/long dono.",
+   "directions": [
+    "long",
+    "short"
+   ],
+   "max_momentum_abs_pct": 0.85
   }
+ },
+ "wallet_20": {
+  "note": "Chief hukm 2026-12-26 02:36 PKT: nayi short/long strategy ka alag shadow wallet, har trade 20 dollar ticket, end par wallet check. Shuru 200 USDT taake 10 ticket ghoom sakein. Leverage 50x (100x costs margin ka ~14% aur liquidation 0.5% par hai). Purani sleeves alag barqarar, mix nahi. Sirf farzi paisa.",
+  "shadow_only": true,
+  "real_orders": false,
+  "ledger_file": "data/wallet_20.json",
+  "initial_capital": 200.0,
+  "ticket_margin": 20.0,
+  "leverage": 50,
+  "daily_loss_limit": 40.0,
+  "max_trades_per_day": 10
+ }
 }

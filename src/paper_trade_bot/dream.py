@@ -141,6 +141,13 @@ class DreamScore:
     # saboot ki ginti (signal/counterfactual/pullback) isi se dedupe
     # hoti hai, scan ke clock-hour se nahi (2026-12-24 19:56 sabak).
     candle_open_time_ms: int | None = None
+    # Chief hukm 2026-12-26 short/long: simt diagnostic hai —
+    # challenge spot long qaida proof-lock par barqarar hai, short
+    # trade challenge mein nahi khulti; short simt leverage/wallet
+    # shadow mein chalti hai. short_stop/target mirror faasla hai.
+    direction: str = "long"
+    short_stop: float = 0.0
+    short_target: float = 0.0
 
     def summary(self) -> str:
         layers = " ".join(
@@ -162,7 +169,7 @@ class DreamScore:
                 if fb else "")
         return (f"{self.symbol} [{self.kind}/{self.tier}] score {self.total:.2f}/100{cap}{fric} "
                 f"OF-body {of} "
-                f"({layers}) regime {self.regime} qeemat {self.price:.4f} "
+                f"({layers}) regime {self.regime} simt {self.direction} qeemat {self.price:.4f} "
                 f"vol {self.volume_ratio_value} RS {self.relative_strength} "
                 f"signals: {sig} -> {state}; " + "; ".join(self.reasons))
 
@@ -1058,10 +1065,33 @@ def resolver_health(challenge):
         # Gemini 19:56: status (legacy horizon) aur seq_status
         # (sequential) alag resolver hain; union ke saath dono alag
         # ginno taake 50 vs 6 jaisa farq ghalat sample na banay.
+        # Claude 2026-12-25 22:56: resolved_by breakdown lazmi hai.
+        # status='resolved' legacy horizon (1/4/24h price move) hai,
+        # sequential stop/target/time-stop NAHI — is liye horizon_only
+        # alag ginna hai taake gate faisla ghalat sample par na ho.
+        # pullback closed/expired_no_fill = pullback_sim. Unknown
+        # resolved test fail samjha jayega (diagnostics invariant).
+        resolved_by = {"status_horizon": 0, "seq": 0,
+                       "pullback_sim": 0, "unknown": 0}
+        for r in log:
+            if outcome_state(r)["state"] != "resolved":
+                continue
+            if r.get("seq_status") == "resolved":
+                resolved_by["seq"] += 1
+            elif r.get("status") in ("closed", "expired_no_fill"):
+                resolved_by["pullback_sim"] += 1
+            elif r.get("status") == "resolved":
+                resolved_by["status_horizon"] += 1
+            else:
+                resolved_by["unknown"] += 1
         out[key] = {"total": len(log), "resolved": resolved,
                     "status_resolved": status_resolved,
                     "seq_resolved": seq_resolved,
                     "resolved_both": both,
+                    "resolved_by": resolved_by,
+                    "horizon_only_resolved":
+                        resolved_by["status_horizon"],
+                    "sequential_resolved": resolved_by["seq"],
                     "integrity_mismatch": bool(
                         resolved != sum(
                             1 for r in log
@@ -2213,6 +2243,9 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         recent_low = min(ds1h.lows[-30:])
         support_dist_atr = round((price - recent_low) / atr_value, 3)
     proxy = order_flow_proxy(ds1h.last)
+    _e20, _e50 = ema(ds1h.closes, 20), ema(ds1h.closes, 50)
+    _direction = ("short" if _e20 is not None and _e50 is not None
+                  and _e20 < _e50 else "long")
     return DreamScore(
         symbol=symbol, kind=kind, tier=tier_for_symbol(symbol, config),
         price=price, regime=regime_info["regime"],
@@ -2231,6 +2264,9 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         relative_strength=rs, distance_in_atr=support_dist_atr,
         signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at,
         candle_open_time_ms=ds1h.last.open_time_ms,
+        direction=_direction,
+        short_stop=round(price + stop_dist, 8),
+        short_target=round(price - target_dist, 8),
         indicators={
             "obv": (round(obv_series(ds1h.closes, ds1h.volumes)[-1], 2)
                     if ds1h.closes else None),
@@ -3885,21 +3921,34 @@ def resolver_registry_report(challenge, now,
         horizon = float(spec["horizon_hours"])
         due = resolved = 0
         gap_counts = {}
+        gap_on_resolved = 0
         for rec in records:
             state = classify_resolver_record(rec, now, horizon)
             # Claude 20:56: ek hi outcome_state khata (health bhi).
-            if outcome_state(rec)["state"] == "resolved":
+            is_resolved = outcome_state(rec)["state"] == "resolved"
+            if is_resolved:
                 resolved += 1
             elif spec.get("resolvable", True) and state != "pending":
                 due += 1
+            # Claude 2026-12-25 22:56: resolved record par purana
+            # gap code saath chal raha tha, is liye gap jama
+            # data_gap se zyada tha (farq = status-resolved ginti).
+            # Gap sirf ghair-resolved par ginno; resolved par gap
+            # alag nishan hai, record badla nahi jata.
             code = rec.get("gap_code") or gap_reason_code(rec)
-            if code:
+            if is_resolved:
+                # Sirf record par likha hua purana gap nishan;
+                # derived code resolved par nahi lagaya jata.
+                if rec.get("gap_code") or rec.get("data_gap_reason"):
+                    gap_on_resolved += 1
+            elif code:
                 gap_counts[code] = gap_counts.get(code, 0) + 1
         run_attempted = int(run_attempted_by_bucket.get(name, 0))
         buckets[name] = {
             "total": len(records), "due": due,
             "run_attempted": run_attempted, "resolved": resolved,
             "gap_reason_counts": gap_counts,
+            "gap_on_resolved": gap_on_resolved,
             "horizon_hours": horizon, "kind": spec["kind"],
             "resolvable": spec.get("resolvable", True),
         }

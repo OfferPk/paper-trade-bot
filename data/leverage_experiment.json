@@ -7,8 +7,41 @@
   "50x": {
    "leverage": 50,
    "initial_capital": 10.0,
-   "balance": 9.344763,
-   "open_trade": null,
+   "balance": 8.108502,
+   "open_trade": {
+    "symbol": "TIAUSDT",
+    "leverage": 50,
+    "entry": 0.2473,
+    "stop": 0.246441749889479,
+    "target": 0.24858737516578147,
+    "liquidation_price": 0.2435905,
+    "margin": 0.81085,
+    "notional": 40.54251,
+    "quantity": 163.94059846340477,
+    "opened_at": "2026-12-26T02:35:24.955899+05:00",
+    "entry_candle_open_time_ms": 1798234440000,
+    "signal": {
+     "momentum_5m_pct": 0.6512,
+     "volume_ratio_5m": 2.073,
+     "stop_distance_pct": 0.347,
+     "checks": {
+      "5m_ema9_21": true,
+      "5m_vwap": true,
+      "5m_momentum": true,
+      "5m_volume": true,
+      "3m_ema9_21": true,
+      "1m_ema9_21": true,
+      "1m_vwap": true
+     }
+    },
+    "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+    "shadow_only": true,
+    "signal_id": "TIAUSDT:1798234440000",
+    "reentry_no": 3,
+    "minutes_since_last_exit": 2.42,
+    "would_block_cooldown": true,
+    "exit_uncovered_seconds": 35
+   },
    "closed_trades": [
     {
      "symbol": "BMTUSDT",
@@ -519,6 +552,384 @@
      },
      "holding_minutes": 10.69,
      "exit_at": "2026-12-25T05:31:00+05:00"
+    },
+    {
+     "symbol": "CTUSDT",
+     "leverage": 50,
+     "entry": 0.152,
+     "stop": 0.15127356732108807,
+     "target": 0.15308964901836788,
+     "liquidation_price": 0.14972,
+     "margin": 0.934476,
+     "notional": 46.723815,
+     "quantity": 307.3935197368421,
+     "opened_at": "2026-12-26T00:04:41.468757+05:00",
+     "entry_candle_open_time_ms": 1798225380000,
+     "signal": {
+      "momentum_5m_pct": 0.3971,
+      "volume_ratio_5m": 4.137,
+      "stop_distance_pct": 0.4779,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=CTUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "CTUSDT:1798225380000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 18,
+     "exit": 0.15127356732108807,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.288747,
+     "gross_pnl_before_costs": -0.223301,
+     "costs": {
+      "entry_fee": 0.023362,
+      "exit_fee": 0.023362,
+      "slippage_cost": 0.01869,
+      "funding_cost": 3.2e-05,
+      "total_cost": 0.065446,
+      "total_cost_margin_pct": 7.003,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 3.31,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:08:00+05:00"
+    },
+    {
+     "symbol": "TIAUSDT",
+     "leverage": 50,
+     "entry": 0.2462,
+     "stop": 0.24542599833069392,
+     "target": 0.24736100250395912,
+     "liquidation_price": 0.242507,
+     "margin": 0.905602,
+     "notional": 45.28008,
+     "quantity": 183.91584077985377,
+     "opened_at": "2026-12-26T00:09:18.101633+05:00",
+     "entry_candle_open_time_ms": 1798225680000,
+     "signal": {
+      "momentum_5m_pct": 0.4488,
+      "volume_ratio_5m": 2.986,
+      "stop_distance_pct": 0.3144,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "TIAUSDT:1798225680000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 41,
+     "exit": 0.24542599833069392,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.205787,
+     "gross_pnl_before_costs": -0.142351,
+     "costs": {
+      "entry_fee": 0.02264,
+      "exit_fee": 0.02264,
+      "slippage_cost": 0.018112,
+      "funding_cost": 4.4e-05,
+      "total_cost": 0.063436,
+      "total_cost_margin_pct": 7.005,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 4.7,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:14:00+05:00"
+    },
+    {
+     "symbol": "CTUSDT",
+     "leverage": 50,
+     "entry": 0.1513,
+     "stop": 0.15054854202315704,
+     "target": 0.15242718696526442,
+     "liquidation_price": 0.1490305,
+     "margin": 0.885023,
+     "notional": 44.251145,
+     "quantity": 292.47286847323204,
+     "opened_at": "2026-12-26T00:14:38.336263+05:00",
+     "entry_candle_open_time_ms": 1798225980000,
+     "signal": {
+      "momentum_5m_pct": 0.7294,
+      "volume_ratio_5m": 5.072,
+      "stop_distance_pct": 0.4967,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=CTUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "CTUSDT:1798225980000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 6.64,
+     "would_block_cooldown": true,
+     "exit_uncovered_seconds": 21,
+     "exit": 0.15054854202315704,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.281754,
+     "gross_pnl_before_costs": -0.219781,
+     "costs": {
+      "entry_fee": 0.022126,
+      "exit_fee": 0.022126,
+      "slippage_cost": 0.0177,
+      "funding_cost": 2.2e-05,
+      "total_cost": 0.061973,
+      "total_cost_margin_pct": 7.002,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 2.36,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:17:00+05:00"
+    },
+    {
+     "symbol": "PENDLEUSDT",
+     "leverage": 50,
+     "entry": 0.961,
+     "stop": 0.9582847610356076,
+     "target": 0.9650728584465885,
+     "liquidation_price": 0.946585,
+     "margin": 0.856847,
+     "notional": 42.842375,
+     "quantity": 44.5810353798127,
+     "opened_at": "2026-12-26T00:24:31.430357+05:00",
+     "entry_candle_open_time_ms": 1798226580000,
+     "signal": {
+      "momentum_5m_pct": 0.4184,
+      "volume_ratio_5m": 9.073,
+      "stop_distance_pct": 0.2825,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PENDLEUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "PENDLEUSDT:1798226580000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 28,
+     "exit": 0.9582847610356076,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.181308,
+     "gross_pnl_before_costs": -0.121048,
+     "costs": {
+      "entry_fee": 0.021421,
+      "exit_fee": 0.021421,
+      "slippage_cost": 0.017137,
+      "funding_cost": 0.000281,
+      "total_cost": 0.06026,
+      "total_cost_margin_pct": 7.033,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 31.48,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:56:00+05:00"
+    },
+    {
+     "symbol": "FETUSDT",
+     "leverage": 50,
+     "entry": 0.0813,
+     "stop": 0.08101404585829208,
+     "target": 0.08172893121256186,
+     "liquidation_price": 0.0800805,
+     "margin": 0.838717,
+     "notional": 41.935835,
+     "quantity": 515.8159286592866,
+     "opened_at": "2026-12-26T01:45:18.406828+05:00",
+     "entry_candle_open_time_ms": 1798231440000,
+     "signal": {
+      "momentum_5m_pct": 0.8685,
+      "volume_ratio_5m": 6.318,
+      "stop_distance_pct": 0.3517,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=FETUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "FETUSDT:1798231440000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 41,
+     "exit": 0.08101404585829208,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.206225,
+     "gross_pnl_before_costs": -0.1475,
+     "costs": {
+      "entry_fee": 0.020968,
+      "exit_fee": 0.020968,
+      "slippage_cost": 0.016774,
+      "funding_cost": 1.5e-05,
+      "total_cost": 0.058725,
+      "total_cost_margin_pct": 7.002,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 1.69,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T01:47:00+05:00"
+    },
+    {
+     "symbol": "FETUSDT",
+     "leverage": 50,
+     "entry": 0.081,
+     "stop": 0.08071453513874864,
+     "target": 0.08142819729187704,
+     "liquidation_price": 0.079785,
+     "margin": 0.818094,
+     "notional": 40.90471,
+     "quantity": 504.9964197530864,
+     "opened_at": "2026-12-26T01:49:53.364403+05:00",
+     "entry_candle_open_time_ms": 1798231680000,
+     "signal": {
+      "momentum_5m_pct": 0.8685,
+      "volume_ratio_5m": 6.318,
+      "stop_distance_pct": 0.3524,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=FETUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "FETUSDT:1798231680000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 2.89,
+     "would_block_cooldown": true,
+     "exit_uncovered_seconds": 6,
+     "exit": 0.08071453513874864,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.201435,
+     "gross_pnl_before_costs": -0.144159,
+     "costs": {
+      "entry_fee": 0.020452,
+      "exit_fee": 0.020452,
+      "slippage_cost": 0.016362,
+      "funding_cost": 9e-06,
+      "total_cost": 0.057276,
+      "total_cost_margin_pct": 7.001,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 1.11,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T01:51:00+05:00"
+    },
+    {
+     "symbol": "TIAUSDT",
+     "leverage": 50,
+     "entry": 0.2468,
+     "stop": 0.24603744981519854,
+     "target": 0.24794382527720216,
+     "liquidation_price": 0.243098,
+     "margin": 0.797951,
+     "notional": 39.897535,
+     "quantity": 161.6593800648298,
+     "opened_at": "2026-12-26T02:25:58.876939+05:00",
+     "entry_candle_open_time_ms": 1798233900000,
+     "signal": {
+      "momentum_5m_pct": 0.3662,
+      "volume_ratio_5m": 1.507,
+      "stop_distance_pct": 0.309,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "TIAUSDT:1798233900000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 131.98,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 1,
+     "exit": 0.24794382527720216,
+     "exit_reason": "target",
+     "outcome": "win",
+     "pnl": 0.128995,
+     "gross_pnl_before_costs": 0.18491,
+     "costs": {
+      "entry_fee": 0.019949,
+      "exit_fee": 0.019949,
+      "slippage_cost": 0.015959,
+      "funding_cost": 5.8e-05,
+      "total_cost": 0.055915,
+      "total_cost_margin_pct": 7.007,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 7.02,
+     "mfe_price_r": null,
+     "exit_price_r": 1.5,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T02:33:00+05:00"
     }
    ],
    "halted": false,
@@ -527,8 +938,41 @@
   "100x": {
    "leverage": 100,
    "initial_capital": 10.0,
-   "balance": 8.156919,
-   "open_trade": null,
+   "balance": 7.697781,
+   "open_trade": {
+    "symbol": "TIAUSDT",
+    "leverage": 100,
+    "entry": 0.2473,
+    "stop": 0.246441749889479,
+    "target": 0.24858737516578147,
+    "liquidation_price": 0.2460635,
+    "margin": 0.769778,
+    "notional": 76.97781,
+    "quantity": 311.2729882733522,
+    "opened_at": "2026-12-26T02:35:24.955899+05:00",
+    "entry_candle_open_time_ms": 1798234440000,
+    "signal": {
+     "momentum_5m_pct": 0.6512,
+     "volume_ratio_5m": 2.073,
+     "stop_distance_pct": 0.347,
+     "checks": {
+      "5m_ema9_21": true,
+      "5m_vwap": true,
+      "5m_momentum": true,
+      "5m_volume": true,
+      "3m_ema9_21": true,
+      "1m_ema9_21": true,
+      "1m_vwap": true
+     }
+    },
+    "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+    "shadow_only": true,
+    "signal_id": "TIAUSDT:1798234440000",
+    "reentry_no": 3,
+    "minutes_since_last_exit": 2.42,
+    "would_block_cooldown": true,
+    "exit_uncovered_seconds": 35
+   },
    "closed_trades": [
     {
      "symbol": "HYPEUSDT",
@@ -813,6 +1257,168 @@
      },
      "holding_minutes": 34.41,
      "exit_at": "2026-12-25T06:24:00+05:00"
+    },
+    {
+     "symbol": "TIAUSDT",
+     "leverage": 100,
+     "entry": 0.2462,
+     "stop": 0.24542599833069392,
+     "target": 0.24736100250395912,
+     "liquidation_price": 0.244969,
+     "margin": 0.815692,
+     "notional": 81.56919,
+     "quantity": 331.31271324126726,
+     "opened_at": "2026-12-26T00:09:18.101633+05:00",
+     "entry_candle_open_time_ms": 1798225680000,
+     "signal": {
+      "momentum_5m_pct": 0.4488,
+      "volume_ratio_5m": 2.986,
+      "stop_distance_pct": 0.3144,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "TIAUSDT:1798225680000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 41,
+     "exit": 0.24542599833069392,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.370714,
+     "gross_pnl_before_costs": -0.256437,
+     "costs": {
+      "entry_fee": 0.040785,
+      "exit_fee": 0.040785,
+      "slippage_cost": 0.032628,
+      "funding_cost": 8e-05,
+      "total_cost": 0.114277,
+      "total_cost_margin_pct": 14.01,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 4.7,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:14:00+05:00"
+    },
+    {
+     "symbol": "PENDLEUSDT",
+     "leverage": 100,
+     "entry": 0.961,
+     "stop": 0.9582847610356076,
+     "target": 0.9650728584465885,
+     "liquidation_price": 0.956195,
+     "margin": 0.77862,
+     "notional": 77.86205,
+     "quantity": 81.02190426638917,
+     "opened_at": "2026-12-26T00:24:31.430357+05:00",
+     "entry_candle_open_time_ms": 1798226580000,
+     "signal": {
+      "momentum_5m_pct": 0.4184,
+      "volume_ratio_5m": 9.073,
+      "stop_distance_pct": 0.2825,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PENDLEUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "PENDLEUSDT:1798226580000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 28,
+     "exit": 0.9582847610356076,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -0.329511,
+     "gross_pnl_before_costs": -0.219994,
+     "costs": {
+      "entry_fee": 0.038931,
+      "exit_fee": 0.038931,
+      "slippage_cost": 0.031145,
+      "funding_cost": 0.000511,
+      "total_cost": 0.109517,
+      "total_cost_margin_pct": 14.066,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 31.48,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T00:56:00+05:00"
+    },
+    {
+     "symbol": "TIAUSDT",
+     "leverage": 100,
+     "entry": 0.2468,
+     "stop": 0.24603744981519854,
+     "target": 0.24794382527720216,
+     "liquidation_price": 0.245566,
+     "margin": 0.745669,
+     "notional": 74.56694,
+     "quantity": 302.13508914100487,
+     "opened_at": "2026-12-26T02:25:58.876939+05:00",
+     "entry_candle_open_time_ms": 1798233900000,
+     "signal": {
+      "momentum_5m_pct": 0.3662,
+      "volume_ratio_5m": 1.507,
+      "stop_distance_pct": 0.309,
+      "checks": {
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TIAUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "TIAUSDT:1798233900000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 131.98,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 1,
+     "exit": 0.24794382527720216,
+     "exit_reason": "target",
+     "outcome": "win",
+     "pnl": 0.241087,
+     "gross_pnl_before_costs": 0.34559,
+     "costs": {
+      "entry_fee": 0.037283,
+      "exit_fee": 0.037283,
+      "slippage_cost": 0.029827,
+      "funding_cost": 0.000109,
+      "total_cost": 0.104503,
+      "total_cost_margin_pct": 14.015,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 7.02,
+     "mfe_price_r": null,
+     "exit_price_r": 1.5,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-26T02:33:00+05:00"
     }
    ],
    "halted": false,
@@ -1202,6 +1808,210 @@
     "100x"
    ],
    "candle_open_time_ms": 1798159680000
+  },
+  {
+   "at": "2026-12-26T00:04:41.468757+05:00",
+   "symbol": "CTUSDT",
+   "price": 0.152,
+   "passed": true,
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798225380000
+  },
+  {
+   "at": "2026-12-26T00:09:18.101633+05:00",
+   "symbol": "TIAUSDT",
+   "price": 0.2462,
+   "passed": true,
+   "opened_sleeves": [
+    "50x",
+    "100x"
+   ],
+   "candle_open_time_ms": 1798225680000
+  },
+  {
+   "at": "2026-12-26T00:14:38.336263+05:00",
+   "symbol": "CTUSDT",
+   "price": 0.1513,
+   "passed": true,
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798225980000
+  },
+  {
+   "at": "2026-12-26T00:19:28.525275+05:00",
+   "symbol": "PENDLEUSDT",
+   "price": 0.959,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798226280000,
+   "skipped_reasons": [
+    "50x: target faasla 0.408% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.408% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T00:24:31.430357+05:00",
+   "symbol": "PENDLEUSDT",
+   "price": 0.961,
+   "passed": true,
+   "opened_sleeves": [
+    "50x",
+    "100x"
+   ],
+   "candle_open_time_ms": 1798226580000
+  },
+  {
+   "at": "2026-12-26T01:05:22.215028+05:00",
+   "symbol": "AEROUSDT",
+   "price": 0.4077,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798229040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:05:22.215028+05:00",
+   "symbol": "TAOUSDT",
+   "price": 169.16,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798229040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:34:58.357209+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003107,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798230840000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:39:43.551650+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003117,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798231080000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:45:18.406828+05:00",
+   "symbol": "AEROUSDT",
+   "price": 0.411,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798231440000,
+   "skipped_reasons": [
+    "50x: target faasla 0.394% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.394% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:45:18.406828+05:00",
+   "symbol": "FETUSDT",
+   "price": 0.0813,
+   "passed": true,
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798231440000
+  },
+  {
+   "at": "2026-12-26T01:49:53.364403+05:00",
+   "symbol": "FETUSDT",
+   "price": 0.081,
+   "passed": true,
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798231680000
+  },
+  {
+   "at": "2026-12-26T01:55:20.156106+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003122,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798232040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T01:59:49.317536+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003123,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798232280000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T02:05:05.219944+05:00",
+   "symbol": "AEROUSDT",
+   "price": 0.4118,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798232640000,
+   "skipped_reasons": [
+    "50x: target faasla 0.412% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.412% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T02:05:05.219944+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003125,
+   "passed": true,
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798232640000,
+   "skipped_reasons": [
+    "50x: target faasla 0.382% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.382% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-26T02:25:58.876939+05:00",
+   "symbol": "TIAUSDT",
+   "price": 0.2468,
+   "passed": true,
+   "opened_sleeves": [
+    "50x",
+    "100x"
+   ],
+   "candle_open_time_ms": 1798233900000
+  },
+  {
+   "at": "2026-12-26T02:35:24.955899+05:00",
+   "symbol": "TIAUSDT",
+   "price": 0.2473,
+   "passed": true,
+   "opened_sleeves": [
+    "50x",
+    "100x"
+   ],
+   "candle_open_time_ms": 1798234440000
   }
  ]
 }
