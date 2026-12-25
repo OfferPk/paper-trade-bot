@@ -162,20 +162,48 @@ def scalp_signal(symbol: str, ds1m: DataSet, config: dict) -> dict:
                              int(scfg.get("volume_period", 20)))
     atr_5 = atr_indicator(ds5m.highs, ds5m.lows, ds5m.closes, 14)
 
+    # Chief hukm 2026-12-26: short/long dono. Simt trend se tay
+    # hoti hai — 5m EMA9/21 jis taraf, wahi simt parkhi jati hai,
+    # tamam sharaait usi simt mein mirror hoti hain. Dono simt ek
+    # saath pass nahi ho sakti (EMA ek hi taraf hoga).
+    directions = [str(d).lower() for d in scfg.get(
+        "directions", ["long", "short"])]
+    if ema9_5 is not None and ema21_5 is not None and ema9_5 < ema21_5:
+        direction = "short"
+    else:
+        direction = "long"
+    sign = 1.0 if direction == "long" else -1.0
+    checks["direction_allowed"] = direction in directions
+    if not checks["direction_allowed"]:
+        reasons.append(f"simt {direction} config mein band hai")
     checks["5m_ema9_21"] = bool(
-        ema9_5 is not None and ema21_5 is not None and ema9_5 > ema21_5)
+        ema9_5 is not None and ema21_5 is not None
+        and sign * (ema9_5 - ema21_5) > 0)
     if not checks["5m_ema9_21"]:
-        reasons.append("5m EMA9 EMA21 se oopar nahi")
-    checks["5m_vwap"] = bool(vwap_5 is not None and price > vwap_5)
+        reasons.append("5m EMA9/21 simt ke saath nahi")
+    checks["5m_vwap"] = bool(
+        vwap_5 is not None and sign * (price - vwap_5) > 0)
     if not checks["5m_vwap"]:
-        reasons.append("qeemat 5m VWAP se oopar nahi")
+        reasons.append("qeemat 5m VWAP ki simt wali taraf nahi")
     min_momentum = float(scfg.get("min_momentum_pct", 0.15))
     checks["5m_momentum"] = bool(
-        momentum_pct is not None and momentum_pct >= min_momentum)
+        momentum_pct is not None
+        and sign * momentum_pct >= min_momentum)
     if not checks["5m_momentum"]:
         reasons.append(
             f"5m momentum {momentum_pct if momentum_pct is None else round(momentum_pct, 3)}% "
-            f"< {min_momentum}%")
+            f"simt {direction} ke liye {min_momentum}% se kam")
+    # Anti-chase gate (Chief refine 2026-12-26): 20 distinct
+    # signals mein momentum 0.85% se zyada walay 4 ke 4 haaray —
+    # entry top par late hoti hai. Hadd config mein hai, shadow
+    # saboot par jaiza hoga.
+    max_momentum = float(scfg.get("max_momentum_abs_pct", 0.85))
+    checks["momentum_not_chasing"] = bool(
+        momentum_pct is not None and abs(momentum_pct) <= max_momentum)
+    if not checks["momentum_not_chasing"]:
+        reasons.append(
+            f"5m momentum {momentum_pct if momentum_pct is None else round(momentum_pct, 3)}% "
+            f"anti-chase hadd {max_momentum}% se zyada — late entry, reject")
     min_volume = float(scfg.get("min_volume_ratio", 1.5))
     checks["5m_volume"] = bool(
         vol_ratio is not None and vol_ratio >= min_volume)
@@ -184,16 +212,19 @@ def scalp_signal(symbol: str, ds1m: DataSet, config: dict) -> dict:
             f"5m volume ratio {vol_ratio if vol_ratio is None else round(vol_ratio, 2)} "
             f"< {min_volume}")
     checks["3m_ema9_21"] = bool(
-        ema9_3 is not None and ema21_3 is not None and ema9_3 > ema21_3)
+        ema9_3 is not None and ema21_3 is not None
+        and sign * (ema9_3 - ema21_3) > 0)
     if not checks["3m_ema9_21"]:
-        reasons.append("3m EMA9 EMA21 se oopar nahi")
+        reasons.append("3m EMA9/21 simt ke saath nahi")
     checks["1m_ema9_21"] = bool(
-        ema9_1 is not None and ema21_1 is not None and ema9_1 > ema21_1)
+        ema9_1 is not None and ema21_1 is not None
+        and sign * (ema9_1 - ema21_1) > 0)
     if not checks["1m_ema9_21"]:
-        reasons.append("1m EMA9 EMA21 se oopar nahi")
-    checks["1m_vwap"] = bool(vwap_1 is not None and price > vwap_1)
+        reasons.append("1m EMA9/21 simt ke saath nahi")
+    checks["1m_vwap"] = bool(
+        vwap_1 is not None and sign * (price - vwap_1) > 0)
     if not checks["1m_vwap"]:
-        reasons.append("qeemat 1m VWAP se oopar nahi")
+        reasons.append("qeemat 1m VWAP ki simt wali taraf nahi")
 
     stop = target = None
     stop_distance_pct = None
@@ -201,13 +232,14 @@ def scalp_signal(symbol: str, ds1m: DataSet, config: dict) -> dict:
         stop_distance = max(
             float(scfg.get("atr_stop_multiplier", 1.0)) * atr_5,
             price * float(scfg.get("min_stop_distance_pct", 0.25)) / 100.0)
-        stop = price - stop_distance
-        target = price + stop_distance * float(
+        stop = price - sign * stop_distance
+        target = price + sign * stop_distance * float(
             scfg.get("target_risk_reward", 1.5))
         stop_distance_pct = stop_distance / price * 100.0
     passed = all(checks.values()) and stop is not None
     return {
         "symbol": symbol.upper(), "passed": passed, "checks": checks,
+        "direction": direction,
         "reasons": reasons, "price": price, "stop": stop,
         "target": target, "stop_distance_pct": (
             round(stop_distance_pct, 4)
@@ -230,14 +262,17 @@ def scalp_signal(symbol: str, ds1m: DataSet, config: dict) -> dict:
 # ------------------------------------------------------------------
 
 def liquidation_price(entry: float, leverage: float,
-                      maintenance_margin_pct: float) -> float:
-    """Long isolated liquidation qeemat (andaza, assumption label).
+                      maintenance_margin_pct: float,
+                      direction: str = "long") -> float:
+    """Isolated liquidation qeemat (andaza, assumption label).
 
-    Qeemat itna girnay par margin maintenance ke barabar reh jata
-    hai: girna % = 100/leverage - maintenance_margin_pct.
+    Long: qeemat girnay par, short: qeemat barhnay par margin
+    maintenance ke barabar reh jata hai:
+    ulta move % = 100/leverage - maintenance_margin_pct.
     """
     drop_pct = 100.0 / float(leverage) - float(maintenance_margin_pct)
-    return entry * (1.0 - drop_pct / 100.0)
+    sign = 1.0 if str(direction).lower() == "long" else -1.0
+    return entry * (1.0 - sign * drop_pct / 100.0)
 
 
 def liquidation_distance_pct(leverage: float,
@@ -294,10 +329,12 @@ def leverage_plan(signal: dict, balance: float, leverage: float,
     maintenance = float(cfg.get("maintenance_margin_pct", 0.5))
     margin = balance * float(cfg.get("margin_pct_of_balance", 10.0)) / 100.0
     notional = margin * float(leverage)
-    liq_price = liquidation_price(entry, leverage, maintenance)
+    direction = str(signal.get("direction", "long")).lower()
+    sign = 1.0 if direction == "long" else -1.0
+    liq_price = liquidation_price(entry, leverage, maintenance, direction)
     liq_distance = liquidation_distance_pct(leverage, maintenance)
-    stop_distance_pct = (entry - stop) / entry * 100.0
-    target_distance_pct = (target - entry) / entry * 100.0
+    stop_distance_pct = sign * (entry - stop) / entry * 100.0
+    target_distance_pct = sign * (target - entry) / entry * 100.0
     costs = trade_costs(notional, margin, config,
                         holding_minutes=float(
                             cfg.get("time_stop_minutes", 60)))
@@ -306,9 +343,9 @@ def leverage_plan(signal: dict, balance: float, leverage: float,
          + float(cfg.get("slippage_pct", 0.02))) * 2)
     reasons: list[str] = []
     safety = float(cfg.get("stop_liquidation_safety_factor", 0.7))
-    if stop <= liq_price:
+    if sign * (stop - liq_price) <= 0:
         reasons.append(
-            f"stop {stop:.6f} liquidation {liq_price:.6f} se neechay "
+            f"stop {stop:.6f} liquidation {liq_price:.6f} ke paar "
             "hai — signal reject")
     elif stop_distance_pct > liq_distance * safety:
         reasons.append(
@@ -326,7 +363,8 @@ def leverage_plan(signal: dict, balance: float, leverage: float,
     gross_win = notional * target_distance_pct / 100.0
     gross_loss = notional * stop_distance_pct / 100.0
     return {
-        "leverage": leverage, "entry": entry, "stop": stop,
+        "leverage": leverage, "direction": direction,
+        "entry": entry, "stop": stop,
         "target": target, "margin": round(margin, 6),
         "notional": round(notional, 6),
         "liquidation_price": round(liq_price, 8),
@@ -538,6 +576,7 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
             continue
         trade = {
             "symbol": signal["symbol"], "leverage": sleeve["leverage"],
+            "direction": plan["direction"],
             "entry": plan["entry"], "stop": plan["stop"],
             "target": plan["target"],
             "liquidation_price": plan["liquidation_price"],
@@ -558,6 +597,7 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
     experiment.setdefault("signal_log", []).append({
         "at": now.isoformat(), "symbol": signal["symbol"],
         "price": signal["price"], "passed": signal["passed"],
+        "direction": signal.get("direction", "long"),
         "opened_sleeves": [o["sleeve"] for o in opened],
         "candle_open_time_ms": signal.get("candle_open_time_ms")})
     return opened
@@ -651,12 +691,19 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
              and c.open_time_ms >= first_clean_ms]
     exit_price = exit_reason = None
     exit_at = now
+    direction = str(trade.get("direction", "long")).lower()
+    sign = 1.0 if direction == "long" else -1.0
     for candle in later:
-        if candle.open <= trade["liquidation_price"]:
+        # Gap liquidation ke paar khulay to liquidation; ek candle
+        # mein stop+target dono hon to mehfooz qaida stop pehle —
+        # dono simt mein yehi tartib hai.
+        if sign * (candle.open - trade["liquidation_price"]) <= 0:
             exit_price, exit_reason = trade["liquidation_price"], "liquidation"
-        elif candle.low <= trade["stop"]:
+        elif (candle.low <= trade["stop"] if sign > 0
+              else candle.high >= trade["stop"]):
             exit_price, exit_reason = trade["stop"], "stop"
-        elif candle.high >= trade["target"]:
+        elif (candle.high >= trade["target"] if sign > 0
+              else candle.low <= trade["target"]):
             exit_price, exit_reason = trade["target"], "target"
         if exit_reason:
             exit_at = datetime.fromtimestamp(
@@ -681,7 +728,7 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
         pnl = -margin  # poora margin gaya; fees is ke andar ginni gayi
         outcome = "liquidation"
     else:
-        gross = notional * (exit_price / trade["entry"] - 1.0)
+        gross = sign * notional * (exit_price / trade["entry"] - 1.0)
         pnl = gross - costs["total_cost"]
         pnl = max(pnl, -margin)
         outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
@@ -691,9 +738,9 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
                   pnl + costs["total_cost"], 6),
               "costs": costs, "holding_minutes": round(holding_minutes, 2),
               "mfe_price_r": trade.get("mfe_r_v2", trade.get("mfe_r")),
-              "exit_price_r": (round((exit_price - float(trade["entry"]))
-                               / (float(trade["entry"]) - float(trade["stop"])), 4)
-                               if float(trade["entry"]) > float(trade["stop"]) else None),
+              "exit_price_r": (round(sign * (exit_price - float(trade["entry"]))
+                               / abs(float(trade["entry"]) - float(trade["stop"])), 4)
+                               if float(trade["entry"]) != float(trade["stop"]) else None),
               "giveback_r": None, "time_to_mfe": trade.get("mfe_at"),
               "exit_at": exit_at.isoformat()}
     if closed["mfe_price_r"] is not None and closed["exit_price_r"] is not None:
@@ -757,6 +804,18 @@ def sleeve_stats(sleeve: dict, day: str | None = None,
         "day": day, "day_pnl_after_fees": day_pnl,
         "daily_loss_diagnostic": (daily_loss_diagnostic(sleeve, config, day)
                                   if config else None),
+        "by_direction": {
+            d: {"closed": sum(1 for t in closed
+                              if t.get("direction", "long") == d),
+                "win": sum(1 for t in closed
+                           if t.get("direction", "long") == d
+                           and t["outcome"] == "win"),
+                "lose": sum(1 for t in closed
+                            if t.get("direction", "long") == d
+                            and t["outcome"] in ("lose", "liquidation")),
+                "pnl": round(sum(float(t["pnl"]) for t in closed
+                                 if t.get("direction", "long") == d), 6)}
+            for d in ("long", "short")},
         "open_trade": (sleeve["open_trade"]["symbol"]
                        if sleeve.get("open_trade") else None),
         "alive": not sleeve.get("halted") and sleeve["balance"] > 0,

@@ -54,6 +54,9 @@ from .dream import (DreamError, already_logged,
 from .data import (count_scan_tries, cross_exchange_check,
                    fetch_mexc_universe, fetch_public_extras)
 from .indicators import atr as atr_indicator
+from .inverse import analyze_inverse, render_inverse_report
+from .wallet import (check_wallet_exit, load_wallet, open_wallet_trade,
+                     save_wallet, wallet_hourly_line, wallet_stats, wcfg)
 from .leverage import (LeverageError, check_shadow_exit, lcfg,
                        leverage_plan, load_experiment, open_first_eligible_signal,
                        open_shadow_trade,
@@ -1036,6 +1039,9 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     ledger_path = getattr(args, "leverage_file", None) or str(
         REPO_ROOT / cfg.get("ledger_file", "data/leverage_experiment.json"))
     experiment = load_experiment(ledger_path, config)
+    wallet_path = getattr(args, "wallet_file", None) or str(
+        REPO_ROOT / wcfg(config).get("ledger_file", "data/wallet_20.json"))
+    wallet = load_wallet(wallet_path, config)
     now = datetime.now(PKT)
     started = time.monotonic()
     print(f"Scalp scan 1m/3m/5m (leverage SHADOW) — "
@@ -1060,6 +1066,9 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     # na ho — 2026-12-25 UCN/RIVER wala sabak)
     symbols = prioritize_open_symbols(
         symbols, experiment, int(scfg.get("max_symbols", 30)))
+    if wallet.get("open_trade") and \
+            wallet["open_trade"]["symbol"] not in symbols:
+        symbols = [wallet["open_trade"]["symbol"]] + symbols
     fetch = fetcher or fetch_klines_with_fallback
     delay = float(dcfg.get("universe", {}).get(
         "request_delay_seconds", 0.05))
@@ -1121,6 +1130,28 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                   f"{trade['entry']:.6f} stop {trade['stop']:.6f} "
                   f"liquidation {trade['liquidation_price']:.6f} "
                   "(dry-run, exit nahi likha)")
+    # 20 dollar wallet khuli trade ka exit (alag ledger)
+    if wallet.get("open_trade"):
+        wtrade = wallet["open_trade"]
+        ds = datasets.get(wtrade["symbol"])
+        if ds is None:
+            print(f"20$ wallet khuli {wtrade['symbol']}: data nahi, "
+                  "exit nahi parkha")
+        elif args.execute:
+            wclosed = check_wallet_exit(wallet, ds.candles, config, now=now)
+            if wclosed:
+                print(f"20$ wallet band: {wclosed['symbol']} "
+                      f"{wclosed['direction']} {wclosed['outcome']} "
+                      f"{wclosed['pnl']:+.4f} USDT ({wclosed['exit_reason']})")
+            else:
+                print(f"20$ wallet khuli {wtrade['symbol']} "
+                      f"{wtrade.get('direction', 'long')} entry "
+                      f"{wtrade['entry']:.6f} stop {wtrade['stop']:.6f} "
+                      f"liquidation {wtrade['liquidation_price']:.6f}")
+        else:
+            print(f"20$ wallet khuli {wtrade['symbol']} "
+                  f"{wtrade.get('direction', 'long')} (dry-run, exit "
+                  "nahi likha)")
     signals = []
     for symbol in symbols:
         if symbol not in datasets:
@@ -1128,14 +1159,17 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
         signal = scalp_signal(symbol, datasets[symbol], config)
         signals.append(signal)
         status = "SIGNAL" if signal["passed"] else "no"
-        print(f"{symbol}: {status} qeemat {signal['price']:.6f} "
+        print(f"{symbol}: {status} {signal.get('direction', 'long')} "
+              f"qeemat {signal['price']:.6f} "
               f"momentum5m {signal['momentum_5m_pct']}% volume "
               f"{signal['volume_ratio_5m']}x stop-faasa "
               f"{signal['stop_distance_pct']}%"
               + ("" if signal["passed"]
                  else " | " + "; ".join(signal["reasons"][:3])))
     passed = [s for s in signals if s["passed"]]
-    print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana")
+    print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana "
+          f"(long {sum(1 for s in passed if s.get('direction') == 'long')} "
+          f"short {sum(1 for s in passed if s.get('direction') == 'short')})")
     # Chief hukm 2026-12-25: tries double (do exchanges), signal par
     # cross-exchange tasdeeq gate — farq zyada ho to reject.
     sources = config.get("exchange", {}).get("sources", ["mexc"])
@@ -1193,11 +1227,23 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                 print("Signal bana lekin koi sleeve eligible nahi "
                       "(gate/hadd/khuli trade) — trade nahi khuli.")
             save_experiment(ledger_path, experiment)
+            # 20 dollar wallet: pehla eligible signal, ticket fixed 20
+            for sig in passed:
+                wopened = open_wallet_trade(wallet, sig, config, now=now)
+                if wopened:
+                    print(f"20$ wallet trade khuli: {wopened['symbol']} "
+                          f"{wopened['direction']} margin "
+                          f"{wopened['margin']:.2f} notional "
+                          f"{wopened['notional']:.2f} liquidation "
+                          f"{wopened['liquidation_price']:.6f}")
+                    break
+            save_wallet(wallet_path, wallet)
         else:
             print(f"DRY-RUN: {chosen['symbol']} signal hai, --execute "
                   "hota to shadow trade khulti; koi ledger nahi badli.")
     elif args.execute:
         save_experiment(ledger_path, experiment)
+        save_wallet(wallet_path, wallet)
     for key in sorted(experiment["sleeves"]):
         s = sleeve_stats(experiment["sleeves"][key], config=config)
         print(f"{key}: balance {s['balance']:.4f} USDT band "
@@ -1205,6 +1251,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
               f"liquidation {s['liquidation']} aaj net "
               f"{s['day_pnl_after_fees']:+.4f} haalat "
               f"{'zinda' if s['alive'] else 'KHATAM'}")
+    print(wallet_hourly_line(wallet))
     print(f"Scan waqt: {time.monotonic() - started:.1f} second")
     return 0
 
@@ -1221,6 +1268,54 @@ def cmd_leverage_report(args) -> int:
         print(f"Leverage report likh di: {args.output}")
     else:
         print(text)
+    return 0
+
+
+def cmd_inverse_report(args) -> int:
+    """Har band trade ka ulta post-mortem asal candle data se."""
+    config = _load_config(args.config)
+    cfg = lcfg(config)
+    ledger_path = getattr(args, "leverage_file", None) or str(
+        REPO_ROOT / cfg.get("ledger_file", "data/leverage_experiment.json"))
+    experiment = load_experiment(ledger_path, config)
+    challenge_path = getattr(args, "challenge_file", None) or str(
+        REPO_ROOT / config["dream"].get(
+            "challenge_file", "data/challenge_10_to_100.json"))
+    challenge = load_challenge(challenge_path, config)
+    analysis = analyze_inverse(challenge, experiment, config)
+    text = render_inverse_report(analysis)
+    out_json = getattr(args, "json_output", None) or str(
+        REPO_ROOT / "data" / "inverse_postmortem.json")
+    Path(out_json).write_text(
+        json.dumps(analysis, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    if getattr(args, "output", None):
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(f"Ulta report likh di: {args.output} | hisaab JSON: {out_json}")
+    print(text)
+    return 0
+
+
+def cmd_wallet_report(args) -> int:
+    config = _load_config(args.config)
+    wallet_path = getattr(args, "wallet_file", None) or str(
+        REPO_ROOT / wcfg(config).get("ledger_file", "data/wallet_20.json"))
+    wallet = load_wallet(wallet_path, config)
+    s = wallet_stats(wallet)
+    print("# 20 Dollar Ticket Wallet (shadow, farzi paisa)")
+    print(f"Shuru {s['initial_capital']:.2f} USDT | ab "
+          f"{s['balance']:.4f} | profit {s['profit']:+.4f} USDT | "
+          f"ticket {s['ticket_margin']:.0f} margin {s['leverage']}x")
+    print(wallet_hourly_line(wallet))
+    print(f"Long: band {s['by_direction']['long']['closed']} win "
+          f"{s['by_direction']['long']['win']} lose "
+          f"{s['by_direction']['long']['lose']} pnl "
+          f"{s['by_direction']['long']['pnl']:+.4f} | Short: band "
+          f"{s['by_direction']['short']['closed']} win "
+          f"{s['by_direction']['short']['win']} lose "
+          f"{s['by_direction']['short']['lose']} pnl "
+          f"{s['by_direction']['short']['pnl']:+.4f} | kul costs "
+          f"{s['total_costs']:.4f}")
     return 0
 
 
@@ -1317,6 +1412,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_scalp.add_argument("--exchange", choices=["mexc", "binance"],
                          default=None)
     p_scalp.add_argument("--leverage-file", default=None)
+    p_scalp.add_argument("--wallet-file", default=None)
     p_scalp.add_argument("--execute", action="store_true",
                          help="leverage shadow ledger mein darj karo "
                               "(dry-run default hai)")
@@ -1327,6 +1423,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_lev_report.add_argument("--leverage-file", default=None)
     p_lev_report.add_argument("--output", default=None)
     p_lev_report.set_defaults(func=cmd_leverage_report)
+
+    p_inverse = sub.add_parser(
+        "inverse-report",
+        help="har band trade ka ulta (short) post-mortem asal candles par")
+    p_inverse.add_argument("--leverage-file", default=None)
+    p_inverse.add_argument("--challenge-file", default=None)
+    p_inverse.add_argument("--output", default=None)
+    p_inverse.add_argument("--json-output", default=None)
+    p_inverse.set_defaults(func=cmd_inverse_report)
+
+    p_wallet = sub.add_parser(
+        "wallet-report", help="20 dollar ticket wallet exact report")
+    p_wallet.add_argument("--wallet-file", default=None)
+    p_wallet.set_defaults(func=cmd_wallet_report)
     return parser
 
 

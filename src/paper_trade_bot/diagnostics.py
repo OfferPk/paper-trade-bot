@@ -213,8 +213,15 @@ def symbol_reentry_tags(closed_trades, symbol, now_iso,
     overextended = bool(
         (rsi_1h is not None and rsi_1h >= 70)
         or (dist_ema20_atr is not None and dist_ema20_atr >= 1.5))
+    sl_exits=[e for e,t in exits if (t.get("pnl") or 0)<0]
+    minutes_since_sl=None
+    if now is not None and sl_exits:
+        minutes_since_sl=round((now-max(sl_exits)).total_seconds()/60,3)
     return {
         "symbol": symbol,
+        "minutes_since_last_symbol_sl": minutes_since_sl,
+        "is_reentry_within_30m": bool(
+            minutes_since_sl is not None and 0 <= minutes_since_sl < 30),
         "symbol_trades_24h": in_24h,
         "hours_since_last_symbol_exit": hours_since,
         "last_symbol_outcome": outcome,
@@ -388,3 +395,256 @@ def data_gap_sensitivity(total, resolved, data_gap,
             "resolved_win_rate": resolved_win_rate,
             "worst_case_win_rate": adjusted,
             "gap_loss_share_assumed": gap_loss_share}
+
+
+def bucket_state_invariants(records, health_resolved=None,
+                            registry_resolved=None):
+    """Claude 2026-12-25 22:56: bucket ki ek-state barabariyan.
+
+    Har record ki sirf ek state: resolved / data_gap / open.
+    resolved == sum(resolved_by) aur unknown resolved violation
+    hai. Resolved par gap code ho to violation nishan (purana
+    code saath chal raha hai) — record badla nahi jata.
+    status='resolved' horizon price-move hai, sequential nahi.
+    Sirf diagnostic, qaida nahi badalta.
+    """
+    resolved_by = {"status_horizon": 0, "seq": 0,
+                   "pullback_sim": 0, "unknown": 0}
+    resolved = data_gap = open_count = gap_on_resolved = 0
+    for r in records:
+        status = r.get("status")
+        seq = r.get("seq_status")
+        is_resolved = (status in ("resolved", "closed",
+                                  "expired_no_fill")
+                       or seq == "resolved")
+        if is_resolved:
+            resolved += 1
+            if seq == "resolved":
+                resolved_by["seq"] += 1
+            elif status in ("closed", "expired_no_fill"):
+                resolved_by["pullback_sim"] += 1
+            elif status == "resolved":
+                resolved_by["status_horizon"] += 1
+            else:
+                resolved_by["unknown"] += 1
+            if r.get("gap_code") or r.get("data_gap_reason"):
+                gap_on_resolved += 1
+        elif seq == "data_gap_retry" or r.get("data_gap"):
+            data_gap += 1
+        else:
+            open_count += 1
+    violations = []
+    if resolved != sum(resolved_by.values()):
+        violations.append("resolved != sum(resolved_by)")
+    if resolved_by["unknown"]:
+        violations.append(
+            f"unknown resolved_by: {resolved_by['unknown']}")
+    if gap_on_resolved:
+        violations.append(
+            f"gap code resolved par: {gap_on_resolved}")
+    if len(records) != resolved + data_gap + open_count:
+        violations.append("total != resolved+data_gap+open")
+    if health_resolved is not None and health_resolved != resolved:
+        violations.append("health.resolved != resolved")
+    if (registry_resolved is not None
+            and registry_resolved != resolved):
+        violations.append("registry.resolved != resolved")
+    return {"total": len(records), "resolved": resolved,
+            "data_gap": data_gap, "open": open_count,
+            "resolved_by": resolved_by,
+            "gap_on_resolved": gap_on_resolved,
+            "violations": violations, "ok": not violations,
+            "diagnostic_only": True}
+
+
+def independent_exit_replay(candles, *, entry, stop, target,
+                            quantity, actual_risk,
+                            fee_rate=0.001, slippage_rate=0.0005,
+                            entry_at=None, time_stop_hours=4.0):
+    """Claude 2026-12-25 22:56: independent parity replay.
+
+    dream.py/resolver se kuch import nahi; ledger ke exit fields
+    input mein nahi aatay. Candles band (closed) dicts hain:
+    {open, high, low, close, close_time (datetime, ikhtiyari)}.
+    Tartib: open stop se neechay ho to open fill; phir low se
+    stop; phir high se target; dono ek candle mein hon to stop
+    pehle. Time-stop: entry_at+hours ke baad band honay wali
+    pehli candle ka close (close_time lazmi). Fees+slippage
+    dono taraf. Candles khatam aur exit na mile to data_gap.
+    Sirf diagnostic — ledger mein kuch nahi likhta.
+    """
+    from datetime import timedelta
+
+    entry_fill = entry * (1 + slippage_rate)
+    entry_fee = entry_fill * quantity * fee_rate
+    deadline = None
+    if entry_at is not None:
+        deadline = entry_at + timedelta(hours=time_stop_hours)
+    for candle in candles:
+        exit_raw = reason = None
+        if candle["open"] <= stop:
+            exit_raw, reason = candle["open"], "stop-loss-gap-open"
+        elif candle["low"] <= stop:
+            exit_raw, reason = stop, "stop-loss"
+        elif candle["high"] >= target:
+            exit_raw, reason = target, "target"
+        elif (deadline is not None
+              and candle.get("close_time") is not None
+              and candle["close_time"] > deadline):
+            exit_raw = candle["close"]
+            reason = f"time-stop ({time_stop_hours} ghantay)"
+        if exit_raw is None:
+            continue
+        exit_fill = exit_raw * (1 - slippage_rate)
+        exit_fee = exit_fill * quantity * fee_rate
+        pnl = round((exit_fill - entry_fill) * quantity
+                    - entry_fee - exit_fee, 6)
+        return {"state": "resolved", "exit_reason": reason,
+                "exit": exit_raw, "exit_fill": exit_fill,
+                "exit_at": (candle["close_time"].isoformat()
+                            if candle.get("close_time") else None),
+                "pnl": pnl,
+                "r_multiple": (round(pnl / actual_risk, 4)
+                               if actual_risk else None),
+                "diagnostic_only": True}
+    return {"state": "data_gap", "exit_reason": None,
+            "pnl": None, "r_multiple": None,
+            "diagnostic_only": True}
+
+
+def gate_attribution_audit(candidates):
+    """ChatGPT 2026-12-26 01:01: 80+ gate attribution, diagnostic.
+
+    Ek signal ek hi row; duplicate signal_id dobara nahi ginna,
+    violation nishan. Teen rejection wajahen teen signal nahi.
+    Event clustering: distinct event_id alag ginti, event na ho
+    to signal_id hi event (andaza nahi lagaya jata, flag hota hai).
+    Qaida/gate nahi badalta.
+    """
+    rows, seen, violations = [], set(), []
+    for c in candidates:
+        sid = c.get("signal_id")
+        if sid is not None and sid in seen:
+            violations.append(f"duplicate signal_id: {sid}")
+            continue
+        if sid is not None:
+            seen.add(sid)
+        reasons = list(c.get("rejection_reasons") or [])
+        rows.append({
+            "signal_id": sid,
+            "event_id": c.get("event_id"),
+            "event_id_missing": c.get("event_id") is None,
+            "symbol": c.get("symbol"),
+            "score": c.get("score"),
+            "score_components": c.get("score_components"),
+            "primary_rejection": (c.get("primary_rejection")
+                                  or (reasons[0] if reasons else None)),
+            "all_rejection_reasons": reasons,
+            "candle_timestamp": c.get("candle_timestamp"),
+            "regime": c.get("regime"),
+            "scout_ratio": c.get("scout_ratio"),
+            "friction_r": c.get("friction_r"),
+            "counterfactual_status": {
+                h: (c.get("counterfactual_status") or {}).get(h, "PENDING")
+                for h in ("1H", "4H", "24H")},
+        })
+    events = {r["event_id"] or r["signal_id"] for r in rows}
+    return {"signals": len(rows), "independent_events": len(events),
+            "rows": rows, "violations": violations,
+            "diagnostic_only": True}
+
+
+def resolver_failure_breakdown(records):
+    """ChatGPT 2026-12-26 01:01: resolver root-cause breakdown.
+
+    Har DATA_GAP ka exact code; representative oldest/newest/
+    source-likely (source field maujood). Completeness <95% ho
+    to verdict INSUFFICIENT_DATA, performance natija nahi.
+    Horizon 1H/4H/24H alag; candle-touch fill nahi ginna.
+    Sirf diagnostic, record nahi badalta.
+    """
+    from collections import Counter
+    total = len(records)
+    gaps = [r for r in records
+            if r.get("seq_status") == "data_gap_retry"
+            or r.get("data_gap") or r.get("status") == "data_gap"]
+    resolved = [r for r in records
+                if r.get("status") in ("resolved", "closed",
+                                       "expired_no_fill")
+                or r.get("seq_status") == "resolved"]
+    codes = Counter(r.get("gap_code") or r.get("data_gap_reason")
+                    or "unknown" for r in gaps)
+    completeness = (round(100.0 * (total - len(gaps)) / total, 2)
+                    if total else None)
+    def ts(r):
+        return str(r.get("timestamp") or r.get("created_at") or "")
+    reps = {}
+    if gaps:
+        ordered = sorted(gaps, key=ts)
+        reps["oldest"] = ordered[0].get("signal_id") or ts(ordered[0])
+        reps["newest"] = ordered[-1].get("signal_id") or ts(ordered[-1])
+        src = [r for r in gaps if r.get("source")]
+        reps["source_likely"] = (
+            (src[0].get("signal_id") or ts(src[0])) if src else None)
+    horizons = {h: Counter(
+        str((r.get("counterfactual_status") or {}).get(h, "PENDING"))
+        for r in records) for h in ("1H", "4H", "24H")}
+    return {"total": total, "resolved": len(resolved),
+            "data_gap": len(gaps), "gap_codes": dict(codes),
+            "completeness_pct": completeness,
+            "representatives": reps,
+            "horizons": {h: dict(c) for h, c in horizons.items()},
+            "verdict": ("OK" if completeness is not None
+                        and completeness >= 95 else "INSUFFICIENT_DATA"),
+            "diagnostic_only": True}
+
+
+def cohort_evidence_label(independent_resolved, weeks=None):
+    """ChatGPT 2026-12-26: cohort saboot darja, diagnostic.
+
+    20-29 exploratory, 30-49 initial, 50 comparison, 100 stronger,
+    200+ behtar. 12 haftay par 30 se kam ho to INSUFFICIENT_DATA.
+    Qaida-tabdeeli ka saboot akela yeh label nahi; Chief manzoori
+    phir bhi lazmi.
+    """
+    n = int(independent_resolved)
+    if weeks is not None and weeks >= 12 and n < 30:
+        label = "INSUFFICIENT_DATA"
+    elif n < 20:
+        label = "INSUFFICIENT_DATA"
+    elif n < 30:
+        label = "exploratory"
+    elif n < 50:
+        label = "initial_exploration"
+    elif n < 100:
+        label = "initial_comparison"
+    elif n < 200:
+        label = "stronger_validation"
+    else:
+        label = "better_validation"
+    return {"independent_resolved": n, "weeks": weeks,
+            "label": label, "chief_approval_still_required": True,
+            "diagnostic_only": True}
+
+
+def ticker_mismatch_tag(symbol, primary_price, confirm_price,
+                        threshold_pct=25.0):
+    """Gemini Agent 1 2026-12-26 01:56: passive ticker-collision tag.
+
+    Cross-exchange farq threshold se zyada ho to quarantined_ticker_
+    mismatch flag sirf diagnostic hai — universe/entry qaida nahi
+    badalta, koi coin block nahi hota (LIT ~70% farq misaal).
+    """
+    try:
+        p, c = float(primary_price), float(confirm_price)
+    except (TypeError, ValueError):
+        p = c = 0.0
+    diff_pct = (abs(p - c) / c * 100.0) if c > 0 else None
+    return {
+        "symbol": symbol,
+        "cross_diff_pct": (round(diff_pct, 3)
+                           if diff_pct is not None else None),
+        "quarantined_ticker_mismatch": bool(
+            diff_pct is not None and diff_pct > threshold_pct),
+        "diagnostic_only": True,
+    }

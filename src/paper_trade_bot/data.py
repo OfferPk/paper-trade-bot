@@ -671,7 +671,7 @@ def cross_exchange_check(symbol: str, primary_price: float,
     result = {"symbol": symbol.upper(), "confirm_source": source,
               "primary_price": primary_price, "confirm_price": None,
               "spread_pct": None, "max_spread_pct": max_spread,
-              "passed": False, "reason": ""}
+              "passed": False, "reason": "", "reason_code": "api_timeout"}
     fetch = fetcher or fetch_exchange_klines
     chain = [source] + [s for s in ("binance", "okx") if s != source]
     errors = []
@@ -686,17 +686,31 @@ def cross_exchange_check(symbol: str, primary_price: float,
         except Exception as exc:
             errors.append(f"{name}: {exc}")
     if confirm_price is None:
-        result["reason"] = ("cross-exchange tasdeeq nahi mili: "
-                            + " | ".join(errors))
+        joined = " | ".join(errors)
+        low = joined.lower()
+        # Diagnostic tag (Gemini Agent 1, 2026-12-25 21:56): reject
+        # wajah alag ginno taake MEXC-only bucket ka saboot banay.
+        # Gate sakht barqarar — sirf label hai, qaida nahi badla.
+        if any(k in low for k in ("400", "404", "not exist",
+                                  "instrument", "invalid symbol",
+                                  "unknown symbol")):
+            result["reason_code"] = "not_listed_external"
+        elif "timeout" in low or "timed out" in low:
+            result["reason_code"] = "api_timeout"
+        else:
+            result["reason_code"] = "api_error"
+        result["reason"] = ("cross-exchange tasdeeq nahi mili: " + joined)
         return result
     spread = cross_exchange_spread_pct(primary_price, confirm_price)
     result["confirm_price"] = confirm_price
     result["spread_pct"] = round(spread, 4)
     if spread > max_spread:
+        result["reason_code"] = "price_signal_disagreed"
         result["reason"] = (f"cross-exchange farq {spread:.3f}% hadd "
                             f"{max_spread}% se zyada — signal reject")
         return result
     result["passed"] = True
+    result["reason_code"] = "confirmed"
     result["reason"] = f"cross-exchange farq {spread:.3f}% hadd ke andar"
     return result
 
