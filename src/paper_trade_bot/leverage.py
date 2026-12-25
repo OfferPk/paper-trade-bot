@@ -37,6 +37,28 @@ from .indicators import ema, volume_ratio, vwap
 PKT = timezone(timedelta(hours=5))
 
 
+def prioritize_open_symbols(symbols: list, experiment: dict,
+                            max_symbols: int) -> list:
+    """Khuli shadow trades ke symbols scan list mein sab se pehle.
+
+    Safety fix (2026-12-25 00:56 PKT hourly): UCNUSDT/RIVERUSDT
+    khuli trade scan list se bahar reh gayi thi, is liye scalp-scan
+    ne exit nahi parkha aur band trade alag jaanch se late darj
+    hua. Khula symbol hamesha pehle, phir baqi symbols asal tartib
+    mein, kul max_symbols tak. Qaida nahi badalta — sirf exit
+    jaanch kabhi miss nahi hogi.
+    """
+    open_symbols = []
+    for sleeve in experiment.get("sleeves", {}).values():
+        trade = sleeve.get("open_trade")
+        if trade and trade.get("symbol") \
+                and trade["symbol"] not in open_symbols:
+            open_symbols.append(trade["symbol"])
+    ordered = open_symbols + [s for s in symbols
+                              if s not in open_symbols]
+    return ordered[:max(1, int(max_symbols))]
+
+
 class LeverageError(Exception):
     """Leverage experiment ki jaanch fail — trade nahi hogi."""
 
@@ -368,6 +390,105 @@ def _day_loss(sleeve: dict, day: str) -> float:
                 and float(t["pnl"]) < 0)
 
 
+
+def daily_loss_diagnostic(sleeve: dict, config: dict, day: str) -> dict:
+    """Claude 2026-12-25 06:56 diagnostic: gross hadd barqarar
+    (QAIDA-TABDEELI net par le jana hoga); gross/net/overshoot log.
+    Jaiza 30 trading days par."""
+    cfg = lcfg(config)
+    limit = (float(sleeve["initial_capital"])
+             * float(cfg.get("daily_loss_limit_pct", 20.0)) / 100.0)
+    gross = net = 0.0
+    hit_at = None
+    for t in sleeve["closed_trades"]:
+        if str(t.get("exit_at", ""))[:10] != day:
+            continue
+        pnl = float(t["pnl"]); net += pnl
+        if pnl < 0:
+            gross += -pnl
+            if hit_at is None and gross >= limit:
+                hit_at = t.get("exit_at")
+    return {"day": day, "gross_loss": round(gross, 6),
+            "net_pnl": round(net, 6), "daily_loss_limit": round(limit, 6),
+            "limit_hit": gross >= limit, "limit_hit_at": hit_at,
+            "overshoot": round(max(gross - limit, 0.0), 6),
+            "basis": "gross_losing_pnl"}
+
+def shadow_loss_decomposition_rows(sleeve: dict, config: dict) -> list:
+    """ChatGPT 2026-12-25 07:56 diagnostic: har band shadow trade
+    ki loss decomposition. Gross daily-loss hadd barqarar, overshoot
+    sirf diagnostic permission nahi; record inconsistent ho to
+    MODEL_UNVERIFIED/INVALID_DATA, chupke se exclude nahi.
+    Giveback sirf valid post-entry MFE v2 se (mfe_price_r)."""
+    cfg = lcfg(config)
+    limit = (float(sleeve["initial_capital"])
+             * float(cfg.get("daily_loss_limit_pct", 20.0)) / 100.0)
+    rows, gross_by_day = [], {}
+    for t in sleeve["closed_trades"]:
+        day = str(t.get("exit_at", ""))[:10]
+        pnl = float(t["pnl"])
+        if pnl < 0:
+            gross_by_day[day] = gross_by_day.get(day, 0.0) - pnl
+    for t in sleeve["closed_trades"]:
+        day = str(t.get("exit_at", ""))[:10]
+        costs = t.get("costs") or {}
+        gross_loss = round(gross_by_day.get(day, 0.0), 6)
+        net = float(t["pnl"])
+        gross = t.get("gross_pnl_before_costs")
+        total_cost = costs.get("total_cost")
+        consistent = (gross is not None and total_cost is not None
+                      and abs((float(gross) - float(total_cost))
+                              - net) < 1e-4)
+        rows.append({
+            "sleeve_id": f"{sleeve['leverage']}x",
+            "trade_id": t.get("trade_id") or t.get("signal_id"),
+            "event_id": t.get("event_id"),
+            "leverage_label": f"{sleeve['leverage']}x",
+            "symbol": t.get("symbol"),
+            "entry_ts": t.get("opened_at"), "exit_ts": t.get("exit_at"),
+            "entry_price": t.get("entry"), "exit_price": t.get("exit"),
+            "gross_pnl_usdt": gross,
+            "fees_usdt": (round(costs["entry_fee"]+costs["exit_fee"],6) if costs.get("entry_fee") is not None else None),
+            "slippage_usdt": costs.get("slippage_cost"),
+            "funding_usdt": costs.get("funding_cost"),
+            "other_costs_usdt": None,
+            "total_costs_usdt": total_cost,
+            "net_pnl_usdt": net,
+            "gross_daily_loss_usdt": gross_loss,
+            "daily_loss_limit_usdt": round(limit, 6),
+            "limit_overshoot_usdt": round(max(gross_loss - limit, 0.0), 6),
+            "mfe_r": t.get("mfe_price_r"), "mae_r": t.get("mae_r_v2",
+                                                       t.get("mae_r")),
+            "giveback_r": t.get("giveback_r"),
+            "exit_reason": t.get("exit_reason"),
+            "liquidation_model_version": t.get(
+                "liquidation_model_version"),
+            "data_quality_status": ("OK" if consistent
+                                    else "MODEL_UNVERIFIED")})
+    return rows
+
+
+def daily_loss_audit(sleeve: dict, config: dict) -> dict:
+    """Rozana gross/net/overshoot audit; 95% completeness se kam ho
+    to performance natija roka jayega (ChatGPT 07:56)."""
+    rows = shadow_loss_decomposition_rows(sleeve, config)
+    days = sorted({str(r["exit_ts"])[:10] for r in rows if r["exit_ts"]})
+    ok = sum(1 for r in rows if r["data_quality_status"] == "OK")
+    completeness = round(100 * ok / len(rows), 2) if rows else None
+    return {"sleeve_id": f"{sleeve['leverage']}x",
+            "closed_trades": len(rows),
+            "stage": ("preliminary_30" if len(rows) >= 30 else
+                      "descriptive_below_30"),
+            "exploratory_at": 50, "strong_at": 100,
+            "ledger_completeness_pct": completeness,
+            "performance_conclusion_allowed": (
+                completeness is not None and completeness >= 95.0),
+            "days": {d: daily_loss_diagnostic(sleeve, config, d)
+                     for d in days},
+            "gross_limit_unchanged": True,
+            "merge_into_live_account": False}
+
+
 def _trades_on_day(sleeve: dict, day: str) -> int:
     return sum(1 for t in sleeve["closed_trades"]
                if str(t.get("exit_at", ""))[:10] == day)
@@ -384,6 +505,18 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
     now = now or datetime.now(PKT)
     day = now.strftime("%Y-%m-%d")
     opened = []
+    # Claude 2026-12-25 02:56 diagnostic: dono sleeves ek signal_id,
+    # reentry/cooldown sirf flag — qaida (cooldown) lagu nahi.
+    signal_id = f"{signal['symbol']}:{signal.get('candle_open_time_ms')}"
+    prior = [t for sl in experiment["sleeves"].values()
+             for t in sl["closed_trades"] if t["symbol"] == signal["symbol"]]
+    exits = [datetime.fromisoformat(t["exit_at"]) for t in prior
+             if t.get("exit_at")]
+    minutes_since = (round((now - max(exits)).total_seconds() / 60.0, 2)
+                     if exits else None)
+    reentry_no = len({t.get("signal_id") or t.get("opened_at")
+                      for t in prior}) + 1
+    would_block = minutes_since is not None and minutes_since < 60
     for key, sleeve in experiment["sleeves"].items():
         if sleeve.get("halted") or sleeve.get("open_trade"):
             continue
@@ -416,7 +549,10 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
             "signal": {k: signal.get(k) for k in (
                 "momentum_5m_pct", "volume_ratio_5m",
                 "stop_distance_pct", "checks")},
-            "source": signal.get("source"), "shadow_only": True}
+            "source": signal.get("source"), "shadow_only": True,
+            "signal_id": signal_id, "reentry_no": reentry_no,
+            "minutes_since_last_exit": minutes_since,
+            "would_block_cooldown": would_block}
         sleeve["open_trade"] = trade
         opened.append({"sleeve": key, **trade, "plan": plan})
     experiment.setdefault("signal_log", []).append({
@@ -425,6 +561,59 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
         "opened_sleeves": [o["sleeve"] for o in opened],
         "candle_open_time_ms": signal.get("candle_open_time_ms")})
     return opened
+
+
+def open_first_eligible_signal(experiment: dict, passed: list,
+                               config: dict,
+                               now: datetime | None = None):
+    """Pehla signal gate par rukay to agla eligible try karo.
+
+    Gemini Agent 1 hourly 2026-12-25 03:56: bug fix, selection
+    bias nahi — tartib deterministic (scan tartib), gates bilkul
+    sakht barqarar, har skipped signal wajah ke saath log hota
+    hai. Account-level rukawat (sab sleeves khuli/halted/daily
+    hadd) par aagay try nahi — woh signal ki khami nahi.
+    Returns (opened, skipped) jahan skipped har rukay signal ki
+    {symbol, reasons} fehrist hai.
+    """
+    cfg = lcfg(config)
+    now = now or datetime.now(PKT)
+    day = now.strftime("%Y-%m-%d")
+    skipped = []
+    for signal in passed:
+        available = []
+        for key, sleeve in experiment["sleeves"].items():
+            if sleeve.get("halted") or sleeve.get("open_trade"):
+                continue
+            if sleeve["balance"] <= 0:
+                continue
+            daily_limit = (float(sleeve["initial_capital"])
+                           * float(cfg.get("daily_loss_limit_pct", 20.0))
+                           / 100.0)
+            if _day_loss(sleeve, day) >= daily_limit:
+                continue
+            if _trades_on_day(sleeve, day) >= int(
+                    cfg.get("max_trades_per_day", 10)):
+                continue
+            available.append(key)
+        if not available:
+            skipped.append({"symbol": signal["symbol"],
+                            "reasons": ["account-level rukawat: "
+                                        "koi sleeve dastiyab nahi"]})
+            break
+        opened = open_shadow_trade(experiment, signal, config, now=now)
+        if opened:
+            return opened, skipped
+        reasons = []
+        for key in available:
+            sleeve = experiment["sleeves"][key]
+            plan = leverage_plan(signal, float(sleeve["balance"]),
+                                 float(sleeve["leverage"]), config)
+            reasons.extend(f"{key}: {r}" for r in plan["reasons"])
+        skipped.append({"symbol": signal["symbol"], "reasons": reasons})
+        if experiment.get("signal_log"):
+            experiment["signal_log"][-1]["skipped_reasons"] = reasons
+    return [], skipped
 
 
 def check_shadow_exit(experiment: dict, sleeve_key: str,
@@ -446,8 +635,20 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
     if not trade:
         return None
     entry_ms = trade.get("entry_candle_open_time_ms") or 0
+    # Claude 2026-12-25 04:56 audit: signal candle ke baad wali
+    # candle entry walay minute mein khulti hai, us ka high/low
+    # entry se pehle ki harkat rakhta hai (UCN/BMT pehli minute
+    # exit). Sirf woh candle parkho jo entry ke baad khuli ho;
+    # entry minute uncovered darj hai.
+    opened_dt = datetime.fromisoformat(trade["opened_at"])
+    first_clean_ms = int((opened_dt.replace(second=0, microsecond=0)
+                          + timedelta(minutes=1)).timestamp() * 1000)
+    trade["exit_uncovered_seconds"] = int(
+        (first_clean_ms / 1000) - opened_dt.timestamp())
     later = [c for c in candles_1m
-             if c.open_time_ms is not None and c.open_time_ms > entry_ms]
+             if c.open_time_ms is not None
+             and c.open_time_ms > entry_ms
+             and c.open_time_ms >= first_clean_ms]
     exit_price = exit_reason = None
     exit_at = now
     for candle in later:
@@ -486,8 +687,18 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
         outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
     closed = {**trade, "exit": exit_price, "exit_reason": exit_reason,
               "outcome": outcome, "pnl": round(pnl, 6),
+              "gross_pnl_before_costs": round(
+                  pnl + costs["total_cost"], 6),
               "costs": costs, "holding_minutes": round(holding_minutes, 2),
+              "mfe_price_r": trade.get("mfe_r_v2", trade.get("mfe_r")),
+              "exit_price_r": (round((exit_price - float(trade["entry"]))
+                               / (float(trade["entry"]) - float(trade["stop"])), 4)
+                               if float(trade["entry"]) > float(trade["stop"]) else None),
+              "giveback_r": None, "time_to_mfe": trade.get("mfe_at"),
               "exit_at": exit_at.isoformat()}
+    if closed["mfe_price_r"] is not None and closed["exit_price_r"] is not None:
+        closed["giveback_r"] = round(
+            float(closed["mfe_price_r"]) - closed["exit_price_r"], 4)
     sleeve["balance"] = round(float(sleeve["balance"]) + pnl, 6)
     sleeve["closed_trades"].append(closed)
     sleeve["open_trade"] = None
@@ -498,7 +709,8 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
     return closed
 
 
-def sleeve_stats(sleeve: dict, day: str | None = None) -> dict:
+def sleeve_stats(sleeve: dict, day: str | None = None,
+                 config: dict | None = None) -> dict:
     closed = sleeve["closed_trades"]
     wins = [t for t in closed if t["outcome"] == "win"]
     losses = [t for t in closed if t["outcome"] == "lose"]
@@ -518,11 +730,33 @@ def sleeve_stats(sleeve: dict, day: str | None = None) -> dict:
         "win_ratio_pct": (round(len(wins) / len(closed) * 100, 2)
                           if closed else None),
         "total_pnl": total_pnl, "total_costs": total_costs,
+        # Claude 2026-12-25: kharch se pehle ka PnL alag
+        "gross_pnl_before_costs": round(total_pnl + total_costs, 6),
+        # Gemini 2026-12-25 05:56 diagnostic: cost-drag attribution,
+        # qaida nahi badalta
+        "cost_drag_attribution": {
+            "gross_pnl": round(total_pnl + total_costs, 6),
+            "total_costs": total_costs, "net_pnl": total_pnl,
+            "cost_to_gross_abs_ratio": (
+                round(total_costs / abs(total_pnl + total_costs), 6)
+                if (total_pnl + total_costs) else None),
+            "avg_cost_to_risk_ratio": (
+                round(sum(float(t["costs"]["total_cost"]) /
+                          float(t["margin"]) for t in closed
+                          if float(t.get("margin") or 0) > 0)
+                      / len(closed), 6) if closed else None),
+            "signal_failure_vs_cost_drag": (
+                "cost_drag" if total_pnl < 0
+                and (total_pnl + total_costs) >= 0
+                else ("gross_negative" if total_pnl < 0
+                      else "net_positive"))},
         "expectancy_per_trade": (round(total_pnl / len(closed), 6)
                                  if closed else None),
         "biggest_loss": (round(min(float(t["pnl"]) for t in closed), 6)
                          if closed else None),
         "day": day, "day_pnl_after_fees": day_pnl,
+        "daily_loss_diagnostic": (daily_loss_diagnostic(sleeve, config, day)
+                                  if config else None),
         "open_trade": (sleeve["open_trade"]["symbol"]
                        if sleeve.get("open_trade") else None),
         "alive": not sleeve.get("halted") and sleeve["balance"] > 0,
@@ -553,7 +787,7 @@ def render_leverage_report(experiment: dict, config: dict) -> str:
         "",
     ]
     for key in sorted(experiment["sleeves"]):
-        s = sleeve_stats(experiment["sleeves"][key])
+        s = sleeve_stats(experiment["sleeves"][key], config=config)
         lines += [
             f"## {key} sleeve",
             f"- Balance: **{s['balance']:.4f} USDT** "
@@ -581,3 +815,24 @@ def render_leverage_report(experiment: dict, config: dict) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def reconcile_leverage_experiment(experiment: dict) -> dict:
+    """Claude 2026-12-25 diagnostic: har sleeve ka hisaab dobara.
+
+    initial + band PnL = darj balance hona chahiye (margin open par
+    balance se kata nahi jata, PnL band honay par lagta hai).
+    Farq ho to mismatch nishan, chupke se theek nahi.
+    """
+    out = {}
+    for key, sleeve in experiment["sleeves"].items():
+        expected = round(float(sleeve["initial_capital"]) + sum(
+            float(t["pnl"]) for t in sleeve["closed_trades"]), 6)
+        actual = round(float(sleeve["balance"]), 6)
+        out[key] = {"expected_balance": expected, "actual_balance": actual,
+                    "mismatch": round(actual - expected, 6),
+                    "ok": abs(actual - expected) < 1e-6,
+                    "distinct_signals": len({
+                        t.get("signal_id") or t.get("opened_at")
+                        for t in sleeve["closed_trades"]})}
+    return out

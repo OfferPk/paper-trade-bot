@@ -58,7 +58,7 @@ class TestUniverse150(unittest.TestCase):
     def test_universe_160_and_deep_30(self):
         result = select_universe(big_tickers(), CONFIG)
         self.assertEqual(result["universe_size"], 160)
-        self.assertEqual(len(result["candidates"]), 30)
+        self.assertEqual(len(result["candidates"]), 60)
         self.assertTrue(all(c["tier"] == "candidate"
                             for c in result["candidates"]))
         self.assertTrue(all(not c["in_pool"]
@@ -156,8 +156,8 @@ class TestCandidateGates(unittest.TestCase):
             text = out.getvalue()
             self.assertEqual(rc, 0)
             self.assertIn("160 coins", text)
-            self.assertIn("deep candidate 30", text)
-            self.assertIn("Doosra marhala: mukammal score 43 coins", text)
+            self.assertIn("deep candidate 60", text)
+            self.assertIn("Doosra marhala: mukammal score 73 coins", text)
             self.assertIn("80+", text)
             # Dry-run: challenge ledger bilkul nahi badli.
             self.assertEqual(challenge_path.read_text(encoding="utf-8"),

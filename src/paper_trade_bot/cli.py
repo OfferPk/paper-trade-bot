@@ -31,18 +31,34 @@ from .dream import (DreamError, already_logged,
                     balance as dream_balance, challenge_stats,
                     build_pullback_shadow_record,
                     build_capacity_blocked_counterfactual,
-                    build_rejected_counterfactual, score_bucket,
+                    build_rejected_counterfactual, build_sqd_record,
+                    build_scout_volume_rejected_record,
+                    build_scout_volume_control_record,
+                    rank_capacity_candidates, score_bucket,
+                    universe_audit,
                     evaluate_counterfactual, evaluate_pullback_shadow,
-                    check_challenge_exit, load_challenge, load_weights,
+                    mark_same_coin_resignal,
+                    safe_evaluate_counterfactual,
+                    validate_no_position_overlap,
+                    check_challenge_exit,
+                    check_challenge_exit_sequential,
+                    diagnostic_snapshot_record, resolver_health,
+                    flag_legacy_mfe_mae, load_challenge, load_weights,
                     macro_direction, open_challenge_trade,
+                    post_entry_mfe_mae,
+                    resolve_pending_counterfactuals,
+                    resolver_registry_report,
+                    open_first_eligible,
                     rank_relative_strength, save_json_atomic,
                     score_coin, update_weights_after_trade)
-from .data import fetch_mexc_universe, fetch_public_extras
+from .data import (count_scan_tries, cross_exchange_check,
+                   fetch_mexc_universe, fetch_public_extras)
 from .indicators import atr as atr_indicator
 from .leverage import (LeverageError, check_shadow_exit, lcfg,
-                       leverage_plan, load_experiment, open_shadow_trade,
-                       render_leverage_report, save_experiment,
-                       scalp_signal, sleeve_stats)
+                       leverage_plan, load_experiment, open_first_eligible_signal,
+                       open_shadow_trade,
+                       prioritize_open_symbols, render_leverage_report,
+                       save_experiment, scalp_signal, sleeve_stats)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
@@ -407,8 +423,11 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
     except DataError as exc:
         print(f"Universe DATA FAIL — {exc} (andaza nahi lagaya; "
               "maujooda watchlist scan jaari hai)")
+    _open_sym = (challenge.get("open_trade") or {}).get("symbol")
     pool, data_1h, data_15m, data_4h, data_5m, errors = _dream_datasets(
-        args, config, fetcher, extra_symbols=candidate_symbols)
+        args, config, fetcher,
+        extra_symbols=candidate_symbols
+        + ([_open_sym] if _open_sym else []))
     dropped_by = {
         "1h": sum(ds.dropped_incomplete for ds in data_1h.values()),
         "15m": sum(ds.dropped_incomplete for ds in data_15m.values()),
@@ -431,15 +450,38 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
     btc_1h = data_1h.get("BTCUSDT")
     # Khuli shadow trade ka exit pehle jaancho (hourly candle)
     closed = None
+    ds1m_open = None
     open_trade = challenge.get("open_trade")
     if open_trade and open_trade["symbol"] in data_1h:
         ds = data_1h[open_trade["symbol"]]
         atr_value = atr_indicator(ds.highs, ds.lows, ds.closes, 14)
         if args.execute:
-            closed = check_challenge_exit(
-                challenge, config, price=ds.last.close,
-                high=ds.last.high, low=ds.last.low,
-                atr_value=atr_value, now=now)
+            # Gemini Agent 1 23:56 hourly: sequential exit check —
+            # sirf band 1H candle dekhna NEAR stop-hit miss kar gaya tha.
+            # Claude 2026-12-25 04:56: 1m bridge taake entry ke baad
+            # andha waqt sirf entry minute rahe, pre-entry candle
+            # kabhi exit na parkhay.
+            try:
+                ds1m_open = (fetcher or fetch_klines_with_fallback)(
+                    open_trade["symbol"], config, min_bars=1,
+                    exchange=getattr(args, "exchange", None),
+                    interval="1m", limit=300)
+            except Exception:
+                ds1m_open = None
+            ds5 = data_5m.get(open_trade["symbol"])
+            if ds1m_open is not None and ds1m_open.candles:
+                closed = check_challenge_exit_sequential(
+                    challenge, config, ds1m_open.candles,
+                    atr_value=atr_value, now=now, interval_minutes=1)
+            elif ds5 is not None and ds5.candles:
+                closed = check_challenge_exit_sequential(
+                    challenge, config, ds5.candles,
+                    atr_value=atr_value, now=now)
+            else:
+                closed = check_challenge_exit(
+                    challenge, config, price=ds.last.close,
+                    high=ds.last.high, low=ds.last.low,
+                    atr_value=atr_value, now=now)
             if closed and closed.get("partial"):
                 print(f"Shadow partial exit: {closed['symbol']} "
                       f"realized {closed['realized_pnl']:+.4f} USDT "
@@ -524,11 +566,19 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 ("friction", "friction"), ("choppy regime", "choppy"),
                 ("macro", "macro filter"), ("scout volume", "scout shart"),
                 ("funding", "funding"), ("blacklist", "blacklist"),
+                ("stop-cap", "stop-cap"),
                 ("profit/cost", "expected profit")):
             if needle in joined:
                 gate_counts[label] = gate_counts.get(label, 0) + 1
+    # Gemini 2026-12-25 20:56: asal 80+ ginti capped/effective score
+    # par, raw alag — shadow-cap 79 wala raw 80+ mein saboot na banay.
+    effective_80 = [s for s in scores if (
+        s.shadow_capped_score if s.shadow_capped_score is not None
+        else s.total) >= float(dcfg["min_score"])]
     print(f"Doosra marhala: mukammal score {len(scores)} coins "
-          f"(watchlist + deep candidate) | 80+ {len(over_80)} | "
+          f"(watchlist + deep candidate) | 80+ effective {len(effective_80)} "
+          f"| 80+ raw {len(over_80)} "
+          f"({len(over_80) - len(effective_80)} shadow-capped) | "
           f"tamam gates pass {sum(1 for s in scores if s.eligible)} | "
           f"80+ gates par rukay {len(over_80) - sum(1 for s in over_80 if s.eligible)}"
           + (f" ({', '.join(f'{k} {v}' for k, v in sorted(gate_counts.items()))})"
@@ -542,19 +592,31 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
           + " | exact score 2-decimal print hota hai, 79.75 ko 80 nahi ginna jayega")
     eligible = [s for s in scores if s.eligible]
     if eligible and not challenge.get("open_trade"):
-        chosen = eligible[0]
         if args.execute:
-            try:
-                trade = open_challenge_trade(challenge, chosen, config, now=now)
+            # Claude 2026-12-25: top coin hadd par rukay to wajah
+            # log karke agla gates-pass coin parkho (hadd naram nahi).
+            trade, skips = open_first_eligible(
+                challenge, eligible, config, now=now)
+            for skip in skips:
+                print(f"Shadow trade skip: {skip['symbol']} score "
+                      f"{skip['score']:.2f} — {skip['reason']}")
+                if not already_logged(
+                        challenge.get("eligible_skip_log", []),
+                        skip["symbol"], skip["candle_open_time_ms"],
+                        now.isoformat()):
+                    challenge.setdefault(
+                        "eligible_skip_log", []).append(skip)
+            if trade:
                 print(f"Shadow trade khuli: {trade['symbol']} score "
                       f"{trade['score']:.2f} entry {trade['entry']:.4f} "
                       f"stop {trade['stop']:.4f} target "
                       f"{trade['target']:.4f} risk {trade['risk_amount']:.4f} "
                       f"USDT (challenge ka {dcfg['risk_pct']}%, live nahi)")
-            except DreamError as exc:
-                print(f"Shadow trade roki gayi: {exc}")
+            elif skips:
+                print("Shadow trade nahi khuli: tamam gates-pass coin "
+                      "maujooda haddoon par rukay (wajah oopar log hai).")
         else:
-            print(f"DRY-RUN: {chosen.symbol} 80+ hai, --execute hota to "
+            print(f"DRY-RUN: {eligible[0].symbol} 80+ hai, --execute hota to "
                   "shadow trade khulti; challenge ledger nahi badli.")
     elif not eligible:
         print("Koi coin tamam sharaait par eligible nahi — har ghantay zabardasti trade nahi, "
@@ -584,13 +646,25 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
         # Purane records pehle parkho, phir naye 80+ rejected jodo;
         # ek hi ghantay mein ek symbol ka duplicate record nahi.
         price_by_symbol = {sc.symbol: sc.price for sc in scores}
+        # Claude 2026-12-25 10:56: overlap jaanch + diagnostic
+        # quarantine — kharab record scan nahi girayega.
+        overlap = validate_no_position_overlap(
+            challenge.get("closed_trades", []),
+            challenge.get("open_trade"))
+        if overlap["overlap"]:
+            print(f"KHABARDAR overlap: {overlap['detail']} "
+                  "(invalid_backdated flag laga, record mitaya nahi)")
+        quarantine = challenge.setdefault("diagnostic_quarantine", [])
         for rec in challenge.get("rejected_counterfactual_log", []):
             if rec["symbol"] in price_by_symbol:
-                evaluate_counterfactual(
-                    rec, price_by_symbol[rec["symbol"]], now)
+                safe_evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now,
+                    quarantine)
+        pullback_run_attempted = 0
         for rec in challenge.get("friction_pullback_log", []):
             ds15 = data_15m.get(rec["symbol"])
-            if ds15 is not None:
+            if ds15 is not None and rec.get("status") == "tracking":
+                pullback_run_attempted += 1
                 evaluate_pullback_shadow(rec, [
                     {"at": datetime.fromtimestamp(
                         c.open_time_ms / 1000, tz=timezone.utc),
@@ -634,9 +708,13 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
         incumbent = (challenge.get("open_trade") or {}).get("symbol")
         for rec in challenge.get("capacity_blocked_log", []):
             if rec["symbol"] in price_by_symbol:
-                evaluate_counterfactual(
-                    rec, price_by_symbol[rec["symbol"]], now)
+                safe_evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now,
+                    quarantine)
         if incumbent:
+            cap_ranks = rank_capacity_candidates(
+                [sc for sc in scores
+                 if sc.eligible and sc.symbol != incumbent])
             for sc in scores:
                 if already_logged(challenge.get("capacity_blocked_log", []),
                                   sc.symbol, sc.candle_open_time_ms,
@@ -645,39 +723,102 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                         skipped_dupes += 1
                     continue
                 cap_rec = build_capacity_blocked_counterfactual(
-                    sc, config, now, incumbent)
+                    sc, config, now, incumbent,
+                    capacity_rank=cap_ranks.get(sc.symbol))
                 if cap_rec:
                     challenge.setdefault("capacity_blocked_log", []).append(cap_rec)
                     print(f"Capacity-blocked counterfactual darj: {sc.symbol} "
                           f"score {sc.total:.2f} bucket {cap_rec['score_bucket']} "
                           f"incumbent {incumbent} (1-position hadd barqarar)")
-        # Khuli trade nigrani: MFE/MAE/hours_open/macro sirf log,
-        # dast-andazi nahi (Gemini 20:56).
+        # ChatGPT 23:56 SQD shadow: 80+ asal signal immutable,
+        # baad ki readings alag; entry qaida nahi badalta.
+        for sc in scores:
+            if already_logged(challenge.get("sqd_log", []), sc.symbol,
+                              sc.candle_open_time_ms, now.isoformat()):
+                continue
+            sqd = build_sqd_record(sc, now)
+            if sqd:
+                challenge.setdefault("sqd_log", []).append(sqd)
+        # ChatGPT 01:56: scout-volume par rukay 80+ alag bucket
+        # (gate barqarar, sirf counterfactual saboot).
+        for rec in challenge.get("scout_volume_rejected_log", []):
+            if rec["symbol"] in price_by_symbol:
+                safe_evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now,
+                    quarantine)
+        # Claude 06:56: 2+ control group bhi usi simulation se
+        for rec in challenge.get("scout_volume_control_log", []):
+            if rec["symbol"] in price_by_symbol:
+                safe_evaluate_counterfactual(
+                    rec, price_by_symbol[rec["symbol"]], now,
+                    quarantine)
+        for sc in scores:
+            if already_logged(
+                    challenge.get("scout_volume_control_log", []),
+                    sc.symbol, sc.candle_open_time_ms, now.isoformat()):
+                continue
+            control_rec = build_scout_volume_control_record(sc, config, now)
+            if control_rec:
+                challenge.setdefault(
+                    "scout_volume_control_log", []).append(control_rec)
+        for sc in scores:
+            if already_logged(
+                    challenge.get("scout_volume_rejected_log", []),
+                    sc.symbol, sc.candle_open_time_ms, now.isoformat()):
+                continue
+            scout_rec = build_scout_volume_rejected_record(sc, config, now)
+            if scout_rec:
+                mark_same_coin_resignal(
+                    scout_rec,
+                    (challenge.get("open_trade") or {}).get("symbol"),
+                    challenge.get("scout_volume_rejected_log", []))
+                challenge.setdefault(
+                    "scout_volume_rejected_log", []).append(scout_rec)
+                print(f"Scout-volume rejected bucket darj: {sc.symbol} "
+                      f"score {sc.total:.2f} volume ratio "
+                      f"{scout_rec['observed_volume_ratio']} "
+                      f"(gate barqarar)")
+        # Khuli trade nigrani: MFE/MAE sirf entry ke baad ki band
+        # 1m/5m candles se (Claude 2026-12-25 04:56; pehle aakhri
+        # band 1H candle entry se pehle ki harkat gin leti thi).
         ot = challenge.get("open_trade")
         if ot and ot["symbol"] in data_1h:
             ds_ot = data_1h[ot["symbol"]]
-            entry_fill = float(ot.get("entry_fill", ot["entry"]))
-            risk_dist = entry_fill - float(ot["stop"])
-            if risk_dist > 0:
-                mfe = round((ds_ot.last.high - entry_fill) / risk_dist, 4)
-                mae = round((entry_fill - ds_ot.last.low) / risk_dist, 4)
-                ot["mfe_r"] = max(float(ot.get("mfe_r", mfe)), mfe)
-                ot["mae_r"] = max(float(ot.get("mae_r", mae)), mae)
-                opened = datetime.fromisoformat(ot["opened_at"])
-                hours_open = round((now - opened).total_seconds() / 3600, 2)
-                candle_ms = ds_ot.last.open_time_ms
-                if not already_logged(challenge.get("open_trade_monitor_log", []),
-                                      ot["symbol"], candle_ms, now.isoformat()):
-                    challenge.setdefault("open_trade_monitor_log", []).append({
-                        "symbol": ot["symbol"], "at": now.isoformat(),
-                        "candle_open_time_ms": candle_ms,
-                        "price": ds_ot.last.close, "hours_open": hours_open,
-                        "mfe_r": ot["mfe_r"], "mae_r": ot["mae_r"],
-                        "macro_bullish": f"{macro['bullish_count']}/{macro['total']}",
-                        "htf_aligned": False})
-                print(f"Khuli trade nigrani {ot['symbol']}: qeemat {ds_ot.last.close:.4f} "
-                      f"hours_open {hours_open} MFE {ot['mfe_r']}R MAE {ot['mae_r']}R "
-                      f"macro {macro['bullish_count']}/{macro['total']} (sirf log)")
+            flag_legacy_mfe_mae(ot)
+            ds5_ot = data_5m.get(ot["symbol"])
+            mm = post_entry_mfe_mae(
+                ot,
+                ds1m_open.candles if ds1m_open is not None else [],
+                ds5_ot.candles if ds5_ot is not None else [],
+                now)
+            ot.update(mm)
+            opened = datetime.fromisoformat(ot["opened_at"])
+            hours_open = round((now - opened).total_seconds() / 3600, 2)
+            candle_ms = ds_ot.last.open_time_ms
+            if not already_logged(challenge.get("open_trade_monitor_log", []),
+                                  ot["symbol"], candle_ms, now.isoformat()):
+                challenge.setdefault("open_trade_monitor_log", []).append({
+                    "symbol": ot["symbol"], "at": now.isoformat(),
+                    "candle_open_time_ms": candle_ms,
+                    "price": ds_ot.last.close, "hours_open": hours_open,
+                    "mfe_r_v2": mm["mfe_r_v2"], "mae_r_v2": mm["mae_r_v2"],
+                    "mfe_mae_basis": mm["mfe_mae_basis"],
+                    "mfe_mae_unit": mm["mfe_mae_unit"],
+                    "uncovered_seconds": mm["uncovered_seconds"],
+                    "exit_bar_ambiguous": mm["exit_bar_ambiguous"],
+                    "macro_bullish": f"{macro['bullish_count']}/{macro['total']}",
+                    "htf_aligned": False,
+                    # ChatGPT 05:56 append-only snapshot (diagnostic)
+                    "diagnostic_snapshot": diagnostic_snapshot_record(
+                        ot, now.isoformat(),
+                        mark_price=ds_ot.last.close,
+                        mfe_r=mm["mfe_r_v2"], mae_r=mm["mae_r_v2"],
+                        regime=ot.get("regime"))})
+            print(f"Khuli trade nigrani {ot['symbol']}: qeemat {ds_ot.last.close:.4f} "
+                  f"hours_open {hours_open} MFE {mm['mfe_r_v2']}R "
+                  f"MAE {mm['mae_r_v2']}R ({mm['mfe_mae_basis']}, "
+                  f"uncovered {mm['uncovered_seconds']}s) "
+                  f"macro {macro['bullish_count']}/{macro['total']} (sirf log)")
         # RS/universe bhi ek band candle par ek hi record.
         scan_candle_ms = next(
             (sc.candle_open_time_ms for sc in scores
@@ -715,6 +856,8 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 "score_buckets": buckets,
                 "eligible": [s.symbol for s in eligible],
                 "gate_counts": gate_counts,
+                "universe_audit": universe_audit(
+                    universe_info, [s.symbol for s in scores]),
                 "source": universe_info["source"]})
         elif universe_info:
             skipped_dupes += 1
@@ -722,6 +865,51 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
             print(f"Duplicate records roke gaye: {skipped_dupes} "
                   "(wohi band candle pehle se darj thi; ginti "
                   "jhooti nahi hogi)")
+
+        # Gemini 09:56: counterfactual resolver dream-scan ke aakhir
+        # mein — batch 15, sirf band 1m candles, data_gap jhoota
+        # resolve nahi. Sirf diagnostic, qaida nahi badalta.
+        def _cf_fetch(symbol, start, end):
+            ds = (fetcher or fetch_klines_with_fallback)(
+                symbol, config, interval="1m", limit=1000)
+            return [{"open_time": datetime.fromtimestamp(
+                        c.open_time_ms / 1000, tz=timezone.utc),
+                     "high": c.high, "low": c.low, "close": c.close}
+                    for c in ds.candles if c.open_time_ms is not None]
+        # Claude 14:56 registry: scout bucket bhi resolver mein;
+        # pullback fill-aware evaluate se attempted gina jata hai.
+        run_attempted = {
+            "friction_pullback_log": pullback_run_attempted}
+        for log_name in ("rejected_counterfactual_log",
+                         "capacity_blocked_log",
+                         "scout_volume_rejected_log"):
+            recs = challenge.get(log_name, [])
+            summ = resolve_pending_counterfactuals(recs, _cf_fetch, now)
+            run_attempted[log_name] = summ["attempted"]
+            done = sum(1 for r in recs
+                       if r.get("seq_status") == "resolved")
+            gaps = sum(1 for r in recs
+                       if r.get("seq_status") == "data_gap_retry")
+            print(f"Counterfactual resolver {log_name}: kul {len(recs)} "
+                  f"(seq-resolved {done}, data_gap {gaps}, "
+                  f"is run attempted {summ['attempted']} "
+                  f"resolved {summ['resolved']})")
+        for _k, _v in resolver_health(challenge).items():
+            print(f"Resolver health CF {_k}: total {_v['total']} | "
+                  f"resolved {_v['resolved']} "
+                  f"(status {_v.get('status_resolved')} + "
+                  f"seq {_v.get('seq_resolved')} - "
+                  f"both {_v.get('resolved_both')}) | "
+                  f"data_gap {_v['data_gap']} | open {_v['open']} | "
+                  f"integrity_mismatch {_v.get('integrity_mismatch')}")
+        _reg = resolver_registry_report(challenge, now, run_attempted)
+        for _k, _v in _reg["buckets"].items():
+            print(f"Resolver registry {_k}: due {_v['due']} | "
+                  f"run_attempted {_v['run_attempted']} | "
+                  f"resolved {_v['resolved']} | "
+                  f"gap {_v['gap_reason_counts']}")
+        for _viol in _reg["violations"]:
+            print(f"Resolver registry KHABARDAR: {_viol}")
         save_json_atomic(challenge_path, challenge)
         save_json_atomic(weights_path, weights_data)
     s = challenge_stats(challenge, config)
@@ -868,7 +1056,10 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
               f"candidate {len(universe_info['candidates'])}")
     except DataError as exc:
         print(f"Universe DATA FAIL — {exc} (watchlist scan jaari hai)")
-    symbols = symbols[:int(scfg.get("max_symbols", 30))]
+    # Khuli trade ka symbol hamesha scan list mein pehle (exit miss
+    # na ho — 2026-12-25 UCN/RIVER wala sabak)
+    symbols = prioritize_open_symbols(
+        symbols, experiment, int(scfg.get("max_symbols", 30)))
     fetch = fetcher or fetch_klines_with_fallback
     delay = float(dcfg.get("universe", {}).get(
         "request_delay_seconds", 0.05))
@@ -945,6 +1136,24 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                  else " | " + "; ".join(signal["reasons"][:3])))
     passed = [s for s in signals if s["passed"]]
     print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana")
+    # Chief hukm 2026-12-25: tries double (do exchanges), signal par
+    # cross-exchange tasdeeq gate — farq zyada ho to reject.
+    sources = config.get("exchange", {}).get("sources", ["mexc"])
+    print(f"Total try is scan mein: {count_scan_tries(len(signals), 2)} "
+          f"({len(signals)} coins x 2 exchanges mexc+binance; "
+          f"sources {','.join(sources)})")
+    if passed and fetcher is None:
+        confirmed = []
+        for sig in passed:
+            check = cross_exchange_check(sig["symbol"], sig["price"],
+                                         config)
+            sig["cross_exchange"] = check
+            print(f"Cross-exchange {sig['symbol']}: {check['reason']} "
+                  f"(confirm {check['confirm_source']} "
+                  f"{check['confirm_price']})")
+            if check["passed"]:
+                confirmed.append(sig)
+        passed = confirmed
     # Har signal par dono leverage ka hisaab saaf dikhao
     example = passed[0] if passed else (signals[0] if signals else None)
     if example and example.get("stop"):
@@ -969,7 +1178,11 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     if passed:
         chosen = passed[0]
         if args.execute:
-            opened = open_shadow_trade(experiment, chosen, config, now=now)
+            opened, skipped = open_first_eligible_signal(
+                experiment, passed, config, now=now)
+            for item in skipped:
+                print(f"Signal skip {item['symbol']}: "
+                      + "; ".join(item["reasons"]))
             if opened:
                 for item in opened:
                     print(f"Shadow trade khuli {item['sleeve']}: "
@@ -986,7 +1199,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     elif args.execute:
         save_experiment(ledger_path, experiment)
     for key in sorted(experiment["sleeves"]):
-        s = sleeve_stats(experiment["sleeves"][key])
+        s = sleeve_stats(experiment["sleeves"][key], config=config)
         print(f"{key}: balance {s['balance']:.4f} USDT band "
               f"{s['closed_trades']} win {s['win']} lose {s['lose']} "
               f"liquidation {s['liquidation']} aaj net "

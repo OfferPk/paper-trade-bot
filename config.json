@@ -18,7 +18,18 @@
     "interval": "1d",
     "klines_limit": 120,
     "mexc_base_url": "https://api.mexc.com",
-    "binance_base_url": "https://api.binance.com"
+    "binance_base_url": "https://data-api.binance.vision",
+    "okx_base_url": "https://www.okx.com",
+    "sources": [
+      "mexc",
+      "binance",
+      "okx"
+    ],
+    "cross_exchange": {
+      "confirm_source": "binance",
+      "max_spread_pct": 0.5,
+      "note": "signal par doosri exchange qeemat se farq; zyada farq reject. Sirf public data, key/login nahi. Bybit is server se 403 geo-block 2026-12-25."
+    }
   },
   "fees": {
     "buy_pct": 0.1,
@@ -244,10 +255,10 @@
     },
     "universe": {
       "size": 160,
-      "candidates": 30,
+      "candidates": 60,
       "source": "MEXC public /api/v3/ticker/24hr quoteVolume",
       "note": "Chief hukm 2026-12-24 20:22 PKT: coins double karke 150+ karo. Do marhala scan: pehle 160 zyada quote-volume USDT coins ki halki jaanch (liquidity hadd 75,000 USDT/24h (250,000 par sirf 66 coin eligible thay; tokenized-equity bahar karnay ke baad 75,000 hadd par universe ke 160 coin asal mein 87,000+ volume walay hain), blacklist/stablecoin/leveraged bahar, 24h change -2% se +20% candidate hadd), phir behtreen 30 candidate + maujooda watchlist par mukammal dream score band candles par. Candidate scout hai: volume 2 guna, funding, friction/regime/macro tamam gates aur aadha size laagu; score 80+ bhi auto buy nahi. Nayi listing ki tareekh public ticker mein nahi, is liye liquidity hadd hi hifazat hai, andaza nahi. Tokenized-equity pattern (base ON par khatam, maslan IRENON/MSTRON) bahar hai, woh crypto coin nahi.",
-      "deep_scan_candidates": 30,
+      "deep_scan_candidates": 60,
       "min_quote_volume_usdt": 75000,
       "max_change_24h_pct": 20.0,
       "min_change_24h_pct": -2.0,
@@ -307,7 +318,7 @@
         "5m"
       ],
       "klines_limit_1m": 300,
-      "max_symbols": 30,
+      "max_symbols": 60,
       "ema_fast": 9,
       "ema_slow": 21,
       "vwap_period": 48,

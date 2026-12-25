@@ -232,6 +232,7 @@ def fetch_http_json(url_template: str, symbol: str, timeout: int = 20,
 EXCHANGE_PATHS = {
     "mexc": "/api/v3/klines",
     "binance": "/api/v3/klines",
+    "okx": "/api/v5/market/candles",
 }
 
 
@@ -269,6 +270,38 @@ def parse_exchange_klines(payload, symbol: str, exchange: str,
     return candles
 
 
+def parse_okx_candles(payload, symbol: str, source: str,
+                      fetched_at: str) -> list[Candle]:
+    """OKX public candles: {"code":"0","data":[[ts,o,h,l,c,vol,...],...]}
+
+    OKX sab se nayi candle pehle deta hai; yahan waqt ki tartib mein
+    kar di jati hai. Aakhri field confirm flag hai (1=band, 0=chalti);
+    chalti candle bhi closed_candles se gir jayegi.
+    """
+    if not isinstance(payload, dict) or str(payload.get("code")) != "0":
+        raise DataError(f"okx error jawab: {payload}")
+    rows = payload.get("data") or []
+    if not rows:
+        raise DataError("okx candles jawab khaali hai")
+    candles = []
+    for row in rows:
+        try:
+            open_ms = int(row[0])
+            day = datetime.fromtimestamp(open_ms / 1000,
+                                         tz=timezone.utc).date()
+            candles.append(Candle(
+                day=day, symbol=symbol.upper(),
+                open=float(row[1]), high=float(row[2]),
+                low=float(row[3]), close=float(row[4]),
+                volume=float(row[5]),
+                source=source, fetched_at=fetched_at,
+                open_time_ms=open_ms, close_time_ms=None))
+        except (IndexError, TypeError, ValueError) as exc:
+            raise DataError(f"okx candle kharab hai: {row}") from exc
+    candles.sort(key=lambda c: c.open_time_ms or 0)
+    return candles
+
+
 def _default_opener(request, timeout):
     return urllib.request.urlopen(request, timeout=timeout)
 
@@ -280,6 +313,8 @@ INTERVAL_MAP = {
              "5m": "5m", "1m": "1m"},
     "binance": {"1h": "1h", "15m": "15m", "4h": "4h", "1d": "1d",
                 "5m": "5m", "1m": "1m", "3m": "3m"},
+    "okx": {"1h": "1H", "15m": "15m", "4h": "4H", "1d": "1D",
+            "5m": "5m", "1m": "1m", "3m": "3m"},
 }
 
 
@@ -325,7 +360,7 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     """Ek exchange se public klines fetch karo (bina key/login)."""
     exchange = exchange.lower()
     if exchange not in EXCHANGE_PATHS:
-        raise DataError(f"exchange maloom nahi: {exchange} (mexc/binance)")
+        raise DataError(f"exchange maloom nahi: {exchange} (mexc/binance/okx)")
     ex_cfg = config.get("exchange", {})
     base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
     if not base:
@@ -336,8 +371,15 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     # Ek extra candle maango: aakhri chalti incomplete candle girayi
     # jayegi, taake band candles ki ginti limit ke barabar rahe.
     limit = int(limit or ex_cfg.get("klines_limit", 120)) + 1
-    url = (f"{base}{EXCHANGE_PATHS[exchange]}"
-           f"?symbol={symbol.upper()}&interval={interval}&limit={limit}")
+    if exchange == "okx":
+        inst = symbol.upper()
+        if inst.endswith("USDT"):
+            inst = inst[:-4] + "-USDT"
+        url = (f"{base}{EXCHANGE_PATHS[exchange]}"
+               f"?instId={inst}&bar={interval}&limit={limit}")
+    else:
+        url = (f"{base}{EXCHANGE_PATHS[exchange]}"
+               f"?symbol={symbol.upper()}&interval={interval}&limit={limit}")
     request = urllib.request.Request(
         url, headers={"User-Agent": "paper-trade-bot (paper only)"})
     timeout = int(config.get("data", {}).get("timeout_seconds", 20))
@@ -353,8 +395,11 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
         raise DataError(f"{exchange} jawab JSON nahi hai") from exc
     fetched_at = datetime.now(timezone.utc).isoformat()
     source = f"{exchange}:{url}"
-    candles = parse_exchange_klines(payload, symbol, exchange,
-                                    source, fetched_at)
+    if exchange == "okx":
+        candles = parse_okx_candles(payload, symbol, source, fetched_at)
+    else:
+        candles = parse_exchange_klines(payload, symbol, exchange,
+                                        source, fetched_at)
     candles, dropped = closed_candles(candles, requested_interval)
     validate_candles(candles, min_bars=min_bars)
     return DataSet(symbol=symbol.upper(), candles=candles,
@@ -376,7 +421,8 @@ def fetch_klines_with_fallback(symbol: str, config: dict,
     order = []
     if exchange:
         order.append(exchange.lower())
-    for name in (ex_cfg.get("primary", "mexc"), ex_cfg.get("fallback")):
+    for name in ([ex_cfg.get("primary", "mexc"), ex_cfg.get("fallback")]
+                 + list(ex_cfg.get("sources", []))):
         if name and str(name).lower() not in order:
             order.append(str(name).lower())
     errors = []
@@ -598,3 +644,67 @@ def fetch_mexc_universe(config: dict, opener=None) -> dict:
     result["source"] = f"mexc:{url}"
     result["fetched_at"] = datetime.now(timezone.utc).isoformat()
     return result
+
+
+def cross_exchange_spread_pct(primary_price: float,
+                              confirm_price: float) -> float:
+    """Do exchanges ki qeemat ka farq % mein (primary ki nisbat)."""
+    if primary_price <= 0 or confirm_price <= 0:
+        raise DataError("cross-exchange qeemat durust nahi")
+    return abs(confirm_price - primary_price) / primary_price * 100.0
+
+
+def cross_exchange_check(symbol: str, primary_price: float,
+                         config: dict, opener=None,
+                         fetcher=None) -> dict:
+    """Signal ki doosri exchange se tasdeeq (quality gate).
+
+    Chief hukm 2026-12-25: tries double, bot-allowed exchanges par.
+    Confirm source config se hai (default Binance data mirror, bina
+    key). Farq hadd se zyada ho to signal reject — qaida naram nahi.
+    Confirm data na milay to bhi reject (tasdeeq baghair trade nahi),
+    wajah saaf record hoti hai.
+    """
+    cfg = config.get("exchange", {}).get("cross_exchange", {})
+    source = str(cfg.get("confirm_source", "binance")).lower()
+    max_spread = float(cfg.get("max_spread_pct", 0.5))
+    result = {"symbol": symbol.upper(), "confirm_source": source,
+              "primary_price": primary_price, "confirm_price": None,
+              "spread_pct": None, "max_spread_pct": max_spread,
+              "passed": False, "reason": ""}
+    fetch = fetcher or fetch_exchange_klines
+    chain = [source] + [s for s in ("binance", "okx") if s != source]
+    errors = []
+    confirm_price = None
+    for name in chain:
+        try:
+            ds = fetch(name, symbol, config, min_bars=1, opener=opener,
+                       interval="1m", limit=5)
+            confirm_price = ds.candles[-1].close
+            result["confirm_source"] = name
+            break
+        except Exception as exc:
+            errors.append(f"{name}: {exc}")
+    if confirm_price is None:
+        result["reason"] = ("cross-exchange tasdeeq nahi mili: "
+                            + " | ".join(errors))
+        return result
+    spread = cross_exchange_spread_pct(primary_price, confirm_price)
+    result["confirm_price"] = confirm_price
+    result["spread_pct"] = round(spread, 4)
+    if spread > max_spread:
+        result["reason"] = (f"cross-exchange farq {spread:.3f}% hadd "
+                            f"{max_spread}% se zyada — signal reject")
+        return result
+    result["passed"] = True
+    result["reason"] = f"cross-exchange farq {spread:.3f}% hadd ke andar"
+    return result
+
+
+def count_scan_tries(coins_scanned: int, sources: int) -> int:
+    """Total try ginti: har coin har exchange par ek try.
+
+    Chief hukm: khulasay mein total try lazmi. Do exchanges par
+    scan ho to tries double ginni jati hain, exact hisaab ke saath.
+    """
+    return int(coins_scanned) * int(sources)

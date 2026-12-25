@@ -126,6 +126,8 @@ class DreamScore:
     cap_reasons: list = field(default_factory=list)
     atr_value: float | None = None
     volume_ratio_value: float | None = None
+    volume_current: float | None = None
+    volume_avg20: float | None = None
     relative_strength: float | None = None
     distance_in_atr: float | None = None
     signals: list = field(default_factory=list)     # regime strategies
@@ -816,15 +818,810 @@ def block_reasons(score: "DreamScore") -> list[str]:
                           ("macro", "macro filter"),
                           ("funding", "funding"),
                           ("blacklist", "blacklist"),
-                          ("profit_cost", "expected profit")):
+                          ("profit_cost", "expected profit"),
+                          ("stop_cap", "stop-cap")):
         if needle in joined:
             tags.append(label)
     return tags
 
 
+# ChatGPT 2026-12-24 23:56 diagnostic (SHADOW/EXPERIMENTAL sirf):
+# IDs, capacity ranking, friction components, universe audit aur
+# Signal Quality Decay — koi live qaida (80+, 0.20R, checklist,
+# 0.5% risk, capacity) nahi badalta.
+def signal_ids(score: "DreamScore", experiment_id: str) -> dict:
+    candle = score.candle_open_time_ms or 0
+    return {
+        "signal_id": f"{score.symbol}:{candle}",
+        "event_id": f"scan:{candle}",
+        "experiment_id": experiment_id,
+        "shadow_label": "SHADOW/EXPERIMENTAL",
+    }
+
+
+def friction_components(breakdown: dict, config: dict) -> dict:
+    """Entry/exit fee, spread, slippage alag (data na ho to None)."""
+    fees = config.get("fees", {})
+    stop_pct = breakdown.get("stop_distance_pct") or 0
+    def _r(pct):
+        return round(pct / stop_pct, 4) if stop_pct else None
+    buy = float(fees.get("buy_pct", 0.0))
+    sell = float(fees.get("sell_pct", 0.0))
+    slip = float(fees.get("slippage_pct", 0.0))
+    return {
+        "entry_fee_pct": buy, "exit_fee_pct": sell,
+        "entry_fee_r": _r(buy), "exit_fee_r": _r(sell),
+        "spread_pct": breakdown.get("spread_pct"),
+        "spread_note": breakdown.get("spread_note"),
+        "slippage_pct_roundtrip": round(2 * slip, 4),
+        "slippage_r": breakdown.get("slippage_r"),
+        "market_impact_pct": None,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": breakdown.get("total_cost_pct"),
+        "total_friction_r": breakdown.get("friction_r"),
+        "max_friction_r": breakdown.get("max_friction_r", 0.20),
+    }
+
+
+def rank_capacity_candidates(scores: list) -> dict:
+    """Signal-waqt ki maloomat par ranking (future outcome kabhi nahi).
+
+    Tartib: score zyada pehle, barabar ho to friction kam pehle.
+    Sirf diagnostic — capacity hadd aur incumbent nahi badaltay.
+    """
+    ordered = sorted(scores, key=lambda s: (-s.total, s.friction_r,
+                                             s.symbol))
+    return {s.symbol: i + 1 for i, s in enumerate(ordered)}
+
+
+def universe_audit(universe_info: dict, scored_symbols: list) -> dict:
+    """160 universe mein scored/excluded ki wajah-ginti (bias jaanch)."""
+    universe = [u["symbol"] for u in universe_info.get("universe", [])]
+    scored = [s for s in scored_symbols if s in universe]
+    not_scored = [s for s in universe if s not in scored_symbols]
+    return {
+        "universe_size": universe_info.get("universe_size", len(universe)),
+        "deep_scored_count": len(scored_symbols),
+        "universe_scored_count": len(scored),
+        "not_deep_scored_count": len(not_scored),
+        "not_deep_scored_reason": "light_scan_not_selected_for_deep_score",
+        "liquidity_rejected": universe_info.get("rejected"),
+        "note": "data-missing aur kamzor signal alag cheezein hain; "
+                "denominator 43 scored aur 160 universe alag rakho",
+    }
+
+
+def build_sqd_record(score: "DreamScore", now: datetime) -> dict | None:
+    """Signal Quality Decay: asal 80+ signal immutable, baad ki
+    readings alag diagnostic list mein (entry qaida nahi badalta)."""
+    if score.total < 80:
+        return None
+    return {
+        **signal_ids(score, "signal_quality_decay"),
+        "symbol": score.symbol, "recorded_at": now.isoformat(),
+        "original_score": score.total, "original_price": score.price,
+        "regime": score.regime, "immutable": True,
+        "readings": [], "horizons_hours": [1, 4, 24],
+        "status": "tracking",
+    }
+
+
+# ChatGPT 2026-12-25 01:56 diagnostic (SHADOW/DIAGNOSTIC sirf):
+# scout-volume rejected 80+ alag bucket, score calibration
+# INSUFFICIENT_DATA label, market-event attribution. Koi live qaida
+# (80+, scout volume gate, friction 0.20R, checklist) nahi badalta.
+SCOUT_VOLUME_BUCKET = "SCOUT_VOLUME_REJECTED_80_PLUS"
+CALIBRATION_THRESHOLDS = ((300, "better_validation"),
+                          (200, "strong_calibration"),
+                          (100, "initial_calibration"),
+                          (30, "initial_signal"))
+
+
+
+def raw_signal_fields(score, config):
+    """Claude 2026-12-25 06:56 diagnostic: raw signal fields abhi
+    mehfooz karo, baad mein dobara nahi ban sakenge. Spread data na
+    ho to None, andaza nahi."""
+    fb = score.friction_breakdown or {}
+    return {"coin": score.symbol, "kind": score.kind,
+            "candle_open_time_ms": score.candle_open_time_ms,
+            "regime": score.regime, "score": score.total,
+            "score_layers": dict(score.layers),
+            "score_layer_max": dict(score.layer_max),
+            "volume_current": getattr(score, "volume_current", None),
+            "volume_avg20": getattr(score, "volume_avg20", None),
+            "volume_ratio": score.volume_ratio_value,
+            "spread_pct": fb.get("spread_pct"),
+            "stop_distance_pct": fb.get("stop_distance_pct"),
+            "gate_results": {"eligible": score.eligible,
+                             "block_reasons": block_reasons(score)},
+            "price_at_scan": score.price}
+
+
+def build_scout_volume_control_record(score, config, now):
+    """Claude 2026-12-25 06:56: 2+ volume wala HAR 80+ signal
+    control group mein, capacity-blocked samet, usi simulation se
+    resolve hoga — warna 30 control der tak poora nahi hoga."""
+    if score.total < float(config["dream"].get("min_score", 80)):
+        return None
+    if (score.volume_ratio_value or 0) < float(
+            config["dream"].get("scout_volume_min", 2.0)):
+        return None
+    horizons = config["dream"].get("friction_logger", {}).get(
+        "counterfactual_horizons_hours", [1, 4, 24])
+    return {"bucket": "SCOUT_VOLUME_CONTROL_2PLUS",
+            "symbol": score.symbol, "recorded_at": now.isoformat(),
+            **signal_ids(score, "scout_volume_control"),
+            "candle_open_time_ms": score.candle_open_time_ms,
+            "score": score.total, "volume_group": "2+",
+            "price_at_scan": score.price,
+            "observed_volume_ratio": score.volume_ratio_value,
+            "raw_signal": raw_signal_fields(score, config),
+            "resolve_rule": {"entry": "signal ke baad pehli dastyab qeemat",
+                             "candles": "band 5m tarteeb se",
+                             "time_stop_hours": 4,
+                             "data_gap_after_hours": 5},
+            "horizons": {str(h): None for h in horizons},
+            "status": "tracking",
+            "claude_review": {"decision_min_resolved": 100,
+                              "decision_min_weeks": 4,
+                              "control_2plus_min": 30}}
+
+
+def vol_band(ratio):
+    """Gemini 2026-12-25 10:56 diagnostic sub-band; gate 2.0 barqarar,
+    1.5-2.0 sirf alag saboot hai, qaida nahi badalta."""
+    r = float(ratio or 0)
+    if r < 0.5:
+        return "lt_0.5"
+    if r < 1.0:
+        return "0.5_to_1.0"
+    if r < 1.5:
+        return "1.0_to_1.5"
+    if r < 1.8:
+        return "1.5_to_1.8"
+    if r < 2.0:
+        # Gemini 2026-12-25 20:56: near-miss band alag, gate 2.0 barqarar
+        return "1.8_to_2.0"
+    return "2plus"
+
+
+def counterfactual_data_quality(records):
+    """data_gap hamesha ginna hai (survivorship bias rokna):
+    rate aur wajah ki taqseem, win/lose denominator se alag."""
+    total = len(records)
+    gaps = [r for r in records if r.get("data_gap")]
+    reasons = {}
+    for r in gaps:
+        reason = r.get("data_gap_reason") or "unspecified_legacy"
+        reasons[reason] = reasons.get(reason, 0) + 1
+    return {"records": total, "data_gap": len(gaps),
+            "data_gap_rate": round(len(gaps) / total, 4) if total else None,
+            "data_gap_reasons": reasons}
+
+
+def scout_volume_bucket_counts(challenge):
+    """Report ginti: records ke saath resolved aur data_gap bhi."""
+    out = {}
+    for key in ("scout_volume_rejected_log", "scout_volume_control_log"):
+        log = challenge.get(key, [])
+        out[key] = {"records": len(log),
+                    "resolved": sum(1 for r in log
+                                    if r.get("status") == "resolved"),
+                    "data_gap": sum(1 for r in log if r.get("data_gap"))}
+    return out
+
+
+TERMINAL_OUTCOME_STATUSES = {"resolved", "closed", "expired_no_fill"}
+
+
+def outcome_state(record):
+    """Claude 2026-12-25 20:56: ek hi outcome khata.
+
+    Health aur registry dono yahi bulayein taake pullback jaisa
+    0-bamuqabla-70 farq na bane (health sirf status='resolved'
+    gin raha tha, registry closed/expired_no_fill bhi).
+    'filled' akela resolved nahi; sirf terminal status ya
+    seq_status='resolved' resolved hai. Record badla nahi jata.
+    """
+    status = record.get("status")
+    seq = record.get("seq_status")
+    if status in TERMINAL_OUTCOME_STATUSES:
+        return {"state": "resolved", "basis": f"status:{status}"}
+    if seq == "resolved":
+        return {"state": "resolved", "basis": "seq_status:resolved"}
+    if seq == "data_gap_retry" or record.get("data_gap"):
+        return {"state": "data_gap", "basis": "seq_status/data_gap"}
+    return {"state": "open", "basis": f"status:{status}"}
+
+
+def resolver_health(challenge):
+    """Gemini 2026-12-25 11:56 diagnostic: har hourly report mein
+    CF total/resolved/data_gap/open exact ginti. Sirf diagnostic,
+    qaida nahi badalta; data_gap denominator se alag dikhta hai."""
+    out = {}
+    for key in ("rejected_counterfactual_log", "capacity_blocked_log",
+                "scout_volume_rejected_log", "friction_pullback_log"):
+        log = challenge.get(key, []) or []
+        status_resolved = sum(1 for r in log
+                              if r.get("status") == "resolved")
+        seq_resolved = sum(1 for r in log
+                           if r.get("seq_status") == "resolved")
+        both = sum(1 for r in log if r.get("status") == "resolved"
+                   and r.get("seq_status") == "resolved")
+        # Claude 20:56: resolved/open/gap ek hi outcome_state se,
+        # registry bhi yahi istemal karta hai.
+        resolved = sum(1 for r in log
+                       if outcome_state(r)["state"] == "resolved")
+        gaps = sum(1 for r in log
+                   if outcome_state(r)["state"] == "data_gap")
+        # Gemini 19:56: status (legacy horizon) aur seq_status
+        # (sequential) alag resolver hain; union ke saath dono alag
+        # ginno taake 50 vs 6 jaisa farq ghalat sample na banay.
+        out[key] = {"total": len(log), "resolved": resolved,
+                    "status_resolved": status_resolved,
+                    "seq_resolved": seq_resolved,
+                    "resolved_both": both,
+                    "integrity_mismatch": bool(
+                        resolved != sum(
+                            1 for r in log
+                            if r.get("status")
+                            in TERMINAL_OUTCOME_STATUSES
+                            or r.get("seq_status") == "resolved")),
+                    # Gemini 2026-12-25 20:56: persisted status hi
+                    # verified floor hai; seq se farq SYNC_ERROR nishan,
+                    # gate faisla seq ginti par nahi hoga jab tak hum-aahang na ho.
+                    "verified_floor_resolved": status_resolved,
+                    "resolution_sync_error": bool(
+                        seq_resolved != status_resolved),
+                    "data_gap": gaps,
+                    "open": max(0, len(log) - resolved - gaps)}
+    return out
+
+
+def giveback_record(trade, exit_price):
+    """Claude 2026-12-25 06:56 diagnostic: MFE se exit tak giveback.
+    Qaida nahi badalta; pehli nazar 30 band, faisla 100 + 4 hafte."""
+    entry = float(trade.get("entry_fill", trade.get("entry", 0)) or 0)
+    stop = float(trade.get("stop", entry) or entry)
+    risk = entry - stop
+    mfe = trade.get("mfe_r_v2", trade.get("mfe_r"))
+    exit_r = round((float(exit_price) - entry) / risk, 4) if risk > 0 else None
+    return {"mfe_price_r": mfe, "exit_price_r": exit_r,
+            "giveback_r": (round(float(mfe) - exit_r, 4)
+                           if mfe is not None and exit_r is not None
+                           else None),
+            "time_to_mfe": trade.get("mfe_at"),
+            "giveback_basis": "price_R"}
+
+
+def build_scout_volume_rejected_record(score, config, now):
+    """80+ lekin scout volume gate par ruka setup, alag bucket.
+
+    Gate ki predictive value naapna hai, gate naram karna nahi.
+    Faisla hadd: 30 initial, 100 first review, 200 strong, 300
+    research decision; kam az kam 8 haftay (ChatGPT 01:56).
+    """
+    if score.total < float(config["dream"].get("min_score", 80)):
+        return None
+    if score.eligible or "scout_volume" not in block_reasons(score):
+        return None
+    required = float(config["dream"].get("scout_volume_min", 2.0))
+    horizons = config["dream"].get("friction_logger", {}).get(
+        "counterfactual_horizons_hours", [1, 4, 24])
+    return {"bucket": SCOUT_VOLUME_BUCKET, "symbol": score.symbol,
+            "recorded_at": now.isoformat(),
+            **signal_ids(score, "scout_volume_rejected"),
+            "candle_open_time_ms": score.candle_open_time_ms,
+            "score": score.total, "score_bucket": score_bucket(score.total),
+            "regime": score.regime, "price_at_scan": score.price,
+            "required_volume_ratio": required,
+            "observed_volume_ratio": score.volume_ratio_value,
+            # Claude 2026-12-25 02:56 diagnostic: volume group aur
+            # stop-cap saaf nishan; record delete nahi hota.
+            "volume_group": ("<1" if (score.volume_ratio_value or 0) < 1
+                             else "1-2" if (score.volume_ratio_value or 0) < 2
+                             else "2+"),
+            "vol_band": vol_band(score.volume_ratio_value),
+            "stop_distance_pct": (score.friction_breakdown or {}).get(
+                "stop_distance_pct"),
+            "overextension": overextension_tags(score),
+            "stop_cap_pass": (
+                (score.friction_breakdown or {}).get(
+                    "stop_distance_pct") is not None
+                and float(score.friction_breakdown["stop_distance_pct"])
+                <= float(config["dream"].get("max_stop_distance_pct", 3.5))),
+            "resolve_rule": {"entry": "signal ke baad pehli dastyab qeemat",
+                             "candles": "band 5m tarteeb se",
+                             "time_stop_hours": 4,
+                             "data_gap_after_hours": 5},
+            "claude_review": {"health_check_resolved": 30,
+                              "decision_min_resolved": 100,
+                              "decision_min_weeks": 4,
+                              "control_2plus_min": 30},
+            "raw_signal": raw_signal_fields(score, config),
+            "rejection_reason": "scout_volume",
+            # ChatGPT 2026-12-25 03:56 diagnostic: sub-band aur
+            # gate attribution — ek signal, ek rejection ginti,
+            # tamam wajahen record (gate 2x barqarar).
+            "volume_sub_band": volume_sub_band(score.volume_ratio_value),
+            "primary_rejection_reason": "scout_volume",
+            "all_rejection_reasons": block_reasons(score),
+            "friction_components": friction_components(
+                score.friction_breakdown, config),
+            # Gemini hourly 2026-12-25 15:56 diagnostic: passive
+            # friction_band + stop_distance_pct tag, gate barqarar.
+            "friction_band": friction_band_1156(
+                (score.friction_breakdown or {}).get("friction_r")),
+            "stop_distance_pct": (score.friction_breakdown or {}).get(
+                "stop_distance_pct"),
+            "overextension": overextension_tags(score),
+            "horizons": {str(h): None for h in horizons},
+            # ChatGPT 2026-12-25 05:56: counterfactual status alag,
+            # candle touch automatic fill nahi; volume lookback
+            # versioned config se, data na ho to None (andaza nahi).
+            "data_version": DIAGNOSTIC_DATA_VERSION,
+            "volume_ratio_at_signal": score.volume_ratio_value,
+            "volume_lookback_start": None,
+            "volume_lookback_end": None,
+            "volume_source_ts": score.fetched_at or None,
+            "scout_threshold": required,
+            "regime_at_signal": score.regime,
+            "btc_correlation_at_signal": None,
+            "counterfactual_1h_status": "PENDING",
+            "counterfactual_4h_status": "PENDING",
+            "counterfactual_24h_status": "PENDING",
+            "hypothetical_fill_status": None,
+            "hypothetical_net_r": None,
+            "candle_touch_is_fill": False,
+            "status": "tracking",
+            "review_thresholds": {"initial": 30, "first_review": 100,
+                                  "strong_review": 200,
+                                  "research_decision": 300,
+                                  "min_weeks": 8}}
+
+
+def score_calibration_report(records):
+    """Bucket calibration: sirf resolved, deduped observations.
+
+    30 se kam resolved par INSUFFICIENT_DATA — zero performance
+    kabhi nahi likha jayega (ChatGPT 01:56). Win rate akela nahi:
+    net expectancy R, avg win/loss R, profit factor bhi.
+    """
+    buckets = ["90+", "85-89", "80-84", "70-79", "60-69", "60-"]
+    seen, grouped = set(), {b: [] for b in buckets}
+    for rec in records:
+        if rec.get("status") != "resolved":
+            continue
+        key = rec.get("signal_id") or (
+            f"{rec.get('symbol')}:{rec.get('candle_open_time_ms')}")
+        if key in seen:
+            continue
+        seen.add(key)
+        bucket = rec.get("score_bucket") or score_bucket(
+            float(rec.get("score", 0)))
+        if bucket in grouped and rec.get("net_r") is not None:
+            grouped[bucket].append(float(rec["net_r"]))
+    report = {}
+    for bucket in buckets:
+        values = grouped[bucket]
+        n = len(values)
+        stage = "INSUFFICIENT_DATA"
+        for threshold, label in CALIBRATION_THRESHOLDS:
+            if n >= threshold:
+                stage = label
+                break
+        wins = [v for v in values if v > 0]
+        losses = [v for v in values if v < 0]
+        report[bucket] = {
+            "resolved_independent": n, "stage": stage,
+            "net_expectancy_r": round(sum(values) / n, 4) if n else None,
+            "avg_win_r": round(sum(wins) / len(wins), 4) if wins else None,
+            "avg_loss_r": (round(sum(losses) / len(losses), 4)
+                           if losses else None),
+            "profit_factor": (round(sum(wins) / abs(sum(losses)), 4)
+                              if wins and losses else None),
+            "min_weeks": 8}
+    return report
+
+
+def market_event_attribution(records):
+    """Ek market event ke kai coin signals ek event ginna.
+
+    Original records kabhi overwrite nahi hotay; sirf ginti ka
+    diagnostic khulasa banta hai (ChatGPT 01:56). Event pehchan
+    event_id, warna band candle open time.
+    """
+    events, seen_signals = {}, set()
+    for rec in records:
+        signal_id = rec.get("signal_id") or (
+            f"{rec.get('symbol')}:{rec.get('candle_open_time_ms')}")
+        if signal_id in seen_signals:
+            continue
+        seen_signals.add(signal_id)
+        event_id = rec.get("event_id") or (
+            f"scan:{rec.get('candle_open_time_ms')}")
+        event = events.setdefault(event_id, {"event_id": event_id,
+                                             "symbols": [],
+                                             "signal_ids": []})
+        event["symbols"].append(rec.get("symbol"))
+        event["signal_ids"].append(signal_id)
+    return {"unique_signals": len(seen_signals),
+            "unique_market_events": len(events),
+            "events": sorted(events.values(),
+                             key=lambda e: e["event_id"]),
+            "note": "correlated signals independent experiments nahi; "
+                    "100 initial events, 200-300 behtar validation, "
+                    "kam az kam 3 regimes"}
+
+
+# ChatGPT 2026-12-25 03:56 diagnostic (SHADOW/DIAGNOSTIC sirf):
+# volume sub-bands, Gate Attribution Matrix, signal/event/rejection/
+# trade ginti alag. Koi qaida (80+, scout 2x, friction 0.20R,
+# choppy, checklist) nahi badalta. 50x/100x freeze tajweez Chief ke
+# leverage-shadow hukm se takrati hai — implement nahi, note sirf.
+def volume_sub_band(ratio):
+    """A <0.5, B 0.5-0.99, C 1.0-1.49, D 1.5-<2.0, 2+ gate pass."""
+    if ratio is None:
+        return None
+    r = float(ratio)
+    if r < 0.5:
+        return "A_<0.5"
+    if r < 1.0:
+        return "B_0.5-0.99"
+    if r < 1.5:
+        return "C_1.0-1.49"
+    if r < 2.0:
+        return "D_1.5-<2.0"
+    return "2+_gate_pass"
+
+
+SUB_BAND_REVIEW = {"initial_observation": {"resolved_events": 20,
+                                           "min_weeks": 4},
+                   "initial_comparison": {"resolved_events": 30,
+                                          "min_weeks": 8},
+                   "first_serious_review": {"resolved_events": 50,
+                                            "min_weeks": 12},
+                   "strong_validation": {"resolved_events": 100,
+                                         "min_weeks": 12},
+                   "insufficient_below": 30,
+                   "note": "12 haftay baad sub-band mein 30 se kam "
+                           "independent resolved hon to muqabla "
+                           "faisla nahi, INSUFFICIENT_DATA"}
+
+
+def gate_attribution_matrix(records):
+    """Har rejected signal ek rejection ginti, tamam wajahen alag.
+
+    Primary = pehli decisive wajah, all = tamam failed gates.
+    Category jaiza: 50 unique resolved initial, 100 strong;
+    pehlay 8 haftay, review 12 haftay. Data quality: 5% se zyada
+    unresolved timestamp/duplicate/unverifiable ho to strategy
+    natija nahi (ChatGPT 03:56).
+    """
+    seen, primary, all_reasons = set(), {}, {}
+    total = bad = 0
+    for rec in records:
+        total += 1
+        sid = rec.get("signal_id") or (
+            f"{rec.get('symbol')}:{rec.get('candle_open_time_ms')}")
+        if sid in seen or not rec.get("recorded_at"):
+            bad += 1
+            if sid in seen:
+                continue
+        seen.add(sid)
+        reasons = rec.get("all_rejection_reasons") or (
+            [rec["rejection_reason"]] if rec.get("rejection_reason")
+            else [])
+        prim = rec.get("primary_rejection_reason") or (
+            reasons[0] if reasons else "unknown")
+        primary[prim] = primary.get(prim, 0) + 1
+        for r in reasons:
+            all_reasons[r] = all_reasons.get(r, 0) + 1
+        if len(reasons) > 1:
+            all_reasons["multiple_gate"] = (
+                all_reasons.get("multiple_gate", 0) + 1)
+    bad_pct = round(100 * bad / total, 2) if total else 0.0
+    return {"unique_rejected_signals": len(seen),
+            "primary_rejection_counts": primary,
+            "all_rejection_reason_counts": all_reasons,
+            "data_quality_bad_pct": bad_pct,
+            "strategy_conclusion_allowed": bad_pct <= 5.0,
+            "review": {"initial_resolved_per_category": 50,
+                       "strong_resolved_per_category": 100,
+                       "min_weeks": 8, "review_weeks": 12},
+            "note": "ek signal ek rejection; wajahen kai ho sakti "
+                    "hain, ginti nahi phoolti"}
+
+
+def signal_event_counts(records, completed_trades=0):
+    """signal_count, unique_event_count, rejection_count,
+    completed_trade_count hamesha alag (ChatGPT 03:56)."""
+    attribution = market_event_attribution(records)
+    matrix = gate_attribution_matrix(records)
+    return {"signal_count": attribution["unique_signals"],
+            "unique_event_count": attribution["unique_market_events"],
+            "rejection_count": matrix["unique_rejected_signals"],
+            "completed_trade_count": completed_trades,
+            "event_review": {"initial_events": 100,
+                             "better_events": 200,
+                             "strong_events": 300, "min_weeks": 8,
+                             "clustering_accuracy_min_pct": 95}}
+
+
+# ChatGPT 2026-12-25 05:56 diagnostic (SHADOW/DIAGNOSTIC sirf):
+# IDDR divergence metric, append-only open-trade snapshot,
+# gate-counterfactual export rows. Koi qaida (80+, scout 2x,
+# choppy, friction 0.20R, checklist, 0.5% risk) nahi badalta;
+# ChatGPT ne bhi koi QAIDA-TABDEELI tajweez nahi ki.
+DIAGNOSTIC_DATA_VERSION = "chatgpt_2026-12-25_0556_v1"
+DAILY_FAIL_REASONS = ("trend", "support", "confirmation", "stop", "fomo")
+
+
+def intraday_daily_divergence(records):
+    """IDDR = intraday bullish AND daily checklist FAIL / valid scans.
+
+    Har record: scan_id, scan_ts, asset, intraday_macro_bullish,
+    daily_<reason>_pass, daily_checklist_pass (0/1). Timestamp ya
+    flag na ho to scan invalid (reproduce na ho to natija nahi).
+    30 independent market events se pehle sirf descriptive metric;
+    daily qaida override kabhi nahi (ChatGPT 05:56). DFC har wajah
+    alag attribute hai, independent failed trade nahi.
+    """
+    valid, invalid, divergent = [], 0, 0
+    fail_counts = {r: 0 for r in DAILY_FAIL_REASONS}
+    events = set()
+    for rec in records or []:
+        flags = [rec.get("intraday_macro_bullish"),
+                 rec.get("daily_checklist_pass")] + [
+                     rec.get(f"daily_{r}_pass")
+                     for r in DAILY_FAIL_REASONS]
+        if (not rec.get("scan_ts") or not rec.get("asset")
+                or any(f not in (0, 1, True, False) for f in flags)):
+            invalid += 1
+            continue
+        valid.append(rec)
+        events.add(rec.get("scan_id") or rec.get("scan_ts"))
+        if rec["intraday_macro_bullish"] and not rec[
+                "daily_checklist_pass"]:
+            divergent += 1
+        if not rec["daily_checklist_pass"]:
+            for reason in DAILY_FAIL_REASONS:
+                if not rec[f"daily_{reason}_pass"]:
+                    fail_counts[reason] += 1
+    n = len(valid)
+    return {
+        "valid_scans": n, "invalid_scans": invalid,
+        "independent_market_events": len(events),
+        "divergent_scans": divergent,
+        "iddr_pct": round(100 * divergent / n, 2) if n else None,
+        "daily_failure_composition_pct": {
+            r: (round(100 * fail_counts[r] / n, 2) if n else None)
+            for r in DAILY_FAIL_REASONS},
+        "stage": ("descriptive_only" if len(events) < 30
+                  else "initial_observation"),
+        "min_independent_events": 30,
+        "note": "IDDR daily checklist replace/override nahi karta"}
+
+
+def diagnostic_snapshot_record(trade, snapshot_ts, *,
+                               last_closed_1m_ts=None,
+                               last_closed_5m_ts=None,
+                               mark_price=None, mfe_r=None, mae_r=None,
+                               spread_bps=None, slippage_bps=None,
+                               fee_estimate=None, volume_ratio=None,
+                               regime=None, btc_correlation=None):
+    """Khuli shadow trade ka append-only snapshot (overwrite nahi).
+
+    Candle close fill_ts se baad na ho to snapshot invalid;
+    spread/slippage data na ho to None (andaza nahi). Har snapshot
+    independent trade nahi hai (ChatGPT 05:56).
+    """
+    fill_ts = trade.get("opened_at")
+    valid = True
+    reasons = []
+    for label, ts in (("1m", last_closed_1m_ts),
+                      ("5m", last_closed_5m_ts)):
+        if ts is not None and fill_ts is not None and str(ts) <= str(
+                fill_ts):
+            valid = False
+            reasons.append(f"last_closed_{label}_ts fill_ts se "
+                           "baad nahi")
+    if snapshot_ts is None or fill_ts is None:
+        valid = False
+        reasons.append("timestamp missing")
+    actual_risk = trade.get("actual_risk") or trade.get("risk_amount")
+    unrealized = None
+    if mark_price is not None and actual_risk:
+        qty = float(trade.get("remaining_quantity",
+                              trade.get("quantity", 0.0)))
+        fill = float(trade.get("entry_fill", trade.get("entry", 0.0)))
+        pnl = (float(mark_price) - fill) * qty - float(
+            trade.get("entry_fee", 0.0))
+        unrealized = round(pnl / float(actual_risk), 4)
+    return {
+        "data_version": DIAGNOSTIC_DATA_VERSION,
+        "append_only": True, "independent_trade": False,
+        "valid": valid, "invalid_reasons": reasons,
+        "trade_id": trade.get("trade_id") or (
+            f"{trade.get('symbol')}:{fill_ts}"),
+        "signal_id": trade.get("signal_id"),
+        "event_id": trade.get("event_id"),
+        "symbol": trade.get("symbol"),
+        "snapshot_ts": snapshot_ts,
+        "last_closed_1m_ts": last_closed_1m_ts,
+        "last_closed_5m_ts": last_closed_5m_ts,
+        "entry_signal_ts": trade.get("signal_ts"),
+        "fill_ts": fill_ts,
+        "entry_price": trade.get("entry"),
+        "fill_price": trade.get("entry_fill", trade.get("entry")),
+        "stop_initial": trade.get("stop"),
+        "target_initial": trade.get("target"),
+        "planned_risk_usdt": trade.get("intended_risk"),
+        "actual_risk_usdt": actual_risk,
+        "mfe_r": mfe_r, "mae_r": mae_r,
+        "mfe_mae_basis": MFE_MAE_BASIS_V2,
+        "unrealized_net_r": unrealized,
+        "spread_bps": spread_bps, "slippage_bps": slippage_bps,
+        "fee_estimate": fee_estimate,
+        "volume_ratio": volume_ratio, "regime": regime,
+        "btc_correlation": btc_correlation}
+
+
+def gate_counterfactual_export_rows(records):
+    """Machine-readable gate counterfactual rows (CSV/JSONL tayyar).
+
+    Har row: timestamp, event_id, data_version lazmi. Horizon
+    status RESOLVED/PENDING/NO_FILL/INVALID_DATA alag; candle touch
+    automatic fill nahi. Data completeness 95% se kam ho to
+    performance natija rok do; category jaiza 50 resolved initial,
+    100 strong, 8-12 haftay (ChatGPT 05:56).
+    """
+    rows, complete = [], 0
+    for rec in records or []:
+        horizons = rec.get("horizons") or {}
+        statuses = {}
+        for h in ("1", "4", "24"):
+            value = horizons.get(h)
+            if isinstance(value, dict) and value.get("status"):
+                statuses[h] = value["status"]
+            elif value is not None:
+                statuses[h] = "RESOLVED"
+            elif rec.get("status") == "invalid":
+                statuses[h] = "INVALID_DATA"
+            elif rec.get("hypothetical_fill_status") == "NO_FILL":
+                statuses[h] = "NO_FILL"
+            else:
+                statuses[h] = "PENDING"
+        row = {
+            "timestamp": rec.get("recorded_at"),
+            "event_id": rec.get("event_id"),
+            "signal_id": rec.get("signal_id"),
+            "data_version": DIAGNOSTIC_DATA_VERSION,
+            "asset": rec.get("symbol"), "score": rec.get("score"),
+            "score_bucket": rec.get("score_bucket"),
+            "regime": rec.get("regime"),
+            "primary_rejection_reason": rec.get(
+                "primary_rejection_reason",
+                rec.get("rejection_reason")),
+            "all_rejection_reasons": rec.get(
+                "all_rejection_reasons", []),
+            "volume_ratio_at_signal": rec.get(
+                "observed_volume_ratio"),
+            "counterfactual_1h_status": statuses["1"],
+            "counterfactual_4h_status": statuses["4"],
+            "counterfactual_24h_status": statuses["24"],
+            "hypothetical_fill_status": rec.get(
+                "hypothetical_fill_status"),
+            "hypothetical_net_r": rec.get("net_r"),
+            "candle_touch_is_fill": False}
+        if row["timestamp"] and row["event_id"] and row["signal_id"]:
+            complete += 1
+        rows.append(row)
+    total = len(rows)
+    completeness = round(100 * complete / total, 2) if total else None
+    return {"rows": rows, "total": total,
+            "data_completeness_pct": completeness,
+            "performance_conclusion_allowed": (
+                completeness is not None and completeness >= 95.0),
+            "review": {"initial_resolved_per_category": 50,
+                       "strong_resolved_per_category": 100,
+                       "min_weeks": 8, "review_weeks": 12,
+                       "insufficient_below_resolved": 30}}
+
+
+# ChatGPT 2026-12-25 07:56 diagnostic: capacity/scout evidence
+# reproducible banana hai, qaida (1-position cap, scout 2x) nahi
+# badalna. QAIDA-TABDEELI proposals sirf note: scout 2x review tab
+# jab har sub-band 100 independent resolved + 95% completeness/
+# clustering + out-of-sample; capacity review tab jab 100
+# independent capacity-blocked realistic counterfactual. Dono par
+# Chief ki explicit approval lazmi, khud implement nahi.
+CAPACITY_COUNTERFACTUAL_VERSION = "chatgpt_2026-12-25_0756_v1"
+SCOUT_SUB_BANDS = ("A_<0.5", "B_0.5-0.99", "C_1.0-1.49",
+                   "D_1.5-<2.0", "2+_gate_pass")
+
+
+def _cohort_stats(records):
+    """Resolved net-R stats; data na ho to INSUFFICIENT_DATA."""
+    seen, rs, fills, no_fills = set(), [], 0, 0
+    for rec in records or []:
+        key = rec.get("event_id") or rec.get("signal_id")
+        if key in seen:  # same event dobara nahi ginna
+            continue
+        seen.add(key)
+        if rec.get("hypothetical_fill_status") == "NO_FILL":
+            no_fills += 1
+        elif rec.get("hypothetical_fill_status") == "FILLED":
+            fills += 1
+        net = rec.get("hypothetical_net_r", rec.get("net_r"))
+        if rec.get("status") == "resolved" and net is not None:
+            rs.append(float(net))
+    n = len(rs)
+    wins = [r for r in rs if r > 0]
+    losses = [r for r in rs if r < 0]
+    return {"independent_events": len(seen), "resolved": n,
+            "fill_count": fills, "no_fill_count": no_fills,
+            "fill_rate": (round(fills / (fills + no_fills), 4)
+                          if fills + no_fills else None),
+            "avg_net_r": round(sum(rs) / n, 4) if n else None,
+            "profit_factor": (round(sum(wins) / abs(sum(losses)), 4)
+                              if losses else None),
+            "stage": ("INSUFFICIENT_DATA" if n < 30 else
+                      "exploratory_50" if n >= 50 else
+                      "descriptive_30"),
+            "strong_at_resolved": 100,
+            "gate_change_allowed": False}
+
+
+def scout_volume_cohort_report(rejected_records, control_records):
+    """Sub-band cohort + 2x control, ek hi methodology (diagnostic).
+
+    Delta-E sirf tab jab dono taraf resolved net-R ho; warna None,
+    andaza nahi. 50/sub-band exploratory, 100 strong, 12 haftay par
+    30 se kam resolved INSUFFICIENT_DATA (ChatGPT 07:56).
+    """
+    bands = {b: [] for b in SCOUT_SUB_BANDS}
+    for rec in rejected_records or []:
+        band = rec.get("volume_sub_band") or volume_sub_band(
+            rec.get("observed_volume_ratio"))
+        if band in bands:
+            bands[band].append(rec)
+    out = {b: _cohort_stats(rs) for b, rs in bands.items()}
+    control = _cohort_stats(control_records)
+    below = _cohort_stats(rejected_records)
+    delta = None
+    if below["avg_net_r"] is not None and control["avg_net_r"] is not None:
+        delta = round(below["avg_net_r"] - control["avg_net_r"], 4)
+    return {"sub_bands": out, "control_2plus": control,
+            "below_2x": below, "delta_e_net_r": delta,
+            "confidence_interval_95": None,
+            "ci_note": "resolved net-R data ke baghair CI nahi",
+            "review": {"exploratory_per_sub_band": 50,
+                       "strong_per_sub_band": 100,
+                       "observation_weeks": 8, "formal_review_weeks": 12,
+                       "insufficient_below_resolved": 30,
+                       "min_data_completeness_pct": 95,
+                       "min_event_clustering_pct": 95},
+            "gate_change_allowed": False}
+
+
+def capacity_evidence_summary(records):
+    """Capacity-blocked evidence ginti (opportunity cost, P&L nahi)."""
+    stats = _cohort_stats(records)
+    stats.update({"initial_comparison_resolved": 50,
+                  "strong_validation_resolved": 100,
+                  "min_data_completeness_pct": 95,
+                  "min_event_clustering_pct": 95,
+                  "actual_account_pnl": False,
+                  "capacity_policy_change_allowed": False})
+    return stats
+
+
 def build_capacity_blocked_counterfactual(
         score: "DreamScore", config: dict, now: datetime,
-        incumbent_symbol: str | None) -> dict | None:
+        incumbent_symbol: str | None,
+        capacity_rank: int | None = None) -> dict | None:
     """Gates pass lekin 1-position cap ki wajah se ruka setup.
 
     Gemini teeno agents 2026-12-24 20:56: yeh rejected_gate se
@@ -839,6 +1636,8 @@ def build_capacity_blocked_counterfactual(
     horizons = config["dream"].get("friction_logger", {}).get(
         "counterfactual_horizons_hours", [1, 4, 24])
     return {"symbol": score.symbol, "recorded_at": now.isoformat(),
+            **signal_ids(score, "capacity_ranking"),
+            "capacity_rank_signal_time": capacity_rank,
             "candle_open_time_ms": score.candle_open_time_ms,
             "score": score.total, "score_bucket": score_bucket(score.total),
             "shadow_capped_score": score.shadow_capped_score,
@@ -846,10 +1645,59 @@ def build_capacity_blocked_counterfactual(
             "price_at_scan": score.price, "entry": score.entry,
             "stop": score.stop, "target": score.target,
             "friction_breakdown": score.friction_breakdown,
+            "friction_components": friction_components(
+                score.friction_breakdown, config),
             "block_reason": "capacity_cap",
             "incumbent_symbol": incumbent_symbol,
+            # Gemini 2026-12-25 05:56 diagnostic pair logger:
+            # incumbent badla nahi jata, sirf shadow muqabla
+            "incumbent_challenger_pair": {
+                "incumbent_symbol": incumbent_symbol,
+                "challenger_symbol": score.symbol,
+                "delta_r": None, "status": "pending_both_resolved",
+                "formula": "challenger_R - incumbent_remaining_R "
+                           "- extra_switch_cost_R",
+                "rule_change_allowed": False},
             "htf_aligned": False,
             "htf_note": "HTF daily unconfirmed (1H macro label)",
+            # ChatGPT 07:56: teen scenarios alag, simultaneous fill
+            # assume nahi; planned risk signal waqt par freeze.
+            "counterfactual_version": CAPACITY_COUNTERFACTUAL_VERSION,
+            "primary_block_reason": "capacity_cap",
+            "gate_results": {"eligible": True, "block_reasons": []},
+            "capacity_at_signal": 1,
+            "open_position_id": incumbent_symbol,
+            "candidate_entry": score.entry,
+            "candidate_stop": score.stop,
+            "candidate_target": score.target,
+            "initial_planned_risk_price": (
+                round(float(score.entry) - float(score.stop), 10)
+                if score.entry is not None and score.stop is not None
+                else None),
+            "hypothetical_fill_status": "PENDING",
+            "hypothetical_fill_price": None,
+            "hypothetical_fill_ts": None,
+            "spread_bps": (score.friction_breakdown or {}).get(
+                "spread_bps"),
+            "slippage_bps": None, "fees": None,
+            "outcome_1h_status": "PENDING",
+            "outcome_4h_status": "PENDING",
+            "outcome_24h_status": "PENDING",
+            "gross_pnl_r": None, "hypothetical_net_r": None,
+            "data_quality_status": "PENDING",
+            "scenarios": {
+                "A_signal_only": {"fill_claim": False,
+                                  "status": "PENDING"},
+                "B_realistic_hypothetical_fill": {
+                    "status": "PENDING",
+                    "no_fill_if_touch_without_evidence": True},
+                "C_capacity_opportunity_cost": {
+                    "incumbent_symbol": incumbent_symbol,
+                    "challenger_symbol": score.symbol,
+                    "simultaneous_execution_assumed": False,
+                    "actual_account_pnl": False,
+                    "status": "PENDING"}},
+            "candle_touch_is_fill": False,
             "horizons": {str(h): None for h in horizons},
             "status": "tracking"}
 
@@ -869,10 +1717,20 @@ def build_rejected_counterfactual(score: "DreamScore", config: dict,
     horizons = config["dream"].get("friction_logger", {}).get(
         "counterfactual_horizons_hours", [1, 4, 24])
     return {"symbol": score.symbol, "recorded_at": now.isoformat(),
+            **signal_ids(score, "rejected_counterfactual"),
             "candle_open_time_ms": score.candle_open_time_ms,
             "score": score.total, "score_bucket": score_bucket(score.total),
             "shadow_capped_score": score.shadow_capped_score,
             "layers": dict(score.layers),
+            "friction_components": friction_components(
+                score.friction_breakdown, config),
+            # Gemini hourly 2026-12-25 15:56 diagnostic: passive
+            # friction_band + stop_distance_pct tag, gate barqarar.
+            "friction_band": friction_band_1156(
+                (score.friction_breakdown or {}).get("friction_r")),
+            "stop_distance_pct": (score.friction_breakdown or {}).get(
+                "stop_distance_pct"),
+            "overextension": overextension_tags(score),
             "block_reasons": block_reasons(score),
             "htf_aligned": False,
             "htf_note": "HTF daily unconfirmed (1H macro label)",
@@ -890,15 +1748,371 @@ def evaluate_counterfactual(record: dict, price_now: float,
         if record["horizons"][horizon] is not None:
             continue
         if now >= start + timedelta(hours=float(horizon)):
-            base = record["price_at_scan"]
+            # Claude 2026-12-25 10:56 bug fix: scout control record
+            # mein price_at_scan sirf raw_signal ke andar tha, poora
+            # dream-scan KeyError par crash ho gaya aur scan save
+            # nahi hua. Legacy record raw_signal se parho; qeemat
+            # bilkul na ho to data_gap nishan, crash kabhi nahi.
+            base = record.get("price_at_scan") or (
+                record.get("raw_signal") or {}).get("price_at_scan")
+            if base:
+                record.setdefault("price_at_scan", base)
+            else:
+                record["data_gap"] = True
             record["horizons"][horizon] = {
                 "price": price_now,
                 "move_pct": round((price_now - base) / base * 100.0, 3)
                 if base else None,
+                "data_gap": not bool(base),
                 "at": now.isoformat()}
     if all(v is not None for v in record.get("horizons", {}).values()):
         record["status"] = "resolved"
     return record
+
+
+def validate_no_position_overlap(closed_trades, open_trade):
+    """Claude 2026-12-25 10:56: nayi entry pichhli exit se pehle
+    kabhi na ho. AERO exit_at 08:58 PKT, HYPE entry 08:58:27 PKT
+    — overlap nahi tha, magar jaanch ab code mein hai. Backdated
+    record mitaya nahi jata, invalid_backdated flag lagta hai."""
+    if not open_trade or not closed_trades:
+        return {"overlap": False, "checked": 0}
+    entry_raw = (open_trade.get("entry_at")
+                 or open_trade.get("opened_at"))
+    if not entry_raw:
+        return {"overlap": False, "checked": 0,
+                "data_gap": "entry_at nahi"}
+    entry = datetime.fromisoformat(entry_raw)
+    worst = None
+    for tr in closed_trades:
+        if not tr.get("exit_at"):
+            continue
+        exit_at = datetime.fromisoformat(tr["exit_at"])
+        if entry < exit_at:
+            worst = {"symbol": tr.get("symbol"),
+                     "exit_at": tr["exit_at"],
+                     "entry_at": entry_raw,
+                     "overlap_seconds": round(
+                         (exit_at - entry).total_seconds(), 3)}
+    if worst:
+        open_trade["invalid_backdated"] = True
+        open_trade["overlap_with"] = worst
+    return {"overlap": bool(worst), "checked": len(closed_trades),
+            "detail": worst}
+
+
+def safe_evaluate_counterfactual(record, price_now, now, quarantine):
+    """Kharab diagnostic record quarantine mein, poora scan kabhi
+    na giray (Claude 2026-12-25 10:56). Trade ledger pehle,
+    diagnostics baad mein — yeh sirf diagnostic hifazat hai."""
+    try:
+        return evaluate_counterfactual(record, price_now, now)
+    except Exception as exc:  # diagnostic hai, scan nahi rukna
+        quarantine.append({
+            "symbol": record.get("symbol"),
+            "recorded_at": record.get("recorded_at"),
+            "error": f"{type(exc).__name__}: {exc}",
+            "at": now.isoformat()})
+        record["quarantined"] = True
+        return record
+
+
+def mark_same_coin_resignal(record, open_symbol, existing_log):
+    """Khuli position walay coin ka dobara signal challenger nahi
+    (Claude 2026-12-25 10:56): same_coin_resignal +
+    overlaps_position nishan, incumbent-challenger pairs se bahar;
+    ek khuli position ke doran sirf pehla record primary."""
+    if not open_symbol or record.get("symbol") != open_symbol:
+        record.setdefault("same_coin_resignal", False)
+        record.setdefault("overlaps_position", False)
+        return record
+    record["same_coin_resignal"] = True
+    record["overlaps_position"] = True
+    record["incumbent_challenger_pair"] = None
+    prior = [r for r in existing_log
+             if r.get("symbol") == open_symbol
+             and r.get("overlaps_position")]
+    record["primary_resignal"] = not prior
+    return record
+
+
+# --- Gemini Agent 1 hourly 2026-12-25 08:56 diagnostic -------------
+# Qaida koi nahi badalta: counterfactual resolver pehle, naye record
+# baad mein — warna 85 unresolved record sirf log bloat hain.
+
+DAILY_CAP_COUNTERFACTUAL_REVIEW = {
+    "horizons_minutes": [5, 15, 30],
+    "decision_min_resolved_independent": 50,
+    "decision_min_trading_days": 10,
+    "dedupe": "ek coin ek ghanta ek record",
+    "qaida_tabdeeli": ("rozana hadd (10 exits / 2.00 USDT nuqsan) "
+                       "badalna sirf 50+ resolved independent records "
+                       "par positive net expectancy ke baad, "
+                       "Chief ki manzoori se"),
+}
+
+# 100x retire hadd QAIDA-TABDEELI note hai, khudkaar nahi: faisla
+# Chief ka. 50x 20 band ya 20% drawdown tak jaari tajweez.
+LEVERAGE_RETIRE_NOTE_0856 = {
+    "100x_kill_switch": {"max_drawdown_pct": 20.0,
+                         "balance_floor_usdt": 8.00,
+                         "or_profit_factor_below": 0.50,
+                         "at_closed_trades": 10},
+    "50x_continue_until": {"closed_trades": 20,
+                           "or_max_drawdown_pct": 20.0},
+    "size_kam_nahi": "fee/slippage ratio size se nahi badalta",
+    "label": "QAIDA-TABDEELI — Chief ki manzoori ke baghair nahi",
+}
+
+
+def build_daily_cap_blocked_scalp_record(symbol, sleeve, block_reason,
+                                         entry_price, stop_price,
+                                         target_price, est_cost_r,
+                                         liq_price, now):
+    """Rozana hadd par rukay scalp signal ka counterfactual record.
+
+    5m scalp ke liye horizon 5/15/30 minute hain, 1H/4H nahi
+    (Agent 1 red-team). Record sirf naap hai; hadd naram nahi hoti.
+    """
+    if block_reason not in ("daily_exit_cap", "daily_loss_cap"):
+        raise ValueError("block_reason daily_exit_cap/daily_loss_cap ho")
+    return {"symbol": symbol, "sleeve": sleeve,
+            "block_reason": block_reason,
+            "recorded_at": now.isoformat(),
+            "entry_price": entry_price, "stop_price": stop_price,
+            "target_price": target_price, "est_cost_r": est_cost_r,
+            "liq_price": liq_price,
+            "horizons_minutes": {str(m): None for m in
+                                 DAILY_CAP_COUNTERFACTUAL_REVIEW[
+                                     "horizons_minutes"]},
+            "outcome_30m_r": None, "status": "tracking",
+            "review": dict(DAILY_CAP_COUNTERFACTUAL_REVIEW),
+            "shadow_only": True}
+
+
+def resolve_counterfactual_sequential(record, candles, now,
+                                      horizon_hours=4.0,
+                                      round_trip_cost_r=0.0):
+    """Band 1m/5m candles tartib se parkh kar counterfactual resolve.
+
+    candles: dicts {open_time (datetime), high, low, close} band
+    candles, tartib mein. Ek candle mein stop+target dono hon to
+    stop pehle (SL-first tie-breaker). Horizon tak kuch na lage to
+    time-stop horizon close par. Idempotent: resolved record
+    dobara nahi badalta. Sirf diagnostic, qaida nahi badalta.
+    """
+    if record.get("status") == "resolved":
+        return record
+    entry = float(record.get("entry_price",
+                             record.get("price_at_scan", 0)) or 0)
+    stop = float(record.get("stop_price", 0) or 0)
+    target = float(record.get("target_price", 0) or 0)
+    risk = entry - stop
+    if entry <= 0 or risk <= 0 or target <= entry:
+        record["data_gap"] = "entry/stop/target adhoora"
+        return record
+    start = datetime.fromisoformat(record["recorded_at"])
+    deadline = start + timedelta(hours=float(horizon_hours))
+    mfe_r = mae_r = 0.0
+    outcome = exit_price = None
+    for candle in candles:
+        opened = candle["open_time"]
+        if opened < start or opened >= deadline:
+            continue
+        high, low = float(candle["high"]), float(candle["low"])
+        mfe_r = max(mfe_r, (high - entry) / risk)
+        mae_r = max(mae_r, (entry - low) / risk)
+        if low <= stop:  # SL-first: dono lagein to stop ginna hai
+            outcome, exit_price = "stop", stop
+            break
+        if high >= target:
+            outcome, exit_price = "target", target
+            break
+    if outcome is None:
+        if now < deadline:
+            return record  # abhi tracking, waqt poora nahi hua
+        usable = [c for c in candles
+                  if start <= c["open_time"] < deadline]
+        if not usable:
+            record["data_gap"] = "horizon mein band candle nahi"
+            return record
+        outcome = "time_stop"
+        exit_price = float(usable[-1]["close"])
+    gross_r = (exit_price - entry) / risk
+    record.update({
+        "status": "resolved", "resolved_at": now.isoformat(),
+        "resolve_basis": "sequential_closed_candles_sl_first",
+        "outcome": outcome, "exit_price": exit_price,
+        "gross_r": round(gross_r, 4),
+        "net_r": round(gross_r - float(round_trip_cost_r), 4),
+        "mfe_r": round(mfe_r, 4), "mae_r": round(mae_r, 4)})
+    return record
+
+
+# --- Gemini Agent 1 hourly 2026-12-25 09:56 diagnostic -------------
+# Counterfactual resolver ko dream-scan ke aakhir mein jorna: sirf
+# band candles, batch hadd, data_gap jhoota resolve nahi. Qaida
+# (80+, scout 2x, friction 0.20R) koi nahi badalta.
+
+def _counterfactual_levels(record):
+    entry = float(record.get("entry_price", record.get("entry",
+                    record.get("price_at_scan", 0))) or 0)
+    stop = float(record.get("stop_price", record.get("stop", 0)) or 0)
+    target = float(record.get("target_price",
+                              record.get("target", 0)) or 0)
+    derived = False
+    if entry > 0 and stop <= 0:
+        pct = float((record.get("friction_breakdown") or {}).get(
+            "stop_distance_pct", 0) or 0)
+        if pct <= 0:
+            # Scout bucket mein stop_distance_pct top-level hai
+            # (Claude 14:56 registry: scout bhi resolver mein).
+            pct = float(record.get("stop_distance_pct", 0) or 0)
+        if pct > 0:
+            stop = entry * (1 - pct / 100.0)
+            derived = True
+    if entry > stop > 0 and target <= entry:
+        target = entry + 1.5 * (entry - stop)
+        derived = True
+    return entry, stop, target, derived
+
+
+def resolve_pending_counterfactuals(records, fetch_candles, now,
+                                    batch_limit=15,
+                                    horizon_hours=4.0):
+    """Sab se puranay tracking records batch mein resolve karo.
+
+    fetch_candles(symbol, start, end) band 1m candle dicts
+    {open_time, high, low, close} deta hai. Chalti candle
+    (open_time+60s > now) gira di jati hai. Horizon poora honay
+    par coverage 90% se kam ho to data_gap_retry, jhoota
+    time_stop nahi. Idempotent: resolved dobara nahi badalta.
+    """
+    pending = [r for r in records
+               if r.get("status") != "resolved"
+               and r.get("seq_status") not in (
+                   "resolved", "quarantine_bad_record")]
+    # Gemini 2026-12-25 12:56 audit: data_gap_retry record queue
+    # ke sar par jam kar batch ko rok rahay thay (94 mein resolved
+    # 0 ki asal wajah: sab se puranay 15 har run dobara attempt,
+    # naye 79 kabhi batch mein aaye hi nahi). Ab fresh/tracking
+    # pehle (purana pehle), data_gap_retry aakhir mein — record
+    # delete nahi hota, sirf tartib badalti hai.
+    pending.sort(key=lambda r: (
+        1 if r.get("seq_status") == "data_gap_retry" else 0,
+        r.get("recorded_at", "")))
+    summary = {"attempted": 0, "resolved": 0, "data_gap": 0,
+               "still_tracking": 0,
+               "reasons": {"resolved": 0, "data_gap_schema": 0,
+                           "data_gap_coverage": 0,
+                           "not_expired_yet": 0,
+                           "still_tracking": 0}}
+    cache = {}
+    for record in pending[:int(batch_limit)]:
+        summary["attempted"] += 1
+        entry, stop, target, derived = _counterfactual_levels(record)
+        if entry <= 0 or stop <= 0 or stop >= entry:
+            # Claude 14:56: bad_record retry nahi, quarantine.
+            record["seq_status"] = "quarantine_bad_record"
+            record["data_gap"] = "entry/stop adhoora"
+            record["data_gap_reason"] = "schema_missing_price"
+            record["gap_code"] = "bad_record"
+            summary["data_gap"] += 1
+            summary["reasons"]["data_gap_schema"] += 1
+            record["resolve_attempts"] = int(
+                record.get("resolve_attempts", 0)) + 1
+            record["last_attempt_reason"] = "data_gap_schema"
+            continue
+        start = datetime.fromisoformat(record["recorded_at"])
+        deadline = start + timedelta(hours=float(horizon_hours))
+        key = record["symbol"]
+        if key not in cache:
+            try:
+                cache[key] = fetch_candles(
+                    key, start, min(now, deadline)) or []
+            except Exception as exc:  # fetch fail = data gap, andaza nahi
+                cache[key] = []
+                record["fetch_error"] = type(exc).__name__
+        candles = [c for c in cache[key]
+                   if c["open_time"] + timedelta(seconds=60) <= now
+                   and start <= c["open_time"] < deadline]
+        if now >= deadline:
+            expected = max(1, int((deadline - start).total_seconds()
+                                  // 60))
+            if len(candles) < 0.9 * expected:
+                record["seq_status"] = "data_gap_retry"
+                record["data_gap"] = (
+                    f"coverage {len(candles)}/{expected} band 1m")
+                record["data_gap_reason"] = (
+                    "api_error" if record.get("fetch_error")
+                    else "missing_bars")
+                # Claude 14:56: gap code + maanga gaya range +
+                # mila pehla/aakhri candle, taake wajah ginti se
+                # aagay jaanchi ja sakay. permanent_gap sirf
+                # dobara maang kar bhi na milnay par (abhi nahi).
+                record["gap_code"] = gap_reason_code(
+                    record, candles, start, deadline)
+                record["gap_requested_start"] = start.isoformat()
+                record["gap_requested_end"] = deadline.isoformat()
+                record["gap_first_candle"] = (
+                    candles[0]["open_time"].isoformat()
+                    if candles else None)
+                record["gap_last_candle"] = (
+                    candles[-1]["open_time"].isoformat()
+                    if candles else None)
+                summary["data_gap"] += 1
+                summary["reasons"]["data_gap_coverage"] += 1
+                record["resolve_attempts"] = int(
+                    record.get("resolve_attempts", 0)) + 1
+                record["last_attempt_reason"] = "data_gap_coverage"
+                continue
+        view = dict(record, entry_price=entry, stop_price=stop,
+                    target_price=target, status="tracking")
+        cost_r = float((record.get("friction_breakdown") or {}).get(
+            "friction_r", 0) or 0)
+        resolve_counterfactual_sequential(
+            view, candles, now, horizon_hours=horizon_hours,
+            round_trip_cost_r=cost_r)
+        if view.get("status") == "resolved":
+            for field in ("resolved_at", "resolve_basis", "outcome",
+                          "exit_price", "gross_r", "net_r", "mfe_r",
+                          "mae_r"):
+                record[field] = view.get(field)
+            record["seq_status"] = "resolved"
+            record["resolution_tf"] = "1m"
+            record["levels_derived"] = derived
+            summary["resolved"] += 1
+            summary["reasons"]["resolved"] += 1
+            record["resolve_attempts"] = int(
+                record.get("resolve_attempts", 0)) + 1
+            record["last_attempt_reason"] = "resolved"
+        else:
+            record["seq_status"] = "tracking"
+            summary["still_tracking"] += 1
+            reason = ("not_expired_yet" if now < deadline
+                      else "still_tracking")
+            summary["reasons"][reason] += 1
+            record["resolve_attempts"] = int(
+                record.get("resolve_attempts", 0)) + 1
+            record["last_attempt_reason"] = reason
+    return summary
+
+
+def post_exit_continuation_record(trade, exit_price, realized_r):
+    """Time-stop ke baad shadow nigrani ke fields (Agent 1 Q2).
+
+    Band trade ke baad 4-8 ghantay dekhna hai ke target/stop lagta
+    ya nahi; virtual partial (50% 0.75R/1.0R, baqi breakeven) sirf
+    hisaab hai. Asal exit qaida nahi badalta.
+    """
+    giveback = giveback_record(trade, exit_price)
+    return {**giveback, "realized_r": realized_r,
+            "post_timestop_4h_r": None, "post_timestop_8h_r": None,
+            "virtual_partial_r": None,
+            "virtual_partial_rule": ("50% 0.75R ya 1.0R par, baqi "
+                                     "breakeven stop — sirf shadow "
+                                     "hisaab"),
+            "continuation_basis": "post_exit_closed_1m5m_shadow"}
 
 
 def score_coin(symbol: str, kind: str, ds1h: DataSet,
@@ -969,6 +2183,16 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         reasons.append(
             f"friction {friction_r:.2f}R hai, hadd "
             f"{dcfg.get('max_friction_r', 0.20)}R se zyada — reject")
+    # Gemini 19:56: stop-cap trade-level gate hai; score eligible
+    # mein shamil karo taake HOME jaisa 7.692% stop wala coin
+    # "gates-pass" na kahlaye aur account gate (din band) asal
+    # wajah ko na chhupaye. Hadd wohi 3.5%, naram nahi hui.
+    stop_pct_score = stop_dist / price * 100.0 if price else 999.0
+    if stop_pct_score > float(dcfg.get("max_stop_distance_pct", 3.5)):
+        eligible = False
+        reasons.append(
+            f"stop-cap {stop_pct_score:.3f}% hadd "
+            f"{dcfg.get('max_stop_distance_pct', 3.5)}% se door — skip")
     if profit_cost_multiple < float(dcfg["min_profit_cost_multiple"]):
         eligible = False
         reasons.append(
@@ -1001,6 +2225,9 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
         shadow_capped_score=capped_score, cap_reasons=cap_reasons,
         atr_value=round(atr_value, 8) if atr_value else None,
         volume_ratio_value=(round(vol_ratio, 3) if vol_ratio is not None else None),
+        volume_current=(ds1h.volumes[-1] if ds1h.volumes else None),
+        volume_avg20=(round(sum(ds1h.volumes[-21:-1]) / 20.0, 6)
+                      if len(ds1h.volumes) >= 21 else None),
         relative_strength=rs, distance_in_atr=support_dist_atr,
         signals=signals, source=ds1h.source, fetched_at=ds1h.fetched_at,
         candle_open_time_ms=ds1h.last.open_time_ms,
@@ -1012,6 +2239,12 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
             "rsi": (round(rsi(ds1h.closes, 14), 2)
                     if rsi(ds1h.closes, 14) is not None else None),
             "rs_7d_pct": relative_strength(ds1h, btc_1h, lookback=168),
+            "ema20_1h": (round(ema(ds1h.closes, 20), 8)
+                         if ema(ds1h.closes, 20) is not None else None),
+            "dist_24h_high_pct": (
+                round((price - max(ds1h.highs[-24:]))
+                      / max(ds1h.highs[-24:]) * 100.0, 4)
+                if ds1h.highs else None),
             "order_flow_body_ratio": proxy["body_ratio"],
             "order_flow_lower_wick_ratio": proxy["lower_wick_ratio"],
             "order_flow_upper_wick_ratio": proxy["upper_wick_ratio"],
@@ -1140,6 +2373,119 @@ def actual_risk_amount(trade: dict, config: dict) -> float:
     return round(qty * max(entry_fill - stop, 0.0) + entry_fee
                  + qty * max(stop - exit_fill, 0.0) + exit_fee, 6)
 
+def risk_cap_reason(risk_qty: float, cash_qty: float, cap_qty: float,
+                    tier: str = "") -> str:
+    """Gemini Agent 1 2026-12-25 13:56 diagnostic: intended risk
+    cap se ghata to wajah record ho (RUNE intended 0.0991 actual
+    0.0466). Sirf label hai, sizing qaida nahi badalta."""
+    chosen = min(risk_qty, cash_qty, cap_qty)
+    if chosen >= risk_qty * 0.999:
+        return "none"
+    if cap_qty <= cash_qty:
+        return ("position_cap_tier_half"
+                if tier in ("tier3", "candidate") else "position_cap")
+    return "cash_cap"
+
+
+MFE_MAE_BASIS_V2 = "post_entry_closed_1m5m_v2"
+MFE_MAE_BASIS_LEGACY = "pre_fix_1h"
+
+
+def _candle_open_dt(candle) -> datetime | None:
+    ms = getattr(candle, "open_time_ms", None)
+    if ms is None and isinstance(candle, dict):
+        ms = candle.get("open_time_ms")
+    if ms is None:
+        return None
+    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+
+
+def post_entry_mfe_mae(trade: dict, candles_1m, candles_5m,
+                       now: datetime) -> dict:
+    """Claude 2026-12-25 04:56: MFE/MAE sirf entry ke BAAD ki band
+    candles se. Entry wala adhoora minute bahar; us ke baad 5m block
+    ke aakhir tak band 1m candles (bridge), phir band 5m candles.
+    Entry se pehle band 1H candle ka high/low kabhi nahi (AERO
+    hours_open 0 par MFE 0.59R/MAE 0.84R wala bug). Exit candle mein
+    stop aur target dono hon to exit_bar_ambiguous nishan, stop ke
+    baad ka high MFE mein nahi gina jata (mehfooz: us candle ka
+    high bahar). uncovered_seconds entry se pehli saaf candle ke
+    shuru tak ka andha waqt hai."""
+    opened = datetime.fromisoformat(trade["opened_at"])
+    if opened.tzinfo is None:
+        opened = opened.replace(tzinfo=timezone.utc)
+    entry_fill = float(trade.get("entry_fill", trade["entry"]))
+    risk_dist = entry_fill - float(trade["stop"])
+    first_clean = opened.replace(second=0, microsecond=0) \
+        + timedelta(minutes=1)
+    # 5m block ki hadd jahan se 5m candles saaf istemal hongi
+    block_start = first_clean.replace(
+        minute=(first_clean.minute // 5) * 5)
+    if block_start < first_clean:
+        block_start += timedelta(minutes=5)
+    used = []
+    for candle in candles_1m or []:
+        start = _candle_open_dt(candle)
+        if start is None or start < first_clean or start >= block_start:
+            continue
+        if start + timedelta(minutes=1) > now:
+            continue
+        used.append(candle)
+    for candle in candles_5m or []:
+        start = _candle_open_dt(candle)
+        if start is None or start < block_start:
+            continue
+        if start + timedelta(minutes=5) > now:
+            continue
+        used.append(candle)
+    used.sort(key=lambda c: _candle_open_dt(c))
+    mfe = mae = 0.0
+    mfe_at = None
+    ambiguous = False
+    stop = float(trade["stop"])
+    target = float(trade["target"])
+    for candle in used:
+        high = float(candle.high if not isinstance(candle, dict)
+                     else candle["high"])
+        low = float(candle.low if not isinstance(candle, dict)
+                    else candle["low"])
+        if risk_dist <= 0:
+            break
+        if low <= stop and high >= target:
+            ambiguous = True
+            mae = max(mae, (entry_fill - low) / risk_dist)
+            break
+        if (high - entry_fill) / risk_dist > mfe:
+            mfe_at = _candle_open_dt(candle)
+        mfe = max(mfe, (high - entry_fill) / risk_dist)
+        mae = max(mae, (entry_fill - low) / risk_dist)
+        if low <= stop or high >= target:
+            break
+    return {
+        "mfe_r_v2": round(max(mfe, 0.0), 4),
+        "mae_r_v2": round(max(mae, 0.0), 4),
+        "mfe_mae_basis": MFE_MAE_BASIS_V2,
+        "mfe_mae_unit": "price_R",
+        "uncovered_seconds": int(
+            (first_clean - opened).total_seconds()),
+        "exit_bar_ambiguous": ambiguous,
+        "mfe_mae_candles_used": len(used),
+        "mfe_at": mfe_at.isoformat() if mfe_at else None,
+    }
+
+
+def flag_legacy_mfe_mae(trade: dict) -> dict:
+    """Purana 1H-basis MFE/MAE mehfooz rakho, invalid flag lagao;
+    nayi v2 values alag fields mein aayengi, mix kabhi nahi."""
+    if trade.get("mfe_r") is not None and not trade.get(
+            "mfe_mae_legacy"):
+        trade["mfe_mae_legacy"] = {
+            "mfe_r": trade.get("mfe_r"), "mae_r": trade.get("mae_r"),
+            "basis": MFE_MAE_BASIS_LEGACY, "unit": "price_R",
+            "invalid_pre_entry_contaminated": True}
+    return trade
+
+
 def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
                          *, now: datetime) -> dict:
     """80+ score par shadow trade — tamam risk sharaait ke saath."""
@@ -1215,6 +2561,7 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
     if tier in ("tier3", "candidate"):
         cap_value = cap_value / 2.0
     cap_qty = cap_value / (entry_fill * fee_factor)
+    _risk_cap_reason = risk_cap_reason(quantity, max_qty, cap_qty, tier)
     quantity = min(quantity, max_qty, cap_qty)
     if quantity <= 0:
         raise DreamError("quantity sifar hai")
@@ -1225,6 +2572,14 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
               "stop": score.stop, "entry_fee": fee}
     actual_risk = actual_risk_amount(_probe, config)
     partial_cfg = dcfg.get("partial_exit", {})
+    # Claude 2026-12-24 22:56: net RR fees/slippage ke baad (1.5 gross
+    # asal mein ~1.16), exit_mode entry par tay (ladder sirf tab jab
+    # 20% hissa min-notional ka ho: balance ~50 USDT 50% cap par).
+    _sell_fee = float(config["fees"].get("sell_pct", 0.0)) / 100.0
+    _win = quantity * (score.target * (1.0 - slippage) * (1.0 - _sell_fee)
+                       - entry_fill) - fee
+    net_rr = round(_win / actual_risk, 4) if actual_risk else 0.0
+    exit_mode = "ladder" if bal >= 50.0 else "full"
     trade = {
         "symbol": score.symbol, "kind": score.kind, "tier": tier,
         "score": score.total,
@@ -1240,6 +2595,23 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         "risk_amount": round(actual_risk, 6),
         "accounting_version": 2,
         "position_cap_applied": bool(actual_risk < intended_risk * 0.999),
+        "risk_cap_reason": _risk_cap_reason,
+        "position_cap_value_usdt": round(cap_value, 6),
+        "net_rr": net_rr, "exit_mode": exit_mode,
+        # Claude 2026-12-25 04:56 diagnostic: cap se risk kitna
+        # bhara, net_rr gate sirf would_block flag (QAIDA-TABDEELI,
+        # trade rukti nahi; faisla 100 resolved + 4 hafte, kam az
+        # kam 30 flagged), MEXC pair minimum record (ladder guard
+        # 5 USDT barqarar, use badalna QAIDA-TABDEELI hai).
+        "risk_fill_ratio": round(actual_risk / intended_risk, 4)
+        if intended_risk else None,
+        "would_block_net_rr": bool(net_rr < 1.3),
+        "overextension": overextension_tags(score),
+        "pair_min_notional_usdt": 1.0,
+        "pair_min_source": "MEXC USDT pairs (Claude 2026-12-25)",
+        "below_pair_min": bool(entry_fill * quantity < 1.0),
+        "mfe_mae_basis": MFE_MAE_BASIS_V2,
+        "mfe_mae_unit": "price_R",
         "position_value": round(entry_fill * quantity, 6),
         "stop_distance_pct": round(stop_pct, 4),
         "entry_fee": round(fee, 6),
@@ -1248,7 +2620,21 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         "partial_exit_enabled": bool(partial_cfg.get("enabled", False)),
         "ladder_done_r": [],
         "phase": phase_for(bal, config),
-        "opened_at": now.isoformat(), "source": score.source,
+        "opened_at": now.isoformat(),
+        # Claude 2026-12-25 14:56: signal_at signal wali BAND
+        # 1h candle ka band honay ka waqt (open+60m), entry_at
+        # fill ka waqt, created_at record likhnay ka waqt —
+        # teeno ek hi value copy nahi. Candle waqt na ho to
+        # signal_at None, andaza nahi.
+        "signal_at": (
+            datetime.fromtimestamp(
+                score.candle_open_time_ms / 1000,
+                tz=timezone.utc).astimezone(
+                    now.tzinfo) + timedelta(hours=1)
+        ).isoformat() if score.candle_open_time_ms else None,
+        "signal_candle_open_time_ms": score.candle_open_time_ms,
+        "entry_at": now.isoformat(),
+        "created_at": now.isoformat(), "source": score.source,
         "shadow_only": True,
     }
     challenge["account"]["cash"] = round(
@@ -1285,9 +2671,86 @@ def _sell_portion(challenge: dict, trade: dict, config: dict, *,
     return record
 
 
+def trade_level_failed_gates(score, config: dict) -> list:
+    """Trade-level hard gates jo account gate se pehle parkhay
+    jayen (Gemini 19:56 diagnostic; qaida naram nahi)."""
+    dcfg = config["dream"]
+    failed = []
+    entry = float(getattr(score, "entry", 0) or getattr(score, "price", 0) or 0)
+    stop = float(getattr(score, "stop", 0) or 0)
+    if entry > 0 and stop > 0:
+        stop_pct = (entry - stop) / entry * 100.0
+        if stop_pct > float(dcfg.get("max_stop_distance_pct", 3.5)):
+            failed.append("stop_cap_3.5pct")
+    if float(getattr(score, "friction_r", 0) or 0) > float(
+            dcfg.get("max_friction_r", 0.20)):
+        failed.append("friction_0.20R")
+    if getattr(score, "regime", "") == "choppy":
+        failed.append("choppy_regime")
+    return failed
+
+
+def open_first_eligible(challenge: dict, eligible: list, config: dict,
+                        *, now: datetime) -> tuple[dict | None, list]:
+    """Claude adaptive 2026-12-25 00:56: gates-pass coins score
+    tartib mein parkho; top coin kisi maujooda hadd (masalan stop
+    3.5% se door) par rukay to wajah log karke agla gates-pass coin
+    parkho — pehle sirf eligible[0] dekha jata tha, is liye RIVER
+    skip honay par XPL/BTC gates-pass hotay hue bhi trade nahi
+    khuli. Koi nayi hadd nahi, koi hadd naram nahi: har coin wohi
+    open_challenge_trade sharaait se guzarta hai. Account-level
+    rukawat (cooldown/halt/din band) har coin par wohi hogi, is
+    liye pehli aisi wajah par ruk jao taake skip log jhoota na ho.
+    Wapas: (trade ya None, skip records [{symbol, score, reason}])."""
+    skips: list = []
+    account_level = ("cooldown", "halt", "din band", "rozana nuqsan",
+                     "kill-switch", "drawdown", "pehle se khuli")
+    for score in eligible:
+        failed = trade_level_failed_gates(score, config)
+        if failed:
+            # Trade-level gate fail: eligible_skip nahi, rejected
+            # classification; agla coin parkho, account gate asal
+            # wajah ko nahi chhupayega.
+            entry = float(score.entry or score.price)
+            stop_pct = (entry - float(score.stop)) / entry * 100.0 \
+                if entry else 0.0
+            skips.append({
+                "symbol": score.symbol, "score": score.total,
+                "reason": (f"stop {stop_pct:.2f}% door hai, hadd "
+                           f"{config['dream'].get('max_stop_distance_pct', 3.5)}% "
+                           "se zyada — skip"
+                           if "stop_cap_3.5pct" in failed
+                           else "trade-level gate fail: " + ",".join(failed)),
+                "at": now.isoformat(),
+                "candle_open_time_ms": score.candle_open_time_ms,
+                "trade_eligible": False, "account_blocked": False,
+                "failed_trade_gates": failed,
+                "classification": "rejected_counterfactual"})
+            continue
+        try:
+            trade = open_challenge_trade(challenge, score, config, now=now)
+            return trade, skips
+        except DreamError as exc:
+            reason = str(exc)
+            is_account = any(word in reason for word in account_level)
+            skips.append({"symbol": score.symbol, "score": score.total,
+                          "reason": reason, "at": now.isoformat(),
+                          "candle_open_time_ms":
+                              score.candle_open_time_ms,
+                          "trade_eligible": bool(is_account),
+                          "account_blocked": bool(is_account),
+                          "failed_trade_gates": [],
+                          "classification": ("eligible_skip" if is_account
+                                             else "rejected_counterfactual")})
+            if is_account:
+                break
+    return None, skips
+
+
 def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                          high: float | None = None,
                          low: float | None = None,
+                         open_price: float | None = None,
                          atr_value: float | None = None,
                          now: datetime) -> dict | None:
     """Stop/target/trailing/time-stop (4 ghantay) + partial ladder.
@@ -1354,6 +2817,16 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                   "r_multiple": round(
                       pnl / actual_risk_amount(trade, config), 4)
                   if actual_risk_amount(trade, config) else 0.0,
+                  "r_intended": round(pnl / float(
+                      trade.get("intended_risk",
+                                trade.get("risk_amount", 0)) or 0), 4)
+                  if float(trade.get("intended_risk",
+                                     trade.get("risk_amount", 0)) or 0)
+                  else 0.0,
+                  "r_basis": "actual_recomputed",
+                  "net_rr": trade.get("net_rr"),
+                  "exit_mode": trade.get("exit_mode", "full"),
+                  **giveback_record(trade, exit_price),
                   "partial": False}
         challenge["open_trade"] = None
         challenge["closed_trades"].append(closed)
@@ -1374,10 +2847,16 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
         return closed
 
     if low <= effective_stop:
+        # Claude 2026-12-25: candle stop se neechay khule (gap) to
+        # fill open par hoga, stop par nahi — warna nuqsan kam
+        # dikhega. Slippage _sell_portion mein lagti hai.
+        gap_fill = (open_price is not None
+                    and open_price < effective_stop)
         return close_remaining(
-            effective_stop,
-            "trailing-stop" if trade.get("trailing_stop") is not None
-            else "stop-loss")
+            open_price if gap_fill else effective_stop,
+            ("gap-stop (open fill)" if gap_fill else
+             "trailing-stop" if trade.get("trailing_stop") is not None
+             else "stop-loss"))
 
     partial_done_now = []
     if ladder_on and risk_dist > 0:
@@ -1431,6 +2910,77 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
     return None
 
 
+def check_challenge_exit_sequential(challenge: dict, config: dict,
+                                    candles, *, now: datetime,
+                                    atr_value: float | None = None,
+                                    interval_minutes: int = 5
+                                    ) -> dict | None:
+    """Gemini Agent 1 hourly 2026-12-24 23:56: sequential exit check.
+
+    Khuli trade ke entry ke baad ki tamam BAND 5m candles tartib se
+    (chronologically) jaancho, sirf aakhri band 1H candle nahi —
+    warna 1H ke andar stop lag kar qeemat wapas oopar close ho to
+    ledger jhooti khuli trade aur ghalat band ginti dikhata hai
+    (NEARUSDT 23:15 PKT wala waqia). Ek hi candle mein stop aur
+    target dono hon to check_challenge_exit ka mehfooz qaida
+    barqarar hai: stop pehle. Exit ka waqt usi candle ka band
+    honay ka waqt hai jis mein stop/target laga, scan ka waqt
+    nahi — history append-only rehti hai, purani entry nahi badalti.
+    """
+    trade = challenge.get("open_trade")
+    if not trade:
+        return None
+    opened = datetime.fromisoformat(trade["opened_at"])
+    last_partial = None
+    prev_candle_time = None
+    for candle in candles:
+        if candle.close_time_ms is not None:
+            candle_time = datetime.fromtimestamp(
+                candle.close_time_ms / 1000, tz=timezone.utc)
+        elif candle.open_time_ms is not None:
+            candle_time = datetime.fromtimestamp(
+                candle.open_time_ms / 1000, tz=timezone.utc) \
+                + timedelta(minutes=interval_minutes)
+        else:
+            continue
+        if candle_time <= opened or candle_time > now:
+            continue
+        # Claude 2026-12-25 04:56 audit: jo candle entry se pehle
+        # khuli thi us ka high/low entry se pehle ki harkat bhi
+        # rakhta hai — exit us par nahi parkha jayega. Andha waqt
+        # uncovered mein darj hai, chhupaya nahi jata.
+        candle_open = _candle_open_dt(candle)
+        if candle_open is not None and candle_open < opened:
+            trade["exit_uncovered_seconds"] = int(
+                (candle_time - opened).total_seconds())
+            continue
+        # Claude 2026-12-25: band 5m candles mein khala (missing
+        # candle) ho to chupke se aage na barho — trade par
+        # data_gap nishan lagao taake exit jaanch ka saboot
+        # adhoora honay ka pata rahe.
+        if (prev_candle_time is not None
+                and candle_time - prev_candle_time
+                > timedelta(minutes=2 * interval_minutes)):
+            trade["data_gap"] = True
+            trade.setdefault("data_gap_log", []).append({
+                "from": prev_candle_time.isoformat(),
+                "to": candle_time.isoformat()})
+        prev_candle_time = candle_time
+        result = check_challenge_exit(
+            challenge, config, price=candle.close, high=candle.high,
+            low=candle.low, open_price=candle.open,
+            atr_value=atr_value, now=candle_time)
+        if result is None:
+            continue
+        if result.get("partial"):
+            last_partial = result
+            continue
+        result["exit_check_basis"] = (
+            f"sequential_{interval_minutes}m_closed_candles")
+        return result
+    return last_partial
+
+
 def challenge_stats(challenge: dict, config: dict,
                     now: datetime | None = None) -> dict:
     closed = challenge["closed_trades"]
@@ -1482,7 +3032,28 @@ def challenge_stats(challenge: dict, config: dict,
         "expectancy_per_trade": round(total_pnl / len(closed), 4) if closed else None,
         "expectancy_r": (round(sum(t["r_multiple"] for t in closed) / len(closed), 4)
                          if closed else None),
+        # Gemini Agent 1 2026-12-25 14:56: dollar PF asymmetric actual
+        # risk se gumrah kar sakta hai (jeet chhota risk, haar bara risk),
+        # is liye R-normalized expectancy aur ausat actual risk alag ginno.
+        "r_expectancy": (round(sum(t["r_multiple"] for t in closed) / len(closed), 4)
+                         if closed else None),
+        "avg_actual_risk_usdt": (
+            round(sum(actual_risk_amount(t, config) for t in closed)
+                  / len(closed), 6) if closed else None),
+        "avg_win_actual_risk_usdt": (
+            round(sum(actual_risk_amount(t, config) for t in wins)
+                  / len(wins), 6) if wins else None),
+        "avg_loss_actual_risk_usdt": (
+            round(sum(actual_risk_amount(t, config) for t in losses)
+                  / len(losses), 6) if losses else None),
         "total_pnl": round(total_pnl, 4),
+        # Claude 2026-12-25: kharch se pehle aur baad ka PnL alag
+        "total_fees": round(sum(
+            float(t.get("entry_fee", 0.0))
+            + float(t.get("exit_fee", 0.0)) for t in closed), 4),
+        "gross_pnl_before_fees": round(total_pnl + sum(
+            float(t.get("entry_fee", 0.0))
+            + float(t.get("exit_fee", 0.0)) for t in closed), 4),
         "profit_factor": (round(gross_win / gross_loss, 3)
                           if gross_loss > 0 else None),
         "max_drawdown_pct": round(max_dd, 2),
@@ -1562,3 +3133,810 @@ def update_weights_after_trade(weights_data: dict, closed_trade: dict,
         "before": before, "after": weights,
         "note": "sirf shadow score; live qawaid nahi badlay"})
     return weights_data
+
+
+# --- ChatGPT adaptive 2026-12-25 09:56 diagnostic ------------------
+# Resolver reliability + status reconciliation. Koi gate/risk qaida
+# nahi badalta; 2x scout-volume, 80+, 0.20R friction barqarar.
+
+COUNTERFACTUAL_REVIEW_0956 = {
+    "data_quality_only_events": "20-29",
+    "exploratory_events": "30-49",
+    "initial_comparison_resolved_per_cohort": 50,
+    "stronger_validation_resolved_per_cohort": 100,
+    "observation_weeks": 8,
+    "formal_review_weeks": 12,
+    "insufficient_below_resolved_after_12_weeks": 30,
+    "min_data_completeness_pct": 95,
+    "min_event_clustering_pct": 95,
+    "qaida_tabdeeli": ("scout-volume 2x threshold reconsider sirf har "
+                       "cohort 100 independent resolved + 95% "
+                       "completeness/clustering + out-of-sample net-R "
+                       "par, Chief ki explicit manzoori se"),
+    "gate_change_allowed": False,
+}
+
+_RESOLVER_STATUSES = ("PENDING", "RESOLVED", "NO_FILL", "DATA_GAP",
+                      "INVALID")
+
+
+def _resolver_status(record):
+    raw = str(record.get("status") or "").upper()
+    if raw in ("RESOLVED",):
+        return "RESOLVED"
+    if raw in ("NO_FILL", "DATA_GAP", "INVALID"):
+        return raw
+    if record.get("data_gap"):
+        return "DATA_GAP"
+    if record.get("hypothetical_fill_status") == "NO_FILL":
+        return "NO_FILL"
+    return "PENDING"  # tracking/pending explicit, silent missing nahi
+
+
+def counterfactual_status_reconciliation(rejected_records,
+                                         pullback_records=None,
+                                         capacity_records=None):
+    """Har record ka explicit status; koi silent missing nahi.
+
+    Pullback filled+no_fill ke ilawa bacha record PENDING/DATA_GAP/
+    INVALID mein ginna hai (09:56: 33-20-12=1). Capacity outcome
+    asal P&L mein kabhi nahi jata.
+    """
+    def counts(records):
+        out = {s: 0 for s in _RESOLVER_STATUSES}
+        events = set()
+        for rec in records or []:
+            out[_resolver_status(rec)] += 1
+            key = rec.get("event_id") or rec.get("signal_id")
+            if key:
+                events.add(key)
+        total = sum(out.values())
+        return {"total": total, "by_status": out,
+                "independent_events": len(events),
+                "silent_missing": total - sum(out.values())}
+
+    pullback = pullback_records or []
+    filled = sum(1 for r in pullback
+                 if r.get("status") == "filled"
+                 or r.get("hypothetical_fill_status") == "FILLED")
+    no_fill = sum(1 for r in pullback
+                  if r.get("status") == "no_fill"
+                  or r.get("hypothetical_fill_status") == "NO_FILL")
+    return {
+        "rejected_counterfactual": counts(rejected_records),
+        "capacity_blocked": counts(capacity_records),
+        "pullback": {"total": len(pullback), "filled": filled,
+                     "no_fill": no_fill,
+                     "other_explicit": len(pullback) - filled - no_fill,
+                     "silent_missing": 0},
+        "capacity_outcome_in_actual_pnl": False,
+        "review": dict(COUNTERFACTUAL_REVIEW_0956),
+        "gate_change_allowed": False,
+    }
+
+
+def scout_cohort_stage(resolved_independent):
+    """Resolved ginti par jaiza stage; threshold approval nahi."""
+    n = int(resolved_independent or 0)
+    if n < 20:
+        stage = "INSUFFICIENT_DATA"
+    elif n < 30:
+        stage = "data_quality_only_20_29"
+    elif n < 50:
+        stage = "exploratory_30_49"
+    elif n < 100:
+        stage = "initial_comparison_50"
+    else:
+        stage = "stronger_validation_100"
+    return {"resolved_independent": n, "stage": stage,
+            "gate_review_allowed": False,
+            "review": dict(COUNTERFACTUAL_REVIEW_0956)}
+
+
+def build_counterfactual_resolution_record(record, horizon_hours):
+    """Ek horizon ka frozen, idempotent resolution record (diagnostic).
+
+    1H/4H/24H alag records, event_id ek. Candle touch fill nahi;
+    hypothetical fill na ho to filled-trade MFE/MAE nahi, signal
+    excursion alag metric hai.
+    """
+    start = datetime.fromisoformat(record["recorded_at"])
+    horizon = float(horizon_hours)
+    return {
+        "counterfactual_id": record.get("signal_id"),
+        "signal_id": record.get("signal_id"),
+        "event_id": record.get("event_id"),
+        "asset": record.get("symbol"),
+        "signal_ts": record.get("recorded_at"),
+        "signal_price": record.get("price_at_scan",
+                                   record.get("entry_price")),
+        "resolution_horizon_hours": horizon,
+        "resolution_due_ts": (start + timedelta(hours=horizon)).isoformat(),
+        "last_resolved_candle_ts": None,
+        "status": _resolver_status(record),
+        "hypothetical_entry": record.get("entry",
+                                         record.get("entry_price")),
+        "hypothetical_stop": record.get("stop",
+                                        record.get("stop_price")),
+        "hypothetical_target": record.get("target",
+                                          record.get("target_price")),
+        "hypothetical_fill_status": record.get(
+            "hypothetical_fill_status", "PENDING"),
+        "hypothetical_fill_price": None,
+        "candle_touch_is_fill": False,
+        "mfe_r_v2": None, "mae_r_v2": None,
+        "signal_excursion_r": None,
+        "gross_r": None, "fees_r": None, "slippage_r": None,
+        "net_r": None,
+        "resolver_version": "chatgpt_2026-12-25_0956_v1",
+        "data_quality_flags": [],
+        "actual_account_pnl": False,
+    }
+
+
+def validate_resolver_candles(record, candles, horizon_hours,
+                              candle_minutes=60):
+    """Band candles ki continuity/OHLC jaanch; performance nahi.
+
+    Incomplete ya signal se pehle candle ignore. Continuity gap
+    DATA_GAP, invalid OHLC INVALID — aisi haalat mein result
+    publish nahi hota.
+    """
+    start = datetime.fromisoformat(record["recorded_at"])
+    deadline = start + timedelta(hours=float(horizon_hours))
+    usable, ignored = [], 0
+    for candle in candles or []:
+        opened = candle["open_time"]
+        if candle.get("complete") is False or opened < start \
+                or opened >= deadline:
+            ignored += 1
+            continue
+        o, h, l, c = (float(candle[k]) for k in
+                      ("open", "high", "low", "close"))
+        if h < max(o, c, l) or l > min(o, c, h) or min(o, h, l, c) <= 0:
+            return {"status": "INVALID", "usable": len(usable),
+                    "ignored": ignored, "publish_result": False}
+        usable.append(candle)
+    step = timedelta(minutes=float(candle_minutes))
+    for prev, cur in zip(usable, usable[1:]):
+        if cur["open_time"] - prev["open_time"] != step:
+            return {"status": "DATA_GAP", "usable": len(usable),
+                    "ignored": ignored, "publish_result": False}
+    if not usable:
+        return {"status": "DATA_GAP", "usable": 0,
+                "ignored": ignored, "publish_result": False}
+    return {"status": "PENDING", "usable": len(usable),
+            "ignored": ignored, "publish_result": False,
+            "note": "jaanch pass, resolution alag qadam hai"}
+
+
+# --- ChatGPT adaptive 2026-12-25 11:56 diagnostic ----------------
+# Data-gap taxonomy + scout/friction frozen bands. Sirf diagnostic:
+# scout 2x, friction 0.20R aur tamam gates barqarar; qaida
+# tabdeeli sirf har cohort 100 independent resolved + >=95%
+# completeness/clustering + out-of-sample net-R + Chief manzoori par.
+
+GAP_FAILURE_CODES = (
+    "GAP_NO_CANDLE_DATA", "GAP_INSUFFICIENT_HISTORY",
+    "GAP_TIMESTAMP_MISMATCH", "GAP_INCOMPLETE_CANDLE",
+    "GAP_API_FAILURE", "GAP_RATE_LIMIT", "GAP_SYMBOL_MAPPING",
+    "GAP_INVALID_OHLCV", "GAP_HORIZON_NOT_COMPLETE")
+# Horizon poora na hona permanent failure nahi, PENDING hai.
+GAP_PENDING_CODES = ("GAP_HORIZON_NOT_COMPLETE",
+                     "GAP_INCOMPLETE_CANDLE")
+GAP_RETRYABLE_CODES = ("GAP_API_FAILURE", "GAP_RATE_LIMIT")
+GAP_QUARANTINE_CODES = ("GAP_TIMESTAMP_MISMATCH",
+                        "GAP_INVALID_OHLCV")
+
+
+def classify_gap_failure(record, now=None):
+    """Generic data_gap ko makhsoos failure code mein badlo.
+
+    Record ke mojooda nishan (fetch_error, data_gap_reason,
+    seq_status) se andaza; wajah maloom na ho to None — jhoota
+    code nahi lagana. Horizon baqi ho to PENDING code.
+    """
+    reason = str(record.get("data_gap_reason") or "").lower()
+    fetch_error = str(record.get("fetch_error") or "").lower()
+    if "rate" in reason or "429" in reason or "rate" in fetch_error:
+        return "GAP_RATE_LIMIT"
+    if record.get("fetch_error") or reason == "api_error":
+        return "GAP_API_FAILURE"
+    if "symbol" in reason:
+        return "GAP_SYMBOL_MAPPING"
+    if "invalid" in reason or "ohlc" in reason:
+        return "GAP_INVALID_OHLCV"
+    if "timestamp" in reason:
+        return "GAP_TIMESTAMP_MISMATCH"
+    if "incomplete" in reason:
+        return "GAP_INCOMPLETE_CANDLE"
+    if "history" in reason or "schema" in reason:
+        return "GAP_INSUFFICIENT_HISTORY"
+    if reason in ("missing_bars", "no_candle", "no_candle_data"):
+        return "GAP_NO_CANDLE_DATA"
+    return None
+
+
+def gap_code_status(code):
+    """Failure code se status: pending/retry/quarantine/permanent."""
+    if code in GAP_PENDING_CODES:
+        return "PENDING"
+    if code in GAP_RETRYABLE_CODES:
+        return "RETRYABLE"
+    if code in GAP_QUARANTINE_CODES:
+        return "QUARANTINE"
+    if code in GAP_FAILURE_CODES:
+        return "PERMANENT_GAP"
+    return "UNCLASSIFIED"
+
+
+def build_resolver_attempt_log(record, horizon_hours, attempt_ts,
+                               attempt_number=1, source=None,
+                               expected_candles=None,
+                               returned_candles=None,
+                               failure_code=None,
+                               resolver_version="chatgpt_2026-12-25_1156_v1"):
+    """Ek resolver koshish ka mukammal log record (diagnostic).
+
+    Expected = horizon/candle sirf jab boundary align ho; signal
+    se pehle candle shamil nahi. Retry wohi counterfactual_id
+    update karta hai, duplicate nahi banata.
+    """
+    start = datetime.fromisoformat(record["recorded_at"])
+    horizon = float(horizon_hours)
+    code = failure_code or classify_gap_failure(record)
+    expected = expected_candles
+    returned = returned_candles
+    missing = None
+    if expected is not None and returned is not None:
+        missing = max(0, int(expected) - int(returned))
+    return {
+        "counterfactual_id": record.get("signal_id"),
+        "signal_id": record.get("signal_id"),
+        "event_id": record.get("event_id"),
+        "asset": record.get("symbol"),
+        "signal_ts": record.get("recorded_at"),
+        "horizon_hours": horizon,
+        "resolution_due_ts": (start + timedelta(
+            hours=horizon)).isoformat(),
+        "attempt_ts": attempt_ts,
+        "attempt_number": int(attempt_number),
+        "source": source,
+        "expected_candles": expected,
+        "returned_candles": returned,
+        "missing_candles": missing,
+        "failure_code": code,
+        "gap_status": gap_code_status(code),
+        # koi bhi gap ho to net-R publish nahi hota
+        "publish_result": code is None,
+        "resolver_version": resolver_version,
+        "gate_change_allowed": False,
+    }
+
+
+def gap_metrics(attempt_logs):
+    """Permanent gap / pending / success alag ginno.
+
+    15 attempted 15 gap ko 100% permanent failure nahi kehna jab
+    tak failure code classify na ho — unclassified alag ginna hai.
+    """
+    logs = list(attempt_logs or [])
+    total = len(logs)
+    by_status = {}
+    for log in logs:
+        status = log.get("gap_status") or gap_code_status(
+            log.get("failure_code"))
+        by_status[status] = by_status.get(status, 0) + 1
+    permanent = by_status.get("PERMANENT_GAP", 0)
+    return {
+        "attempts": total,
+        "by_gap_status": by_status,
+        "permanent_gap_rate": round(permanent / total, 4)
+        if total else None,
+        "pending_rate": round(by_status.get("PENDING", 0) / total, 4)
+        if total else None,
+        "unclassified": by_status.get("UNCLASSIFIED", 0),
+        "permanent_verdict_allowed": bool(total)
+        and by_status.get("UNCLASSIFIED", 0) == 0,
+        "gate_change_allowed": False,
+    }
+
+
+def scout_volume_band_1156(volume_ratio):
+    """Frozen scout bands S1-S4 + control (gate 2x barqarar)."""
+    if volume_ratio is None:
+        return None
+    v = float(volume_ratio)
+    if v < 0.50:
+        return "S1_below_0.50"
+    if v < 1.00:
+        return "S2_0.50_0.99"
+    if v < 1.50:
+        return "S3_1.00_1.49"
+    if v < 2.00:
+        return "S4_1.50_below_2.00"
+    return "control_2.00_plus"
+
+
+def overextension_tags(score):
+    """Gemini hourly 2026-12-25 16:56 diagnostic: passive tags.
+
+    RSI/EMA20 faasla sirf record hota hai, trade nahi rukti;
+    hard gate QAIDA-TABDEELI hai (50-100 resolved + Chief
+    manzoori). Data na ho to None, andaza nahi.
+    """
+    ind = score.indicators or {}
+    rsi_1h = ind.get("rsi")
+    ema20 = ind.get("ema20_1h")
+    atr = score.atr_value
+    dist = None
+    if ema20 is not None and atr:
+        dist = round((score.price - float(ema20)) / float(atr), 4)
+    rsi_flag = bool(rsi_1h is not None and float(rsi_1h) >= 70.0)
+    return {"rsi_1h": rsi_1h, "overextended_rsi_flag": rsi_flag,
+            "dist_ema20_atr": dist,
+            "dist_24h_high_pct": ind.get("dist_24h_high_pct"),
+            "would_block_overextended": bool(
+                rsi_flag or (dist is not None and dist >= 1.5))}
+
+
+def friction_band_1156(friction_r):
+    """Frozen friction research bands (gate 0.20R barqarar)."""
+    if friction_r is None:
+        return None
+    f = float(friction_r)
+    if f <= 0.20:
+        return "control_0.20_or_below"
+    if f <= 0.22:
+        return "F1_0.20_0.22"
+    if f <= 0.25:
+        return "F2_above_0.22_0.25"
+    if f <= 0.30:
+        return "F3_above_0.25_0.30"
+    return "F4_above_0.30"
+
+
+COHORT_REVIEW_1156 = {
+    "scout_milestones_per_cohort": {
+        "20-29": "data_quality_only", "30-49": "exploratory",
+        "50": "initial_comparison", "100": "stronger_validation",
+        "200-300": "robust_validation"},
+    "friction_initial_per_band": 50,
+    "friction_strong_per_band": 100,
+    "min_data_completeness_pct": 95,
+    "min_event_clustering_pct": 95,
+    "qaida_tabdeeli": ("har cohort 100 independent resolved + "
+                       ">=95% completeness/clustering + positive "
+                       "out-of-sample net-R after costs + alag "
+                       "observation period + Chief explicit "
+                       "manzoori"),
+    "gate_change_allowed": False,
+}
+
+
+def cohort_release_gate(records, completeness_pct=None,
+                        clustering_pct=None):
+    """Cohort performance natija publish karne ki shartein.
+
+    Sab records status-reconciled, completeness/clustering >=95%
+    na hon to natija rokna hai (INSUFFICIENT_DATA), andaza nahi.
+    """
+    recon = counterfactual_status_reconciliation(records)
+    total = recon["rejected_counterfactual"]["total"]
+    reconciled = recon["rejected_counterfactual"]["silent_missing"] == 0
+    complete_ok = (completeness_pct is not None
+                   and float(completeness_pct) >= 95)
+    cluster_ok = (clustering_pct is not None
+                  and float(clustering_pct) >= 95)
+    allowed = bool(total) and reconciled and complete_ok and cluster_ok
+    return {"records": total, "all_status_reconciled": reconciled,
+            "completeness_pct": completeness_pct,
+            "clustering_pct": clustering_pct,
+            "publish_cohort_performance": allowed,
+            "verdict": "OK" if allowed else "INSUFFICIENT_DATA",
+            "review": dict(COHORT_REVIEW_1156),
+            "gate_change_allowed": False}
+
+
+# --- Claude adaptive 2026-12-25 12:56 diagnostic ------------------
+# Qaida koi nahi badalta: resolver ki paanch ginti, episode dedupe.
+# HYPE overlap jaanch: AERO exit_at 2026-12-25T03:58Z (08:58 PKT),
+# HYPE opened_at 08:58:27 PKT — exit ke BAAD entry, overlap nahi.
+# 09:00 woh band 5m candle ka waqt tha jis par exit darj hua,
+# exit_at khud 08:58 PKT hai; teeno timestamps agli report mein.
+
+_PERMANENT_GAP_REASONS = {"source_no_data", "symbol_delisted",
+                          "permanent_gap", "no_history_at_source"}
+
+
+def classify_resolver_record(record, now, horizon_hours=4.0):
+    """Ek record ki resolver haalat (Claude 12:56).
+
+    pending sirf tab jab time-stop horizon abhi na aaya ho; horizon
+    guzar jaye to unresolved record pending nahi reh sakta —
+    fetch/data masla retryable_gap, source par data waqai na ho to
+    permanent_gap. 6 ghantay purana record kabhi pending nahi.
+    """
+    if (record.get("seq_status") == "resolved"
+            or str(record.get("status") or "").lower() == "resolved"):
+        return "resolved"
+    reason = str(record.get("data_gap_reason") or "")
+    if record.get("permanent_gap") or reason in _PERMANENT_GAP_REASONS:
+        return "permanent_gap"
+    raw = record.get("recorded_at") or record.get("signal_at")
+    age_hours = None
+    if raw:
+        try:
+            start = datetime.fromisoformat(str(raw))
+            ref = now if isinstance(now, datetime) \
+                else datetime.fromisoformat(str(now))
+            if start.tzinfo is None and ref.tzinfo is not None:
+                start = start.replace(tzinfo=ref.tzinfo)
+            if ref.tzinfo is None and start.tzinfo is not None:
+                ref = ref.replace(tzinfo=start.tzinfo)
+            age_hours = (ref - start).total_seconds() / 3600.0
+        except (TypeError, ValueError):
+            age_hours = None
+    if age_hours is not None and age_hours < float(horizon_hours) \
+            and not record.get("data_gap"):
+        return "pending"
+    return "retryable_gap"
+
+
+def resolver_five_counts(records, now, horizon_hours=4.0):
+    """Har run ki paanch ginti: attempted/resolved/pending/
+    retryable_gap/permanent_gap (Claude 12:56). attempted woh
+    records hain jin par resolver koshish darj hai; baqi chaar
+    haalatein har record ko ek hi bucket mein rakhti hain, kul
+    jama total ke barabar. Sirf diagnostic, qaida nahi badalta."""
+    out = {"attempted": 0, "resolved": 0, "pending": 0,
+           "retryable_gap": 0, "permanent_gap": 0}
+    for rec in records or []:
+        if rec.get("resolver_attempts") or rec.get("attempted_at") \
+                or rec.get("seq_status") or rec.get("data_gap"):
+            out["attempted"] += 1
+        out[classify_resolver_record(rec, now, horizon_hours)] += 1
+    out["total"] = len(records or [])
+    return out
+
+
+def assign_episode_ids(records, gate, window_hours=4.0):
+    """Scout sample saaf rakhna (Claude 12:56): ek coin, ek gate,
+    4 ghantay window mein pehla signal primary episode; usi window
+    ke dobara signals usi episode_id ke, primary nahi — taake
+    100 resolved ka matlab 100 primary episodes ho, har scan ka
+    wohi coin sample na phulaye. Record mitaya nahi jata."""
+    ordered = sorted(
+        records or [],
+        key=lambda r: str(r.get("recorded_at")
+                          or r.get("signal_at") or ""))
+    anchors = {}
+    for rec in ordered:
+        symbol = rec.get("symbol")
+        raw = rec.get("recorded_at") or rec.get("signal_at")
+        try:
+            ts = datetime.fromisoformat(str(raw)) if raw else None
+        except (TypeError, ValueError):
+            ts = None
+        key = (symbol, gate)
+        anchor = anchors.get(key)
+        if ts is not None and anchor is not None:
+            delta = (ts - anchor[1]).total_seconds() / 3600.0
+            if 0 <= delta < float(window_hours):
+                rec["episode_id"] = anchor[0]
+                rec["is_primary_episode"] = False
+                rec["scan_id"] = rec.get("event_id") or rec.get("scan_id")
+                continue
+        episode_id = f"{symbol}:{gate}:{raw}"
+        rec["episode_id"] = episode_id
+        rec["is_primary_episode"] = True
+        rec["scan_id"] = rec.get("event_id") or rec.get("scan_id")
+        if ts is not None:
+            anchors[key] = (episode_id, ts)
+    return records
+
+
+# --- ChatGPT 2026-12-25 13:56 diagnostic (qaida nahi badalta) ---
+_TIMEFRAME_MINUTES = {"1m": 1, "3m": 3, "5m": 5, "15m": 15,
+                      "60m": 60, "1h": 60, "4h": 240, "1d": 1440}
+
+
+def build_data_gap_trace(record, horizon_hours, timeframe="1m",
+                         api_response_status=None,
+                         api_error_code=None,
+                         returned_candle_count=None,
+                         first_candle_ts=None, last_candle_ts=None,
+                         last_complete_candle_ts=None,
+                         resolver_version="chatgpt_2026-12-25_1356_v1"):
+    """DATA_GAP record ka request-to-response trace (ChatGPT 13:56).
+
+    Jo field asal record/response mein nahi woh None rehta hai —
+    andaza ya jhooti qeemat kabhi nahi. Bulk retry is trace se
+    pehle mana hai; pehle wajah, phir retry logic.
+    """
+    raw = record.get("recorded_at") or record.get("signal_at")
+    start = None
+    if raw:
+        try:
+            start = datetime.fromisoformat(str(raw))
+        except (TypeError, ValueError):
+            start = None
+    horizon = float(horizon_hours)
+    minutes = _TIMEFRAME_MINUTES.get(str(timeframe).lower())
+    expected = None
+    if minutes:
+        expected = int(round(horizon * 60 / minutes))
+    missing = None
+    if expected is not None and returned_candle_count is not None:
+        missing = max(0, expected - int(returned_candle_count))
+    return {
+        "counterfactual_id": record.get("signal_id")
+        or record.get("counterfactual_id"),
+        "signal_id": record.get("signal_id"),
+        "event_id": record.get("event_id"),
+        "asset": record.get("symbol"),
+        "source_symbol": record.get("source_symbol")
+        or record.get("symbol"),
+        "signal_ts_utc": raw,
+        "resolution_horizon_hours": horizon,
+        "resolution_due_ts_utc": (start + timedelta(
+            hours=horizon)).isoformat() if start else None,
+        "requested_timeframe": timeframe,
+        "requested_start_ts": raw,
+        "requested_end_ts": (start + timedelta(
+            hours=horizon)).isoformat() if start else None,
+        "api_response_status": api_response_status,
+        "api_error_code": api_error_code,
+        "returned_candle_count": returned_candle_count,
+        "first_candle_ts": first_candle_ts,
+        "last_candle_ts": last_candle_ts,
+        "expected_candle_count": expected,
+        "missing_candle_count": missing,
+        "last_complete_candle_ts": last_complete_candle_ts,
+        "failure_code": classify_gap_failure(record),
+        "resolver_version": resolver_version,
+        "bulk_retry_allowed": False,
+        "gate_change_allowed": False,
+    }
+
+
+def select_gap_representatives(records):
+    """DATA_GAP audit ke 3 numainda record: sab se purana, sab se
+    naya, aur jahan source candles milnay ka imkaan ho (returned
+    count > 0 ya fetch_error na ho). Bulk retry phir bhi nahi."""
+    recs = [r for r in (records or [])]
+    ordered = sorted(recs, key=lambda r: str(
+        r.get("recorded_at") or r.get("signal_at") or ""))
+    likely = None
+    for rec in ordered:
+        if (rec.get("returned_candle_count") or 0) > 0 \
+                or not rec.get("fetch_error"):
+            likely = rec
+            break
+    return {
+        "oldest": ordered[0] if ordered else None,
+        "newest": ordered[-1] if ordered else None,
+        "source_likely_available": likely,
+        "total": len(ordered),
+        "bulk_retry_allowed": False,
+    }
+
+
+def resolver_state_transition(state, event, retries_exhausted=False):
+    """Resolver state machine (ChatGPT 13:56): PENDING horizon
+    baqi, RETRY_PENDING aarzi API masla, DATA_GAP data waqai
+    nahi/retries khatam, INVALID data mila magar validation
+    fail, RESOLVED mukammal valid data. RESOLVED dobara nahi
+    badalta (duplicate result rok)."""
+    state = str(state or "PENDING").upper()
+    event = str(event or "").lower()
+    if state == "RESOLVED":
+        return "RESOLVED"
+    if event == "horizon_incomplete":
+        return "PENDING"
+    if event in ("api_failure", "source_failure"):
+        return "DATA_GAP" if retries_exhausted else "RETRY_PENDING"
+    if event == "retry_succeeded":
+        return "VALIDATE"
+    if event == "candles_received":
+        return "VALIDATE"
+    if event == "invalid_ohlcv":
+        return "INVALID"
+    if event == "missing_candles":
+        return "DATA_GAP"
+    if event == "valid_complete":
+        return "RESOLVED"
+    return state
+
+
+def gate_consistency_audit(signal, hard_gates=None):
+    """80+ gates-pass signal ka audit (RUNE case, ChatGPT 13:56).
+
+    MACD/HH-HL hard gate hon aur phir bhi pass ho to
+    GATE_CONFIG_MISMATCH; sirf scoring features hon to
+    PASS_WITH_MISSING_CONFIRMATION. Signal ke baad ka feature
+    timestamp look-ahead hai. Entry/stop/target kabhi
+    retrospective tabdeel nahi hotay, gate khamoshi se nahi
+    badalta — mismatch par bug report + regression test banta hai.
+    """
+    hard = set(hard_gates or set())
+    missing = []
+    macd = signal.get("macd_histogram")
+    if macd is not None and float(macd) < 0:
+        missing.append("macd_positive")
+    if str(signal.get("hh_hl_status") or "").lower() in (
+            "absent", "missing", "false", "no"):
+        missing.append("hh_hl")
+    lookahead = False
+    sig_raw = signal.get("signal_ts") or signal.get("recorded_at")
+    macd_raw = signal.get("macd_histogram_candle_ts")
+    if sig_raw and macd_raw:
+        try:
+            lookahead = datetime.fromisoformat(str(macd_raw)) \
+                > datetime.fromisoformat(str(sig_raw))
+        except (TypeError, ValueError):
+            lookahead = False
+    hard_missing = [m for m in missing if m in hard]
+    if lookahead or (signal.get("gate_passed", True)
+                     and hard_missing):
+        verdict = "GATE_CONFIG_MISMATCH"
+    elif missing:
+        verdict = "PASS_WITH_MISSING_CONFIRMATION"
+    else:
+        verdict = "PASS_CONSISTENT"
+    return {
+        "symbol": signal.get("symbol"),
+        "score": signal.get("score"),
+        "verdict": verdict,
+        "missing_confirmations": missing,
+        "hard_gate_missing": hard_missing,
+        "lookahead_feature_ts": lookahead,
+        "entry_modified": False,
+        "gate_change_allowed": False,
+        "next_step": "bug_report_plus_regression_test"
+        if verdict == "GATE_CONFIG_MISMATCH"
+        else "note_only_no_rule_change",
+    }
+
+
+# --- Claude adaptive 2026-12-25 14:56 diagnostic ------------------
+# Qaida koi nahi badalta (80+, scout 2x, friction 0.20R barqarar).
+# Resolver registry: chaaron counterfactual buckets ek jagah, status
+# (record ki haalat) aur run_attempted (is run ki koshish) alag.
+# Due record ho aur run_attempted 0 rahe to violation — chup chaap
+# attempted 0 kabhi qabool nahi. Naya *_log bucket registry ya
+# known-non-resolver fehrist ke baghair violation hai.
+
+RESOLVER_BUCKET_REGISTRY = {
+    "rejected_counterfactual_log": {"horizon_hours": 4.0,
+                                    "kind": "sequential"},
+    "capacity_blocked_log": {"horizon_hours": 4.0,
+                             "kind": "sequential"},
+    "scout_volume_rejected_log": {"horizon_hours": 4.0,
+                                  "kind": "sequential"},
+    "friction_pullback_log": {"horizon_hours": 2.0,
+                              "kind": "pullback_fill"},
+    # Claude 20:56: eligible_skip sirf log hai, resolver nahi
+    # chalata; registry mein darj taake KHABARDAR na aaye.
+    "eligible_skip_log": {"horizon_hours": 0.0,
+                          "kind": "log_only", "resolvable": False},
+}
+
+KNOWN_NON_RESOLVER_LOGS = {
+    "signal_log", "decision_log", "rs_ranking_log",
+    "universe_log", "open_trade_monitor_log", "sqd_log",
+    "scout_volume_control_log",
+}
+
+GAP_CODES = {"http_error", "empty_response", "range_not_covered",
+             "missing_bar", "bad_record"}
+
+
+def gap_reason_code(record, candles=None, requested_start=None,
+                    requested_end=None):
+    """Data-gap ki makhsoos wajah code (Claude 14:56).
+
+    http_error: fetch fail; empty_response: source ne kuch nahi
+    diya; range_not_covered: candles aayein magar maanga gaya
+    range poora nahi; missing_bar: range ke andar bars ghayab;
+    bad_record: entry/stop/symbol adhoora (retry nahi,
+    quarantine). Wajah maloom na ho to None — jhoota code nahi.
+    """
+    entry, stop, _target, _derived = _counterfactual_levels(record)
+    if not record.get("symbol") or entry <= 0 or stop <= 0 \
+            or stop >= entry:
+        # Pullback record ka entry limit_price hai, price_at_scan
+        # nahi; woh bad_record nahi hai.
+        if not record.get("limit_price"):
+            return "bad_record"
+    if record.get("fetch_error") or \
+            record.get("data_gap_reason") == "api_error":
+        return "http_error"
+    if candles is not None:
+        if not candles:
+            return "empty_response"
+        times = sorted(c["open_time"] for c in candles)
+        if requested_start is not None and requested_end is not None:
+            if times[0] > requested_start or \
+                    times[-1] < requested_end - timedelta(minutes=2):
+                return "range_not_covered"
+        return "missing_bar"
+    reason = str(record.get("data_gap_reason") or "")
+    if reason in ("missing_bars", "no_candle", "no_candle_data"):
+        return "missing_bar"
+    if reason.startswith("schema"):
+        return "bad_record"
+    return None
+
+
+def resolver_registry_report(challenge, now,
+                             run_attempted_by_bucket=None):
+    """Har bucket ki due/run_attempted/resolved/gap-wajah ginti.
+
+    due = horizon guzar chuka aur resolved nahi. run_attempted
+    sirf is run ki koshish hai (status se alag). Violations:
+    due > 0 magar run_attempted 0; registry se bahar naya log.
+    """
+    run_attempted_by_bucket = run_attempted_by_bucket or {}
+    buckets = {}
+    violations = []
+    for name, spec in RESOLVER_BUCKET_REGISTRY.items():
+        records = challenge.get(name, []) or []
+        horizon = float(spec["horizon_hours"])
+        due = resolved = 0
+        gap_counts = {}
+        for rec in records:
+            state = classify_resolver_record(rec, now, horizon)
+            # Claude 20:56: ek hi outcome_state khata (health bhi).
+            if outcome_state(rec)["state"] == "resolved":
+                resolved += 1
+            elif spec.get("resolvable", True) and state != "pending":
+                due += 1
+            code = rec.get("gap_code") or gap_reason_code(rec)
+            if code:
+                gap_counts[code] = gap_counts.get(code, 0) + 1
+        run_attempted = int(run_attempted_by_bucket.get(name, 0))
+        buckets[name] = {
+            "total": len(records), "due": due,
+            "run_attempted": run_attempted, "resolved": resolved,
+            "gap_reason_counts": gap_counts,
+            "horizon_hours": horizon, "kind": spec["kind"],
+            "resolvable": spec.get("resolvable", True),
+        }
+        if due > 0 and run_attempted == 0:
+            violations.append(
+                f"{name}: due {due} magar run_attempted 0")
+    for key in challenge:
+        if key.endswith("_log") and \
+                key not in RESOLVER_BUCKET_REGISTRY and \
+                key not in KNOWN_NON_RESOLVER_LOGS:
+            violations.append(
+                f"{key}: registry ke baghair naya bucket")
+    return {"buckets": buckets, "violations": violations,
+            "ok": not violations}
+
+
+def overlap_verification(closed_trades, open_trade):
+    """Overlap tasdeeq ki haalat (Claude 14:56).
+
+    Sirf exit_at/opened_at tartib kaafi nahi: exit process honay
+    ka recorded_at aur entry bananay wala run bhi chahiye, warna
+    overlap_unverified — saaf overlap bhi nahi, saaf saaf bhi
+    nahi. Record badla nahi jata.
+    """
+    base = validate_no_position_overlap(closed_trades, open_trade)
+    if base.get("overlap"):
+        return {**base, "verification": "overlap_confirmed"}
+    if not open_trade:
+        return {**base, "verification": "no_open_trade"}
+    has_exit_recorded = any(
+        t.get("exit_recorded_at") or t.get("exit_processed_at")
+        for t in closed_trades or [])
+    has_creating_run = bool(open_trade.get("created_by_run")
+                            or open_trade.get("scan_id"))
+    if has_exit_recorded and has_creating_run:
+        return {**base, "verification": "verified_no_overlap"}
+    return {**base, "verification": "overlap_unverified",
+            "missing": [name for name, ok in (
+                ("exit_recorded_at", has_exit_recorded),
+                ("created_by_run", has_creating_run)) if not ok]}
