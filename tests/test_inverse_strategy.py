@@ -52,7 +52,7 @@ def candle_at(minutes, open_, high, low, close):
         open_time_ms=ms, close_time_ms=ms + 59_999)
 
 
-def short_signal(price=100.0, stop=100.3, target=99.55):
+def short_signal(price=100.0, stop=100.3, target=99.25):
     return {"symbol": "TESTUSDT", "passed": True, "direction": "short",
             "price": price, "stop": stop, "target": target, "checks": {},
             "momentum_5m_pct": -0.3, "volume_ratio_5m": 2.0,
@@ -100,7 +100,7 @@ class TestShortSignal(unittest.TestCase):
         self.assertEqual(exp["sleeves"]["50x"]["open_trade"]["direction"],
                          "short")
         # Qeemat neechay target tak: short jeet
-        candles = [candle_at(1, 99.9, 100.0, 99.5, 99.6)]
+        candles = [candle_at(1, 99.9, 100.0, 99.2, 99.6)]
         closed = check_shadow_exit(exp, "50x", candles, CONFIG,
                                    now=now + timedelta(minutes=2))
         self.assertEqual(closed["exit_reason"], "target")
@@ -161,7 +161,7 @@ class TestWallet20(unittest.TestCase):
         self.assertEqual(opened["margin"], 20.0)
         self.assertEqual(opened["notional"], 1000.0)  # 20 x 50x
         closed = check_wallet_exit(
-            wallet, [candle_at(1, 99.9, 100.0, 99.5, 99.6)], CONFIG,
+            wallet, [candle_at(1, 99.9, 100.0, 99.2, 99.6)], CONFIG,
             now=now + timedelta(minutes=2))
         self.assertEqual(closed["outcome"], "win")
         stats = wallet_stats(wallet)

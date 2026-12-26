@@ -309,7 +309,7 @@
   "slippage_pct": 0.02,
   "funding_rate_pct_per_8h": 0.01,
   "stop_liquidation_safety_factor": 0.7,
-  "min_target_cost_multiple": 3.0,
+  "min_target_cost_multiple": 5.0,
   "assumptions_note": "maintenance 0.5%, taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01%/8h prorated — sab farzi assumption, asal exchange fee/liquidation formula ka dawa nahi. 100x par margin 1 USDT, notional 100, fees+slippage round trip takreeban 0.14 USDT yani margin ka 14%.",
   "scalp": {
    "intervals": [
@@ -336,7 +336,8 @@
     "short"
    ],
    "max_momentum_abs_pct": 0.85
-  }
+  },
+  "cost_cap_note": "Chief hukm 2026-12-26 ghaltiyon se seekho: target round-trip cost ka kam az kam 5 guna (pehle 3) — wallet audit gross -1.79 costs 11.21 net -13.01, fees asal masla. Kam trades zyada quality. Maker entry farzi model nahi lagaya: band candle data se maker fill sabit nahi hota, assumption par jeet ginna dhoka hoga."
  },
  "wallet_20": {
   "note": "Chief hukm 2026-12-26 02:36 PKT: nayi short/long strategy ka alag shadow wallet, har trade 20 dollar ticket, end par wallet check. Shuru 200 USDT taake 10 ticket ghoom sakein. Leverage 50x (100x costs margin ka ~14% aur liquidation 0.5% par hai). Purani sleeves alag barqarar, mix nahi. Sirf farzi paisa.",
@@ -348,5 +349,16 @@
   "leverage": 50,
   "daily_loss_limit": 40.0,
   "max_trades_per_day": 10
+ },
+ "learning": {
+  "note": "Chief hukm 2026-12-26 11:04 PKT ghaltiyon se seekho profitable banao. Pattern scorecard har band trade par update, musalsal nuqsan pattern shadow mein block/half, jeet pattern tarjeeh. Overfit hifazat min_sample. Risk hadd/daily-loss naram nahi, leverage nahi barha. Sirf farzi paisa.",
+  "min_sample": 5,
+  "block_win_rate_pct": 20.0,
+  "weak_momentum_pct": 0.3,
+  "late_momentum_pct": 0.85,
+  "close_stop_pct_scalp": 0.35,
+  "close_stop_pct_challenge": 1.0,
+  "scorecard_file": "data/learning_scorecard.json",
+  "half_expectancy_max": -0.5
  }
 }
