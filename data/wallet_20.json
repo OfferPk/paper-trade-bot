@@ -4,41 +4,10 @@
  "warning": "20 dollar ticket SHADOW wallet hai: sirf farzi paisa, asal order/login kabhi nahi. Har trade margin 20 USDT fixed, martingale mana.",
  "created": "2026-12-26T02:38:54.841385+05:00",
  "initial_capital": 200.0,
- "balance": 203.788078,
+ "balance": 178.295855,
  "ticket_margin": 20.0,
  "leverage": 50,
- "open_trade": {
-  "symbol": "PUMPUSDT",
-  "direction": "long",
-  "leverage": 50,
-  "entry": 0.00315,
-  "stop": 0.00314058421740773,
-  "target": 0.003164123673888405,
-  "liquidation_price": 0.00310275,
-  "margin": 20.0,
-  "notional": 1000.0,
-  "quantity": 317460.31746031746,
-  "opened_at": "2026-12-26T02:41:10.916285+05:00",
-  "entry_candle_open_time_ms": 1798234800000,
-  "signal": {
-   "momentum_5m_pct": 0.5742,
-   "volume_ratio_5m": 2.966,
-   "stop_distance_pct": 0.2989,
-   "checks": {
-    "direction_allowed": true,
-    "5m_ema9_21": true,
-    "5m_vwap": true,
-    "5m_momentum": true,
-    "momentum_not_chasing": true,
-    "5m_volume": true,
-    "3m_ema9_21": true,
-    "1m_ema9_21": true,
-    "1m_vwap": true
-   }
-  },
-  "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PUMPUSDT&interval=1m&limit=301",
-  "shadow_only": true
- },
+ "open_trade": null,
  "closed_trades": [
   {
    "symbol": "TIAUSDT",
@@ -86,9 +55,432 @@
    },
    "holding_minutes": 1.09,
    "exit_at": "2026-12-26T02:40:00+05:00"
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.00315,
+   "stop": 0.00314058421740773,
+   "target": 0.003164123673888405,
+   "liquidation_price": 0.00310275,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 317460.31746031746,
+   "opened_at": "2026-12-26T02:41:10.916285+05:00",
+   "entry_candle_open_time_ms": 1798234800000,
+   "signal": {
+    "momentum_5m_pct": 0.5742,
+    "volume_ratio_5m": 2.966,
+    "stop_distance_pct": 0.2989,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PUMPUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.003164123673888405,
+   "exit_reason": "target",
+   "outcome": "win",
+   "pnl": 3.082911,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.000795,
+    "total_cost": 1.400795,
+    "total_cost_margin_pct": 7.004,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 3.82,
+   "exit_at": "2026-12-26T02:45:00+05:00"
+  },
+  {
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.4153,
+   "stop": 0.41395271510967885,
+   "target": 0.41732092733548176,
+   "liquidation_price": 0.4090705,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 2407.8979051288225,
+   "opened_at": "2026-12-26T02:45:04.158485+05:00",
+   "entry_candle_open_time_ms": 1798235040000,
+   "signal": {
+    "momentum_5m_pct": 0.2414,
+    "volume_ratio_5m": 2.503,
+    "stop_distance_pct": 0.3244,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=AEROUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.41395271510967885,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -4.646193,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.002069,
+    "total_cost": 1.402069,
+    "total_cost_margin_pct": 7.01,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 9.93,
+   "exit_at": "2026-12-26T02:55:00+05:00"
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.003175,
+   "stop": 0.003163519076125131,
+   "target": 0.003192221385812303,
+   "liquidation_price": 0.00312737,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 314960.6299212599,
+   "opened_at": "2026-12-26T02:59:48.659991+05:00",
+   "entry_candle_open_time_ms": 1798235880000,
+   "signal": {
+    "momentum_5m_pct": 0.3806,
+    "volume_ratio_5m": 1.843,
+    "stop_distance_pct": 0.3616,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PUMPUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.003192221385812303,
+   "exit_reason": "target",
+   "outcome": "win",
+   "pnl": 4.023186,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.000873,
+    "total_cost": 1.400873,
+    "total_cost_margin_pct": 7.004,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 4.19,
+   "exit_at": "2026-12-26T03:04:00+05:00"
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.003186,
+   "stop": 0.003174064192000523,
+   "target": 0.0032039037119992154,
+   "liquidation_price": 0.00313821,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 313873.1952291274,
+   "opened_at": "2026-12-26T03:04:31.005990+05:00",
+   "entry_candle_open_time_ms": 1798236180000,
+   "signal": {
+    "momentum_5m_pct": 0.2843,
+    "volume_ratio_5m": 1.645,
+    "stop_distance_pct": 0.3746,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=PUMPUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.003174064192000523,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -5.146639,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.000309,
+    "total_cost": 1.400309,
+    "total_cost_margin_pct": 7.002,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 1.48,
+   "exit_at": "2026-12-26T03:06:00+05:00"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 50152.99,
+   "stop": 50009.57681190295,
+   "target": 50368.10978214557,
+   "liquidation_price": 49400.69515,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 0.01993899067632857,
+   "opened_at": "2026-12-26T03:09:33.866661+05:00",
+   "entry_candle_open_time_ms": 1798236480000,
+   "signal": {
+    "momentum_5m_pct": 0.5788,
+    "volume_ratio_5m": 3.591,
+    "stop_distance_pct": 0.286,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 50009.57681190295,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -4.263563,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.004049,
+    "total_cost": 1.404049,
+    "total_cost_margin_pct": 7.02,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 19.44,
+   "exit_at": "2026-12-26T03:29:00+05:00"
+  },
+  {
+   "symbol": "ZBCNUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.001454,
+   "stop": 0.001448520462035429,
+   "target": 0.0014622193069468567,
+   "liquidation_price": 0.00143219,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 687757.909215956,
+   "opened_at": "2026-12-26T04:00:04.533039+05:00",
+   "entry_candle_open_time_ms": 1798239540000,
+   "signal": {
+    "momentum_5m_pct": 0.1929,
+    "volume_ratio_5m": 2.928,
+    "stop_distance_pct": 0.3769,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=ZBCNUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.001448520462035429,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -5.17358,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.004984,
+    "total_cost": 1.404984,
+    "total_cost_margin_pct": 7.025,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 23.92,
+   "exit_at": "2026-12-26T04:24:00+05:00"
+  },
+  {
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.4207,
+   "stop": 0.4193247440077161,
+   "target": 0.42276288398842593,
+   "liquidation_price": 0.4143895,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 2376.9907297361538,
+   "opened_at": "2026-12-26T04:44:27.798203+05:00",
+   "entry_candle_open_time_ms": 1798242180000,
+   "signal": {
+    "momentum_5m_pct": 0.4095,
+    "volume_ratio_5m": 8.479,
+    "stop_distance_pct": 0.3269,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=AEROUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.4193247440077161,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -4.669708,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.000737,
+    "total_cost": 1.400737,
+    "total_cost_margin_pct": 7.004,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 3.54,
+   "exit_at": "2026-12-26T04:48:00+05:00"
+  },
+  {
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 2.2591,
+   "stop": 2.252655244512257,
+   "target": 2.2687671332316146,
+   "liquidation_price": 2.2252135,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 442.65415430923815,
+   "opened_at": "2026-12-26T04:49:39.746932+05:00",
+   "entry_candle_open_time_ms": 1798242480000,
+   "signal": {
+    "momentum_5m_pct": 0.3592,
+    "volume_ratio_5m": 1.511,
+    "stop_distance_pct": 0.2853,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=NEARUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 2.252655244512257,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -4.256202,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.003404,
+    "total_cost": 1.403404,
+    "total_cost_margin_pct": 7.017,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 16.34,
+   "exit_at": "2026-12-26T05:06:00+05:00"
+  },
+  {
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "leverage": 50,
+   "entry": 0.1387,
+   "stop": 0.13827810383063824,
+   "target": 0.13933284425404263,
+   "liquidation_price": 0.1366195,
+   "margin": 20.0,
+   "notional": 1000.0,
+   "quantity": 7209.805335255948,
+   "opened_at": "2026-12-26T05:09:53.968389+05:00",
+   "entry_candle_open_time_ms": 1798243680000,
+   "signal": {
+    "momentum_5m_pct": 0.3613,
+    "volume_ratio_5m": 1.773,
+    "stop_distance_pct": 0.3042,
+    "checks": {
+     "direction_allowed": true,
+     "5m_ema9_21": true,
+     "5m_vwap": true,
+     "5m_momentum": true,
+     "momentum_not_chasing": true,
+     "5m_volume": true,
+     "3m_ema9_21": true,
+     "1m_ema9_21": true,
+     "1m_vwap": true
+    }
+   },
+   "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=CRVUSDT&interval=1m&limit=301",
+   "shadow_only": true,
+   "exit": 0.13827810383063824,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -4.442435,
+   "costs": {
+    "entry_fee": 0.5,
+    "exit_fee": 0.5,
+    "slippage_cost": 0.4,
+    "funding_cost": 0.000646,
+    "total_cost": 1.400646,
+    "total_cost_margin_pct": 7.003,
+    "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+   },
+   "holding_minutes": 3.1,
+   "exit_at": "2026-12-26T05:13:00+05:00"
   }
  ],
- "total_try": 6,
+ "total_try": 278,
  "halted": false,
  "halt_reason": null,
  "signal_log": [
@@ -147,6 +539,2840 @@
    "opened": true,
    "reasons": [],
    "candle_open_time_ms": 1798234800000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.388% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "OPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:45:04.158485+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798235040000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.389% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "OPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "BCHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.377% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "HBARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:49:47.967456+05:00",
+   "symbol": "GRAMUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235280000
+  },
+  {
+   "at": "2026-12-26T02:54:46.230045+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.387% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798235580000
+  },
+  {
+   "at": "2026-12-26T02:54:46.230045+05:00",
+   "symbol": "INJUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235580000
+  },
+  {
+   "at": "2026-12-26T02:54:46.230045+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235580000
+  },
+  {
+   "at": "2026-12-26T02:54:46.230045+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235580000
+  },
+  {
+   "at": "2026-12-26T02:54:46.230045+05:00",
+   "symbol": "ZROUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798235580000
+  },
+  {
+   "at": "2026-12-26T02:59:48.659991+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798235880000
+  },
+  {
+   "at": "2026-12-26T03:04:31.005990+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798236180000
+  },
+  {
+   "at": "2026-12-26T03:09:33.866661+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798236480000
+  },
+  {
+   "at": "2026-12-26T03:14:18.841165+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.415% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798236780000
+  },
+  {
+   "at": "2026-12-26T03:14:18.841165+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798236780000
+  },
+  {
+   "at": "2026-12-26T03:14:18.841165+05:00",
+   "symbol": "INJUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798236780000
+  },
+  {
+   "at": "2026-12-26T03:14:18.841165+05:00",
+   "symbol": "GRAMUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798236780000
+  },
+  {
+   "at": "2026-12-26T03:14:18.841165+05:00",
+   "symbol": "ASTERUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798236780000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.396% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.393% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "OPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "ZECUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "DOTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:19:30.456435+05:00",
+   "symbol": "ZBCNUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237080000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.409% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.416% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.395% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.391% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.379% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T03:24:29.308618+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798237380000
+  },
+  {
+   "at": "2026-12-26T04:00:04.533039+05:00",
+   "symbol": "ZBCNUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798239540000
+  },
+  {
+   "at": "2026-12-26T04:05:32.688994+05:00",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.389% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798239840000
+  },
+  {
+   "at": "2026-12-26T04:05:32.688994+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798239840000
+  },
+  {
+   "at": "2026-12-26T04:10:20.367037+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240140000
+  },
+  {
+   "at": "2026-12-26T04:10:20.367037+05:00",
+   "symbol": "ZBCNUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240140000
+  },
+  {
+   "at": "2026-12-26T04:14:53.697895+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240380000
+  },
+  {
+   "at": "2026-12-26T04:14:53.697895+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240440000
+  },
+  {
+   "at": "2026-12-26T04:14:53.697895+05:00",
+   "symbol": "PYTHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240440000
+  },
+  {
+   "at": "2026-12-26T04:19:52.175164+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798240680000
+  },
+  {
+   "at": "2026-12-26T04:39:56.291039+05:00",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.396% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798241940000
+  },
+  {
+   "at": "2026-12-26T04:44:27.798203+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798242180000
+  },
+  {
+   "at": "2026-12-26T04:49:39.746932+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798242480000
+  },
+  {
+   "at": "2026-12-26T04:54:33.970259+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.408% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798242780000
+  },
+  {
+   "at": "2026-12-26T04:59:32.709523+05:00",
+   "symbol": "INJUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai",
+    "target faasla 0.388% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798243080000
+  },
+  {
+   "at": "2026-12-26T04:59:32.709523+05:00",
+   "symbol": "FETUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "pehle se khuli trade hai"
+   ],
+   "candle_open_time_ms": 1798243080000
+  },
+  {
+   "at": "2026-12-26T05:09:53.968389+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798243680000
+  },
+  {
+   "at": "2026-12-26T05:09:53.968389+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": true,
+   "reasons": [],
+   "candle_open_time_ms": 1798243680000
+  },
+  {
+   "at": "2026-12-26T05:14:44.888168+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798243980000
+  },
+  {
+   "at": "2026-12-26T05:14:44.888168+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798243980000
+  },
+  {
+   "at": "2026-12-26T05:14:44.888168+05:00",
+   "symbol": "CTUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.412% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798243980000
+  },
+  {
+   "at": "2026-12-26T05:14:44.888168+05:00",
+   "symbol": "ZECUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798243980000
+  },
+  {
+   "at": "2026-12-26T05:19:30.853814+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798244280000
+  },
+  {
+   "at": "2026-12-26T05:19:30.853814+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798244280000
+  },
+  {
+   "at": "2026-12-26T05:24:57.871933+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798244580000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "INJUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.394% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:35:13.924436+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245240000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "INJUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.395% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.393% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:39:47.616103+05:00",
+   "symbol": "PYTHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.389% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245480000
+  },
+  {
+   "at": "2026-12-26T05:44:38.703756+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245780000
+  },
+  {
+   "at": "2026-12-26T05:44:38.703756+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245780000
+  },
+  {
+   "at": "2026-12-26T05:44:38.703756+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798245780000
+  },
+  {
+   "at": "2026-12-26T05:44:38.703756+05:00",
+   "symbol": "DOTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.406% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798245780000
+  },
+  {
+   "at": "2026-12-26T05:50:07.316764+05:00",
+   "symbol": "BCHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246140000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.380% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "FILUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.401% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "PYTHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.388% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:54:55.024538+05:00",
+   "symbol": "DOTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.376% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246440000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.397% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.380% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "FILUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.402% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T05:59:34.932766+05:00",
+   "symbol": "PYTHUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.388% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798246680000
+  },
+  {
+   "at": "2026-12-26T06:04:51.930403+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798246980000
+  },
+  {
+   "at": "2026-12-26T06:19:36.733148+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.417% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798247880000
+  },
+  {
+   "at": "2026-12-26T06:24:58.622415+05:00",
+   "symbol": "ARBUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248240000
+  },
+  {
+   "at": "2026-12-26T06:24:58.622415+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798248240000
+  },
+  {
+   "at": "2026-12-26T06:24:58.622415+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.416% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248240000
+  },
+  {
+   "at": "2026-12-26T06:29:43.537549+05:00",
+   "symbol": "ARBUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248480000
+  },
+  {
+   "at": "2026-12-26T06:29:43.537549+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798248480000
+  },
+  {
+   "at": "2026-12-26T06:29:43.537549+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.416% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248480000
+  },
+  {
+   "at": "2026-12-26T06:35:20.237689+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798248840000
+  },
+  {
+   "at": "2026-12-26T06:35:20.237689+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248840000
+  },
+  {
+   "at": "2026-12-26T06:35:20.237689+05:00",
+   "symbol": "FILUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.417% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798248840000
+  },
+  {
+   "at": "2026-12-26T06:40:12.687595+05:00",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798249140000
+  },
+  {
+   "at": "2026-12-26T06:40:12.687595+05:00",
+   "symbol": "RUNEUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798249140000
+  },
+  {
+   "at": "2026-12-26T07:09:54.640600+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798250940000
+  },
+  {
+   "at": "2026-12-26T07:09:54.640600+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798250940000
+  },
+  {
+   "at": "2026-12-26T07:14:47.463713+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798251180000
+  },
+  {
+   "at": "2026-12-26T07:14:47.463713+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798251180000
+  },
+  {
+   "at": "2026-12-26T07:25:02.938407+05:00",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.401% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798251840000
+  },
+  {
+   "at": "2026-12-26T07:25:02.938407+05:00",
+   "symbol": "XLMUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798251840000
+  },
+  {
+   "at": "2026-12-26T07:40:20.665886+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798252740000
+  },
+  {
+   "at": "2026-12-26T07:40:20.665886+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798252740000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "BNBUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "BCHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:45:32.411831+05:00",
+   "symbol": "FILUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.385% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253040000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "BNBUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "INJUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:50:18.927590+05:00",
+   "symbol": "ASTERUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253340000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "BNBUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "ARBUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.394% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "INJUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "BCHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "FETUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "GRAMUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "FILUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.415% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "HYPEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T07:56:03.915997+05:00",
+   "symbol": "ASTERUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253700000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "HYPEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:00:09.924767+05:00",
+   "symbol": "FILUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.417% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798253940000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "FILUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.417% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "HYPEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:04:47.003834+05:00",
+   "symbol": "PYTHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.406% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254180000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.383% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "UNIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "ENAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:09:45.022982+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254480000
+  },
+  {
+   "at": "2026-12-26T08:14:50.753288+05:00",
+   "symbol": "ZECUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798254840000
+  },
+  {
+   "at": "2026-12-26T08:20:15.413791+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798255140000
+  },
+  {
+   "at": "2026-12-26T08:20:15.413791+05:00",
+   "symbol": "FETUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798255140000
+  },
+  {
+   "at": "2026-12-26T08:24:26.220389+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798255380000
+  },
+  {
+   "at": "2026-12-26T08:24:26.220389+05:00",
+   "symbol": "FETUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798255380000
+  },
+  {
+   "at": "2026-12-26T08:35:04.563629+05:00",
+   "symbol": "BANKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.416% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798256040000
+  },
+  {
+   "at": "2026-12-26T08:40:07.541323+05:00",
+   "symbol": "BANKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.403% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798256340000
+  },
+  {
+   "at": "2026-12-26T08:45:46.430182+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.411% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798256640000
+  },
+  {
+   "at": "2026-12-26T08:45:46.430182+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798256640000
+  },
+  {
+   "at": "2026-12-26T08:49:53.714785+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798256940000
+  },
+  {
+   "at": "2026-12-26T08:55:15.356919+05:00",
+   "symbol": "SOLUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257240000
+  },
+  {
+   "at": "2026-12-26T08:55:15.356919+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257240000
+  },
+  {
+   "at": "2026-12-26T08:55:15.356919+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257240000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.385% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "BNBUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "OPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.398% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "INJUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "PENDLEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "BCHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "ADAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "GRAMUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:01:21.227969+05:00",
+   "symbol": "RUNEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257600000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.415% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.403% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "SUIUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "OPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.413% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "INJUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "PUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:05:40.482071+05:00",
+   "symbol": "TRUMPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798257840000
+  },
+  {
+   "at": "2026-12-26T09:11:05.405998+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258200000
+  },
+  {
+   "at": "2026-12-26T09:11:05.405998+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.420% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798258200000
+  },
+  {
+   "at": "2026-12-26T09:11:05.405998+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798258200000
+  },
+  {
+   "at": "2026-12-26T09:11:05.405998+05:00",
+   "symbol": "BANKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258200000
+  },
+  {
+   "at": "2026-12-26T09:11:05.405998+05:00",
+   "symbol": "RUNEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258200000
+  },
+  {
+   "at": "2026-12-26T09:14:41.559476+05:00",
+   "symbol": "BTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258380000
+  },
+  {
+   "at": "2026-12-26T09:14:41.559476+05:00",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.419% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798258380000
+  },
+  {
+   "at": "2026-12-26T09:14:41.559476+05:00",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798258380000
+  },
+  {
+   "at": "2026-12-26T09:14:41.559476+05:00",
+   "symbol": "BANKUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258380000
+  },
+  {
+   "at": "2026-12-26T09:14:41.559476+05:00",
+   "symbol": "RUNEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258380000
+  },
+  {
+   "at": "2026-12-26T09:19:41.278418+05:00",
+   "symbol": "INJUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258680000
+  },
+  {
+   "at": "2026-12-26T09:19:41.278418+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258680000
+  },
+  {
+   "at": "2026-12-26T09:24:25.398380+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258980000
+  },
+  {
+   "at": "2026-12-26T09:24:25.398380+05:00",
+   "symbol": "TAOUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258980000
+  },
+  {
+   "at": "2026-12-26T09:24:25.398380+05:00",
+   "symbol": "TIAUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798258980000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "DOGEUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "WLDUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "LTCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.399% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798259280000
+  },
+  {
+   "at": "2026-12-26T09:29:50.372150+05:00",
+   "symbol": "MORPHOUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.402% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798259340000
+  },
+  {
+   "at": "2026-12-26T09:34:46.347150+05:00",
+   "symbol": "OPUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259580000
+  },
+  {
+   "at": "2026-12-26T09:34:46.347150+05:00",
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259580000
+  },
+  {
+   "at": "2026-12-26T09:39:33.782204+05:00",
+   "symbol": "WUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798259880000
+  },
+  {
+   "at": "2026-12-26T09:49:46.959609+05:00",
+   "symbol": "WUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798260480000
+  },
+  {
+   "at": "2026-12-26T10:15:14.778292+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798262040000
+  },
+  {
+   "at": "2026-12-26T10:19:55.015283+05:00",
+   "symbol": "AVAXUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798262280000
+  },
+  {
+   "at": "2026-12-26T10:25:38.237624+05:00",
+   "symbol": "WUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798262640000
+  },
+  {
+   "at": "2026-12-26T10:54:27.356576+05:00",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798264380000
+  },
+  {
+   "at": "2026-12-26T11:04:23.180449+05:00",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori"
+   ],
+   "candle_open_time_ms": 1798264980000
   }
  ]
 }

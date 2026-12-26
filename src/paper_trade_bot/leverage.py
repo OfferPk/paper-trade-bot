@@ -327,7 +327,12 @@ def leverage_plan(signal: dict, balance: float, leverage: float,
     stop = float(signal["stop"])
     target = float(signal["target"])
     maintenance = float(cfg.get("maintenance_margin_pct", 0.5))
-    margin = balance * float(cfg.get("margin_pct_of_balance", 10.0)) / 100.0
+    # Seekhne wala loop aadha size keh sakta hai; scale kabhi 1 se
+    # zyada nahi (risk barhana mana hai).
+    size_scale = min(1.0, max(0.0, float(
+        signal.get("learning_size_scale", 1.0))))
+    margin = (balance * float(cfg.get("margin_pct_of_balance", 10.0))
+              / 100.0 * size_scale)
     notional = margin * float(leverage)
     direction = str(signal.get("direction", "long")).lower()
     sign = 1.0 if direction == "long" else -1.0

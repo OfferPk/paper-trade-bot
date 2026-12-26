@@ -1,0 +1,637 @@
+{
+ "total": {
+  "closed": 52,
+  "win": 16,
+  "lose": 36,
+  "breakeven": 0,
+  "net_pnl": -26.765483,
+  "expectancy": -0.514721,
+  "win_rate_pct": 30.8,
+  "costs": 17.153545
+ },
+ "lessons": {
+  "stop_qareeb": {
+   "closed": 18,
+   "win": 0,
+   "lose": 18,
+   "net_pnl": -22.098138,
+   "costs": 7.010898
+  },
+  "kamzor_momentum": {
+   "closed": 7,
+   "win": 0,
+   "lose": 7,
+   "net_pnl": -16.254543,
+   "costs": 4.572311
+  },
+  "late_entry": {
+   "closed": 4,
+   "win": 0,
+   "lose": 4,
+   "net_pnl": -1.177768,
+   "costs": 0.248235
+  },
+  "deegar": {
+   "closed": 3,
+   "win": 0,
+   "lose": 3,
+   "net_pnl": -0.84436,
+   "costs": 0.194856
+  },
+  "coin_quality": {
+   "closed": 1,
+   "win": 0,
+   "lose": 1,
+   "net_pnl": -0.10978,
+   "costs": 0.00989
+  },
+  "trend_against": {
+   "closed": 1,
+   "win": 0,
+   "lose": 1,
+   "net_pnl": -0.067884,
+   "costs": 0.004913
+  },
+  "fees": {
+   "closed": 2,
+   "win": 0,
+   "lose": 2,
+   "net_pnl": -0.015793,
+   "costs": 0.009892
+  },
+  "jeet_pattern": {
+   "closed": 16,
+   "win": 16,
+   "lose": 0,
+   "net_pnl": 13.802783,
+   "costs": 5.10255
+  }
+ },
+ "scorecard": {
+  "simt": {
+   "long": {
+    "closed": 52,
+    "win": 16,
+    "lose": 36,
+    "breakeven": 0,
+    "net_pnl": -26.765483,
+    "expectancy": -0.514721,
+    "win_rate_pct": 30.8,
+    "costs": 17.153545
+   }
+  },
+  "leverage": {
+   "100x": {
+    "closed": 15,
+    "win": 4,
+    "lose": 11,
+    "breakeven": 0,
+    "net_pnl": -3.146992,
+    "expectancy": -0.209799,
+    "win_rate_pct": 26.7,
+    "costs": 1.781823
+   },
+   "1x": {
+    "closed": 6,
+    "win": 2,
+    "lose": 4,
+    "breakeven": 0,
+    "net_pnl": -0.109567,
+    "expectancy": -0.018261,
+    "win_rate_pct": 33.3,
+    "costs": 0.034679
+   },
+   "50x": {
+    "closed": 31,
+    "win": 10,
+    "lose": 21,
+    "breakeven": 0,
+    "net_pnl": -23.508924,
+    "expectancy": -0.758352,
+    "win_rate_pct": 32.3,
+    "costs": 15.337043
+   }
+  },
+  "momentum": {
+   "0.30-0.60": {
+    "closed": 27,
+    "win": 10,
+    "lose": 17,
+    "breakeven": 0,
+    "net_pnl": -12.616434,
+    "expectancy": -0.467275,
+    "win_rate_pct": 37.0,
+    "costs": 10.336866
+   },
+   "0.60-0.85": {
+    "closed": 12,
+    "win": 4,
+    "lose": 8,
+    "breakeven": 0,
+    "net_pnl": 2.215061,
+    "expectancy": 0.184588,
+    "win_rate_pct": 33.3,
+    "costs": 2.209689
+   },
+   "<0.30": {
+    "closed": 7,
+    "win": 0,
+    "lose": 7,
+    "breakeven": 0,
+    "net_pnl": -16.254543,
+    "expectancy": -2.322078,
+    "win_rate_pct": 0.0,
+    "costs": 4.572311
+   },
+   "na": {
+    "closed": 6,
+    "win": 2,
+    "lose": 4,
+    "breakeven": 0,
+    "net_pnl": -0.109567,
+    "expectancy": -0.018261,
+    "win_rate_pct": 33.3,
+    "costs": 0.034679
+   }
+  },
+  "volume": {
+   "2-4": {
+    "closed": 21,
+    "win": 8,
+    "lose": 13,
+    "breakeven": 0,
+    "net_pnl": -8.863612,
+    "expectancy": -0.422077,
+    "win_rate_pct": 38.1,
+    "costs": 8.455421
+   },
+   "<2": {
+    "closed": 11,
+    "win": 3,
+    "lose": 8,
+    "breakeven": 0,
+    "net_pnl": -10.991928,
+    "expectancy": -0.999266,
+    "win_rate_pct": 27.3,
+    "costs": 6.201421
+   },
+   ">4": {
+    "closed": 14,
+    "win": 3,
+    "lose": 11,
+    "breakeven": 0,
+    "net_pnl": -6.800376,
+    "expectancy": -0.485741,
+    "win_rate_pct": 21.4,
+    "costs": 2.462024
+   },
+   "na": {
+    "closed": 6,
+    "win": 2,
+    "lose": 4,
+    "breakeven": 0,
+    "net_pnl": -0.109567,
+    "expectancy": -0.018261,
+    "win_rate_pct": 33.3,
+    "costs": 0.034679
+   }
+  },
+  "score": {
+   "80-85": {
+    "closed": 2,
+    "win": 0,
+    "lose": 2,
+    "breakeven": 0,
+    "net_pnl": -0.177664,
+    "expectancy": -0.088832,
+    "win_rate_pct": 0.0,
+    "costs": 0.014803
+   },
+   "85+": {
+    "closed": 4,
+    "win": 2,
+    "lose": 2,
+    "breakeven": 0,
+    "net_pnl": 0.068097,
+    "expectancy": 0.017024,
+    "win_rate_pct": 50.0,
+    "costs": 0.019876
+   },
+   "na": {
+    "closed": 46,
+    "win": 14,
+    "lose": 32,
+    "breakeven": 0,
+    "net_pnl": -26.655916,
+    "expectancy": -0.579476,
+    "win_rate_pct": 30.4,
+    "costs": 17.118866
+   }
+  },
+  "tier": {
+   "candidate": {
+    "closed": 5,
+    "win": 2,
+    "lose": 3,
+    "breakeven": 0,
+    "net_pnl": 0.000213,
+    "expectancy": 4.3e-05,
+    "win_rate_pct": 40.0,
+    "costs": 0.024789
+   },
+   "na": {
+    "closed": 46,
+    "win": 14,
+    "lose": 32,
+    "breakeven": 0,
+    "net_pnl": -26.655916,
+    "expectancy": -0.579476,
+    "win_rate_pct": 30.4,
+    "costs": 17.118866
+   },
+   "scout": {
+    "closed": 1,
+    "win": 0,
+    "lose": 1,
+    "breakeven": 0,
+    "net_pnl": -0.10978,
+    "expectancy": -0.10978,
+    "win_rate_pct": 0.0,
+    "costs": 0.00989
+   }
+  },
+  "session": {
+   "din_12-18": {
+    "closed": 2,
+    "win": 1,
+    "lose": 1,
+    "breakeven": 0,
+    "net_pnl": -0.016546,
+    "expectancy": -0.008273,
+    "win_rate_pct": 50.0,
+    "costs": 0.009919
+   },
+   "raat_00-06": {
+    "closed": 46,
+    "win": 15,
+    "lose": 31,
+    "breakeven": 0,
+    "net_pnl": -25.787263,
+    "expectancy": -0.560593,
+    "win_rate_pct": 32.6,
+    "costs": 16.990623
+   },
+   "shaam_18-24": {
+    "closed": 3,
+    "win": 0,
+    "lose": 3,
+    "breakeven": 0,
+    "net_pnl": -0.949329,
+    "expectancy": -0.316443,
+    "win_rate_pct": 0.0,
+    "costs": 0.148054
+   },
+   "subha_06-12": {
+    "closed": 1,
+    "win": 0,
+    "lose": 1,
+    "breakeven": 0,
+    "net_pnl": -0.012345,
+    "expectancy": -0.012345,
+    "win_rate_pct": 0.0,
+    "costs": 0.004949
+   }
+  },
+  "source": {
+   "100x": {
+    "closed": 15,
+    "win": 4,
+    "lose": 11,
+    "breakeven": 0,
+    "net_pnl": -3.146992,
+    "expectancy": -0.209799,
+    "win_rate_pct": 26.7,
+    "costs": 1.781823
+   },
+   "50x": {
+    "closed": 21,
+    "win": 7,
+    "lose": 14,
+    "breakeven": 0,
+    "net_pnl": -1.804779,
+    "expectancy": -0.085942,
+    "win_rate_pct": 33.3,
+    "costs": 1.318951
+   },
+   "challenge": {
+    "closed": 6,
+    "win": 2,
+    "lose": 4,
+    "breakeven": 0,
+    "net_pnl": -0.109567,
+    "expectancy": -0.018261,
+    "win_rate_pct": 33.3,
+    "costs": 0.034679
+   },
+   "wallet20": {
+    "closed": 10,
+    "win": 3,
+    "lose": 7,
+    "breakeven": 0,
+    "net_pnl": -21.704145,
+    "expectancy": -2.170415,
+    "win_rate_pct": 30.0,
+    "costs": 14.018092
+   }
+  }
+ },
+ "decisions": {
+  "simt:long": {
+   "closed": 52,
+   "win": 16,
+   "lose": 36,
+   "breakeven": 0,
+   "net_pnl": -26.765483,
+   "expectancy": -0.514721,
+   "win_rate_pct": 30.8,
+   "costs": 17.153545,
+   "action": "half_size"
+  },
+  "leverage:100x": {
+   "closed": 15,
+   "win": 4,
+   "lose": 11,
+   "breakeven": 0,
+   "net_pnl": -3.146992,
+   "expectancy": -0.209799,
+   "win_rate_pct": 26.7,
+   "costs": 1.781823,
+   "action": "note"
+  },
+  "leverage:1x": {
+   "closed": 6,
+   "win": 2,
+   "lose": 4,
+   "breakeven": 0,
+   "net_pnl": -0.109567,
+   "expectancy": -0.018261,
+   "win_rate_pct": 33.3,
+   "costs": 0.034679,
+   "action": "note"
+  },
+  "leverage:50x": {
+   "closed": 31,
+   "win": 10,
+   "lose": 21,
+   "breakeven": 0,
+   "net_pnl": -23.508924,
+   "expectancy": -0.758352,
+   "win_rate_pct": 32.3,
+   "costs": 15.337043,
+   "action": "half_size"
+  },
+  "momentum:0.30-0.60": {
+   "closed": 27,
+   "win": 10,
+   "lose": 17,
+   "breakeven": 0,
+   "net_pnl": -12.616434,
+   "expectancy": -0.467275,
+   "win_rate_pct": 37.0,
+   "costs": 10.336866,
+   "action": "note"
+  },
+  "momentum:0.60-0.85": {
+   "closed": 12,
+   "win": 4,
+   "lose": 8,
+   "breakeven": 0,
+   "net_pnl": 2.215061,
+   "expectancy": 0.184588,
+   "win_rate_pct": 33.3,
+   "costs": 2.209689,
+   "action": "tarjeeh"
+  },
+  "momentum:<0.30": {
+   "closed": 7,
+   "win": 0,
+   "lose": 7,
+   "breakeven": 0,
+   "net_pnl": -16.254543,
+   "expectancy": -2.322078,
+   "win_rate_pct": 0.0,
+   "costs": 4.572311,
+   "action": "block"
+  },
+  "momentum:na": {
+   "closed": 6,
+   "win": 2,
+   "lose": 4,
+   "breakeven": 0,
+   "net_pnl": -0.109567,
+   "expectancy": -0.018261,
+   "win_rate_pct": 33.3,
+   "costs": 0.034679,
+   "action": "note"
+  },
+  "volume:2-4": {
+   "closed": 21,
+   "win": 8,
+   "lose": 13,
+   "breakeven": 0,
+   "net_pnl": -8.863612,
+   "expectancy": -0.422077,
+   "win_rate_pct": 38.1,
+   "costs": 8.455421,
+   "action": "note"
+  },
+  "volume:<2": {
+   "closed": 11,
+   "win": 3,
+   "lose": 8,
+   "breakeven": 0,
+   "net_pnl": -10.991928,
+   "expectancy": -0.999266,
+   "win_rate_pct": 27.3,
+   "costs": 6.201421,
+   "action": "half_size"
+  },
+  "volume:>4": {
+   "closed": 14,
+   "win": 3,
+   "lose": 11,
+   "breakeven": 0,
+   "net_pnl": -6.800376,
+   "expectancy": -0.485741,
+   "win_rate_pct": 21.4,
+   "costs": 2.462024,
+   "action": "note"
+  },
+  "volume:na": {
+   "closed": 6,
+   "win": 2,
+   "lose": 4,
+   "breakeven": 0,
+   "net_pnl": -0.109567,
+   "expectancy": -0.018261,
+   "win_rate_pct": 33.3,
+   "costs": 0.034679,
+   "action": "note"
+  },
+  "score:80-85": {
+   "closed": 2,
+   "win": 0,
+   "lose": 2,
+   "breakeven": 0,
+   "net_pnl": -0.177664,
+   "expectancy": -0.088832,
+   "win_rate_pct": 0.0,
+   "costs": 0.014803,
+   "action": "note_chhota_sample"
+  },
+  "score:85+": {
+   "closed": 4,
+   "win": 2,
+   "lose": 2,
+   "breakeven": 0,
+   "net_pnl": 0.068097,
+   "expectancy": 0.017024,
+   "win_rate_pct": 50.0,
+   "costs": 0.019876,
+   "action": "note_chhota_sample"
+  },
+  "score:na": {
+   "closed": 46,
+   "win": 14,
+   "lose": 32,
+   "breakeven": 0,
+   "net_pnl": -26.655916,
+   "expectancy": -0.579476,
+   "win_rate_pct": 30.4,
+   "costs": 17.118866,
+   "action": "note"
+  },
+  "tier:candidate": {
+   "closed": 5,
+   "win": 2,
+   "lose": 3,
+   "breakeven": 0,
+   "net_pnl": 0.000213,
+   "expectancy": 4.3e-05,
+   "win_rate_pct": 40.0,
+   "costs": 0.024789,
+   "action": "tarjeeh"
+  },
+  "tier:na": {
+   "closed": 46,
+   "win": 14,
+   "lose": 32,
+   "breakeven": 0,
+   "net_pnl": -26.655916,
+   "expectancy": -0.579476,
+   "win_rate_pct": 30.4,
+   "costs": 17.118866,
+   "action": "note"
+  },
+  "tier:scout": {
+   "closed": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "net_pnl": -0.10978,
+   "expectancy": -0.10978,
+   "win_rate_pct": 0.0,
+   "costs": 0.00989,
+   "action": "note_chhota_sample"
+  },
+  "session:din_12-18": {
+   "closed": 2,
+   "win": 1,
+   "lose": 1,
+   "breakeven": 0,
+   "net_pnl": -0.016546,
+   "expectancy": -0.008273,
+   "win_rate_pct": 50.0,
+   "costs": 0.009919,
+   "action": "note_chhota_sample"
+  },
+  "session:raat_00-06": {
+   "closed": 46,
+   "win": 15,
+   "lose": 31,
+   "breakeven": 0,
+   "net_pnl": -25.787263,
+   "expectancy": -0.560593,
+   "win_rate_pct": 32.6,
+   "costs": 16.990623,
+   "action": "half_size"
+  },
+  "session:shaam_18-24": {
+   "closed": 3,
+   "win": 0,
+   "lose": 3,
+   "breakeven": 0,
+   "net_pnl": -0.949329,
+   "expectancy": -0.316443,
+   "win_rate_pct": 0.0,
+   "costs": 0.148054,
+   "action": "note_chhota_sample"
+  },
+  "session:subha_06-12": {
+   "closed": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "net_pnl": -0.012345,
+   "expectancy": -0.012345,
+   "win_rate_pct": 0.0,
+   "costs": 0.004949,
+   "action": "note_chhota_sample"
+  },
+  "source:100x": {
+   "closed": 15,
+   "win": 4,
+   "lose": 11,
+   "breakeven": 0,
+   "net_pnl": -3.146992,
+   "expectancy": -0.209799,
+   "win_rate_pct": 26.7,
+   "costs": 1.781823,
+   "action": "note"
+  },
+  "source:50x": {
+   "closed": 21,
+   "win": 7,
+   "lose": 14,
+   "breakeven": 0,
+   "net_pnl": -1.804779,
+   "expectancy": -0.085942,
+   "win_rate_pct": 33.3,
+   "costs": 1.318951,
+   "action": "note"
+  },
+  "source:challenge": {
+   "closed": 6,
+   "win": 2,
+   "lose": 4,
+   "breakeven": 0,
+   "net_pnl": -0.109567,
+   "expectancy": -0.018261,
+   "win_rate_pct": 33.3,
+   "costs": 0.034679,
+   "action": "note"
+  },
+  "source:wallet20": {
+   "closed": 10,
+   "win": 3,
+   "lose": 7,
+   "breakeven": 0,
+   "net_pnl": -21.704145,
+   "expectancy": -2.170415,
+   "win_rate_pct": 30.0,
+   "costs": 14.018092,
+   "action": "half_size"
+  }
+ },
+ "sabak_satar": "Seekha sabak: sab se bara nuqsan stop_qareeb se (18 band, net -22.0981); kul costs 17.1535 USDT; rukay pattern momentum:<0.30, aadha size simt:long, leverage:50x, volume:<2, session:raat_00-06, source:wallet20."
+}

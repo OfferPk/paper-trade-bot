@@ -1,8 +1,8 @@
 {
   "weights": {
     "trend": 25.0,
-    "momentum": 18.0,
-    "volume": 18.0,
+    "momentum": 20.0,
+    "volume": 16.0,
     "structure": 24.0,
     "volatility": 15.0
   },
@@ -107,6 +107,27 @@
         "trend": 25.0,
         "momentum": 18.0,
         "volume": 18.0,
+        "structure": 24.0,
+        "volatility": 15.0
+      },
+      "note": "sirf shadow score; live qawaid nahi badlay"
+    },
+    {
+      "at": "2026-12-26T02:59:00+00:00",
+      "symbol": "TIAUSDT",
+      "outcome": "lose",
+      "reason": "haar: volume layer ne dhoka diya, momentum ko wazan do",
+      "before": {
+        "trend": 25.0,
+        "momentum": 18.0,
+        "volume": 18.0,
+        "structure": 24.0,
+        "volatility": 15.0
+      },
+      "after": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 16.0,
         "structure": 24.0,
         "volatility": 15.0
       },

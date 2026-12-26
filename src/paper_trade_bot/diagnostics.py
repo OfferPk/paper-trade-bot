@@ -648,3 +648,539 @@ def ticker_mismatch_tag(symbol, primary_price, confirm_price,
             diff_pct is not None and diff_pct > threshold_pct),
         "diagnostic_only": True,
     }
+
+
+def independent_clusters(closed_trades, window_minutes=15):
+    """Gemini Agent 1 2026-12-26 02:56: correlated jeet ko alag ginna.
+
+    Ek hi symbol ki trades window ke andar (cross-sleeve mila kar bhi)
+    ek independent cluster gini jati hain. Sirf diagnostic report
+    ginti hai — entry/exit qaida nahi badalta.
+    """
+    from datetime import datetime
+    items = []
+    for t in closed_trades or []:
+        ts = t.get("exit_at") or t.get("opened_at") or ""
+        try:
+            when = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            when = None
+        items.append((str(t.get("symbol", "")), when))
+    items.sort(key=lambda x: (x[0], x[1] is None, x[1]))
+    clusters = 0
+    last = {}
+    for symbol, when in items:
+        prev = last.get(symbol)
+        if when is None or prev is None or (
+                (when - prev).total_seconds() > window_minutes * 60):
+            clusters += 1
+        if when is not None:
+            last[symbol] = when
+    return {"raw_closed_trades": len(items),
+            "independent_clusters": clusters,
+            "window_minutes": window_minutes,
+            "diagnostic_only": True}
+
+
+def short_gate_funnel(records):
+    """Gemini Agent 1 2026-12-26 03:56: short signal 0 ki wajah.
+
+    Har record dict: direction_checked, failed_stage (trend/momentum/
+    cross_exchange/cost_gate/None), passed bool. Sirf diagnostic
+    ginti hai, entry qaida nahi badalta.
+    """
+    out = {"checked": 0, "fail_trend": 0, "fail_momentum": 0,
+           "fail_cross_exchange": 0, "fail_cost_gate": 0, "passed": 0,
+           "diagnostic_only": True}
+    stage_key = {"trend": "fail_trend", "momentum": "fail_momentum",
+                 "cross_exchange": "fail_cross_exchange",
+                 "cost_gate": "fail_cost_gate"}
+    for r in records or []:
+        if str(r.get("direction_checked", "short")).lower() != "short":
+            continue
+        out["checked"] += 1
+        if r.get("passed"):
+            out["passed"] += 1
+        elif r.get("failed_stage") in stage_key:
+            out[stage_key[r["failed_stage"]]] += 1
+    return out
+
+
+def matched_pair_stats(trades_by_sleeve):
+    """Gemini Agent 1 2026-12-26 03:56: matched-pair sleeve muqabla.
+
+    Sirf wohi (symbol, entry_candle_open_time_ms ya opened_at) ginay
+    jatay hain jo tamam sleeves mein band hue hon, taake rozana hadd
+    par ruki sleeve muqablay ko bigaar na sakay. Diagnostic sirf.
+    """
+    sleeves = {k: list(v or []) for k, v in (trades_by_sleeve or {}).items()}
+    def key(t):
+        return (str(t.get("symbol", "")),
+                t.get("entry_candle_open_time_ms") or t.get("opened_at"))
+    common = None
+    for trades in sleeves.values():
+        keys = {key(t) for t in trades}
+        common = keys if common is None else (common & keys)
+    common = common or set()
+    result = {"matched_signals": len(common), "sleeves": {},
+              "diagnostic_only": True}
+    for name, trades in sleeves.items():
+        matched = [t for t in trades if key(t) in common]
+        pnls = [float(t.get("pnl", 0) or 0) for t in matched]
+        wins = [x for x in pnls if x > 0]
+        losses = [x for x in pnls if x < 0]
+        result["sleeves"][name] = {
+            "band": len(matched), "win": len(wins), "lose": len(losses),
+            "net": round(sum(pnls), 6),
+            "pf": round(sum(wins) / abs(sum(losses)), 3) if losses else None,
+        }
+    return result
+
+
+def gross_vs_net_pf(closed_trades):
+    """Gemini Agent 1 2026-12-26 03:56: gross vs net PF diagnostic.
+
+    Costs wapas jor kar gross PF; qaida-tabdeeli ka faisla 25-30
+    resolved independent trades aur Chief manzoori ke baghair nahi.
+    """
+    gross, net, costs = [], [], 0.0
+    for t in closed_trades or []:
+        pnl = float(t.get("pnl", 0) or 0)
+        cost = float((t.get("costs") or {}).get("total_cost", 0) or 0)
+        net.append(pnl); gross.append(pnl + cost); costs += cost
+    def pf(vals):
+        w = sum(x for x in vals if x > 0); l = sum(x for x in vals if x < 0)
+        return round(w / abs(l), 3) if l else None
+    return {"band": len(net), "gross_pnl": round(sum(gross), 6),
+            "costs": round(costs, 6), "net_pnl": round(sum(net), 6),
+            "gross_pf": pf(gross), "net_pf": pf(net),
+            "sample_needed": "25-30 resolved independent",
+            "diagnostic_only": True}
+
+
+def summarize_resolved_buckets(records, dedupe_hours=4):
+    """Gemini Agent 1 2026-12-26 04:56: resolved bucket khulasa.
+
+    Records dict: bucket, symbol, resolved_at/opened_at (ISO ya ms),
+    status/outcome, net_r ya pnl. data_gap denominator se bahar.
+    Same-symbol dedupe_hours ke andar duplicates ek independent.
+    Sirf diagnostic, koi gate/qaida nahi badalta.
+    """
+    from datetime import datetime, timezone
+    def ts(r):
+        v = r.get("resolved_at") or r.get("opened_at") or r.get("signal_at")
+        if isinstance(v, (int, float)):
+            return float(v) / 1000.0 if v > 1e11 else float(v)
+        try:
+            return datetime.fromisoformat(str(v).replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return None
+    buckets = {}
+    for r in records or []:
+        b = buckets.setdefault(str(r.get("bucket", "unknown")),
+                               {"resolved": [], "data_gap": 0})
+        status = str(r.get("status") or r.get("outcome") or "").lower()
+        if status == "data_gap" or r.get("data_gap"):
+            b["data_gap"] += 1
+        elif status in ("resolved", "win", "lose", "loss", "would_win",
+                        "would_lose") or r.get("resolved"):
+            b["resolved"].append(r)
+    out = {"diagnostic_only": True, "buckets": {}}
+    for name, b in buckets.items():
+        recs = sorted(b["resolved"], key=lambda r: ts(r) or 0)
+        seen, indep = {}, []
+        for r in recs:
+            sym, t = str(r.get("symbol", "")), ts(r)
+            if t is not None and sym in seen and t - seen[sym] < dedupe_hours * 3600:
+                continue
+            if t is not None:
+                seen[sym] = t
+            indep.append(r)
+        vals = [float(r.get("net_r", r.get("pnl", 0)) or 0) for r in indep]
+        wins = [x for x in vals if x > 0]; losses = [x for x in vals if x < 0]
+        out["buckets"][name] = {
+            "resolved_count": len(recs), "independent_count": len(indep),
+            "data_gap": b["data_gap"],
+            "win_rate": round(len(wins) / len(indep), 4) if indep else None,
+            "avg_net_r": round(sum(vals) / len(vals), 6) if vals else None,
+            "pf": round(sum(wins) / abs(sum(losses)), 3) if losses else None,
+        }
+    return out
+
+
+def cross_ex_reason(check):
+    """Gemini 04:56: tasdeeq reject ki wajah tag, gate sakht barqarar."""
+    check = check or {}
+    if check.get("confirmed") or check.get("ok"):
+        return "confirmed"
+    reason = str(check.get("reason") or check.get("error") or "").lower()
+    if "timeout" in reason or "timed out" in reason:
+        return "api_timeout"
+    if any(k in reason for k in ("not listed", "instrument nahi",
+                                 "http 400", "no instrument", "not_listed")):
+        return "not_listed_external"
+    if check.get("confirm_price") is None and not check.get("spread_pct"):
+        return "not_listed_external"
+    return "signal_disagreed"
+
+
+def unlisted_candidate_slots(records):
+    """Gemini Agent 1 2026-12-26 10:56: bahar listed na honay walay
+    candidate slots ki passive ginti (CTM jaisay repeat). Sirf
+    diagnostic audit; candidate list/gate nahi badalta. Pre-scan
+    exclusion QAIDA-TABDEELI hai, 1-2 hafte audit + Chief manzoori."""
+    slots=0; symbols={}
+    for r in records or []:
+        check=r.get("cross_exchange") or r
+        if cross_ex_reason(check)=="not_listed_external":
+            slots+=1
+            sym=str(r.get("symbol") or check.get("symbol") or "?").upper()
+            symbols[sym]=symbols.get(sym,0)+1
+    return {"unlisted_candidate_slots":slots,"symbols":symbols,
+            "diagnostic_only":True}
+
+
+def quarantined_ticker_mismatch(primary_price, confirm_price, threshold=0.25):
+    """Gemini 04:56: ticker collision guard, sirf diagnostic flag."""
+    try:
+        p, c = float(primary_price), float(confirm_price)
+    except (TypeError, ValueError):
+        return {"quarantined_ticker_mismatch": False, "diagnostic_only": True}
+    if c <= 0:
+        return {"quarantined_ticker_mismatch": False, "diagnostic_only": True}
+    ratio = abs(p - c) / c
+    return {"quarantined_ticker_mismatch": ratio > threshold,
+            "mismatch_ratio": round(ratio, 6), "diagnostic_only": True}
+
+
+def session_block_tag(ts):
+    """Gemini Agent 1 2026-12-26 05:56: PKT session block tag.
+
+    Daily-cap sample bias jaanch ke liye sirf diagnostic tag:
+    00-06/06-12/12-18/18-24 PKT. ts ISO string, epoch s ya ms.
+    Koi gate/qaida nahi badalta.
+    """
+    from datetime import datetime, timedelta, timezone
+    pkt = timezone(timedelta(hours=5))
+    try:
+        if isinstance(ts, (int, float)):
+            sec = float(ts) / 1000.0 if ts > 1e11 else float(ts)
+            dt = datetime.fromtimestamp(sec, tz=timezone.utc).astimezone(pkt)
+        else:
+            dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=pkt)
+            dt = dt.astimezone(pkt)
+    except Exception:
+        return {"session_block_pkt": None, "diagnostic_only": True}
+    start = (dt.hour // 6) * 6
+    return {"session_block_pkt": f"{start:02d}-{start + 6:02d}",
+            "diagnostic_only": True}
+
+
+def virtual_be_partial_1r(mfe_r, realized_r):
+    """Gemini Agent 1 2026-12-26 06:56: virtual BE/partial-at-1R.
+
+    Sirf diagnostic hisaab, asal exit qaida nahi badalta. MFE >= 1R
+    ho to virtual breakeven stop (entry + round-trip fees) net
+    takreeban 0R, 50% partial 1R par + baqi breakeven = 0.5R.
+    MFE < 1R ho to virtual natija asal natijay ke barabar.
+    Faisla hadd: 100+ resolved challenge, 30+ MFE>=1R, 4+ hafte.
+    """
+    try:
+        mfe = float(mfe_r) if mfe_r is not None else None
+        realized = float(realized_r) if realized_r is not None else None
+    except (TypeError, ValueError):
+        mfe = realized = None
+    if mfe is None or realized is None:
+        return {"giveback_r_diag": None,
+                "virtual_be_at_1r_net_r": None,
+                "virtual_partial50_at_1r_net_r": None,
+                "virtual_be_basis": "insufficient_data",
+                "diagnostic_only": True}
+    if mfe >= 1.0:
+        be, partial = 0.0, 0.5
+    else:
+        be = partial = round(realized, 4)
+    return {"giveback_r_diag": round(mfe - realized, 4),
+            "virtual_be_at_1r_net_r": be,
+            "virtual_partial50_at_1r_net_r": partial,
+            "virtual_be_basis": "mfe_r_v2_sequential_1m5m_shadow",
+            "diagnostic_only": True}
+
+
+def _record_identity(record):
+    """Record ki pehchan: signal_id, warna symbol+candle waqt."""
+    if record.get("signal_id"):
+        return str(record["signal_id"])
+    symbol = record.get("symbol")
+    candle = (record.get("candle_open_time_ms")
+              or record.get("recorded_at") or record.get("at"))
+    if symbol and candle is not None:
+        return f"{symbol}:{candle}"
+    return None
+
+
+def _is_resolved_record(record):
+    return (record.get("status") in ("resolved", "closed",
+                                     "expired_no_fill")
+            or record.get("seq_status") == "resolved")
+
+
+def resolved_regression_check(old_records, new_records):
+    """Claude 2026-12-26 07:56: resolved record wapas open na ho.
+
+    Purani copy ke resolved IDs nayi copy mein milao: jo ID
+    ghayb ho ya resolved se wapas tracking/open ho jaye woh
+    regression hai. Sirf diagnostic, record badla nahi jata.
+    Ginti ki tareef ek hi hai: status resolved/closed/
+    expired_no_fill YA seq_status resolved — sirf status
+    ginne se seq-resolved record girte nazar aate hain.
+    """
+    new_by_id = {}
+    for record in new_records:
+        identity = _record_identity(record)
+        if identity is not None:
+            new_by_id[identity] = record
+    old_resolved = []
+    regressed, missing = [], []
+    for record in old_records:
+        if not _is_resolved_record(record):
+            continue
+        identity = _record_identity(record)
+        if identity is None:
+            continue
+        old_resolved.append(identity)
+        current = new_by_id.get(identity)
+        if current is None:
+            missing.append(identity)
+        elif not _is_resolved_record(current):
+            regressed.append(identity)
+    return {"old_resolved": len(old_resolved),
+            "regressed_ids": regressed,
+            "missing_ids": missing,
+            "ok": not regressed and not missing,
+            "diagnostic_only": True}
+
+
+def audit_scan_parity(scan_run_ids, wallet_run_ids, wallet_try_delta=None,
+                      documented_signals=None):
+    """Gemini Agent 1 2026-12-26 07:56: persistence parity diagnostic.
+
+    Scan files ke run_id aur wallet ledger ke run_id milao; ghayab
+    run_id ya wallet try delta documented signals se zyada ho to
+    PERSISTENCE_MISMATCH flag. Sirf diagnostic, koi qaida nahi.
+    """
+    scans = [str(x) for x in (scan_run_ids or [])]
+    wallet = [str(x) for x in (wallet_run_ids or [])]
+    missing = sorted(set(wallet) - set(scans))
+    extra = sorted(set(scans) - set(wallet))
+    mismatch = bool(missing or extra)
+    if wallet_try_delta is not None and documented_signals is not None:
+        if wallet_try_delta > documented_signals:
+            mismatch = True
+    return {"persistence_mismatch": mismatch,
+            "flag": "PERSISTENCE_MISMATCH" if mismatch else "OK",
+            "missing_run_ids": missing, "extra_run_ids": extra,
+            "wallet_try_delta": wallet_try_delta,
+            "documented_signals": documented_signals,
+            "diagnostic_only": True}
+
+
+def atomic_write_text(path, text):
+    """tmp + os.replace atomic write; adhoori file kabhi nahi chhorta."""
+    import os
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+    return path
+
+
+def _rejection_cohorts(record):
+    """Block wajahen cohort mein: block_reasons pehle, warna text."""
+    blocks = [str(b).lower() for b in (record.get("block_reasons") or [])]
+    text = " ".join(str(r).lower()
+                    for r in (record.get("reject_reasons") or []))
+    cohorts = []
+    if any("choppy" in b for b in blocks) or "choppy" in text:
+        cohorts.append("choppy")
+    if any("friction" in b for b in blocks) or "friction" in text:
+        cohorts.append("friction")
+    if (any("scout" in b for b in blocks)
+            or "scout shart" in text):
+        cohorts.append("scout_volume")
+    if any("stop" in b for b in blocks) or "stop-cap" in text:
+        cohorts.append("stop_cap")
+    return cohorts or ["other"]
+
+
+def rejection_opportunity_attribution(records, friction_records=None):
+    """ChatGPT 2026-12-26 08:59: Rejection Opportunity Attribution v1.
+
+    Diagnostic sirf: har rejected 80+ record ka status, cohort
+    (choppy/friction/scout_volume/stop_cap/other, overlap alag),
+    independent event ginti (event_id+symbol, warna symbol+ghanta)
+    aur resolved ginti. Friction pullback status reconcile:
+    filled (closed) / no_fill (expired_no_fill) / baqi exact.
+    Cohort 100 independent resolved se kam ya completeness 95%
+    se kam ho to verdict INSUFFICIENT_DATA — qaida tabdeeli
+    Chief manzoori ke baghair kabhi nahi, yeh function koi
+    gate/risk qaida nahi badalta.
+    """
+    records = list(records or [])
+    status_counts, cohort_rows, events = {}, {}, set()
+    resolved = 0
+    for record in records:
+        status = str(record.get("status") or "unknown")
+        seq = record.get("seq_status")
+        key = f"{status}/{seq}" if seq else status
+        status_counts[key] = status_counts.get(key, 0) + 1
+        is_resolved = _is_resolved_record(record)
+        resolved += 1 if is_resolved else 0
+        event = record.get("event_id")
+        symbol = record.get("symbol")
+        if event and symbol:
+            event_key = f"{event}:{symbol}"
+        elif symbol and record.get("recorded_at"):
+            event_key = f"{symbol}:{str(record['recorded_at'])[:13]}"
+        else:
+            event_key = _record_identity(record)
+        if event_key:
+            events.add(event_key)
+        cohorts = _rejection_cohorts(record)
+        labels = cohorts + (["multiple"] if len(cohorts) > 1 else [])
+        for label in labels:
+            row = cohort_rows.setdefault(
+                label, {"records": 0, "resolved": 0, "events": set()})
+            row["records"] += 1
+            row["resolved"] += 1 if is_resolved else 0
+            if event_key:
+                row["events"].add(event_key)
+    cohorts = {name: {"records": row["records"],
+                      "resolved": row["resolved"],
+                      "independent_events": len(row["events"])}
+               for name, row in sorted(cohort_rows.items())}
+    total = len(records)
+    friction = None
+    if friction_records is not None:
+        f_counts = {}
+        for record in friction_records:
+            s = str(record.get("status") or "unknown")
+            f_counts[s] = f_counts.get(s, 0) + 1
+        friction = {"total": len(friction_records),
+                    "status_counts": f_counts,
+                    "filled_closed": f_counts.get("closed", 0),
+                    "no_fill": f_counts.get("expired_no_fill", 0),
+                    "other": len(friction_records)
+                    - f_counts.get("closed", 0)
+                    - f_counts.get("expired_no_fill", 0)}
+    completeness = (round(100.0 * resolved / total, 2)
+                    if total else None)
+    return {"total": total, "resolved": resolved,
+            "unresolved": total - resolved,
+            "resolution_pct": completeness,
+            "status_counts": status_counts,
+            "independent_events": len(events),
+            "cohorts": cohorts, "friction_pullback": friction,
+            "verdict": "INSUFFICIENT_DATA",
+            "rule_change": "none — Chief manzoori lazmi",
+            "diagnostic_only": True}
+
+
+def fees_gate_cf_scorecard(records, min_independent=50):
+    """Fees-gate rejected signals ka counterfactual scorecard (diagnostic-only).
+
+    Gemini Agent1 2026-12-26 08:56: fees-gate protective hai ya try ghatta
+    raha hai, ye 50-100 resolved independent CF records se parkho. Qaida
+    nahi badalta; sirf ginti/PF deta hai aur saboot ki hadd batata hai.
+    Record fields: resolved (bool), net_pnl_after_costs (float), independent (bool).
+    """
+    resolved = [r for r in records if r.get("resolved")]
+    independent = [r for r in resolved if r.get("independent", True)]
+    pnls = [float(r.get("net_pnl_after_costs", 0.0)) for r in independent]
+    wins = [p for p in pnls if p > 0]
+    losses = [p for p in pnls if p < 0]
+    pf = (sum(wins) / abs(sum(losses))) if losses and sum(losses) != 0 else None
+    return {
+        "total": len(records),
+        "resolved": len(resolved),
+        "independent_resolved": len(independent),
+        "win": len(wins),
+        "lose": len(losses),
+        "net_after_costs": round(sum(pnls), 6),
+        "pf_after_costs": pf,
+        "evidence_enough": len(independent) >= min_independent,
+        "min_independent": min_independent,
+        "diagnostic_only": True,
+    }
+
+
+def summarize_resolved_by_gate(records, dedupe_hours=4):
+    """Gemini Agent1 2026-12-26 09:56: pure gate bucket scorecard.
+
+    failed_gates ek hi ho to macro_only/scout_only/friction_only,
+    zyada hon to overlap. data_gap bahar, same-symbol 4h dedupe
+    summarize_resolved_buckets se. Sirf diagnostic, qaida nahi badalta.
+    """
+    tagged = []
+    for r in records or []:
+        gates = [str(g).lower() for g in (r.get("failed_gates") or [])]
+        if len(gates) == 1:
+            bucket = gates[0] + "_only"
+        elif len(gates) > 1:
+            bucket = "overlap"
+        else:
+            bucket = str(r.get("bucket", "unknown"))
+        tagged.append({**r, "bucket": bucket})
+    out = summarize_resolved_buckets(tagged, dedupe_hours=dedupe_hours)
+    out["evidence_note"] = ("macro gate jaiza sirf 100+ independent "
+                            "macro_only resolved, 4+ hafte, PF>=1.30 par")
+    return out
+
+
+def parity_verdict(rows, initial_capital=10.0, ledger_cash=None):
+    """Claude 2026-12-26 10:56: independent parity pass/fail, diagnostic.
+
+    Har row: {trade_id, ledger:{exit_reason,exit_at,exit_price,pnl},
+    replay:{state,exit_reason,exit_at,exit,pnl},
+    entry_raw, entry_candle:{low,high}}. Pass sirf tamam rows match:
+    reason/waqt barabar, qeemat 1e-8, PnL 1e-6, raw entry candle
+    low-high ke andar, data_gap pass nahi. Cash barabari bhi lazmi
+    jab ledger_cash diya ho. Ledger record nahi badalta.
+    """
+    out, mismatches = [], 0
+    for r in rows or []:
+        led, rep = r.get("ledger") or {}, r.get("replay") or {}
+        reasons = []
+        if rep.get("state") != "resolved":
+            reasons.append("data_gap")
+        if led.get("exit_reason") != rep.get("exit_reason"):
+            reasons.append("exit_reason")
+        if led.get("exit_at") != rep.get("exit_at"):
+            reasons.append("exit_at")
+        lp, rp = led.get("exit_price"), rep.get("exit")
+        if lp is None or rp is None or abs(lp - rp) > 1e-8:
+            reasons.append("exit_price")
+        lpn, rpn = led.get("pnl"), rep.get("pnl")
+        if lpn is None or rpn is None or abs(lpn - rpn) > 1e-6:
+            reasons.append("pnl")
+        candle, raw = r.get("entry_candle") or {}, r.get("entry_raw")
+        if raw is None or candle.get("low") is None \
+                or not candle["low"] <= raw <= candle["high"]:
+            reasons.append("entry_outside_candle")
+        ok = not reasons
+        mismatches += 0 if ok else 1
+        out.append({"trade_id": r.get("trade_id"), "ok": ok,
+                    "mismatch_reasons": reasons})
+    total_pnl = round(sum((r.get("ledger") or {}).get("pnl") or 0.0
+                          for r in rows or []), 6)
+    cash_ok = (ledger_cash is None
+               or abs(initial_capital + total_pnl - ledger_cash) <= 1e-6)
+    return {"rows": out, "matched": len(out) - mismatches,
+            "total": len(out), "total_pnl": total_pnl,
+            "cash_ok": cash_ok,
+            "pass": bool(out) and mismatches == 0 and cash_ok,
+            "diagnostic_only": True}

@@ -55,6 +55,8 @@ from .data import (count_scan_tries, cross_exchange_check,
                    fetch_mexc_universe, fetch_public_extras)
 from .indicators import atr as atr_indicator
 from .inverse import analyze_inverse, render_inverse_report
+from .learning import (build_learning, learning_gate,
+                       render_learning_report)
 from .wallet import (check_wallet_exit, load_wallet, open_wallet_trade,
                      save_wallet, wallet_hourly_line, wallet_stats, wcfg)
 from .leverage import (LeverageError, check_shadow_exit, lcfg,
@@ -1188,6 +1190,41 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
             if check["passed"]:
                 confirmed.append(sig)
         passed = confirmed
+    # Seekhne wala loop (Chief hukm 2026-12-26): band trades ke
+    # pattern scorecard se gate — nuqsan pattern block/aadha size,
+    # jeet pattern tarjeeh (priority tartib). Scorecard har scan
+    # taaza banta hai, is liye har band trade ke baad khud update.
+    challenge_path = str(REPO_ROOT / config["dream"].get(
+        "challenge_file", "data/challenge_10_to_100.json"))
+    try:
+        challenge = load_challenge(challenge_path, config)
+    except Exception:
+        challenge = {"closed_trades": []}
+    learning = build_learning(challenge, experiment, wallet, config)
+    print(learning["sabak_satar"])
+    if passed:
+        gated = []
+        for sig in passed:
+            gate = learning_gate(sig, learning["decisions"], config)
+            sig["learning_gate"] = gate
+            for reason in gate["reasons"]:
+                print(f"Learning gate {sig['symbol']}: {reason}")
+            if gate["action"] == "block":
+                print(f"Learning gate {sig['symbol']}: BLOCK — "
+                      "trade nahi khulegi")
+                continue
+            if gate["action"] == "half_size":
+                sig["learning_size_scale"] = 0.5
+            gated.append(sig)
+        passed = sorted(gated, key=lambda s: -s["learning_gate"]["priority"])
+    if args.execute:
+        scorecard_path = REPO_ROOT / config.get("learning", {}).get(
+            "scorecard_file", "data/learning_scorecard.json")
+        scorecard_path.write_text(json.dumps(
+            {k: learning[k] for k in
+             ("total", "lessons", "scorecard", "decisions",
+              "sabak_satar")}, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8")
     # Har signal par dono leverage ka hisaab saaf dikhao
     example = passed[0] if passed else (signals[0] if signals else None)
     if example and example.get("stop"):
@@ -1228,7 +1265,13 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                       "(gate/hadd/khuli trade) — trade nahi khuli.")
             save_experiment(ledger_path, experiment)
             # 20 dollar wallet: pehla eligible signal, ticket fixed 20
+            # (aadha-size pattern wallet mein skip — ticket fixed hai,
+            # aadha ticket Chief ke 20 dollar hukm ke khilaf hoga)
             for sig in passed:
+                if sig.get("learning_size_scale", 1.0) < 1.0:
+                    print(f"20$ wallet skip {sig['symbol']}: "
+                          "aadha-size pattern, ticket fixed hai")
+                    continue
                 wopened = open_wallet_trade(wallet, sig, config, now=now)
                 if wopened:
                     print(f"20$ wallet trade khuli: {wopened['symbol']} "
@@ -1316,6 +1359,33 @@ def cmd_wallet_report(args) -> int:
           f"{s['by_direction']['short']['lose']} pnl "
           f"{s['by_direction']['short']['pnl']:+.4f} | kul costs "
           f"{s['total_costs']:.4f}")
+    return 0
+
+
+def cmd_learning_report(args) -> int:
+    """Ghaltiyon se sabak + pattern scorecard exact report."""
+    config = _load_config(args.config)
+    cfg = lcfg(config)
+    experiment = load_experiment(
+        getattr(args, "leverage_file", None) or str(
+            REPO_ROOT / cfg.get("ledger_file",
+                                "data/leverage_experiment.json")), config)
+    wallet = load_wallet(
+        getattr(args, "wallet_file", None) or str(
+            REPO_ROOT / wcfg(config).get("ledger_file",
+                                         "data/wallet_20.json")), config)
+    challenge = load_challenge(
+        getattr(args, "challenge_file", None) or str(
+            REPO_ROOT / config["dream"].get(
+                "challenge_file", "data/challenge_10_to_100.json")), config)
+    learning = build_learning(challenge, experiment, wallet, config)
+    scorecard_path = REPO_ROOT / config.get("learning", {}).get(
+        "scorecard_file", "data/learning_scorecard.json")
+    scorecard_path.write_text(json.dumps(
+        {k: learning[k] for k in
+         ("total", "lessons", "scorecard", "decisions", "sabak_satar")},
+        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(render_learning_report(learning))
     return 0
 
 
@@ -1437,6 +1507,14 @@ def build_parser() -> argparse.ArgumentParser:
         "wallet-report", help="20 dollar ticket wallet exact report")
     p_wallet.add_argument("--wallet-file", default=None)
     p_wallet.set_defaults(func=cmd_wallet_report)
+
+    p_learning = sub.add_parser(
+        "learning-report",
+        help="ghaltiyon se sabak + pattern scorecard (shadow)")
+    p_learning.add_argument("--leverage-file", default=None)
+    p_learning.add_argument("--wallet-file", default=None)
+    p_learning.add_argument("--challenge-file", default=None)
+    p_learning.set_defaults(func=cmd_learning_report)
     return parser
 
 

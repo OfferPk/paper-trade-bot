@@ -43,7 +43,7 @@ def make_1m_dataset(n=300, start=100.0, step=0.02, volume=100.0,
                    fetched_at="2026-12-24T12:00:00+00:00", interval="1m")
 
 
-def make_signal(price=100.0, stop=99.7, target=100.45):
+def make_signal(price=100.0, stop=99.7, target=100.75):
     return {"symbol": "TESTUSDT", "passed": True, "price": price,
             "stop": stop, "target": target, "checks": {},
             "momentum_5m_pct": 0.3, "volume_ratio_5m": 2.0,
@@ -85,16 +85,16 @@ class TestLeverageGates(unittest.TestCase):
 
     def test_tight_stop_passes_50x_but_maybe_not_100x(self):
         # Stop 0.3%: 50x hadd 1.5*0.7=1.05 pass, 100x hadd 0.35 pass
-        signal = make_signal(stop=99.7, target=100.45)
+        signal = make_signal(stop=99.7, target=100.75)
         self.assertTrue(leverage_plan(signal, 10.0, 50, CONFIG)["eligible"])
         self.assertTrue(leverage_plan(signal, 10.0, 100, CONFIG)["eligible"])
         # Stop 0.4%: 100x safety hadd 0.35 se zyada, reject; 50x pass
-        signal2 = make_signal(stop=99.6, target=100.6)
+        signal2 = make_signal(stop=99.6, target=100.8)
         self.assertTrue(leverage_plan(signal2, 10.0, 50, CONFIG)["eligible"])
         self.assertFalse(leverage_plan(signal2, 10.0, 100, CONFIG)["eligible"])
 
     def test_target_must_cover_costs(self):
-        # Target 0.2% round-trip cost 0.14% ke 3 guna se kam, reject
+        # Target 0.2% round-trip cost 0.14% ke 5 guna se kam, reject
         signal = make_signal(stop=99.85, target=100.2)
         plan = leverage_plan(signal, 10.0, 50, CONFIG)
         self.assertFalse(plan["eligible"])
@@ -134,7 +134,7 @@ class TestLedger(unittest.TestCase):
         # Agli 1m candle target chhuay
         candle = Candle(
             day=self.now.date(), symbol="TESTUSDT", open=100.1,
-            high=100.5, low=100.0, close=100.45, volume=100,
+            high=100.8, low=100.0, close=100.75, volume=100,
             # Claude 2026-12-25: exit candle entry ke baad khuli ho
             open_time_ms=int((self.now + timedelta(minutes=1))
                              .timestamp() * 1000),
@@ -143,9 +143,9 @@ class TestLedger(unittest.TestCase):
         closed = check_shadow_exit(exp, "50x", [candle], self.config,
                                    now=self.now + timedelta(minutes=2))
         self.assertEqual(closed["outcome"], "win")
-        # Notional 50 (margin 1 x 50), gross 0.45% = 0.225, costs ~0.07
+        # Notional 50 (margin 1 x 50), gross 0.75% = 0.375, costs ~0.07
         self.assertGreater(closed["pnl"], 0)
-        self.assertLess(closed["pnl"], 0.225)
+        self.assertLess(closed["pnl"], 0.375)
         stats = sleeve_stats(exp["sleeves"]["50x"], day="2026-12-24")
         self.assertEqual(stats["win"], 1)
         self.assertGreater(stats["total_costs"], 0)

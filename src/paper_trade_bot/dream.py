@@ -39,6 +39,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .data import DataSet
+from .diagnostics import virtual_be_partial_1r
 from .indicators import (adx, atr, correlation, ema, macd, obv_series,
                          rsi, structure_uptrend, volume_profile,
                          volume_ratio, vwap)
@@ -2777,7 +2778,19 @@ def open_first_eligible(challenge: dict, eligible: list, config: dict,
                           "account_blocked": bool(is_account),
                           "failed_trade_gates": [],
                           "classification": ("eligible_skip" if is_account
-                                             else "rejected_counterfactual")})
+                                             else "rejected_counterfactual"),
+                          # Gemini Agent 1 2026-12-26 10:56: gates-pass
+                          # coin account rukawat par eligible_skip mein
+                          # alag skip_reason ke saath, rejected mein nahi.
+                          "skip_reason": (
+                              "circuit_breaker_cooldown"
+                              if "cooldown" in reason else
+                              "capacity_open_trade"
+                              if "pehle se khuli" in reason else
+                              "daily_loss_cap"
+                              if "rozana nuqsan" in reason else
+                              "account_halt" if is_account else
+                              "trade_level_gate")})
             if is_account:
                 break
     return None, skips
@@ -2863,6 +2876,10 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                   "net_rr": trade.get("net_rr"),
                   "exit_mode": trade.get("exit_mode", "full"),
                   **giveback_record(trade, exit_price),
+                  **virtual_be_partial_1r(
+                      trade.get("mfe_r_v2", trade.get("mfe_r")),
+                      round(pnl / actual_risk_amount(trade, config), 4)
+                      if actual_risk_amount(trade, config) else None),
                   "partial": False}
         challenge["open_trade"] = None
         challenge["closed_trades"].append(closed)
