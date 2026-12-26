@@ -480,7 +480,7 @@
    "exit_at": "2026-12-26T05:13:00+05:00"
   }
  ],
- "total_try": 292,
+ "total_try": 293,
  "halted": false,
  "halt_reason": null,
  "signal_log": [
@@ -3527,6 +3527,17 @@
     "target faasla 0.470% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
    ],
    "candle_open_time_ms": 1798271640000
+  },
+  {
+   "at": "2026-12-26T17:39:36.260753+05:00",
+   "symbol": "CCUSDT",
+   "direction": "short",
+   "opened": false,
+   "reasons": [
+    "rozana trade hadd poori",
+    "target faasla 0.446% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ],
+   "candle_open_time_ms": 1798288680000
   }
  ]
 }
