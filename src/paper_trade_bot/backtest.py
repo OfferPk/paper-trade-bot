@@ -24,7 +24,15 @@ def run_backtest(dataset: DataSet, config: dict) -> dict:
     for i in range(min_bars, len(candles) - 1):
         today = candles[i]
         # Pehle khuli position ke exit jaancho (aaj ki high/low se).
+        # MAX-HOLD PEHLE (2026-12-26): time-stop din poora ho to
+        # aaj ki high/low se stop/target nahi ginna jayega —
+        # check_exits time-stop band karega.
         for position in list(ledger["positions"]):
+            from datetime import date as _date
+            held_days = (today.day - _date.fromisoformat(
+                position["entry_date"])).days
+            if held_days >= int(cfg["risk"]["time_stop_days"]):
+                continue
             if today.low <= float(position["stop"]):
                 price, reason = float(position["stop"]), "stop-loss (backtest)"
             elif today.high >= float(position["target"]):

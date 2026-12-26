@@ -168,7 +168,14 @@ def open_wallet_trade(wallet: dict, signal: dict, config: dict,
 def check_wallet_exit(wallet: dict, candles_1m: list[Candle],
                       config: dict,
                       now: datetime | None = None) -> dict | None:
-    """Khuli wallet trade ka exit band 1m candles par, dono simt."""
+    """Khuli wallet trade ka exit band 1m candles par, dono simt.
+
+    MAX-HOLD PEHLE (2026-12-26): stop/target/liquidation sirf
+    horizon ke andar band candles par; overdue trade horizon par
+    aakhri in-horizon band qeemat par time-stop band hogi,
+    horizon ke baad ka target jeet nahi ginna jayega. In-horizon
+    candle na ho to data_gap nishan, andaza nahi.
+    """
     cfg = lcfg(config)
     now = now or datetime.now(PKT)
     trade = wallet.get("open_trade")
@@ -178,14 +185,21 @@ def check_wallet_exit(wallet: dict, candles_1m: list[Candle],
     first_clean_ms = int((opened_dt.replace(second=0, microsecond=0)
                           + timedelta(minutes=1)).timestamp() * 1000)
     entry_ms = trade.get("entry_candle_open_time_ms") or 0
-    later = [c for c in candles_1m
-             if c.open_time_ms is not None
-             and c.open_time_ms > entry_ms
-             and c.open_time_ms >= first_clean_ms]
+    later = sorted(
+        [c for c in candles_1m
+         if c.open_time_ms is not None
+         and c.open_time_ms > entry_ms
+         and c.open_time_ms >= first_clean_ms],
+        key=lambda c: c.open_time_ms)
+    time_stop_minutes = float(cfg.get("time_stop_minutes", 60))
+    deadline = opened_dt + timedelta(minutes=time_stop_minutes)
+    deadline_ms = int(deadline.timestamp() * 1000)
+    in_horizon = [c for c in later
+                  if c.open_time_ms + 60_000 <= deadline_ms]
     sign = 1.0 if trade.get("direction", "long") == "long" else -1.0
     exit_price = exit_reason = None
     exit_at = now
-    for candle in later:
+    for candle in in_horizon:
         if sign * (candle.open - trade["liquidation_price"]) <= 0:
             exit_price, exit_reason = trade["liquidation_price"], "liquidation"
         elif (candle.low <= trade["stop"] if sign > 0
@@ -198,13 +212,18 @@ def check_wallet_exit(wallet: dict, candles_1m: list[Candle],
             exit_at = datetime.fromtimestamp(
                 (candle.open_time_ms + 60_000) / 1000, tz=PKT)
             break
-    holding = max(0.0, ((exit_at if exit_reason else now)
-                        - opened_dt).total_seconds() / 60.0)
     if exit_reason is None:
-        if holding < float(cfg.get("time_stop_minutes", 60)) or not later:
+        if now < deadline:
             return None
-        exit_price, exit_reason = later[-1].close, "time_stop"
-        exit_at = now
+        if not in_horizon:
+            trade["data_gap"] = True
+            trade["data_gap_reason"] = (
+                "max-hold guzar gaya, in-horizon band candle nahi")
+            trade["max_hold_deadline"] = deadline.isoformat()
+            return None
+        exit_price, exit_reason = in_horizon[-1].close, "time_stop"
+        exit_at = deadline
+    holding = max(0.0, (exit_at - opened_dt).total_seconds() / 60.0)
     margin = float(trade["margin"])
     notional = float(trade["notional"])
     costs = trade_costs(notional, margin, config, holding_minutes=holding)
@@ -216,6 +235,7 @@ def check_wallet_exit(wallet: dict, candles_1m: list[Candle],
         pnl = max(gross - costs["total_cost"], -margin)
         outcome = "win" if pnl > 0 else "lose" if pnl < 0 else "breakeven"
     closed = {**trade, "exit": exit_price, "exit_reason": exit_reason,
+              "max_hold_deadline": deadline.isoformat(),
               "outcome": outcome, "pnl": round(pnl, 6), "costs": costs,
               "holding_minutes": round(holding, 2),
               "exit_at": exit_at.isoformat()}

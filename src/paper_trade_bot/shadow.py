@@ -122,11 +122,15 @@ def update_outcomes(tracker: dict, datasets: dict[str, DataSet],
     for record in tracker["records"]:
         if record.get("status") != "tracking":
             continue
-        dataset = datasets.get(record["symbol"])
-        if dataset is None:
-            continue
         start = date.fromisoformat(record["recorded_at"][:10])
         deadline = start + timedelta(days=track_days)
+        dataset = datasets.get(record["symbol"])
+        if dataset is None:
+            if today is not None and today >= deadline:
+                record["data_gap"] = True
+                record["data_gap_reason"] = (
+                    "max-hold guzar gaya, candle data nahi mila")
+            continue
         stop = float(record["hypothetical_stop"])
         target = float(record["hypothetical_target"])
         outcome = None
@@ -144,6 +148,10 @@ def update_outcomes(tracker: dict, datasets: dict[str, DataSet],
             if last_day >= deadline:
                 close = next((c.close for c in reversed(dataset.candles)
                               if c.day <= deadline), None)
+                if close is None:
+                    record["data_gap"] = True
+                    record["data_gap_reason"] = (
+                        "max-hold guzar gaya, in-horizon candle nahi")
                 if close is not None:
                     pnl = _hypothetical_pnl(record, close, config)
                     kind = ("would_win" if pnl > 0 else

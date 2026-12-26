@@ -208,20 +208,34 @@ def check_exits(ledger: dict, config: dict, market: dict,
     high/low se parkho (24/7 market mein din ke andar stop chhu sakta
     hai). Ek hi candle mein stop aur target dono chhue hon to stop
     pehle gina jata hai — mehfooz andaza, munafa barha kar nahi dikhana.
+    MAX-HOLD PEHLE (2026-12-26): time-stop din poora ho gaya ho to
+    time-stop unconditional pehle — us din ki high/low horizon ke
+    baad ki harkat bhi rakhti hai, target jeet nahi ginna jayega.
+    Qeemat hi na mile aur waqt guzar gaya ho to data_gap nishan.
     """
     closed = []
     time_stop = int(config["risk"]["time_stop_days"])
     for position in list(ledger["positions"]):
         symbol = position["symbol"]
+        held = days_held(date.fromisoformat(position["entry_date"]), today)
         if symbol not in market:
+            if held >= time_stop:
+                position["data_gap"] = True
+                position["data_gap_reason"] = (
+                    "max-hold guzar gaya, qeemat nahi mili")
             continue
         item = market[symbol]
         if hasattr(item, "high") and hasattr(item, "low"):
             high, low, price = float(item.high), float(item.low), float(item.close)
         else:
             high = low = price = float(item)
-        held = days_held(date.fromisoformat(position["entry_date"]), today)
-        if low <= float(position["stop"]):
+        if held >= time_stop:
+            closed.append(paper_close(
+                ledger, config, symbol=symbol, exit_price=price,
+                exit_date=today,
+                exit_reason=f"time-stop max-hold ({held} din)",
+                source=source))
+        elif low <= float(position["stop"]):
             closed.append(paper_close(
                 ledger, config, symbol=symbol,
                 exit_price=float(position["stop"]), exit_date=today,
@@ -231,11 +245,6 @@ def check_exits(ledger: dict, config: dict, market: dict,
                 ledger, config, symbol=symbol,
                 exit_price=float(position["target"]), exit_date=today,
                 exit_reason="target", source=source))
-        elif held >= time_stop:
-            closed.append(paper_close(
-                ledger, config, symbol=symbol, exit_price=price,
-                exit_date=today, exit_reason=f"time-stop ({held} din)",
-                source=source))
     return closed
 
 

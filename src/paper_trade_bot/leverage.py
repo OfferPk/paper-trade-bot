@@ -670,8 +670,16 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
     (lookahead nahi). Tartib: candle open liquidation se neechay
     khulay (gap) to liquidation; warna low stop ko chhuay to stop;
     high target ko chhuay to target; ek candle mein stop aur
-    target dono hon to mehfooz qaida stop pehle. Time-stop par
-    aakhri band qeemat par band.
+    target dono hon to mehfooz qaida stop pehle.
+
+    MAX-HOLD PEHLE (Chief hukm 2026-12-26 15:37 PKT, doosray bot
+    ka sabak): time-stop horizon unconditional hai. Stop/target/
+    liquidation sirf un candles par ginay jayenge jo horizon ke
+    andar band huin — horizon ke baad target lagay to woh jeet
+    nahi, trade horizon par aakhri in-horizon band qeemat par
+    time-stop band hogi. In-horizon candle hi na ho aur waqt
+    guzar gaya ho to data_gap nishan, qeemat ka andaza nahi.
+    Qismat system nahi hai.
     """
     cfg = lcfg(config)
     now = now or datetime.now(PKT)
@@ -690,15 +698,24 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
                           + timedelta(minutes=1)).timestamp() * 1000)
     trade["exit_uncovered_seconds"] = int(
         (first_clean_ms / 1000) - opened_dt.timestamp())
-    later = [c for c in candles_1m
-             if c.open_time_ms is not None
-             and c.open_time_ms > entry_ms
-             and c.open_time_ms >= first_clean_ms]
+    later = sorted(
+        [c for c in candles_1m
+         if c.open_time_ms is not None
+         and c.open_time_ms > entry_ms
+         and c.open_time_ms >= first_clean_ms],
+        key=lambda c: c.open_time_ms)
+    # Max-hold deadline sab se pehle tay: horizon ke baad band
+    # honay wali candle stop/target ke liye ginni hi nahi jayegi.
+    time_stop_minutes = float(cfg.get("time_stop_minutes", 60))
+    deadline = opened_dt + timedelta(minutes=time_stop_minutes)
+    deadline_ms = int(deadline.timestamp() * 1000)
+    in_horizon = [c for c in later
+                  if c.open_time_ms + 60_000 <= deadline_ms]
     exit_price = exit_reason = None
     exit_at = now
     direction = str(trade.get("direction", "long")).lower()
     sign = 1.0 if direction == "long" else -1.0
-    for candle in later:
+    for candle in in_horizon:
         # Gap liquidation ke paar khulay to liquidation; ek candle
         # mein stop+target dono hon to mehfooz qaida stop pehle —
         # dono simt mein yehi tartib hai.
@@ -714,17 +731,22 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
             exit_at = datetime.fromtimestamp(
                 (candle.open_time_ms + 60_000) / 1000, tz=PKT)
             break
-    opened_at = datetime.fromisoformat(trade["opened_at"])
-    holding_minutes = max(
-        0.0, ((exit_at if exit_reason else now) - opened_at
-              ).total_seconds() / 60.0)
+    opened_at = opened_dt
     if exit_reason is None:
-        if holding_minutes < float(cfg.get("time_stop_minutes", 60)):
+        if now < deadline:
             return None
-        if not later:
+        if not in_horizon:
+            # Waqt guzar gaya, horizon ke andar ki qeemat hi nahi:
+            # data_gap saaf nishan, andazay se band nahi hogi.
+            trade["data_gap"] = True
+            trade["data_gap_reason"] = (
+                "max-hold guzar gaya, in-horizon band candle nahi")
+            trade["max_hold_deadline"] = deadline.isoformat()
             return None
-        exit_price, exit_reason = later[-1].close, "time_stop"
-        exit_at = now
+        exit_price, exit_reason = in_horizon[-1].close, "time_stop"
+        exit_at = deadline
+    holding_minutes = max(
+        0.0, (exit_at - opened_at).total_seconds() / 60.0)
     margin = float(trade["margin"])
     notional = float(trade["notional"])
     costs = trade_costs(notional, margin, config,
@@ -738,6 +760,7 @@ def check_shadow_exit(experiment: dict, sleeve_key: str,
         pnl = max(pnl, -margin)
         outcome = "win" if pnl > 0 else ("lose" if pnl < 0 else "breakeven")
     closed = {**trade, "exit": exit_price, "exit_reason": exit_reason,
+              "max_hold_deadline": deadline.isoformat(),
               "outcome": outcome, "pnl": round(pnl, 6),
               "gross_pnl_before_costs": round(
                   pnl + costs["total_cost"], 6),
