@@ -2810,7 +2810,11 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
     1R par aadha munafa band ho jata hai; baqi hissa target (agar
     2R se pehle aaye), trailing ya time-stop par band hota hai.
     Stop aur partial ek hi candle mein hon to mehfooz qaida: stop
-    pehle (poora baqi hissa stop par). Partial-only natija
+    pehle (poora baqi hissa stop par).
+    MAX-HOLD PEHLE (2026-12-26): horizon guzar gaya ho to
+    time-stop sab se pehle unconditional — trailing, partial
+    ladder aur target riding branch max-hold ko rok nahi sakte.
+    Exit waqt deadline darj hota hai. Partial-only natija
     {"partial": True, ...} ke saath wapas aata hai, trade khuli
     rehti hai; poori band trade par mukammal record aata hai jis
     ka pnl tamam hison ka kul hai.
@@ -2842,12 +2846,14 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
     opened = datetime.fromisoformat(trade["opened_at"])
     held_hours = (now - opened).total_seconds() / 3600.0
 
-    def close_remaining(exit_price: float, reason: str) -> dict:
+    def close_remaining(exit_price: float, reason: str,
+                        at: datetime | None = None) -> dict:
+        at = at or now
         remaining = float(trade.get("remaining_quantity",
                                     trade["quantity"]))
         if remaining > 0:
             _sell_portion(challenge, trade, config, quantity=remaining,
-                          exit_price=exit_price, reason=reason, now=now)
+                          exit_price=exit_price, reason=reason, now=at)
         partials = trade.get("partial_exits", [])
         pnl = sum(r["pnl"] for r in partials)
         last = partials[-1] if partials else {}
@@ -2855,7 +2861,11 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                   "exit": exit_price,
                   "exit_fill": last.get("exit_fill"),
                   "exit_fee": round(sum(r["exit_fee"] for r in partials), 6),
-                  "exit_at": now.isoformat(), "exit_reason": reason,
+                  "exit_at": at.isoformat(), "exit_reason": reason,
+                  "max_hold_deadline": (
+                      opened + timedelta(
+                          hours=float(dcfg["time_stop_hours"]))
+                  ).isoformat(),
                   "pnl": round(pnl, 6),
                   "outcome": "win" if pnl > 0 else (
                       "lose" if pnl < 0 else "breakeven"),
@@ -2898,6 +2908,17 @@ def check_challenge_exit(challenge: dict, config: dict, *, price: float,
                     dcfg["cooldown_after_3_losses_hours"])))
             challenge["cooldown_until"] = until.isoformat()
         return closed
+
+    # MAX-HOLD SAB SE PEHLE: horizon guzar gaya to time-stop
+    # unconditional — stop/target/trailing/partial riding branch
+    # isay rok nahi sakte (doosray bot ka 17-20 ghantay wala sabak).
+    horizon_hours = float(dcfg["time_stop_hours"])
+    if held_hours > horizon_hours + 1e-9:
+        return close_remaining(
+            price,
+            f"time-stop max-hold ({horizon_hours:g} ghantay, "
+            f"overdue {held_hours:.1f} ghantay par jaancha)",
+            at=opened + timedelta(hours=horizon_hours))
 
     if low <= effective_stop:
         # Claude 2026-12-25: candle stop se neechay khule (gap) to
@@ -2984,8 +3005,13 @@ def check_challenge_exit_sequential(challenge: dict, config: dict,
     if not trade:
         return None
     opened = datetime.fromisoformat(trade["opened_at"])
+    # MAX-HOLD horizon-bounded (2026-12-26): deadline ke baad band
+    # honay wali candle stop/target ke liye nahi ginni jayegi.
+    deadline = opened + timedelta(
+        hours=float(config["dream"]["time_stop_hours"]))
     last_partial = None
     prev_candle_time = None
+    last_in_horizon_close = None
     for candle in candles:
         if candle.close_time_ms is not None:
             candle_time = datetime.fromtimestamp(
@@ -2997,6 +3023,26 @@ def check_challenge_exit_sequential(challenge: dict, config: dict,
         else:
             continue
         if candle_time <= opened or candle_time > now:
+            continue
+        if candle_time > deadline:
+            # Boundary candle (deadline se pehle khuli, baad mein
+            # band): time-stop usi ke close par, exit_at usi ka
+            # band waqt — purana deterministic qaida barqarar.
+            # Deadline ke baad khulnay wali candle exit nahi degi.
+            candle_open = _candle_open_dt(candle)
+            if candle_open is not None and candle_open < deadline:
+                result = check_challenge_exit(
+                    challenge, config, price=candle.close,
+                    high=candle.close, low=candle.close,
+                    atr_value=atr_value, now=candle_time)
+                if result is not None and not result.get("partial"):
+                    result["exit_at"] = candle_time.isoformat()
+                    if result.get("partial_exits"):
+                        result["partial_exits"][-1]["exit_at"] = (
+                            candle_time.isoformat())
+                    result["exit_check_basis"] = (
+                        "max_hold_boundary_candle_close")
+                    return result
             continue
         # Claude 2026-12-25 04:56 audit: jo candle entry se pehle
         # khuli thi us ka high/low entry se pehle ki harkat bhi
@@ -3019,6 +3065,7 @@ def check_challenge_exit_sequential(challenge: dict, config: dict,
                 "from": prev_candle_time.isoformat(),
                 "to": candle_time.isoformat()})
         prev_candle_time = candle_time
+        last_in_horizon_close = candle.close
         result = check_challenge_exit(
             challenge, config, price=candle.close, high=candle.high,
             low=candle.low, open_price=candle.open,
@@ -3031,6 +3078,28 @@ def check_challenge_exit_sequential(challenge: dict, config: dict,
         result["exit_check_basis"] = (
             f"sequential_{interval_minutes}m_closed_candles")
         return result
+    # Overdue aur ab bhi khuli: boundary candle band honay ka
+    # waqt guzar gaya ho to horizon par band karo aakhri
+    # in-horizon band qeemat par; woh bhi na ho to data_gap.
+    # Deadline ke foran baad boundary candle abhi band nahi hui
+    # hoti — us ka intezaar hoga, jaldi band nahi.
+    if (challenge.get("open_trade")
+            and now >= deadline + timedelta(minutes=interval_minutes)):
+        if last_in_horizon_close is None:
+            trade["data_gap"] = True
+            trade["data_gap_reason"] = (
+                "max-hold guzar gaya, in-horizon band candle nahi")
+            trade["max_hold_deadline"] = deadline.isoformat()
+            return last_partial
+        result = check_challenge_exit(
+            challenge, config, price=last_in_horizon_close,
+            high=last_in_horizon_close, low=last_in_horizon_close,
+            atr_value=atr_value,
+            now=max(now, deadline + timedelta(seconds=1)))
+        if result is not None and not result.get("partial"):
+            result["exit_check_basis"] = (
+                "max_hold_horizon_last_in_horizon_close")
+            return result
     return last_partial
 
 

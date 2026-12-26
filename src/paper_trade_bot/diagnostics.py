@@ -468,10 +468,11 @@ def independent_exit_replay(candles, *, entry, stop, target,
     {open, high, low, close, close_time (datetime, ikhtiyari)}.
     Tartib: open stop se neechay ho to open fill; phir low se
     stop; phir high se target; dono ek candle mein hon to stop
-    pehle. Time-stop: entry_at+hours ke baad band honay wali
-    pehli candle ka close (close_time lazmi). Fees+slippage
-    dono taraf. Candles khatam aur exit na mile to data_gap.
-    Sirf diagnostic — ledger mein kuch nahi likhta.
+    pehle. MAX-HOLD PEHLE (2026-12-26): deadline ke baad band
+    honay wali candle ka stop/target nahi ginna jayega; time-stop
+    aakhri in-horizon band qeemat par, woh na ho to data_gap.
+    Fees+slippage dono taraf. Sirf diagnostic — ledger mein
+    kuch nahi likhta.
     """
     from datetime import timedelta
 
@@ -480,20 +481,32 @@ def independent_exit_replay(candles, *, entry, stop, target,
     deadline = None
     if entry_at is not None:
         deadline = entry_at + timedelta(hours=time_stop_hours)
+    prev_in_horizon = None
     for candle in candles:
         exit_raw = reason = None
-        if candle["open"] <= stop:
+        if (deadline is not None
+                and candle.get("close_time") is not None
+                and candle["close_time"] > deadline):
+            opened_c = candle.get("open_time")
+            if opened_c is not None and opened_c >= deadline:
+                # Deadline ke baad khuli candle: us ki qeemat
+                # horizon ki nahi — aakhri in-horizon close.
+                if prev_in_horizon is None:
+                    break  # in-horizon qeemat nahi — data_gap
+                exit_raw = prev_in_horizon["close"]
+            else:
+                # Boundary candle (ya open_time ghayb, purana
+                # qaida): time-stop usi candle ke close par.
+                exit_raw = candle["close"]
+            reason = f"time-stop max-hold ({time_stop_hours} ghantay)"
+        elif candle["open"] <= stop:
             exit_raw, reason = candle["open"], "stop-loss-gap-open"
         elif candle["low"] <= stop:
             exit_raw, reason = stop, "stop-loss"
         elif candle["high"] >= target:
             exit_raw, reason = target, "target"
-        elif (deadline is not None
-              and candle.get("close_time") is not None
-              and candle["close_time"] > deadline):
-            exit_raw = candle["close"]
-            reason = f"time-stop ({time_stop_hours} ghantay)"
         if exit_raw is None:
+            prev_in_horizon = candle
             continue
         exit_fill = exit_raw * (1 - slippage_rate)
         exit_fee = exit_fill * quantity * fee_rate
@@ -501,7 +514,12 @@ def independent_exit_replay(candles, *, entry, stop, target,
                     - entry_fee - exit_fee, 6)
         return {"state": "resolved", "exit_reason": reason,
                 "exit": exit_raw, "exit_fill": exit_fill,
-                "exit_at": (candle["close_time"].isoformat()
+                "exit_at": (deadline.isoformat()
+                            if reason.startswith("time-stop")
+                            and deadline is not None
+                            and candle.get("open_time") is not None
+                            and candle["open_time"] >= deadline else
+                            candle["close_time"].isoformat()
                             if candle.get("close_time") else None),
                 "pnl": pnl,
                 "r_multiple": (round(pnl / actual_risk, 4)
@@ -1183,4 +1201,71 @@ def parity_verdict(rows, initial_capital=10.0, ledger_cash=None):
             "total": len(out), "total_pnl": total_pnl,
             "cash_ok": cash_ok,
             "pass": bool(out) and mismatches == 0 and cash_ok,
+            "diagnostic_only": True}
+
+
+def gate_funnel(rows):
+    """Gemini Agent1 2026-12-26 11:56: two-stage gate funnel.
+
+    Stage1 = trade/learning gates (cross_ex, momentum, cost5x,
+    volume_half). Stage1 fail signal daily-cap bucket mein kabhi
+    nahi ginna jata, chahe cap bhi poori ho. Sirf Stage1 100%
+    pass aur cap par ruka signal daily_cap_blocked hai.
+    Diagnostic only, qaida nahi badalta.
+    """
+    stage1_tags = ("cross_ex", "momentum_lt_030", "cost_lt_5x",
+                   "volume_half", "learning_block")
+    counts = {t: 0 for t in stage1_tags}
+    stage1_fail = cap_blocked = opened = stage1_pass = 0
+    for r in rows or []:
+        tags = [t for t in (r.get("failed_trade_gates") or [])
+                if t in stage1_tags]
+        if tags:
+            stage1_fail += 1
+            for t in tags:
+                counts[t] += 1
+        elif r.get("opened"):
+            opened += 1
+            stage1_pass += 1
+        elif r.get("daily_cap_blocked"):
+            cap_blocked += 1
+            stage1_pass += 1
+        else:
+            stage1_pass += 1
+    total = len(rows or [])
+    line = (f"Gate funnel: signals {total} -> stage1_fail "
+            f"{stage1_fail} (cross_ex {counts['cross_ex']}, "
+            f"mom {counts['momentum_lt_030']}, "
+            f"cost5x {counts['cost_lt_5x']}, "
+            f"volume_half {counts['volume_half']}) | "
+            f"stage1_pass {stage1_pass} "
+            f"cap_blocked {cap_blocked} opened {opened}")
+    return {"total": total, "stage1_fail": stage1_fail,
+            "stage1_pass": stage1_pass, "cap_blocked": cap_blocked,
+            "opened": opened, "tag_counts": counts, "line": line,
+            "diagnostic_only": True}
+
+
+def cost_band(stop_pct, target_pct, round_trip_cost_pct=0.14):
+    """Gemini Agent1 2026-12-26 12:56: cost5x deadlock diagnostic.
+
+    Sirf diagnostic, qaida nahi badalta. 1.5R par target=1.5*stop,
+    5x cost ke liye stop >= 5*cost/1.5 (0.14% cost par ~0.467%).
+    Band: <3x, 3x-4x, 4x-5x, >=5x (feasible).
+    """
+    ratio = (target_pct / round_trip_cost_pct
+             if round_trip_cost_pct else 0.0)
+    if ratio >= 5:
+        band = ">=5x"
+    elif ratio >= 4:
+        band = "4x-5x"
+    elif ratio >= 3:
+        band = "3x-4x"
+    else:
+        band = "<3x"
+    return {"stop_pct": stop_pct, "target_pct": target_pct,
+            "round_trip_cost_pct": round_trip_cost_pct,
+            "target_to_cost_ratio": round(ratio, 4),
+            "cost_band": band, "feasible": ratio >= 5,
+            "min_stop_pct_for_5x": round(5 * round_trip_cost_pct / 1.5, 4),
             "diagnostic_only": True}

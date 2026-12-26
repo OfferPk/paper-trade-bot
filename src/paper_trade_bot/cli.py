@@ -23,7 +23,8 @@ from .data import (DataError, check_fresh, check_fresh_hours,
 from .ledger import (LedgerError, check_exits, consecutive_losses,
                      load_ledger, losses_on_day, paper_buy, save_ledger,
                      stats)
-from .diagnostics import btc_regime, correlation_matrix, format_diagnostics
+from .diagnostics import (btc_regime, correlation_matrix,
+                          format_diagnostics, gate_funnel)
 from .report import render_report
 from .shadow import (load_tracker, record_rejection, save_tracker,
                      shadow_stats, update_outcomes)
@@ -1169,6 +1170,9 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
               + ("" if signal["passed"]
                  else " | " + "; ".join(signal["reasons"][:3])))
     passed = [s for s in signals if s["passed"]]
+    funnel_rows = {s["symbol"]: {"symbol": s["symbol"],
+                    "failed_trade_gates": [], "opened": False,
+                    "daily_cap_blocked": False} for s in passed}
     print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana "
           f"(long {sum(1 for s in passed if s.get('direction') == 'long')} "
           f"short {sum(1 for s in passed if s.get('direction') == 'short')})")
@@ -1189,6 +1193,8 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                   f"{check['confirm_price']})")
             if check["passed"]:
                 confirmed.append(sig)
+            elif sig["symbol"] in funnel_rows:
+                funnel_rows[sig["symbol"]]["failed_trade_gates"].append("cross_ex")
         passed = confirmed
     # Seekhne wala loop (Chief hukm 2026-12-26): band trades ke
     # pattern scorecard se gate — nuqsan pattern block/aadha size,
@@ -1209,6 +1215,12 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
             sig["learning_gate"] = gate
             for reason in gate["reasons"]:
                 print(f"Learning gate {sig['symbol']}: {reason}")
+            if gate["action"] in ("block", "half_size") and sig["symbol"] in funnel_rows:
+                _mom = abs(float(sig.get("momentum_5m_pct") or 0))
+                _tag = ("momentum_lt_030" if _mom < 0.30 else
+                        "volume_half" if gate["action"] == "half_size"
+                        else "learning_block")
+                funnel_rows[sig["symbol"]]["failed_trade_gates"].append(_tag)
             if gate["action"] == "block":
                 print(f"Learning gate {sig['symbol']}: BLOCK — "
                       "trade nahi khulegi")
@@ -1287,6 +1299,22 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     elif args.execute:
         save_experiment(ledger_path, experiment)
         save_wallet(wallet_path, wallet)
+    for _sym, _row in funnel_rows.items():
+        _sig = next((x for x in signals if x["symbol"] == _sym), None)
+        if _sig and _sig.get("stop") and _sig.get("target"):
+            try:
+                _plan = leverage_plan(_sig, 10.0, 50.0, config)
+                if any("round-trip" in r for r in _plan["reasons"]):
+                    _row["failed_trade_gates"].append("cost_lt_5x")
+            except Exception:
+                pass
+        _row["opened"] = any(
+            (sl.get("open_trade") or {}).get("symbol") == _sym
+            for sl in experiment["sleeves"].values()) or (
+            (wallet.get("open_trade") or {}).get("symbol") == _sym)
+        if not _row["failed_trade_gates"] and not _row["opened"]:
+            _row["daily_cap_blocked"] = bool(args.execute)
+    print(gate_funnel(list(funnel_rows.values()))["line"])
     for key in sorted(experiment["sleeves"]):
         s = sleeve_stats(experiment["sleeves"][key], config=config)
         print(f"{key}: balance {s['balance']:.4f} USDT band "
