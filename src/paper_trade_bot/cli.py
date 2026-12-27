@@ -60,6 +60,13 @@ from .learning import (build_learning, learning_gate,
                        render_learning_report)
 from .wallet import (check_wallet_exit, load_wallet, open_wallet_trade,
                      save_wallet, wallet_hourly_line, wallet_stats, wcfg)
+from .reset import (ROTATION, _indicators, check_cohort_exit,
+                    check_daily_exit, cohort_line, daily_line,
+                    entry_checklist, load_cohorts, load_daily_target,
+                    open_cohort_trade, open_daily_trade, profit_gate,
+                    rcfg, rotation_schedule, save_cohorts,
+                    save_daily_target, scalp_entries_enabled, signal_at,
+                    timeframe_for_time)
 from .leverage import (LeverageError, check_shadow_exit, lcfg,
                        leverage_plan, load_experiment, open_first_eligible_signal,
                        open_shadow_trade,
@@ -1258,6 +1265,20 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
                   f"{plan['eligible']}"
                   + ("" if plan["eligible"]
                      else " | " + "; ".join(plan["reasons"])))
+    if passed and not scalp_entries_enabled(config):
+        # Reset 2026-12-27: 5m scalp entry band, sirf observation.
+        # Khuli trades ka exit oopar parkha ja chuka hai.
+        for sig in passed:
+            sig["strategy"] = "scalp_5m"
+            check = entry_checklist(sig, learning["trades"], config,
+                                    now=now)
+            print(f"Observation {sig['symbol']} {sig.get('direction')} "
+                  f"5m signal — entry band: "
+                  + "; ".join(check["blocks"][:2]))
+        if args.execute:
+            save_experiment(ledger_path, experiment)
+            save_wallet(wallet_path, wallet)
+        passed = []
     if passed:
         chosen = passed[0]
         if args.execute:
@@ -1416,6 +1437,210 @@ def cmd_learning_report(args) -> int:
     print(render_learning_report(learning))
     return 0
 
+def _candle_dicts(ds, symbol):
+    return [{"symbol": symbol, "open_time_ms": c.open_time_ms,
+             "open": c.open, "high": c.high, "low": c.low,
+             "close": c.close, "volume": c.volume}
+            for c in ds.candles]
+
+
+def cmd_cohort_scan(args, fetcher=None) -> int:
+    """15m/30m/1H rotation cohort + daily 10->100, sirf farzi.
+
+    Rotation waqt PKT se tay hai: 2026-12-27 13:00 PKT 15m,
+    14:00 30m, 15:00 1H, phir dohrao. Hourly cron yehi command
+    chalaye, timeframe khud sahi chuna jayega. Entry report mein
+    timeframe lazmi likha jata hai. Dry-run default.
+    """
+    config = _load_config(args.config)
+    cfg = rcfg(config)
+    now = datetime.now(PKT)
+    tf = timeframe_for_time(now, config)
+    print(f"Cohort scan — {now.strftime('%Y-%m-%d %H:%M PKT')} — "
+          "sirf farzi paisa, asal order nahi")
+    for row in rotation_schedule(now, hours=3, config=config):
+        print(f"  tartib {row['at_pkt']}: {row['label']}")
+    cohorts_path = str(REPO_ROOT / cfg.get("cohort_file",
+                                           "data/cohorts.json"))
+    daily_path = str(REPO_ROOT / cfg.get("daily_target_file",
+                                         "data/daily_target.json"))
+    cohorts = load_cohorts(cohorts_path, config)
+    daily = load_daily_target(daily_path)
+    fetch = fetcher or fetch_klines_with_fallback
+
+    def fetch_tf(symbol, minutes):
+        ds = fetch(symbol, config, min_bars=220, interval=f"{minutes}m",
+                   limit=320)
+        return _candle_dicts(ds, symbol)
+
+    # Khuli trades ka exit pehle, har cohort apnay timeframe par
+    for minutes in ROTATION:
+        cohort = cohorts["cohorts"][f"{minutes}m"]
+        trade = cohort.get("open_trade")
+        if not trade:
+            continue
+        try:
+            candles = fetch_tf(trade["symbol"], minutes)
+        except DataError as exc:
+            print(f"{minutes}m khuli {trade['symbol']}: data nahi ({exc})")
+            continue
+        if args.execute:
+            closed = check_cohort_exit(cohorts, minutes, candles, now=now)
+            if closed:
+                print(f"EXIT {minutes}m {closed['symbol']} "
+                      f"{closed['direction']} entry {closed['entry']:.6f} "
+                      f"exit {closed['exit']:.6f} {closed['outcome']} "
+                      f"gross {closed['gross_pnl']:+.4f} costs "
+                      f"{closed['costs']:.4f} net {closed['pnl']:+.4f} "
+                      f"USDT ({closed['exit_reason']})")
+            else:
+                print(f"{minutes}m khuli {trade['symbol']} "
+                      f"{trade['direction']} entry {trade['entry']:.6f}")
+    for day in daily["days"].values():
+        trade = day.get("open_trade")
+        if not trade:
+            continue
+        minutes = int(trade["timeframe_minutes"])
+        try:
+            candles = fetch_tf(trade["symbol"], minutes)
+        except DataError as exc:
+            print(f"Daily khuli {trade['symbol']}: data nahi ({exc})")
+            continue
+        if args.execute:
+            closed = check_daily_exit(daily, candles, now=now)
+            if closed:
+                print(f"EXIT daily {minutes}m {closed['symbol']} "
+                      f"{closed['direction']} {closed['outcome']} "
+                      f"net {closed['pnl']:+.4f} USDT, din balance "
+                      f"{closed['day_balance_after']:.4f} haalat "
+                      f"{closed['day_status']}")
+    if tf is None:
+        print("Cohort trial abhi shuru nahi — pehla ghanta "
+              "2026-12-27 13:00 PKT 15m hai. Koi entry nahi.")
+        if args.execute:
+            save_cohorts(cohorts_path, cohorts)
+            save_daily_target(daily_path, daily)
+        print(cohort_line(cohorts))
+        print(daily_line(daily, now))
+        return 0
+    print(f"Is ghantay ka cohort: {tf}m")
+    # Checklist ke liye purani band trades (sab ledgers)
+    experiment = load_experiment(
+        str(REPO_ROOT / lcfg(config).get(
+            "ledger_file", "data/leverage_experiment.json")), config)
+    wallet = load_wallet(
+        str(REPO_ROOT / wcfg(config).get(
+            "ledger_file", "data/wallet_20.json")), config)
+    challenge = load_challenge(
+        str(REPO_ROOT / config["dream"].get(
+            "challenge_file", "data/challenge_10_to_100.json")), config)
+    learning = build_learning(challenge, experiment, wallet, config)
+    closed_all = list(learning["trades"])
+    for cohort in cohorts["cohorts"].values():
+        closed_all += cohort["closed_trades"]
+    for day in daily["days"].values():
+        closed_all += day["closed_trades"]
+    gate = profit_gate(cohorts["cohorts"][f"{tf}m"]["closed_trades"],
+                       config, label=f"{tf}m cohort")
+    print(gate["reason"])
+    signals = []
+    for symbol in cfg.get("coins", []):
+        try:
+            candles = fetch_tf(symbol, tf)
+        except DataError as exc:
+            print(f"{symbol} {tf}m DATA FAIL — {exc}")
+            continue
+        indicators = _indicators(candles)
+        i = len(candles) - 1
+        sig = signal_at(candles, indicators, i, tf, config,
+                        entry_override=float(candles[i]["close"]))
+        if sig:
+            sig["symbol"] = symbol
+            signals.append(sig)
+            print(f"SIGNAL {tf}m {symbol} {sig['direction']} entry "
+                  f"{sig['entry']:.6f} stop {sig['stop']:.6f} target "
+                  f"{sig['target']:.6f} volume {sig['volume_ratio']}x "
+                  f"RSI {sig['rsi']}")
+    if not signals:
+        print(f"Is ghantay {tf}m koi entry nahi — sakht gates "
+              "(trend/pullback/volume>=3/cost cap) pass nahi huay.")
+    elif not gate["allowed"]:
+        print(f"{tf}m cohort profit gate par band hai — entry nahi.")
+    elif args.execute:
+        for sig in signals:
+            opened = open_cohort_trade(cohorts, sig, closed_all,
+                                       config, now=now)
+            if opened:
+                print(f"ENTRY {tf}m {opened['symbol']} "
+                      f"{opened['direction']} entry "
+                      f"{opened['entry']:.6f} stop {opened['stop']:.6f} "
+                      f"target {opened['target']:.6f} margin 20 5x "
+                      f"wajah trend+pullback reclaim volume>=3")
+                # Daily-target wohi signal, alag ledger/ginti
+                dopened = open_daily_trade(daily, sig, closed_all,
+                                           config, now=now)
+                if dopened:
+                    print(f"ENTRY daily {tf}m {dopened['symbol']} "
+                          f"{dopened['direction']} entry "
+                          f"{dopened['entry']:.6f} margin "
+                          f"{dopened['margin']:.4f} 20x target din "
+                          "100 par out")
+                break
+            else:
+                log = cohorts["cohorts"][f"{tf}m"]["signal_log"][-1]
+                print(f"{tf}m {sig['symbol']} entry block: "
+                      + "; ".join(log["reasons"][:3]))
+    else:
+        print(f"DRY-RUN: {len(signals)} signal {tf}m, --execute hota "
+              "to cohort trade khulti; koi ledger nahi badli.")
+    if args.execute:
+        save_cohorts(cohorts_path, cohorts)
+        save_daily_target(daily_path, daily)
+    print(cohort_line(cohorts))
+    print(daily_line(daily, now))
+    return 0
+
+
+def cmd_reset_report(args) -> int:
+    """Reset haalat: rotation, cohort ginti, daily, backtest gate."""
+    config = _load_config(args.config)
+    cfg = rcfg(config)
+    now = datetime.now(PKT)
+    print(f"# Best-of-Best Reset — {now.strftime('%Y-%m-%d %H:%M PKT')}")
+    print("5m scalp entry: "
+          + ("ON" if scalp_entries_enabled(config)
+             else "BAND (sirf observation)"))
+    for row in rotation_schedule(now, hours=6, config=config):
+        print(f"  {row['at_pkt']}: {row['label']}")
+    cohorts = load_cohorts(
+        str(REPO_ROOT / cfg.get("cohort_file", "data/cohorts.json")),
+        config)
+    daily = load_daily_target(
+        str(REPO_ROOT / cfg.get("daily_target_file",
+                                "data/daily_target.json")))
+    print(cohort_line(cohorts))
+    print(daily_line(daily, now))
+    bt_path = REPO_ROOT / cfg.get("backtest_file",
+                                  "data/reset_backtest.json")
+    if bt_path.exists():
+        bt = json.loads(bt_path.read_text(encoding="utf-8"))
+        for key, row in bt.get("per_timeframe", {}).items():
+            f, o, g = row["full"], row["out_of_sample"], row["gate"]
+            print(f"Backtest {key}: band {f['closed']} win {f['win']} "
+                  f"lose {f['lose']} gross {f['gross_pnl']:+.4f} "
+                  f"costs {f['costs']:.4f} net {f['net_pnl']:+.4f} "
+                  f"GrossPF {f['gross_profit_factor']} NetPF "
+                  f"{f['net_profit_factor']} expectancy "
+                  f"{f['expectancy']:+.4f} DD {f['max_drawdown_usdt']} | "
+                  f"OOS band {o['closed']} GrossPF "
+                  f"{o['gross_profit_factor']} NetPF "
+                  f"{o['net_profit_factor']} | gate "
+                  f"{'PASS' if g['passed'] else 'FAIL: ' + '; '.join(g['reasons'])}")
+    else:
+        print("Backtest file nahi mili — gate natija maloom nahi.")
+    return 0
+
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -1543,6 +1768,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_learning.add_argument("--wallet-file", default=None)
     p_learning.add_argument("--challenge-file", default=None)
     p_learning.set_defaults(func=cmd_learning_report)
+
+    p_cohort = sub.add_parser(
+        "cohort-scan",
+        help="15m/30m/1H rotation cohort + daily 10->100 (farzi, "
+             "rotation waqt PKT se tay, dry-run default)")
+    p_cohort.add_argument("--execute", action="store_true",
+                          help="cohort/daily shadow ledger mein darj karo")
+    p_cohort.set_defaults(func=cmd_cohort_scan)
+
+    p_reset = sub.add_parser(
+        "reset-report",
+        help="reset haalat: rotation, cohort/daily ginti, backtest gate")
+    p_reset.set_defaults(func=cmd_reset_report)
     return parser
 
 

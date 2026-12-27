@@ -7,8 +7,44 @@
   "50x": {
    "leverage": 50,
    "initial_capital": 10.0,
-   "balance": 8.195221,
-   "open_trade": null,
+   "balance": 7.668169,
+   "open_trade": {
+    "symbol": "DOSUSDT",
+    "leverage": 50,
+    "direction": "short",
+    "entry": 0.05609,
+    "stop": 0.056359262348382795,
+    "target": 0.055686106477425806,
+    "liquidation_price": 0.05693135,
+    "margin": 0.383408,
+    "notional": 19.170423,
+    "quantity": 341.77969334997323,
+    "opened_at": "2026-12-27T11:41:56.047969+05:00",
+    "entry_candle_open_time_ms": 1798353660000,
+    "signal": {
+     "momentum_5m_pct": -0.7574,
+     "volume_ratio_5m": 1.64,
+     "stop_distance_pct": 0.4801,
+     "checks": {
+      "direction_allowed": true,
+      "5m_ema9_21": true,
+      "5m_vwap": true,
+      "5m_momentum": true,
+      "momentum_not_chasing": true,
+      "5m_volume": true,
+      "3m_ema9_21": true,
+      "1m_ema9_21": true,
+      "1m_vwap": true
+     }
+    },
+    "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=DOSUSDT&interval=1m&limit=301",
+    "shadow_only": true,
+    "signal_id": "DOSUSDT:1798353660000",
+    "reentry_no": 2,
+    "minutes_since_last_exit": 10.93,
+    "would_block_cooldown": true,
+    "exit_uncovered_seconds": 3
+   },
    "closed_trades": [
     {
      "symbol": "BMTUSDT",
@@ -1065,6 +1101,412 @@
      "giveback_r": null,
      "time_to_mfe": null,
      "exit_at": "2026-12-26T02:55:00+05:00"
+    },
+    {
+     "symbol": "TAOUSDT",
+     "leverage": 50,
+     "direction": "long",
+     "entry": 188.59,
+     "stop": 187.18805555461358,
+     "target": 190.69291666807962,
+     "liquidation_price": 185.76115,
+     "margin": 0.819522,
+     "notional": 40.976105,
+     "quantity": 0.21727612810859534,
+     "opened_at": "2026-12-27T00:59:29.166264+05:00",
+     "entry_candle_open_time_ms": 1798315080000,
+     "signal": {
+      "momentum_5m_pct": 0.4696,
+      "volume_ratio_5m": 3.924,
+      "stop_distance_pct": 0.7434,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=TAOUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "TAOUSDT:1798315080000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 30,
+     "exit": 187.18805555461358,
+     "exit_reason": "stop",
+     "max_hold_deadline": "2026-12-27T01:59:29.166264+05:00",
+     "outcome": "lose",
+     "pnl": -0.362057,
+     "gross_pnl_before_costs": -0.304609,
+     "costs": {
+      "entry_fee": 0.020488,
+      "exit_fee": 0.020488,
+      "slippage_cost": 0.01639,
+      "funding_cost": 8.1e-05,
+      "total_cost": 0.057448,
+      "total_cost_margin_pct": 7.01,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 9.51,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T01:09:00+05:00"
+    },
+    {
+     "symbol": "STRNUSDT",
+     "leverage": 50,
+     "direction": "long",
+     "entry": 0.05319,
+     "stop": 0.052739943704707706,
+     "target": 0.05386508444293844,
+     "liquidation_price": 0.05239215,
+     "margin": 0.783316,
+     "notional": 39.16582,
+     "quantity": 736.338033464937,
+     "opened_at": "2026-12-27T02:10:31.322542+05:00",
+     "entry_candle_open_time_ms": 1798319340000,
+     "signal": {
+      "momentum_5m_pct": 0.6053,
+      "volume_ratio_5m": 4.698,
+      "stop_distance_pct": 0.8461,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=STRNUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "STRNUSDT:1798319340000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 28,
+     "exit": 0.052739943704707706,
+     "exit_reason": "stop",
+     "max_hold_deadline": "2026-12-27T03:10:31.322542+05:00",
+     "outcome": "lose",
+     "pnl": -0.386238,
+     "gross_pnl_before_costs": -0.331394,
+     "costs": {
+      "entry_fee": 0.019583,
+      "exit_fee": 0.019583,
+      "slippage_cost": 0.015666,
+      "funding_cost": 1.2e-05,
+      "total_cost": 0.054844,
+      "total_cost_margin_pct": 7.002,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 1.48,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T02:12:00+05:00"
+    },
+    {
+     "symbol": "MEUSDT",
+     "leverage": 50,
+     "direction": "long",
+     "entry": 0.0322,
+     "stop": 0.031970682015553954,
+     "target": 0.03254397697666907,
+     "liquidation_price": 0.031717,
+     "margin": 0.372346,
+     "notional": 18.617315,
+     "quantity": 578.1774844720497,
+     "opened_at": "2026-12-27T03:11:12.051604+05:00",
+     "entry_candle_open_time_ms": 1798323000000,
+     "signal": {
+      "momentum_5m_pct": 0.5915,
+      "volume_ratio_5m": 1.797,
+      "stop_distance_pct": 0.7122,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=MEUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "MEUSDT:1798323000000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 47,
+     "exit": 0.03254397697666907,
+     "exit_reason": "target",
+     "max_hold_deadline": "2026-12-27T04:11:12.051604+05:00",
+     "outcome": "win",
+     "pnl": 0.17277,
+     "gross_pnl_before_costs": 0.19888,
+     "costs": {
+      "entry_fee": 0.009309,
+      "exit_fee": 0.009309,
+      "slippage_cost": 0.007447,
+      "funding_cost": 4.6e-05,
+      "total_cost": 0.02611,
+      "total_cost_margin_pct": 7.012,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 11.8,
+     "mfe_price_r": null,
+     "exit_price_r": 1.5,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T03:23:00+05:00"
+    },
+    {
+     "symbol": "MEUSDT",
+     "leverage": 50,
+     "direction": "long",
+     "entry": 0.03295,
+     "stop": 0.03272561672239256,
+     "target": 0.03328657491641116,
+     "liquidation_price": 0.03245575,
+     "margin": 0.380985,
+     "notional": 19.04924,
+     "quantity": 578.1256449165403,
+     "opened_at": "2026-12-27T03:50:07.200488+05:00",
+     "entry_candle_open_time_ms": 1798325340000,
+     "signal": {
+      "momentum_5m_pct": 0.8262,
+      "volume_ratio_5m": 1.8,
+      "stop_distance_pct": 0.681,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=MEUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "MEUSDT:1798325340000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 27.12,
+     "would_block_cooldown": true,
+     "exit_uncovered_seconds": 52,
+     "exit": 0.03272561672239256,
+     "exit_reason": "stop",
+     "max_hold_deadline": "2026-12-27T04:50:07.200488+05:00",
+     "outcome": "lose",
+     "pnl": -0.156454,
+     "gross_pnl_before_costs": -0.129722,
+     "costs": {
+      "entry_fee": 0.009525,
+      "exit_fee": 0.009525,
+      "slippage_cost": 0.00762,
+      "funding_cost": 6.3e-05,
+      "total_cost": 0.026732,
+      "total_cost_margin_pct": 7.017,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 15.88,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T04:06:00+05:00"
+    },
+    {
+     "symbol": "ORCAUSDT",
+     "leverage": 50,
+     "direction": "short",
+     "entry": 1.0444,
+     "stop": 1.049818113805155,
+     "target": 1.0362728292922676,
+     "liquidation_price": 1.060066,
+     "margin": 0.373162,
+     "notional": 18.658105,
+     "quantity": 17.86490329375718,
+     "opened_at": "2026-12-27T05:39:45.364037+05:00",
+     "entry_candle_open_time_ms": 1798331940000,
+     "signal": {
+      "momentum_5m_pct": -0.5333,
+      "volume_ratio_5m": 2.012,
+      "stop_distance_pct": 0.5188,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=ORCAUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "ORCAUSDT:1798331940000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 14,
+     "exit": 1.0362728292922676,
+     "exit_reason": "target",
+     "max_hold_deadline": "2026-12-27T06:39:45.364037+05:00",
+     "outcome": "win",
+     "pnl": 0.118972,
+     "gross_pnl_before_costs": 0.145191,
+     "costs": {
+      "entry_fee": 0.009329,
+      "exit_fee": 0.009329,
+      "slippage_cost": 0.007463,
+      "funding_cost": 9.8e-05,
+      "total_cost": 0.026219,
+      "total_cost_margin_pct": 7.026,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 25.24,
+     "mfe_price_r": null,
+     "exit_price_r": 1.5,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T06:05:00+05:00"
+    },
+    {
+     "symbol": "STRNUSDT",
+     "leverage": 50,
+     "direction": "short",
+     "entry": 0.05014,
+     "stop": 0.05058539513464833,
+     "target": 0.049471907298027494,
+     "liquidation_price": 0.0508921,
+     "margin": 0.379111,
+     "notional": 18.955535,
+     "quantity": 378.0521539688872,
+     "opened_at": "2026-12-27T07:16:02.460387+05:00",
+     "entry_candle_open_time_ms": 1798337700000,
+     "signal": {
+      "momentum_5m_pct": -0.7528,
+      "volume_ratio_5m": 2.592,
+      "stop_distance_pct": 0.8883,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=STRNUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "STRNUSDT:1798337700000",
+     "reentry_no": 2,
+     "minutes_since_last_exit": 304.04,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 57,
+     "exit": 0.049471907298027494,
+     "exit_reason": "target",
+     "max_hold_deadline": "2026-12-27T08:16:02.460387+05:00",
+     "outcome": "win",
+     "pnl": 0.225989,
+     "gross_pnl_before_costs": 0.252574,
+     "costs": {
+      "entry_fee": 0.009478,
+      "exit_fee": 0.009478,
+      "slippage_cost": 0.007582,
+      "funding_cost": 4.7e-05,
+      "total_cost": 0.026585,
+      "total_cost_margin_pct": 7.012,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 11.96,
+     "mfe_price_r": null,
+     "exit_price_r": 1.5,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T07:28:00+05:00"
+    },
+    {
+     "symbol": "DOSUSDT",
+     "leverage": 50,
+     "direction": "long",
+     "entry": 0.05698,
+     "stop": 0.05665155827935166,
+     "target": 0.057472662580972514,
+     "liquidation_price": 0.0561253,
+     "margin": 0.39041,
+     "notional": 19.520508,
+     "quantity": 342.58525798525795,
+     "opened_at": "2026-12-27T10:45:06.655448+05:00",
+     "entry_candle_open_time_ms": 1798350240000,
+     "signal": {
+      "momentum_5m_pct": 0.547,
+      "volume_ratio_5m": 2.044,
+      "stop_distance_pct": 0.5764,
+      "checks": {
+       "direction_allowed": true,
+       "5m_ema9_21": true,
+       "5m_vwap": true,
+       "5m_momentum": true,
+       "momentum_not_chasing": true,
+       "5m_volume": true,
+       "3m_ema9_21": true,
+       "1m_ema9_21": true,
+       "1m_vwap": true
+      }
+     },
+     "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=DOSUSDT&interval=1m&limit=301",
+     "shadow_only": true,
+     "signal_id": "DOSUSDT:1798350240000",
+     "reentry_no": 1,
+     "minutes_since_last_exit": null,
+     "would_block_cooldown": false,
+     "exit_uncovered_seconds": 53,
+     "exit": 0.05665155827935166,
+     "exit_reason": "stop",
+     "max_hold_deadline": "2026-12-27T11:45:06.655448+05:00",
+     "outcome": "lose",
+     "pnl": -0.140034,
+     "gross_pnl_before_costs": -0.112519,
+     "costs": {
+      "entry_fee": 0.00976,
+      "exit_fee": 0.00976,
+      "slippage_cost": 0.007808,
+      "funding_cost": 0.000187,
+      "total_cost": 0.027515,
+      "total_cost_margin_pct": 7.048,
+      "assumptions": "taker fees 0.05% entry+exit notional par, slippage 0.02% dono taraf, funding 0.01% per 8h prorated — sab farzi assumption, asal exchange fee ka dawa nahi"
+     },
+     "holding_minutes": 45.89,
+     "mfe_price_r": null,
+     "exit_price_r": -1.0,
+     "giveback_r": null,
+     "time_to_mfe": null,
+     "exit_at": "2026-12-27T11:31:00+05:00"
     }
    ],
    "halted": false,
@@ -2687,6 +3129,1541 @@
     "100x"
    ],
    "candle_open_time_ms": 1798242180000
+  },
+  {
+   "at": "2026-12-27T00:04:50.500963+05:00",
+   "symbol": "IOUSDT",
+   "price": 0.07098,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798311840000,
+   "skipped_reasons": [
+    "50x: target faasla 0.478% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.478% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:04:50.500963+05:00",
+   "symbol": "BCHUSDT",
+   "price": 185.4,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798311840000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:10:30.399964+05:00",
+   "symbol": "ETHUSDT",
+   "price": 1576.06,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798312140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:10:30.399964+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04912,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798312140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:10:30.399964+05:00",
+   "symbol": "BCHUSDT",
+   "price": 185.4,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798312140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:15:02.907801+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.142,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798312440000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:15:02.907801+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.10529,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798312440000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:31:04.296089+05:00",
+   "symbol": "CTUSDT",
+   "price": 0.1561,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798313400000,
+   "skipped_reasons": [
+    "50x: target faasla 0.516% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.516% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:59:29.166264+05:00",
+   "symbol": "TAOUSDT",
+   "price": 188.59,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798315080000
+  },
+  {
+   "at": "2026-12-27T01:04:30.254533+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.171,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798315380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:04:30.254533+05:00",
+   "symbol": "WUSDT",
+   "price": 0.006376,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798315380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:04:30.254533+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2299,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798315380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:04:30.254533+05:00",
+   "symbol": "AEROUSDT",
+   "price": 0.4109,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798315380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:14:59.727675+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 69.74,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798316040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:19:37.162738+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 69.64,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798316280000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:24:58.415602+05:00",
+   "symbol": "GRAMUSDT",
+   "price": 0.733,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798316640000,
+   "skipped_reasons": [
+    "50x: target faasla 0.511% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.511% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:30:20.031494+05:00",
+   "symbol": "GRAMUSDT",
+   "price": 0.732,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798316940000,
+   "skipped_reasons": [
+    "50x: target faasla 0.490% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.490% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:39:46.359715+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2362,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798317480000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T01:39:46.359715+05:00",
+   "symbol": "LTCUSDT",
+   "price": 42.35,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798317540000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:05:05.619798+05:00",
+   "symbol": "CRVUSDT",
+   "price": 0.1386,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.386% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.386% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:10:31.322542+05:00",
+   "symbol": "STRNUSDT",
+   "price": 0.05319,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798319340000
+  },
+  {
+   "at": "2026-12-27T02:15:44.609301+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003108,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319700000,
+   "skipped_reasons": [
+    "50x: target faasla 0.404% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.404% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:15:44.609301+05:00",
+   "symbol": "IOUSDT",
+   "price": 0.07085,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319700000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:20:30.253812+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.5697,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319940000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:20:30.253812+05:00",
+   "symbol": "CAKEUSDT",
+   "price": 1.516,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319940000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:20:30.253812+05:00",
+   "symbol": "WLDUSDT",
+   "price": 0.2548,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319940000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:20:30.253812+05:00",
+   "symbol": "IOUSDT",
+   "price": 0.07063,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798319940000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:24:58.018066+05:00",
+   "symbol": "SOLUSDT",
+   "price": 59.97,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:24:58.018066+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.5685,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:24:58.018066+05:00",
+   "symbol": "HBARUSDT",
+   "price": 0.04651,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:24:58.018066+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.1048,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:24:58.018066+05:00",
+   "symbol": "ADAUSDT",
+   "price": 0.127,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "SOLUSDT",
+   "price": 59.72,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320600000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.12804,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "BNBUSDT",
+   "price": 464.57,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320600000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "AVAXUSDT",
+   "price": 5.705,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320600000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 69.43,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "CAKEUSDT",
+   "price": 1.515,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.10434,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320600000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "BCHUSDT",
+   "price": 184.7,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:31:49.575759+05:00",
+   "symbol": "WLDUSDT",
+   "price": 0.2536,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.566,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2206,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.377% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.377% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "ETHUSDT",
+   "price": 1569.41,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "SOLUSDT",
+   "price": 59.76,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "BNBUSDT",
+   "price": 464.57,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04889,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 69.37,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "CRVUSDT",
+   "price": 0.137,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.413% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.413% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "WLDUSDT",
+   "price": 0.2538,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.12795,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "IOUSDT",
+   "price": 0.07019,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.402% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.402% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:36:28.566982+05:00",
+   "symbol": "OPUSDT",
+   "price": 0.06319,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798320900000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T02:40:37.798593+05:00",
+   "symbol": "BCHUSDT",
+   "price": 184.8,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798321140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:05:40.956319+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.12921,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798322640000,
+   "skipped_reasons": [
+    "50x: target faasla 0.378% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.378% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:11:12.051604+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2487,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798323000000,
+   "skipped_reasons": [
+    "50x: target faasla 0.394% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.394% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:11:12.051604+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.12953,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798323000000,
+   "skipped_reasons": [
+    "50x: target faasla 0.392% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.392% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:11:12.051604+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.18,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798323000000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:11:12.051604+05:00",
+   "symbol": "MEUSDT",
+   "price": 0.0322,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798323000000
+  },
+  {
+   "at": "2026-12-27T03:14:59.930751+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2449,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798323240000,
+   "skipped_reasons": [
+    "100x: target faasla 0.401% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:19:39.614696+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.2444,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798323480000,
+   "skipped_reasons": [
+    "100x: target faasla 0.402% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:29:58.497693+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04884,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798324140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:34:52.071197+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04876,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798324380000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:34:52.071197+05:00",
+   "symbol": "BCHUSDT",
+   "price": 184.6,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798324440000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:40:08.828773+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04871,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798324740000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:40:08.828773+05:00",
+   "symbol": "LTCUSDT",
+   "price": 41.89,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798324740000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T03:50:07.200488+05:00",
+   "symbol": "MEUSDT",
+   "price": 0.03295,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798325340000
+  },
+  {
+   "at": "2026-12-27T04:00:38.624677+05:00",
+   "symbol": "UNIUSDT",
+   "price": 4.53,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798325940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.423% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:05:15.649938+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.253,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798326240000,
+   "skipped_reasons": [
+    "100x: target faasla 0.437% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:05:15.649938+05:00",
+   "symbol": "UNIUSDT",
+   "price": 4.53,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798326240000,
+   "skipped_reasons": [
+    "100x: target faasla 0.440% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:20:09.696855+05:00",
+   "symbol": "STRNUSDT",
+   "price": 0.05442,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798327140000,
+   "skipped_reasons": [
+    "50x: stop faasla 1.104% liquidation faaslay 1.500% ke 0.7 guna se zyada hai — signal reject",
+    "100x: stop 0.053819 liquidation 0.054148 ke paar hai — signal reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:35:57.796556+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.13061,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798328100000,
+   "skipped_reasons": [
+    "50x: target faasla 0.398% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.398% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:41:12.491076+05:00",
+   "symbol": "ENAUSDT",
+   "price": 0.13082,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798328400000,
+   "skipped_reasons": [
+    "50x: target faasla 0.418% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.418% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T04:41:12.491076+05:00",
+   "symbol": "AEROUSDT",
+   "price": 0.4102,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798328400000,
+   "skipped_reasons": [
+    "50x: target faasla 0.427% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.427% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T05:39:45.364037+05:00",
+   "symbol": "ORCAUSDT",
+   "price": 1.0444,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798331940000
+  },
+  {
+   "at": "2026-12-27T05:44:37.776937+05:00",
+   "symbol": "ORCAUSDT",
+   "price": 1.0419,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798332180000,
+   "skipped_reasons": [
+    "100x: stop 1.047320 liquidation 1.047109 ke paar hai — signal reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T05:44:37.776937+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.567,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798332180000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T05:44:37.776937+05:00",
+   "symbol": "CTUSDT",
+   "price": 0.1545,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798332180000,
+   "skipped_reasons": [
+    "100x: target faasla 0.493% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T05:49:39.359051+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003119,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798332480000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:04:53.193016+05:00",
+   "symbol": "UNIUSDT",
+   "price": 4.474,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798333440000,
+   "skipped_reasons": [
+    "100x: target faasla 0.426% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:04:53.193016+05:00",
+   "symbol": "AVAXUSDT",
+   "price": 5.722,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798333380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:04:53.193016+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.5635,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798333380000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:04:53.193016+05:00",
+   "symbol": "CAKEUSDT",
+   "price": 1.514,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798333440000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:15:04.683296+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.10399,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798334040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T06:19:42.406719+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.10413,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798334280000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:16:02.460387+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.111,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337700000,
+   "skipped_reasons": [
+    "50x: target faasla 0.391% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.391% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:16:02.460387+05:00",
+   "symbol": "STRNUSDT",
+   "price": 0.05014,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798337700000
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "SOLUSDT",
+   "price": 59.48,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "SUIUSDT",
+   "price": 0.562,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "DOGEUSDT",
+   "price": 0.04829,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "UNIUSDT",
+   "price": 4.485,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.473% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "LTCUSDT",
+   "price": 41.77,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "BCHUSDT",
+   "price": 184.1,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "BTCUSDT",
+   "price": 49159.11,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "BNBUSDT",
+   "price": 465.34,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T07:20:33.867642+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 68.97,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798337940000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:10:45.724898+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.159,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798344540000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:10:45.724898+05:00",
+   "symbol": "BCHUSDT",
+   "price": 186.2,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798344540000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:10:45.724898+05:00",
+   "symbol": "ADAUSDT",
+   "price": 0.1268,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798344540000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:20:46.719561+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.16,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798345140000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:35:30.722125+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003108,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798346040000,
+   "skipped_reasons": [
+    "50x: target faasla 0.434% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.434% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T09:41:41.410176+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.003111,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798346460000,
+   "skipped_reasons": [
+    "50x: target faasla 0.423% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.423% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:04:43.714573+05:00",
+   "symbol": "PUMPUSDT",
+   "price": 0.00309,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798347840000,
+   "skipped_reasons": [
+    "50x: target faasla 0.426% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.426% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:24:35.701751+05:00",
+   "symbol": "CTUSDT",
+   "price": 0.1568,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798348980000,
+   "skipped_reasons": [
+    "50x: target faasla 0.647% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: stop faasla 0.431% liquidation faaslay 0.500% ke 0.7 guna se zyada hai — signal reject",
+    "100x: target faasla 0.647% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:29:42.654977+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.158,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798349280000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:45:06.655448+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.174,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798350240000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:45:06.655448+05:00",
+   "symbol": "DOSUSDT",
+   "price": 0.05698,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798350240000
+  },
+  {
+   "at": "2026-12-27T10:49:48.452719+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.173,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798350480000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:04:45.708352+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 68.86,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798351440000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:04:45.708352+05:00",
+   "symbol": "TAOUSDT",
+   "price": 180.32,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798351440000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:11:07.493440+05:00",
+   "symbol": "HYPEUSDT",
+   "price": 68.84,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798351800000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:27:17.080090+05:00",
+   "symbol": "FILUSDT",
+   "price": 0.4388,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798352760000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:30:58.491001+05:00",
+   "symbol": "ARBUSDT",
+   "price": 0.10399,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353000000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:36:06.139022+05:00",
+   "symbol": "UNIUSDT",
+   "price": 4.583,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353300000,
+   "skipped_reasons": [
+    "50x: target faasla 0.487% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.487% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:36:06.139022+05:00",
+   "symbol": "INJUSDT",
+   "price": 5.205,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353300000,
+   "skipped_reasons": [
+    "50x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:41:56.047969+05:00",
+   "symbol": "CRVUSDT",
+   "price": 0.1386,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353660000,
+   "skipped_reasons": [
+    "50x: target faasla 0.395% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+    "100x: target faasla 0.395% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:41:56.047969+05:00",
+   "symbol": "DOSUSDT",
+   "price": 0.05609,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [
+    "50x"
+   ],
+   "candle_open_time_ms": 1798353660000
+  },
+  {
+   "at": "2026-12-27T11:45:06.359899+05:00",
+   "symbol": "NEARUSDT",
+   "price": 2.242,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353840000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:45:06.359899+05:00",
+   "symbol": "SOLUSDT",
+   "price": 60.09,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353840000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:45:06.359899+05:00",
+   "symbol": "BNBUSDT",
+   "price": 469.57,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353840000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:45:06.359899+05:00",
+   "symbol": "XPLUSDT",
+   "price": 0.02442,
+   "passed": true,
+   "direction": "long",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798353840000,
+   "skipped_reasons": [
+    "100x: target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:56:15.720887+05:00",
+   "symbol": "DOSUSDT",
+   "price": 0.05585,
+   "passed": true,
+   "direction": "short",
+   "opened_sleeves": [],
+   "candle_open_time_ms": 1798354500000,
+   "skipped_reasons": [
+    "100x: stop 0.056144 liquidation 0.056129 ke paar hai — signal reject"
+   ]
   }
  ]
 }

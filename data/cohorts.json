@@ -1,0 +1,26 @@
+{
+ "paper_only": true,
+ "shadow_only": true,
+ "warning": "15m/30m/1H cohort SHADOW hai: sirf farzi paisa, asal order/login kabhi nahi.",
+ "rotation_anchor_pkt": "2026-12-27T13:00:00+05:00",
+ "cohorts": {
+  "15m": {
+   "timeframe_minutes": 15,
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
+  },
+  "30m": {
+   "timeframe_minutes": 30,
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
+  },
+  "60m": {
+   "timeframe_minutes": 60,
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
+  }
+ }
+}
