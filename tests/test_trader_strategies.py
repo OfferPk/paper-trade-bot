@@ -24,10 +24,10 @@ def candles(n=400, start=100.0, step=0.05):
 
 
 class TestTraderStrategies(unittest.TestCase):
-    def test_library_50_and_verified_16(self):
+    def test_library_60_and_verified_16(self):
         traders = load_library()["traders"]
-        self.assertEqual(len(traders), 50)
-        self.assertEqual(len(verified_traders(traders)), 16)
+        self.assertEqual(len(traders), 60)
+        self.assertEqual(len(verified_traders(traders)), 26)
 
     def test_common_themes_exact_counts(self):
         traders = load_library()["traders"]
@@ -35,7 +35,7 @@ class TestTraderStrategies(unittest.TestCase):
         self.assertTrue(themes)
         for t in themes:
             self.assertEqual(t["traders_count"], len(t["traders"]))
-            self.assertLessEqual(t["traders_count"], 50)
+            self.assertLessEqual(t["traders_count"], 60)
 
     def test_strategies_have_trader_rule_note(self):
         self.assertEqual(len(STRATEGIES), 11)  # 10 + verified default

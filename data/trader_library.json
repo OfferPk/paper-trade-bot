@@ -1,1359 +1,1617 @@
 {
- "note": "Chief hukm 2026-12-27 13:21 PKT trader case-study library. Sirf public sources, har case source ke saath, not-public saaf, andaza nahi. Sirf paper/shadow farzi paisa.",
- "built": "2026-12-27",
- "traders": [
-  {
-   "name": "Jesse Livermore",
-   "market": "US stocks/commodities",
-   "strategy": "Trend / line of least resistance, pivotal point, pyramid winners",
-   "risk": "Cut losses fast; never average down",
-   "entry_rule": "Break through pivotal point/new high, start partial, add only in profit",
-   "exit_rule": "Exit on failed follow-through; sit tight while trend lasts",
-   "case": "not-public / no verified entry-exit case — reported 1907/1929 profit figures not in contemporary documents per source",
-   "source": "https://finabase.io/learn/articles/jesse-livermore-speculator",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "livermore_pivotal_breakout",
-    "rule": "close prior-20 high/low paar + EMA50/200 trend agree + volume>=1.5; stop 1.5ATR, target 2R, hold 24h",
-    "note": "asal pivotal point dinon par tha; 15m/1H adaptation",
-    "15m": {
-     "closed": 5505,
-     "win": 1840,
-     "lose": 3665,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 33.4,
-     "net_pnl": -904.7115,
-     "gross_pnl": -118.234,
-     "costs": 786.4789,
-     "expectancy": -0.1643,
-     "gross_profit_factor": 0.959,
-     "net_profit_factor": 0.733,
-     "max_drawdown_usdt": 910.5275,
-     "long_closed": 2492,
-     "short_closed": 3013
+  "note": "Chief hukm 2026-12-27 13:21 PKT trader case-study library. Sirf public sources, har case source ke saath, not-public saaf, andaza nahi. Sirf paper/shadow farzi paisa.",
+  "built": "2026-12-27",
+  "traders": [
+    {
+      "name": "Jesse Livermore",
+      "market": "US stocks/commodities",
+      "strategy": "Trend / line of least resistance, pivotal point, pyramid winners",
+      "risk": "Cut losses fast; never average down",
+      "entry_rule": "Break through pivotal point/new high, start partial, add only in profit",
+      "exit_rule": "Exit on failed follow-through; sit tight while trend lasts",
+      "case": "not-public / no verified entry-exit case — reported 1907/1929 profit figures not in contemporary documents per source",
+      "source": "https://finabase.io/learn/articles/jesse-livermore-speculator",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "livermore_pivotal_breakout",
+        "rule": "close prior-20 high/low paar + EMA50/200 trend agree + volume>=1.5; stop 1.5ATR, target 2R, hold 24h",
+        "note": "asal pivotal point dinon par tha; 15m/1H adaptation",
+        "15m": {
+          "closed": 5505,
+          "win": 1840,
+          "lose": 3665,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 33.4,
+          "net_pnl": -904.7115,
+          "gross_pnl": -118.234,
+          "costs": 786.4789,
+          "expectancy": -0.1643,
+          "gross_profit_factor": 0.959,
+          "net_profit_factor": 0.733,
+          "max_drawdown_usdt": 910.5275,
+          "long_closed": 2492,
+          "short_closed": 3013
+        },
+        "60m": {
+          "closed": 1484,
+          "win": 551,
+          "lose": 933,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 37.1,
+          "net_pnl": -22.0493,
+          "gross_pnl": 201.2107,
+          "costs": 223.26,
+          "expectancy": -0.0149,
+          "gross_profit_factor": 1.139,
+          "net_profit_factor": 0.986,
+          "max_drawdown_usdt": 183.1646,
+          "long_closed": 620,
+          "short_closed": 864
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.994 < 1.25",
+            "OOS Net PF 0.786 < 1.15",
+            "kul expectancy -0.1643 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.121 < 1.25",
+            "OOS Net PF 0.987 < 1.15",
+            "kul expectancy -0.0149 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/jesse-livermore.md",
+      "sources_count": 12
     },
-    "60m": {
-     "closed": 1484,
-     "win": 551,
-     "lose": 933,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 37.1,
-     "net_pnl": -22.0493,
-     "gross_pnl": 201.2107,
-     "costs": 223.26,
-     "expectancy": -0.0149,
-     "gross_profit_factor": 1.139,
-     "net_profit_factor": 0.986,
-     "max_drawdown_usdt": 183.1646,
-     "long_closed": 620,
-     "short_closed": 864
+    {
+      "name": "Paul Tudor Jones",
+      "market": "Global macro futures/FX",
+      "strategy": "Discretionary macro + technical timing, 200-day MA trend filter",
+      "risk": "Defense first; reported 5:1 reward-to-risk, cut losses aggressively",
+      "entry_rule": "Probe first, add as thesis confirms; right side of 200-day MA",
+      "exit_rule": "Cut quickly if wrong; cover when thesis done",
+      "case": "Black Monday 1987: short index futures before 19 Oct 1987, S&P reportedly -20.5% that day; fund reportedly +125.9% in 1987, gain est. ~$100M (reported, not audited)",
+      "source": "https://marketpedia.co/case-studies/paul-tudor-jones-1987",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "ptj_200ma_probe",
+        "rule": "close EMA200 reclaim/cross sahi simt + volume>=1; stop 1.5ATR, target 5R (reported 5:1), hold 7d",
+        "note": "asal 200-day MA; yahan EMA200 candle par adaptation",
+        "15m": {
+          "closed": 2539,
+          "win": 444,
+          "lose": 2095,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 17.5,
+          "net_pnl": -355.9898,
+          "gross_pnl": 22.2839,
+          "costs": 378.2743,
+          "expectancy": -0.1402,
+          "gross_profit_factor": 1.015,
+          "net_profit_factor": 0.805,
+          "max_drawdown_usdt": 366.7504,
+          "long_closed": 1327,
+          "short_closed": 1212
+        },
+        "60m": {
+          "closed": 661,
+          "win": 110,
+          "lose": 551,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 16.6,
+          "net_pnl": -162.369,
+          "gross_pnl": -47.099,
+          "costs": 115.27,
+          "expectancy": -0.2456,
+          "gross_profit_factor": 0.942,
+          "net_profit_factor": 0.82,
+          "max_drawdown_usdt": 177.8013,
+          "long_closed": 331,
+          "short_closed": 330
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.103 < 1.25",
+            "OOS Net PF 0.893 < 1.15",
+            "kul expectancy -0.1402 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.857 < 1.25",
+            "OOS Net PF 0.765 < 1.15",
+            "kul expectancy -0.2456 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/paul-tudor-jones.md",
+      "sources_count": 9
     },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.994 < 1.25",
-      "OOS Net PF 0.786 < 1.15",
-      "kul expectancy -0.1643 manfi/sifar"
-     ]
+    {
+      "name": "George Soros",
+      "market": "Global macro/FX",
+      "strategy": "Reflexivity macro, flawed consensus/unsustainable peg, size by conviction",
+      "risk": "Asymmetry first: limited downside vs large upside",
+      "entry_rule": "Catalyst/policy divergence makes consensus untenable",
+      "exit_rule": "Hold until thesis resolves/peg breaks, then cover",
+      "case": "Black Wednesday 16 Sep 1992: reportedly short ~$10B sterling, sterling fell ~15% vs mark (reported), profit ~$1B (reported)",
+      "source": "https://fintrev.com/finance/people/george-soros-black-wednesday",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/george-soros.md",
+      "sources_count": 14
     },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.121 < 1.25",
-      "OOS Net PF 0.987 < 1.15",
-      "kul expectancy -0.0149 manfi/sifar"
-     ]
+    {
+      "name": "Stanley Druckenmiller",
+      "market": "Global macro",
+      "strategy": "Top-down liquidity/central-bank regime, concentrate best expression",
+      "risk": "Position sizing 70-80% of equation (reported); cut losses, press winners",
+      "entry_rule": "Catalyst + liquidity/price timing align, press when confirmed",
+      "exit_rule": "Total exit when thesis decays/policy shifts",
+      "case": "1992 pound trade as Quantum lead: position ~$10B, profit widely reported >$1B (estimates vary)",
+      "source": "https://www.pensionfund.co.za/financial-planners/stanley-druckenmiller-the-investor-behind-the-30-year-record-and-what-retirees-can-learn-from-him/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/stanley-druckenmiller.md",
+      "sources_count": 14
+    },
+    {
+      "name": "Jim Simons",
+      "market": "Quant multi-market",
+      "strategy": "Automated statistical models, many small edges, thousands of trades",
+      "risk": "Diversify many small positions, cap fund size, control costs, never override model",
+      "entry_rule": "Model signal only",
+      "exit_rule": "Signal decay/reversal; retire decaying signals",
+      "case": "not-public / no verified entry-exit case — Medallion reported ~66% p.a. before fees 1988-2018 (reported, not audited public)",
+      "source": "https://finabase.io/learn/articles/jim-simons-and-renaissance-technologies",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/jim-simons.md",
+      "sources_count": 15
+    },
+    {
+      "name": "Ray Dalio",
+      "market": "Global macro/risk parity",
+      "strategy": "Systematic macro debt-cycle models; All Weather risk balance",
+      "risk": "Balance risk not dollars; diversify uncorrelated streams",
+      "entry_rule": "Model macro bets / hold all-environment assets, rebalance risk",
+      "exit_rule": "Systematic rebalance/model change",
+      "case": "not-public / no verified entry-exit case — Pure Alpha reported +9.5% in 2008 (reported)",
+      "source": "https://finabase.io/learn/articles/ray-dalio-and-bridgewater",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/ray-dalio.md",
+      "sources_count": 8
+    },
+    {
+      "name": "David Tepper",
+      "market": "Distressed credit/equities",
+      "strategy": "Buy bankruptcy-priced claims when backstop makes payoff asymmetric",
+      "risk": "Downside priced in, policy caps loss vs multi-fold upside",
+      "entry_rule": "Cheapest capital-structure claim in panic with backstop signal",
+      "exit_rule": "Hold through recovery repricing",
+      "case": "Early 2009: BAC common below $3, preferreds reported 12c/$; AIG mortgage bonds ~$1B at 9c, later ~93c Sep 2010 (reported); Appaloosa reportedly +132.7% 2009",
+      "source": "https://holdlens.com/learn/tepper-bank-stocks-2009/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/david-tepper.md",
+      "sources_count": 15
+    },
+    {
+      "name": "Steve Cohen",
+      "market": "US equities multi-strategy",
+      "strategy": "Information edge, short-term catalyst trading, many sector teams",
+      "risk": "Cut losses fast, central risk oversight, short holding periods",
+      "entry_rule": "Catalyst (earnings/deal/trial) with research edge, decide quickly",
+      "exit_rule": "Exit quickly when view changes",
+      "case": "not-public / no verified entry-exit case — SAC reportedly ~30%/yr from 1992 (estimates); SAC pleaded guilty 2013, paid $1.8B, Cohen not criminally charged",
+      "source": "https://world-live-iota.vercel.app/master/steve-cohen-en.html",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/steve-cohen.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Ken Griffin",
+      "market": "Multi-strategy/market-making",
+      "strategy": "Independent pods, central risk book; originally convertible arbitrage",
+      "risk": "Diversify strategies/teams, position limits, stress tests",
+      "entry_rule": "Team-specific; long underpriced convertible, short stock hedge",
+      "exit_rule": "Risk-system driven reduction on limit breach",
+      "case": "not-public / no verified entry-exit case — Wellington reported 19.2% avg annual since 1990 (summary); flagship reported -55% 2008",
+      "source": "https://www.fool.com/investing/how-to-invest/famous-investors/citadel/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/ken-griffin.md",
+      "sources_count": 11
+    },
+    {
+      "name": "Ed Seykota",
+      "market": "Futures systematic",
+      "strategy": "Computerized trend-following EMA crossover/channel breakout, react not predict",
+      "risk": "Reported <1% risk/trade, cap portfolio heat",
+      "entry_rule": "Mechanical signal in trend direction, buy next open",
+      "exit_rule": "Reverse crossover/trend ends/stop hit",
+      "case": "not-public / no verified entry-exit case — client account $5,000 1972 to >250,000% by 1988 reported in Market Wizards, no third-party audit in summary",
+      "source": "https://www.tradepiko.com/blog/ed-seykota-trading-strategy",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "seykota_ema_cross",
+        "rule": "EMA20 EMA50 cross + qeemat EMA200 sahi taraf; stop 1.5ATR, target 4R, hold 7d",
+        "note": "asal EMA crossover/channel; period public nahi, 20/50 aam adaptation",
+        "15m": {
+          "closed": 2624,
+          "win": 489,
+          "lose": 2135,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 18.6,
+          "net_pnl": -589.9169,
+          "gross_pnl": -204.5897,
+          "costs": 385.3278,
+          "expectancy": -0.2248,
+          "gross_profit_factor": 0.867,
+          "net_profit_factor": 0.682,
+          "max_drawdown_usdt": 590.1583,
+          "long_closed": 1170,
+          "short_closed": 1454
+        },
+        "60m": {
+          "closed": 752,
+          "win": 178,
+          "lose": 574,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 23.7,
+          "net_pnl": 22.3537,
+          "gross_pnl": 148.5887,
+          "costs": 126.235,
+          "expectancy": 0.0297,
+          "gross_profit_factor": 1.17,
+          "net_profit_factor": 1.023,
+          "max_drawdown_usdt": 122.7738,
+          "long_closed": 324,
+          "short_closed": 428
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.938 < 1.25",
+            "OOS Net PF 0.754 < 1.15",
+            "kul expectancy -0.2248 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.205 < 1.25",
+            "OOS Net PF 1.071 < 1.15"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/ed-seykota.md",
+      "sources_count": 11
+    },
+    {
+      "name": "Richard Dennis",
+      "market": "Liquid futures",
+      "strategy": "Mechanical Turtle trend-following, no forecasting",
+      "risk": "1N move ~1% equity, 2N stop ~2%/unit, max 4 units/market",
+      "entry_rule": "20-day breakout (skip if prior would win) / 55-day always; add +0.5N",
+      "exit_rule": "Opposite 10/20-day channel or 2N stop",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/richard-dennis",
+      "confidence": "high",
+      "paper_test": {
+        "strategy_key": "dennis_turtle_20",
+        "rule": "20-candle breakout; stop 2ATR (2N), exit opposite 10-candle channel ya 6R cap, hold 7d",
+        "note": "asal 20-day/10-day; candle par wohi ginti",
+        "15m": {
+          "closed": 7321,
+          "win": 1881,
+          "lose": 5440,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 25.7,
+          "net_pnl": -1181.5031,
+          "gross_pnl": -113.4684,
+          "costs": 1068.0365,
+          "expectancy": -0.1614,
+          "gross_profit_factor": 0.972,
+          "net_profit_factor": 0.758,
+          "max_drawdown_usdt": 1227.8438,
+          "long_closed": 3599,
+          "short_closed": 3722
+        },
+        "60m": {
+          "closed": 2092,
+          "win": 615,
+          "lose": 1477,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 29.4,
+          "net_pnl": -279.9316,
+          "gross_pnl": 64.5059,
+          "costs": 344.4375,
+          "expectancy": -0.1338,
+          "gross_profit_factor": 1.028,
+          "net_profit_factor": 0.891,
+          "max_drawdown_usdt": 460.2735,
+          "long_closed": 1034,
+          "short_closed": 1058
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.056 < 1.25",
+            "OOS Net PF 0.843 < 1.15",
+            "kul expectancy -0.1614 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.966 < 1.25",
+            "OOS Net PF 0.845 < 1.15",
+            "kul expectancy -0.1338 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/richard-dennis.md",
+      "sources_count": 8
+    },
+    {
+      "name": "William Eckhardt",
+      "market": "Broad liquid futures",
+      "strategy": "Systematic quant trend, volatility sizing, fat tails",
+      "risk": "Scale inversely to volatility; reduce in drawdowns",
+      "entry_rule": "Clean price breakout, Turtle channels",
+      "exit_rule": "Opposite-channel exit/2N stop",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/william-eckhardt",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/william-eckhardt.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Larry Hite",
+      "market": "Diversified futures ~20 markets",
+      "strategy": "Systematic trend, asymmetric bets, known worst-case loss",
+      "risk": "Never risk >~1% equity on single trade",
+      "entry_rule": "Breakout signal only if predefined loss fits cap",
+      "exit_rule": "Preset stop; trailing exit lets winners run",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/larry-hite",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/larry-hite.md",
+      "sources_count": 17
+    },
+    {
+      "name": "Michael Marcus",
+      "market": "Commodity futures",
+      "strategy": "Trend-following concentrated when fundamentals+technicals+tone align",
+      "risk": "Cut losers fast/small; size only high conviction",
+      "entry_rule": "Price confirms view, breaks resistance; never pick bottoms",
+      "exit_rule": "Exit when doubtful/losing; stay with winners",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://kagels-trading.com/blog/michael-marcus/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/michael-marcus.md",
+      "sources_count": 10
+    },
+    {
+      "name": "Bruce Kovner",
+      "market": "Global macro",
+      "strategy": "Fundamentals why, technicals when",
+      "risk": "Stop decided first, sets size; never relax risk",
+      "entry_rule": "Price confirmation, breakout from tight range + macro scenario",
+      "exit_rule": "Exit at predefined stop if idea wrong",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://whynext.co/master/kovner-en.html",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/bruce-kovner.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Marty Schwartz",
+      "market": "S&P futures/options/stocks",
+      "strategy": "Short-term technical momentum, 10-day EMA red/green light",
+      "risk": "Know exact dollar uncle point before entry; smaller after big win/loss",
+      "entry_rule": "Long only above/reclaim 10-day EMA; defensive below",
+      "exit_rule": "Cut immediately at preset loss; scaled profits into strength",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/marty-schwartz",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "schwartz_10ema",
+        "rule": "EMA50/200 trend mein EMA10 reclaim + volume>=1; stop 1ATR, target 2R, hold 24h",
+        "note": "asal 10-day EMA red/green light adaptation",
+        "15m": {
+          "closed": 6217,
+          "win": 2133,
+          "lose": 4084,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 34.3,
+          "net_pnl": -795.9758,
+          "gross_pnl": 85.1508,
+          "costs": 881.1282,
+          "expectancy": -0.128,
+          "gross_profit_factor": 1.044,
+          "net_profit_factor": 0.681,
+          "max_drawdown_usdt": 811.198,
+          "long_closed": 2778,
+          "short_closed": 3439
+        },
+        "60m": {
+          "closed": 1816,
+          "win": 644,
+          "lose": 1172,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 35.5,
+          "net_pnl": -187.216,
+          "gross_pnl": 79.329,
+          "costs": 266.545,
+          "expectancy": -0.1031,
+          "gross_profit_factor": 1.068,
+          "net_profit_factor": 0.859,
+          "max_drawdown_usdt": 222.939,
+          "long_closed": 720,
+          "short_closed": 1096
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.08 < 1.25",
+            "OOS Net PF 0.737 < 1.15",
+            "kul expectancy -0.128 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.195 < 1.25",
+            "OOS Net PF 0.984 < 1.15",
+            "kul expectancy -0.1031 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/marty-schwartz.md",
+      "sources_count": 8
+    },
+    {
+      "name": "Mark Minervini",
+      "market": "US growth stocks",
+      "strategy": "SEPA Stage-2 uptrend + fundamentals + low-risk pivot",
+      "risk": "Stop before buying, never widen; cap loss 10% max, small average loss",
+      "entry_rule": "Breakout above pivot of final tight VCP contraction, Trend Template pass",
+      "exit_rule": "Stop below last contraction low; raise to breakeven after R multiple; never average down",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://theprimetrader.com/articles/trade-like-a-stock-market-wizard-summary",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "minervini_pivot",
+        "rule": "LONG sirf: EMA50>EMA200, qeemat dono se oopar, tight contraction (10-candle range<2.5ATR) ke baad prior-10 high breakout + volume>=2; stop contraction low ke neechay (cap 2ATR), target 2R, hold 72h",
+        "note": "SEPA fundamentals candle mein nahi; sirf technical hissa, long-only jaisa asal",
+        "15m": {
+          "closed": 905,
+          "win": 304,
+          "lose": 601,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 33.6,
+          "net_pnl": -133.4976,
+          "gross_pnl": -2.3136,
+          "costs": 131.1843,
+          "expectancy": -0.1475,
+          "gross_profit_factor": 0.996,
+          "net_profit_factor": 0.8,
+          "max_drawdown_usdt": 137.0196,
+          "long_closed": 905,
+          "short_closed": 0
+        },
+        "60m": {
+          "closed": 245,
+          "win": 76,
+          "lose": 169,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 31.0,
+          "net_pnl": -65.072,
+          "gross_pnl": -25.662,
+          "costs": 39.41,
+          "expectancy": -0.2656,
+          "gross_profit_factor": 0.923,
+          "net_profit_factor": 0.819,
+          "max_drawdown_usdt": 73.6017,
+          "long_closed": 245,
+          "short_closed": 0
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.954 < 1.25",
+            "OOS Net PF 0.785 < 1.15",
+            "kul expectancy -0.1475 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.869 < 1.25",
+            "OOS Net PF 0.783 < 1.15",
+            "kul expectancy -0.2656 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/mark-minervini.md",
+      "sources_count": 7
+    },
+    {
+      "name": "William O'Neil",
+      "market": "US growth stocks",
+      "strategy": "CAN SLIM earnings/new/demand/leadership/institutions/uptrend",
+      "risk": "Cut every loss 7-8% below purchase, no exceptions",
+      "entry_rule": "Leader breaking out of sound base on strong volume, confirmed uptrend",
+      "exit_rule": "Sell -7/-8%; most profits +20-25%",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://uptickflow.com/en/learn/can-slim",
+      "confidence": "high",
+      "paper_test": {
+        "strategy_key": "oneil_breakout_volume",
+        "rule": "LONG sirf: EMA50>EMA200 uptrend mein prior-20 high breakout + volume>=2; stop -7.5% (asal 7-8% qaida), target +22.5% (asal 20-25%), hold 7d",
+        "note": "CAN SLIM fundamentals nahi; sirf breakout/volume/stop/target qaida",
+        "15m": {
+          "closed": 411,
+          "win": 153,
+          "lose": 258,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 37.2,
+          "net_pnl": -415.9361,
+          "gross_pnl": -298.7427,
+          "costs": 117.1935,
+          "expectancy": -1.012,
+          "gross_profit_factor": 0.802,
+          "net_profit_factor": 0.735,
+          "max_drawdown_usdt": 555.0147,
+          "long_closed": 411,
+          "short_closed": 0
+        },
+        "60m": {
+          "closed": 195,
+          "win": 76,
+          "lose": 119,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 39.0,
+          "net_pnl": 0.9827,
+          "gross_pnl": 59.4315,
+          "costs": 58.4487,
+          "expectancy": 0.005,
+          "gross_profit_factor": 1.098,
+          "net_profit_factor": 1.002,
+          "max_drawdown_usdt": 141.6799,
+          "long_closed": 195,
+          "short_closed": 0
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.251 < 1.25",
+            "OOS Net PF 0.228 < 1.15",
+            "kul expectancy -1.012 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.0 < 1.25",
+            "OOS Net PF 0.921 < 1.15"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/william-o-neil.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Nicolas Darvas",
+      "market": "US stocks",
+      "strategy": "Darvas Box: new-high stocks breaking tight boxes on rising volume",
+      "risk": "Stop below box bottom, raise below each higher box, never lower",
+      "entry_rule": "Confirmed box, buy-stop above box top on volume expansion",
+      "exit_rule": "Sell below current box bottom/trailing stop",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.thecorporatetrader.com/famous-strategies/darvas-box-theory",
+      "confidence": "high",
+      "paper_test": {
+        "strategy_key": "darvas_box",
+        "rule": "LONG sirf: tight box (20-candle range<3ATR) top breakout + volume>=2; stop prior-10 low neechay (cap 2.5ATR), target 3R, hold 7d",
+        "note": "asal box dinon par; candle adaptation, long-only",
+        "15m": {
+          "closed": 656,
+          "win": 155,
+          "lose": 501,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 23.6,
+          "net_pnl": -169.5326,
+          "gross_pnl": -70.9176,
+          "costs": 98.6152,
+          "expectancy": -0.2584,
+          "gross_profit_factor": 0.881,
+          "net_profit_factor": 0.747,
+          "max_drawdown_usdt": 179.8744,
+          "long_closed": 656,
+          "short_closed": 0
+        },
+        "60m": {
+          "closed": 193,
+          "win": 52,
+          "lose": 141,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 26.9,
+          "net_pnl": -4.5136,
+          "gross_pnl": 29.8751,
+          "costs": 34.3888,
+          "expectancy": -0.0234,
+          "gross_profit_factor": 1.093,
+          "net_profit_factor": 0.987,
+          "max_drawdown_usdt": 87.5366,
+          "long_closed": 193,
+          "short_closed": 0
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.706 < 1.25",
+            "OOS Net PF 0.61 < 1.15",
+            "kul expectancy -0.2584 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 0.812 < 1.25",
+            "OOS Net PF 0.746 < 1.15",
+            "kul expectancy -0.0234 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/nicolas-darvas.md",
+      "sources_count": 14
+    },
+    {
+      "name": "Dan Zanger",
+      "market": "US leading growth stocks",
+      "strategy": "Chart-pattern breakouts + rapid earnings/sales + volume",
+      "risk": "Exit quickly below breakout; never chase >5% above pivot",
+      "entry_rule": "Over pattern trendline/pivot with volume above trend",
+      "exit_rule": "Sell failed breakouts immediately; partial 15-20% rise, hold strongest",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.newtraderu.com/2021/04/15/dan-zanger-ten-trading-rules/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/dan-zanger.md",
+      "sources_count": 12
+    },
+    {
+      "name": "Kristjan Kullamägi",
+      "market": "US momentum stocks/crypto",
+      "strategy": "Momentum stair-step breakouts, Episodic Pivots, parabolic shorts, 10/20 SMA",
+      "risk": "Risk 0.25-1.0% equity/trade; position 10-20%, max 25-30% overnight",
+      "entry_rule": "Opening-range high breakout of tight consolidation after +30-100% move, or >=10% catalyst gap",
+      "exit_rule": "Hard stop low of day max 1 ATR; sell 1/3-1/2 after 3-5 days, breakeven, trail 10/20 SMA",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://tradingplaybooks.com/traders/qullamaggie",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/kristjan-kullamagi.md",
+      "sources_count": 8
+    },
+    {
+      "name": "David Ryan",
+      "market": "US growth stocks",
+      "strategy": "CAN SLIM earnings/relative strength, breakout timing",
+      "risk": "Max ~7% loss/position; start ~5% capital, pyramid winners, never average down",
+      "entry_rule": "Breakout from proper base near pivot on strong volume; pullback 21/50 MA",
+      "exit_rule": "Cut failed breakouts quickly; sell into strength 20-25% zone (summary)",
+      "case": "not-public / no verified entry-exit case — reported ~1,379% compounded 1985-1987, no single trade",
+      "source": "https://www.ebc.com/forex/david-ryan-strategy-1379-three-year-run",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/david-ryan.md",
+      "sources_count": 10
+    },
+    {
+      "name": "Linda Raschke",
+      "market": "Futures/options short-term",
+      "strategy": "Street Smarts setups: Holy Grail pullback, Turtle Soup reversal",
+      "risk": "Defined initial risk point; scale out, exit if fails, no averaging down",
+      "entry_rule": "Holy Grail: ADX14>30 rising, pullback 20 EMA, buy stop above prior high",
+      "exit_rule": "Stop new swing low, tighten advancing; objective prior swing high",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/linda-raschke",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "raschke_holy_grail",
+        "rule": "ADX14>30 + EMA50/200 trend + EMA20 pullback touch pichli 5 mein + reclaim; stop prior-5 swing, target 2R, hold 24h",
+        "note": "Holy Grail published setup; ADX Wilder hisaab",
+        "15m": {
+          "closed": 1986,
+          "win": 680,
+          "lose": 1306,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 34.2,
+          "net_pnl": -263.8443,
+          "gross_pnl": 21.5466,
+          "costs": 285.3914,
+          "expectancy": -0.1329,
+          "gross_profit_factor": 1.024,
+          "net_profit_factor": 0.755,
+          "max_drawdown_usdt": 271.5468,
+          "long_closed": 904,
+          "short_closed": 1082
+        },
+        "60m": {
+          "closed": 507,
+          "win": 164,
+          "lose": 343,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 32.3,
+          "net_pnl": -136.1689,
+          "gross_pnl": -59.3276,
+          "costs": 76.8413,
+          "expectancy": -0.2686,
+          "gross_profit_factor": 0.872,
+          "net_profit_factor": 0.735,
+          "max_drawdown_usdt": 162.6185,
+          "long_closed": 221,
+          "short_closed": 286
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.025 < 1.25",
+            "OOS Net PF 0.799 < 1.15",
+            "kul expectancy -0.1329 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.081 < 1.25",
+            "OOS Net PF 0.921 < 1.15",
+            "kul expectancy -0.2686 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/linda-raschke.md",
+      "sources_count": 23
+    },
+    {
+      "name": "Larry Williams",
+      "market": "Futures",
+      "strategy": "Mechanical systematic: COT, seasonality, Williams %R, volatility breakout",
+      "risk": "No more than 2-3% account/trade, at least 2-3 confirming factors (source)",
+      "entry_rule": "Multiple factors align: COT/seasonality/%R/volatility breakout",
+      "exit_rule": "%R/system exit; reduced size near year-end 1987 to protect gains",
+      "case": "1987 World Cup: $10,000 to $1,147,607 (11,376% net, organizer-reported), peaked >$2.1M mid-year; complete trade series not public",
+      "source": "https://www.edgepedia.org/larry-r-williams",
+      "confidence": "medium",
+      "paper_test": {
+        "strategy_key": "williams_pct_r",
+        "rule": "EMA50/200 trend mein Williams %R(14) -80 oopar cross long / -20 neechay cross short + volume>=1.5; stop 1.5ATR, target 2R, hold 24h",
+        "note": "COT/seasonality candle data mein nahi; sirf %R + volatility/volume hissa — adhoori adaptation saaf",
+        "15m": {
+          "closed": 2124,
+          "win": 750,
+          "lose": 1374,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 35.3,
+          "net_pnl": -267.2706,
+          "gross_pnl": 38.1535,
+          "costs": 305.4246,
+          "expectancy": -0.1258,
+          "gross_profit_factor": 1.039,
+          "net_profit_factor": 0.774,
+          "max_drawdown_usdt": 273.125,
+          "long_closed": 926,
+          "short_closed": 1198
+        },
+        "60m": {
+          "closed": 557,
+          "win": 199,
+          "lose": 358,
+          "breakeven": 0,
+          "liquidation": 0,
+          "win_rate_pct": 35.7,
+          "net_pnl": -98.1198,
+          "gross_pnl": -13.4185,
+          "costs": 84.7013,
+          "expectancy": -0.1762,
+          "gross_profit_factor": 0.975,
+          "net_profit_factor": 0.835,
+          "max_drawdown_usdt": 121.1046,
+          "long_closed": 199,
+          "short_closed": 358
+        },
+        "15m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.018 < 1.25",
+            "OOS Net PF 0.787 < 1.15",
+            "kul expectancy -0.1258 manfi/sifar"
+          ]
+        },
+        "60m_gate": {
+          "passed": false,
+          "reasons": [
+            "OOS Gross PF 1.028 < 1.25",
+            "OOS Net PF 0.892 < 1.15",
+            "kul expectancy -0.1762 manfi/sifar"
+          ]
+        }
+      },
+      "case_file": "docs/trader-cases/larry-williams.md",
+      "sources_count": 19
+    },
+    {
+      "name": "Al Brooks",
+      "market": "E-mini S&P 5m price action",
+      "strategy": "Bar-by-bar price action, 20 EMA; trend with trend, range buy low sell high",
+      "risk": "Trader's Equation positive; reward>=risk; never double up after losses",
+      "entry_rule": "H2/L2 second pullback to 20 EMA; buy stop above signal bar",
+      "exit_rule": "Scalp 1-1.5x risk, swing measured move 2-4x; partial + breakeven",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.onetrend.app/books/en/al-brooks-price-action-summary.html",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/al-brooks.md",
+      "sources_count": 14
+    },
+    {
+      "name": "Bill Lipschutz",
+      "market": "FX G10/options",
+      "strategy": "Discretionary macro FX scenarios via options, price-action check",
+      "risk": "Define max loss before entry, ~3:1 ideal, avoid correlated concentration, cut size losing streak",
+      "entry_rule": "Start small, add as market confirms scenario",
+      "exit_rule": "Lighten as fundamentals/price change; exit if premise lost",
+      "case": "not-public / no verified entry-exit case — reported >$300M/yr for Salomon mid-1980s, no single trade",
+      "source": "https://openmarketjournal.com/learn/giants/bill-lipschutz",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/bill-lipschutz.md",
+      "sources_count": 11
+    },
+    {
+      "name": "Andrew Krieger",
+      "market": "FX options",
+      "strategy": "Aggressive currency options on vulnerable currency after crash",
+      "risk": "FAILURE-LESSON scale: reported $700M limit, up to 400:1 options leverage — bot mein mana",
+      "entry_rule": "Short NZD via put options late Oct 1987 after Black Monday",
+      "exit_rule": "Cover after NZD fell ~5% in hours (reported)",
+      "case": "Kiwi trade 1987: short NZD, NZD fell ~5% in hours, Bankers Trust profit ~$300M reported (press/own account, not bank records); bonus ~$3M reported",
+      "source": "https://www.investopedia.com/articles/forex/100515/these-are-most-famous-forex-traders-ever.asp",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/andrew-krieger.md",
+      "sources_count": 8
+    },
+    {
+      "name": "Peter Brandt",
+      "market": "Global futures/FX/crypto charts",
+      "strategy": "Classical charting rectangles/triangles/head-shoulders, weekly to daily",
+      "risk": "Planned loss small % capital, size back from stop; 0.6-1% cited",
+      "entry_rule": "Decisive breakout through pattern boundary, buy-stop threshold",
+      "exit_rule": "Stop at pattern invalidation; breakeven ~1 week; partial at measured objective",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://openmarketjournal.com/learn/giants/peter-brandt",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/peter-brandt.md",
+      "sources_count": 10
+    },
+    {
+      "name": "Arthur Hayes",
+      "market": "Crypto macro",
+      "strategy": "Macro liquidity thesis: dollar liquidity expansion = long crypto",
+      "risk": "Directional book 5-10% of assets (interview summary)",
+      "entry_rule": "Add risk when dollar liquidity expands; no mechanical price entry in source",
+      "exit_rule": "Reduce when liquidity thesis changes; no mechanical exit in source",
+      "case": "not-public / no verified entry-exit case — interview summary claims 140% return that year on directional book, no trade entry/exit",
+      "source": "https://www.odaily.news/en/post/5214603",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/arthur-hayes.md",
+      "sources_count": 18
+    },
+    {
+      "name": "GCR (Gigantic Rebirth)",
+      "market": "Crypto perps/altcoins",
+      "strategy": "Contrarian/reflexivity: fade crowded euphoric narratives, unlocks/distribution",
+      "risk": "Small exposure, predefined stop, avoid high leverage (secondary summary)",
+      "entry_rule": "Sentiment/leverage extremes + structural sellers, position opposite crowd",
+      "exit_rule": "Close if narrative backed by real fundamentals/flows",
+      "case": "Partial: Mar 2022 $10M wager LUNA below $92.40 within a year escrowed via Cobie + reported additional $10M short; settlement profit not in source",
+      "source": "https://www.htx.com.hr/feed/community/22622467?comment=1",
+      "confidence": "low",
+      "case_file": "docs/trader-cases/gcr-gigantic-rebirth.md",
+      "sources_count": 8
+    },
+    {
+      "name": "Hsaka",
+      "market": "Crypto perps",
+      "strategy": "Short-term price-action/market-structure, leverage/crowding/funding/liquidations",
+      "risk": "No reliable public size/stop record; small positions, pre-set exits for style",
+      "entry_rule": "Key highs/lows break and hold (themes only, no formal rulebook)",
+      "exit_rule": "Not published formal rulebook",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://world-live-iota.vercel.app/master/hsaka-en.html",
+      "confidence": "low",
+      "case_file": "docs/trader-cases/hsaka.md",
+      "sources_count": 11
+    },
+    {
+      "name": "Cobie (Jordan Fish)",
+      "market": "Crypto tokens/launches",
+      "strategy": "Fundamentals/valuation: mcap vs FDV, unlocks, float, incentives",
+      "risk": "Track unlocks/float; beware low-float high-valuation launches",
+      "entry_rule": "Don't chase overpriced launches; wait better entry or sit out",
+      "exit_rule": "Not publicly documented",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://world-live-iota.vercel.app/master/cobie-en.html",
+      "confidence": "low",
+      "case_file": "docs/trader-cases/cobie-jordan-fish.md",
+      "sources_count": 22
+    },
+    {
+      "name": "Andrew Kang",
+      "market": "Crypto venture/tokens",
+      "strategy": "Early S-class teams, accumulate ownership, contrarian macro timing",
+      "risk": "Accumulate after 5-10x if conviction high (own post); no fixed stop stated",
+      "entry_rule": "Early teams excellent product, accumulate before liquidity scale",
+      "exit_rule": "Sell when market overheats (no precise trigger)",
+      "case": "not-public / no verified entry-exit case — own post claims $50k 2018 portfolio grew to fund-comparable by mid-2021, no verified single trade",
+      "source": "https://www.bitget.com/news/detail/12560603906924",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/andrew-kang.md",
+      "sources_count": 11
+    },
+    {
+      "name": "Mike Novogratz",
+      "market": "Macro/crypto Galaxy Digital",
+      "strategy": "Top-down macro, Bitcoin digital store of value, institutional adoption",
+      "risk": "Recommended 2-5% crypto allocation retail; thirds BTC/ETH/venture (reported)",
+      "entry_rule": "Accumulate early institutional thesis; named levels/ranges public",
+      "exit_rule": "No mechanical exit in source",
+      "case": "not-public / no verified entry-exit case — reported made $250M crypto 2016-2017; 20% net worth BTC/ETH by 2017 (reported)",
+      "source": "https://seedlist.com/investors/mike-novogratz",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/mike-novogratz.md",
+      "sources_count": 16
+    },
+    {
+      "name": "Dan Morehead",
+      "market": "Crypto Pantera Capital",
+      "strategy": "Blockchain venture + liquid tokens, macro background",
+      "risk": "Diversified funds; concentrated SOL position reported 2025",
+      "entry_rule": "Early institutional vehicle; bought BTC ~$65 in 2013 launch",
+      "exit_rule": "Long-term hold/venture exits; no single-trade rule in source",
+      "case": "Pantera Bitcoin Fund launched 2013 BTC ~$65, rose >$1,000 by year-end (reported); lifetime return reported 131,165% net fees late 2024 — fund-level, not single trade exit",
+      "source": "https://seedlist.com/investors/dan-morehead",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/dan-morehead.md",
+      "sources_count": 17
+    },
+    {
+      "name": "Kyle Samani",
+      "market": "Crypto venture/liquid",
+      "strategy": "Thesis-driven: open finance/Web3, market structure/network effects",
+      "risk": "Concentrated high-conviction bets, not broad diversification",
+      "entry_rule": "Thesis+market structure+network effects align; doubled Solana",
+      "exit_rule": "Not stated in source",
+      "case": "not-public / no verified entry-exit case — Multicoin led Solana seed Mar 2018 at $0.04/SOL per source, no exit/profit given",
+      "source": "https://en.theblockbeats.news/news/27380",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/kyle-samani.md",
+      "sources_count": 16
+    },
+    {
+      "name": "Ari Paul",
+      "market": "Crypto hedge fund/derivatives",
+      "strategy": "Probability-weighted risk-sized exposure, asymmetric upside",
+      "risk": "Size by position: e.g. 1% BTC vs half savings; avoid uncompensated risk",
+      "entry_rule": "Size so expected return/risk favorable; sometimes flat is best",
+      "exit_rule": "Probability-weighted rebalance/flat; no fixed rule in source",
+      "case": "Reported Dec 2017 $1M BTC options position expiring 28 Dec 2018, described almost guaranteed total loss; Paul confirmed to CNBC as risk management; final P/L not verified",
+      "source": "https://news.bitcoin.com/1-million-btc-options-position-set-to-expire-on-dec-28/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/ari-paul.md",
+      "sources_count": 15
+    },
+    {
+      "name": "Willy Woo",
+      "market": "Bitcoin on-chain",
+      "strategy": "NVT ratio valuation (mcap/on-chain volume), crypto P/E",
+      "risk": "High NVT ~70+ overvaluation risk; low ~30-50 accumulation zone (indicator)",
+      "entry_rule": "Low NVT vs usage = undervaluation signal (analytical)",
+      "exit_rule": "High NVT = price outpaced utility (analytical)",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.spark.money/glossary/nvt-ratio",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/willy-woo.md",
+      "sources_count": 15
+    },
+    {
+      "name": "Raoul Pal",
+      "market": "Global macro/crypto",
+      "strategy": "Liquidity-first macro: global liquidity/debt cycle drives crypto/tech",
+      "risk": "Size for volatility; beginner rules: no leverage, quality tokens, avoid FOMO",
+      "entry_rule": "Accumulate when liquidity supports risk assets; avoid FOMO chase",
+      "exit_rule": "Cycle risk overlay; no precise trigger in source",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.institutionalinvestor.com/article/why-raoul-pal-went-all-crypto-and-where-he-sees-it-going-next",
+      "confidence": "high",
+      "case_file": "docs/trader-cases/raoul-pal.md",
+      "sources_count": 12
+    },
+    {
+      "name": "Su Zhu",
+      "market": "Crypto hedge fund 3AC (loss case)",
+      "strategy": "High-conviction leveraged concentrated crypto bets, borrowed billions",
+      "risk": "RISK FAILURE: leverage + concentration + no risk framework (MAS finding reported)",
+      "entry_rule": "Concentrated long LUNA/GBTC/stETH with borrowed money",
+      "exit_rule": "Forced liquidation 27 Jun 2022 BVI court order",
+      "case": "3AC collapse: ~$200M Luna position Feb 2022 rendered near worthless May 2022; creditor claims $3.5B; losses >$4.2B 2021-2022 reported",
+      "source": "https://en.wikipedia.org/wiki/Three_Arrows_Capital",
+      "confidence": "high",
+      "case_file": "docs/trader-cases/su-zhu.md",
+      "sources_count": 14
+    },
+    {
+      "name": "Tom Sosnoff",
+      "market": "Listed options",
+      "strategy": "Sell short strangles OTM puts/calls, IV mean reversion",
+      "risk": "Liquid underlyings, control size, avoid IV Rank <30",
+      "entry_rule": "IV Rank >50 preferred, ~20 delta, ~45 DTE",
+      "exit_rule": "Close <=50% max profit; manage/roll near 21 DTE",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.thetaprofits.com/tom-sosnoffs-favorite-options-strategy-why-he-embraces-unlimited-risk/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/tom-sosnoff.md",
+      "sources_count": 13
+    },
+    {
+      "name": "Victor Niederhoffer",
+      "market": "S&P options/Thai (loss case)",
+      "strategy": "Statistical contrarian, selling OTM S&P puts",
+      "risk": "RISK FAILURE: excessive leverage short-vol; bigger put sales to recover Thai loss",
+      "entry_rule": "Sold ~20,000 S&P put contracts ~$4.15B notional (source)",
+      "exit_rule": "Forced covering/liquidation margin calls 27 Oct 1997 fall",
+      "case": "Puts sold $4-6, low $0.60, rose to $16; nearly $100M client capital lost one day reported, after ~$50M Thai loss",
+      "source": "https://app.porterandcompany.com/article/the-dark-side-of-options-trading",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/victor-niederhoffer.md",
+      "sources_count": 10
+    },
+    {
+      "name": "Nick Leeson",
+      "market": "Nikkei futures/options (loss case)",
+      "strategy": "Unauthorized directional futures/options, hidden error account 88888",
+      "risk": "RISK FAILURE: no stop, doubling to recover, hid losses, front+back office same person",
+      "entry_rule": "Short straddle 16 Jan 1995 betting stability overnight (source)",
+      "exit_rule": "Forced collapse; fled 23 Feb 1995, Barings bankrupt 26 Feb 1995",
+      "case": "Losses £827M (~$1.4B) reported, twice Barings trading capital; Kobe earthquake 17 Jan 1995 crashed Nikkei against position",
+      "source": "https://www.investopedia.com/ask/answers/08/nick-leeson-barings-bank.asp",
+      "confidence": "high",
+      "case_file": "docs/trader-cases/nick-leeson.md",
+      "sources_count": 5
+    },
+    {
+      "name": "Julian Robertson",
+      "market": "Long/short equity Tiger",
+      "strategy": "Long best stocks, short worst, deep fundamental research",
+      "risk": "Price must match value; close fund rather than chase bubble",
+      "entry_rule": "Well-run companies sensible price long; weakening/expensive short",
+      "exit_rule": "Exit/close when market not understood; returned capital 30 Mar 2000",
+      "case": "not-public / no verified entry-exit case — Tiger $8M 1980 to $22B peak, reported 31.7%/yr 18 years after fees (summary)",
+      "source": "https://www.investopedia.com/terms/j/julian-robertson.asp",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/julian-robertson.md",
+      "sources_count": 10
+    },
+    {
+      "name": "Bill Hwang",
+      "market": "US equities swaps Archegos (loss case)",
+      "strategy": "Concentrated leveraged longs via total-return swaps",
+      "risk": "RISK FAILURE: hidden concentration/leverage, no bank saw full exposure",
+      "entry_rule": "Large economic long via swaps not direct shares",
+      "exit_rule": "Banks liquidated after margin default 26 Mar 2021",
+      "case": "ViacomCBS -27% 26 Mar 2021 in liquidations; Hwang loss est. $8B/10 days WSJ or $20B/2 days Bloomberg (conflicting reported)",
+      "source": "https://en.wikipedia.org/wiki/Archegos_Capital_Management",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/bill-hwang.md",
+      "sources_count": 15
+    },
+    {
+      "name": "James Cordier",
+      "market": "Options premium selling (loss case)",
+      "strategy": "Theta/premium selling",
+      "risk": "RISK FAILURE: concentration, inadequate hedging, sizing on historical vol (source grouping)",
+      "entry_rule": "Not documented in retrieved source",
+      "exit_rule": "Not documented in retrieved source",
+      "case": "Source describes $150M collapse and Catastrophic Loss Event email to 290 clients; no verified individual entry/exit",
+      "source": "https://www.navnoorbawaresearch.com/p/how-hedge-funds-monetise-options",
+      "confidence": "low",
+      "case_file": "docs/trader-cases/james-cordier.md",
+      "sources_count": 7
+    },
+    {
+      "name": "Karen Bruton",
+      "market": "Index options (loss case)",
+      "strategy": "Sell index strangles OTM puts/calls",
+      "risk": "RISK FAILURE: rolling to defer realized losses (SEC allegations summary)",
+      "entry_rule": "Sell OTM index puts+calls short strangle",
+      "exit_rule": "Roll losers, month-end gain realization pushing losses later (alleged)",
+      "case": "SEC alleged >$50M unrealized losses; settled Sep 2018 no admission, $1.24M disgorgement + $250k penalty",
+      "source": "https://www.backtoast.com/famous-put-sellers",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/karen-bruton.md",
+      "sources_count": 8
+    },
+    {
+      "name": "Navinder Singh Sarao",
+      "market": "CME E-mini S&P (illegal case)",
+      "strategy": "Illegal spoofing/dynamic layering — MANA hai, sirf warning case",
+      "risk": "RISK/LEGAL FAILURE: manipulation, permanent bans",
+      "entry_rule": "4-6 huge sell orders away from ask (admitted conduct)",
+      "exit_rule": "Cancel spoof orders before execution",
+      "case": "Admitted artificial imbalance incl 6 May 2010 Flash Crash; >$38M sanctions incl $12,871,587.26 disgorgement (court/CFTC source)",
+      "source": "http://business.cch.com/srd/pr7486-16-11182016.pdf",
+      "confidence": "high",
+      "case_file": "docs/trader-cases/navinder-singh-sarao.md",
+      "sources_count": 7
+    },
+    {
+      "name": "Paul Rotter",
+      "market": "Eurex Bund futures scalping",
+      "strategy": "Very-short-term order-book scalping/market-making",
+      "risk": "Scale back losing, aggressive winning (source)",
+      "entry_rule": "Large order one side, others join, cancel and reverse as price approaches",
+      "exit_rule": "Scalp next 3-5 ticks",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://www.earn2trade.com/blog/paul-rotter/",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/paul-rotter.md",
+      "sources_count": 5
+    },
+    {
+      "name": "Tom Baldwin",
+      "market": "CBOT T-bond futures pit",
+      "strategy": "Pit scalping, tape/order-flow/crowd behavior",
+      "risk": "Scalping keeps mistakes small; wait when uncertain",
+      "entry_rule": "Contrarian when crowd overconfident/price fails react to news",
+      "exit_rule": "Wait favorable exit after decision; pyramid only profitable",
+      "case": "not-public / no verified entry-exit case",
+      "source": "https://en.forexclub.pl/Tom-Baldwin--the-man-who-could-move-the-bond-market/",
+      "confidence": "low",
+      "case_file": "docs/trader-cases/tom-baldwin.md",
+      "sources_count": 7
+    },
+    {
+      "name": "John Paulson",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/John_Paulson",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/john-paulson.md",
+      "sources_count": 12
+    },
+    {
+      "name": "Michael Burry",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Michael_Burry",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/michael-burry.md",
+      "sources_count": 16
+    },
+    {
+      "name": "David Einhorn",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://iwpfinance.com/case-studies/david-einhorn-greenlight",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/david-einhorn.md",
+      "sources_count": 20
+    },
+    {
+      "name": "Blair Hull",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Blair_Hull",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/blair-hull.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Toby Crabel",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Toby_Crabel",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/toby-crabel.md",
+      "sources_count": 12
+    },
+    {
+      "name": "Jeff Yass",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Jeff_Yass",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/jeff-yass.md",
+      "sources_count": 10
+    },
+    {
+      "name": "David Shaw",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/David_E._Shaw",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/david-shaw.md",
+      "sources_count": 15
+    },
+    {
+      "name": "Cliff Asness",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Cliff_Asness",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/cliff-asness.md",
+      "sources_count": 13
+    },
+    {
+      "name": "Israel Englander",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Israel_Englander",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/israel-englander.md",
+      "sources_count": 9
+    },
+    {
+      "name": "Boaz Weinstein",
+      "market": "see case file",
+      "strategy": "see case file",
+      "risk": "see case file",
+      "entry_rule": "see case file",
+      "exit_rule": "see case file",
+      "case": "public case in case file; exact fills not-public where stated",
+      "source": "https://en.wikipedia.org/wiki/Boaz_Weinstein",
+      "confidence": "medium",
+      "case_file": "docs/trader-cases/boaz-weinstein.md",
+      "sources_count": 10
     }
-   }
-  },
-  {
-   "name": "Paul Tudor Jones",
-   "market": "Global macro futures/FX",
-   "strategy": "Discretionary macro + technical timing, 200-day MA trend filter",
-   "risk": "Defense first; reported 5:1 reward-to-risk, cut losses aggressively",
-   "entry_rule": "Probe first, add as thesis confirms; right side of 200-day MA",
-   "exit_rule": "Cut quickly if wrong; cover when thesis done",
-   "case": "Black Monday 1987: short index futures before 19 Oct 1987, S&P reportedly -20.5% that day; fund reportedly +125.9% in 1987, gain est. ~$100M (reported, not audited)",
-   "source": "https://marketpedia.co/case-studies/paul-tudor-jones-1987",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "ptj_200ma_probe",
-    "rule": "close EMA200 reclaim/cross sahi simt + volume>=1; stop 1.5ATR, target 5R (reported 5:1), hold 7d",
-    "note": "asal 200-day MA; yahan EMA200 candle par adaptation",
-    "15m": {
-     "closed": 2539,
-     "win": 444,
-     "lose": 2095,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 17.5,
-     "net_pnl": -355.9898,
-     "gross_pnl": 22.2839,
-     "costs": 378.2743,
-     "expectancy": -0.1402,
-     "gross_profit_factor": 1.015,
-     "net_profit_factor": 0.805,
-     "max_drawdown_usdt": 366.7504,
-     "long_closed": 1327,
-     "short_closed": 1212
-    },
-    "60m": {
-     "closed": 661,
-     "win": 110,
-     "lose": 551,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 16.6,
-     "net_pnl": -162.369,
-     "gross_pnl": -47.099,
-     "costs": 115.27,
-     "expectancy": -0.2456,
-     "gross_profit_factor": 0.942,
-     "net_profit_factor": 0.82,
-     "max_drawdown_usdt": 177.8013,
-     "long_closed": 331,
-     "short_closed": 330
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.103 < 1.25",
-      "OOS Net PF 0.893 < 1.15",
-      "kul expectancy -0.1402 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.857 < 1.25",
-      "OOS Net PF 0.765 < 1.15",
-      "kul expectancy -0.2456 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "George Soros",
-   "market": "Global macro/FX",
-   "strategy": "Reflexivity macro, flawed consensus/unsustainable peg, size by conviction",
-   "risk": "Asymmetry first: limited downside vs large upside",
-   "entry_rule": "Catalyst/policy divergence makes consensus untenable",
-   "exit_rule": "Hold until thesis resolves/peg breaks, then cover",
-   "case": "Black Wednesday 16 Sep 1992: reportedly short ~$10B sterling, sterling fell ~15% vs mark (reported), profit ~$1B (reported)",
-   "source": "https://fintrev.com/finance/people/george-soros-black-wednesday",
-   "confidence": "medium"
-  },
-  {
-   "name": "Stanley Druckenmiller",
-   "market": "Global macro",
-   "strategy": "Top-down liquidity/central-bank regime, concentrate best expression",
-   "risk": "Position sizing 70-80% of equation (reported); cut losses, press winners",
-   "entry_rule": "Catalyst + liquidity/price timing align, press when confirmed",
-   "exit_rule": "Total exit when thesis decays/policy shifts",
-   "case": "1992 pound trade as Quantum lead: position ~$10B, profit widely reported >$1B (estimates vary)",
-   "source": "https://www.pensionfund.co.za/financial-planners/stanley-druckenmiller-the-investor-behind-the-30-year-record-and-what-retirees-can-learn-from-him/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Jim Simons",
-   "market": "Quant multi-market",
-   "strategy": "Automated statistical models, many small edges, thousands of trades",
-   "risk": "Diversify many small positions, cap fund size, control costs, never override model",
-   "entry_rule": "Model signal only",
-   "exit_rule": "Signal decay/reversal; retire decaying signals",
-   "case": "not-public / no verified entry-exit case — Medallion reported ~66% p.a. before fees 1988-2018 (reported, not audited public)",
-   "source": "https://finabase.io/learn/articles/jim-simons-and-renaissance-technologies",
-   "confidence": "medium"
-  },
-  {
-   "name": "Ray Dalio",
-   "market": "Global macro/risk parity",
-   "strategy": "Systematic macro debt-cycle models; All Weather risk balance",
-   "risk": "Balance risk not dollars; diversify uncorrelated streams",
-   "entry_rule": "Model macro bets / hold all-environment assets, rebalance risk",
-   "exit_rule": "Systematic rebalance/model change",
-   "case": "not-public / no verified entry-exit case — Pure Alpha reported +9.5% in 2008 (reported)",
-   "source": "https://finabase.io/learn/articles/ray-dalio-and-bridgewater",
-   "confidence": "medium"
-  },
-  {
-   "name": "David Tepper",
-   "market": "Distressed credit/equities",
-   "strategy": "Buy bankruptcy-priced claims when backstop makes payoff asymmetric",
-   "risk": "Downside priced in, policy caps loss vs multi-fold upside",
-   "entry_rule": "Cheapest capital-structure claim in panic with backstop signal",
-   "exit_rule": "Hold through recovery repricing",
-   "case": "Early 2009: BAC common below $3, preferreds reported 12c/$; AIG mortgage bonds ~$1B at 9c, later ~93c Sep 2010 (reported); Appaloosa reportedly +132.7% 2009",
-   "source": "https://holdlens.com/learn/tepper-bank-stocks-2009/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Steve Cohen",
-   "market": "US equities multi-strategy",
-   "strategy": "Information edge, short-term catalyst trading, many sector teams",
-   "risk": "Cut losses fast, central risk oversight, short holding periods",
-   "entry_rule": "Catalyst (earnings/deal/trial) with research edge, decide quickly",
-   "exit_rule": "Exit quickly when view changes",
-   "case": "not-public / no verified entry-exit case — SAC reportedly ~30%/yr from 1992 (estimates); SAC pleaded guilty 2013, paid $1.8B, Cohen not criminally charged",
-   "source": "https://world-live-iota.vercel.app/master/steve-cohen-en.html",
-   "confidence": "medium"
-  },
-  {
-   "name": "Ken Griffin",
-   "market": "Multi-strategy/market-making",
-   "strategy": "Independent pods, central risk book; originally convertible arbitrage",
-   "risk": "Diversify strategies/teams, position limits, stress tests",
-   "entry_rule": "Team-specific; long underpriced convertible, short stock hedge",
-   "exit_rule": "Risk-system driven reduction on limit breach",
-   "case": "not-public / no verified entry-exit case — Wellington reported 19.2% avg annual since 1990 (summary); flagship reported -55% 2008",
-   "source": "https://www.fool.com/investing/how-to-invest/famous-investors/citadel/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Ed Seykota",
-   "market": "Futures systematic",
-   "strategy": "Computerized trend-following EMA crossover/channel breakout, react not predict",
-   "risk": "Reported <1% risk/trade, cap portfolio heat",
-   "entry_rule": "Mechanical signal in trend direction, buy next open",
-   "exit_rule": "Reverse crossover/trend ends/stop hit",
-   "case": "not-public / no verified entry-exit case — client account $5,000 1972 to >250,000% by 1988 reported in Market Wizards, no third-party audit in summary",
-   "source": "https://www.tradepiko.com/blog/ed-seykota-trading-strategy",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "seykota_ema_cross",
-    "rule": "EMA20 EMA50 cross + qeemat EMA200 sahi taraf; stop 1.5ATR, target 4R, hold 7d",
-    "note": "asal EMA crossover/channel; period public nahi, 20/50 aam adaptation",
-    "15m": {
-     "closed": 2624,
-     "win": 489,
-     "lose": 2135,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 18.6,
-     "net_pnl": -589.9169,
-     "gross_pnl": -204.5897,
-     "costs": 385.3278,
-     "expectancy": -0.2248,
-     "gross_profit_factor": 0.867,
-     "net_profit_factor": 0.682,
-     "max_drawdown_usdt": 590.1583,
-     "long_closed": 1170,
-     "short_closed": 1454
-    },
-    "60m": {
-     "closed": 752,
-     "win": 178,
-     "lose": 574,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 23.7,
-     "net_pnl": 22.3537,
-     "gross_pnl": 148.5887,
-     "costs": 126.235,
-     "expectancy": 0.0297,
-     "gross_profit_factor": 1.17,
-     "net_profit_factor": 1.023,
-     "max_drawdown_usdt": 122.7738,
-     "long_closed": 324,
-     "short_closed": 428
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.938 < 1.25",
-      "OOS Net PF 0.754 < 1.15",
-      "kul expectancy -0.2248 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.205 < 1.25",
-      "OOS Net PF 1.071 < 1.15"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Richard Dennis",
-   "market": "Liquid futures",
-   "strategy": "Mechanical Turtle trend-following, no forecasting",
-   "risk": "1N move ~1% equity, 2N stop ~2%/unit, max 4 units/market",
-   "entry_rule": "20-day breakout (skip if prior would win) / 55-day always; add +0.5N",
-   "exit_rule": "Opposite 10/20-day channel or 2N stop",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/richard-dennis",
-   "confidence": "high",
-   "paper_test": {
-    "strategy_key": "dennis_turtle_20",
-    "rule": "20-candle breakout; stop 2ATR (2N), exit opposite 10-candle channel ya 6R cap, hold 7d",
-    "note": "asal 20-day/10-day; candle par wohi ginti",
-    "15m": {
-     "closed": 7321,
-     "win": 1881,
-     "lose": 5440,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 25.7,
-     "net_pnl": -1181.5031,
-     "gross_pnl": -113.4684,
-     "costs": 1068.0365,
-     "expectancy": -0.1614,
-     "gross_profit_factor": 0.972,
-     "net_profit_factor": 0.758,
-     "max_drawdown_usdt": 1227.8438,
-     "long_closed": 3599,
-     "short_closed": 3722
-    },
-    "60m": {
-     "closed": 2092,
-     "win": 615,
-     "lose": 1477,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 29.4,
-     "net_pnl": -279.9316,
-     "gross_pnl": 64.5059,
-     "costs": 344.4375,
-     "expectancy": -0.1338,
-     "gross_profit_factor": 1.028,
-     "net_profit_factor": 0.891,
-     "max_drawdown_usdt": 460.2735,
-     "long_closed": 1034,
-     "short_closed": 1058
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.056 < 1.25",
-      "OOS Net PF 0.843 < 1.15",
-      "kul expectancy -0.1614 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.966 < 1.25",
-      "OOS Net PF 0.845 < 1.15",
-      "kul expectancy -0.1338 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "William Eckhardt",
-   "market": "Broad liquid futures",
-   "strategy": "Systematic quant trend, volatility sizing, fat tails",
-   "risk": "Scale inversely to volatility; reduce in drawdowns",
-   "entry_rule": "Clean price breakout, Turtle channels",
-   "exit_rule": "Opposite-channel exit/2N stop",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/william-eckhardt",
-   "confidence": "medium"
-  },
-  {
-   "name": "Larry Hite",
-   "market": "Diversified futures ~20 markets",
-   "strategy": "Systematic trend, asymmetric bets, known worst-case loss",
-   "risk": "Never risk >~1% equity on single trade",
-   "entry_rule": "Breakout signal only if predefined loss fits cap",
-   "exit_rule": "Preset stop; trailing exit lets winners run",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/larry-hite",
-   "confidence": "medium"
-  },
-  {
-   "name": "Michael Marcus",
-   "market": "Commodity futures",
-   "strategy": "Trend-following concentrated when fundamentals+technicals+tone align",
-   "risk": "Cut losers fast/small; size only high conviction",
-   "entry_rule": "Price confirms view, breaks resistance; never pick bottoms",
-   "exit_rule": "Exit when doubtful/losing; stay with winners",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://kagels-trading.com/blog/michael-marcus/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Bruce Kovner",
-   "market": "Global macro",
-   "strategy": "Fundamentals why, technicals when",
-   "risk": "Stop decided first, sets size; never relax risk",
-   "entry_rule": "Price confirmation, breakout from tight range + macro scenario",
-   "exit_rule": "Exit at predefined stop if idea wrong",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://whynext.co/master/kovner-en.html",
-   "confidence": "medium"
-  },
-  {
-   "name": "Marty Schwartz",
-   "market": "S&P futures/options/stocks",
-   "strategy": "Short-term technical momentum, 10-day EMA red/green light",
-   "risk": "Know exact dollar uncle point before entry; smaller after big win/loss",
-   "entry_rule": "Long only above/reclaim 10-day EMA; defensive below",
-   "exit_rule": "Cut immediately at preset loss; scaled profits into strength",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/marty-schwartz",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "schwartz_10ema",
-    "rule": "EMA50/200 trend mein EMA10 reclaim + volume>=1; stop 1ATR, target 2R, hold 24h",
-    "note": "asal 10-day EMA red/green light adaptation",
-    "15m": {
-     "closed": 6217,
-     "win": 2133,
-     "lose": 4084,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 34.3,
-     "net_pnl": -795.9758,
-     "gross_pnl": 85.1508,
-     "costs": 881.1282,
-     "expectancy": -0.128,
-     "gross_profit_factor": 1.044,
-     "net_profit_factor": 0.681,
-     "max_drawdown_usdt": 811.198,
-     "long_closed": 2778,
-     "short_closed": 3439
-    },
-    "60m": {
-     "closed": 1816,
-     "win": 644,
-     "lose": 1172,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 35.5,
-     "net_pnl": -187.216,
-     "gross_pnl": 79.329,
-     "costs": 266.545,
-     "expectancy": -0.1031,
-     "gross_profit_factor": 1.068,
-     "net_profit_factor": 0.859,
-     "max_drawdown_usdt": 222.939,
-     "long_closed": 720,
-     "short_closed": 1096
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.08 < 1.25",
-      "OOS Net PF 0.737 < 1.15",
-      "kul expectancy -0.128 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.195 < 1.25",
-      "OOS Net PF 0.984 < 1.15",
-      "kul expectancy -0.1031 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Mark Minervini",
-   "market": "US growth stocks",
-   "strategy": "SEPA Stage-2 uptrend + fundamentals + low-risk pivot",
-   "risk": "Stop before buying, never widen; cap loss 10% max, small average loss",
-   "entry_rule": "Breakout above pivot of final tight VCP contraction, Trend Template pass",
-   "exit_rule": "Stop below last contraction low; raise to breakeven after R multiple; never average down",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://theprimetrader.com/articles/trade-like-a-stock-market-wizard-summary",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "minervini_pivot",
-    "rule": "LONG sirf: EMA50>EMA200, qeemat dono se oopar, tight contraction (10-candle range<2.5ATR) ke baad prior-10 high breakout + volume>=2; stop contraction low ke neechay (cap 2ATR), target 2R, hold 72h",
-    "note": "SEPA fundamentals candle mein nahi; sirf technical hissa, long-only jaisa asal",
-    "15m": {
-     "closed": 905,
-     "win": 304,
-     "lose": 601,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 33.6,
-     "net_pnl": -133.4976,
-     "gross_pnl": -2.3136,
-     "costs": 131.1843,
-     "expectancy": -0.1475,
-     "gross_profit_factor": 0.996,
-     "net_profit_factor": 0.8,
-     "max_drawdown_usdt": 137.0196,
-     "long_closed": 905,
-     "short_closed": 0
-    },
-    "60m": {
-     "closed": 245,
-     "win": 76,
-     "lose": 169,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 31.0,
-     "net_pnl": -65.072,
-     "gross_pnl": -25.662,
-     "costs": 39.41,
-     "expectancy": -0.2656,
-     "gross_profit_factor": 0.923,
-     "net_profit_factor": 0.819,
-     "max_drawdown_usdt": 73.6017,
-     "long_closed": 245,
-     "short_closed": 0
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.954 < 1.25",
-      "OOS Net PF 0.785 < 1.15",
-      "kul expectancy -0.1475 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.869 < 1.25",
-      "OOS Net PF 0.783 < 1.15",
-      "kul expectancy -0.2656 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "William O'Neil",
-   "market": "US growth stocks",
-   "strategy": "CAN SLIM earnings/new/demand/leadership/institutions/uptrend",
-   "risk": "Cut every loss 7-8% below purchase, no exceptions",
-   "entry_rule": "Leader breaking out of sound base on strong volume, confirmed uptrend",
-   "exit_rule": "Sell -7/-8%; most profits +20-25%",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://uptickflow.com/en/learn/can-slim",
-   "confidence": "high",
-   "paper_test": {
-    "strategy_key": "oneil_breakout_volume",
-    "rule": "LONG sirf: EMA50>EMA200 uptrend mein prior-20 high breakout + volume>=2; stop -7.5% (asal 7-8% qaida), target +22.5% (asal 20-25%), hold 7d",
-    "note": "CAN SLIM fundamentals nahi; sirf breakout/volume/stop/target qaida",
-    "15m": {
-     "closed": 411,
-     "win": 153,
-     "lose": 258,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 37.2,
-     "net_pnl": -415.9361,
-     "gross_pnl": -298.7427,
-     "costs": 117.1935,
-     "expectancy": -1.012,
-     "gross_profit_factor": 0.802,
-     "net_profit_factor": 0.735,
-     "max_drawdown_usdt": 555.0147,
-     "long_closed": 411,
-     "short_closed": 0
-    },
-    "60m": {
-     "closed": 195,
-     "win": 76,
-     "lose": 119,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 39.0,
-     "net_pnl": 0.9827,
-     "gross_pnl": 59.4315,
-     "costs": 58.4487,
-     "expectancy": 0.005,
-     "gross_profit_factor": 1.098,
-     "net_profit_factor": 1.002,
-     "max_drawdown_usdt": 141.6799,
-     "long_closed": 195,
-     "short_closed": 0
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.251 < 1.25",
-      "OOS Net PF 0.228 < 1.15",
-      "kul expectancy -1.012 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.0 < 1.25",
-      "OOS Net PF 0.921 < 1.15"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Nicolas Darvas",
-   "market": "US stocks",
-   "strategy": "Darvas Box: new-high stocks breaking tight boxes on rising volume",
-   "risk": "Stop below box bottom, raise below each higher box, never lower",
-   "entry_rule": "Confirmed box, buy-stop above box top on volume expansion",
-   "exit_rule": "Sell below current box bottom/trailing stop",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.thecorporatetrader.com/famous-strategies/darvas-box-theory",
-   "confidence": "high",
-   "paper_test": {
-    "strategy_key": "darvas_box",
-    "rule": "LONG sirf: tight box (20-candle range<3ATR) top breakout + volume>=2; stop prior-10 low neechay (cap 2.5ATR), target 3R, hold 7d",
-    "note": "asal box dinon par; candle adaptation, long-only",
-    "15m": {
-     "closed": 656,
-     "win": 155,
-     "lose": 501,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 23.6,
-     "net_pnl": -169.5326,
-     "gross_pnl": -70.9176,
-     "costs": 98.6152,
-     "expectancy": -0.2584,
-     "gross_profit_factor": 0.881,
-     "net_profit_factor": 0.747,
-     "max_drawdown_usdt": 179.8744,
-     "long_closed": 656,
-     "short_closed": 0
-    },
-    "60m": {
-     "closed": 193,
-     "win": 52,
-     "lose": 141,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 26.9,
-     "net_pnl": -4.5136,
-     "gross_pnl": 29.8751,
-     "costs": 34.3888,
-     "expectancy": -0.0234,
-     "gross_profit_factor": 1.093,
-     "net_profit_factor": 0.987,
-     "max_drawdown_usdt": 87.5366,
-     "long_closed": 193,
-     "short_closed": 0
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.706 < 1.25",
-      "OOS Net PF 0.61 < 1.15",
-      "kul expectancy -0.2584 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 0.812 < 1.25",
-      "OOS Net PF 0.746 < 1.15",
-      "kul expectancy -0.0234 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Dan Zanger",
-   "market": "US leading growth stocks",
-   "strategy": "Chart-pattern breakouts + rapid earnings/sales + volume",
-   "risk": "Exit quickly below breakout; never chase >5% above pivot",
-   "entry_rule": "Over pattern trendline/pivot with volume above trend",
-   "exit_rule": "Sell failed breakouts immediately; partial 15-20% rise, hold strongest",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.newtraderu.com/2021/04/15/dan-zanger-ten-trading-rules/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Kristjan Kullamägi",
-   "market": "US momentum stocks/crypto",
-   "strategy": "Momentum stair-step breakouts, Episodic Pivots, parabolic shorts, 10/20 SMA",
-   "risk": "Risk 0.25-1.0% equity/trade; position 10-20%, max 25-30% overnight",
-   "entry_rule": "Opening-range high breakout of tight consolidation after +30-100% move, or >=10% catalyst gap",
-   "exit_rule": "Hard stop low of day max 1 ATR; sell 1/3-1/2 after 3-5 days, breakeven, trail 10/20 SMA",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://tradingplaybooks.com/traders/qullamaggie",
-   "confidence": "medium"
-  },
-  {
-   "name": "David Ryan",
-   "market": "US growth stocks",
-   "strategy": "CAN SLIM earnings/relative strength, breakout timing",
-   "risk": "Max ~7% loss/position; start ~5% capital, pyramid winners, never average down",
-   "entry_rule": "Breakout from proper base near pivot on strong volume; pullback 21/50 MA",
-   "exit_rule": "Cut failed breakouts quickly; sell into strength 20-25% zone (summary)",
-   "case": "not-public / no verified entry-exit case — reported ~1,379% compounded 1985-1987, no single trade",
-   "source": "https://www.ebc.com/forex/david-ryan-strategy-1379-three-year-run",
-   "confidence": "medium"
-  },
-  {
-   "name": "Linda Raschke",
-   "market": "Futures/options short-term",
-   "strategy": "Street Smarts setups: Holy Grail pullback, Turtle Soup reversal",
-   "risk": "Defined initial risk point; scale out, exit if fails, no averaging down",
-   "entry_rule": "Holy Grail: ADX14>30 rising, pullback 20 EMA, buy stop above prior high",
-   "exit_rule": "Stop new swing low, tighten advancing; objective prior swing high",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/linda-raschke",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "raschke_holy_grail",
-    "rule": "ADX14>30 + EMA50/200 trend + EMA20 pullback touch pichli 5 mein + reclaim; stop prior-5 swing, target 2R, hold 24h",
-    "note": "Holy Grail published setup; ADX Wilder hisaab",
-    "15m": {
-     "closed": 1986,
-     "win": 680,
-     "lose": 1306,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 34.2,
-     "net_pnl": -263.8443,
-     "gross_pnl": 21.5466,
-     "costs": 285.3914,
-     "expectancy": -0.1329,
-     "gross_profit_factor": 1.024,
-     "net_profit_factor": 0.755,
-     "max_drawdown_usdt": 271.5468,
-     "long_closed": 904,
-     "short_closed": 1082
-    },
-    "60m": {
-     "closed": 507,
-     "win": 164,
-     "lose": 343,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 32.3,
-     "net_pnl": -136.1689,
-     "gross_pnl": -59.3276,
-     "costs": 76.8413,
-     "expectancy": -0.2686,
-     "gross_profit_factor": 0.872,
-     "net_profit_factor": 0.735,
-     "max_drawdown_usdt": 162.6185,
-     "long_closed": 221,
-     "short_closed": 286
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.025 < 1.25",
-      "OOS Net PF 0.799 < 1.15",
-      "kul expectancy -0.1329 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.081 < 1.25",
-      "OOS Net PF 0.921 < 1.15",
-      "kul expectancy -0.2686 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Larry Williams",
-   "market": "Futures",
-   "strategy": "Mechanical systematic: COT, seasonality, Williams %R, volatility breakout",
-   "risk": "No more than 2-3% account/trade, at least 2-3 confirming factors (source)",
-   "entry_rule": "Multiple factors align: COT/seasonality/%R/volatility breakout",
-   "exit_rule": "%R/system exit; reduced size near year-end 1987 to protect gains",
-   "case": "1987 World Cup: $10,000 to $1,147,607 (11,376% net, organizer-reported), peaked >$2.1M mid-year; complete trade series not public",
-   "source": "https://www.edgepedia.org/larry-r-williams",
-   "confidence": "medium",
-   "paper_test": {
-    "strategy_key": "williams_pct_r",
-    "rule": "EMA50/200 trend mein Williams %R(14) -80 oopar cross long / -20 neechay cross short + volume>=1.5; stop 1.5ATR, target 2R, hold 24h",
-    "note": "COT/seasonality candle data mein nahi; sirf %R + volatility/volume hissa — adhoori adaptation saaf",
-    "15m": {
-     "closed": 2124,
-     "win": 750,
-     "lose": 1374,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 35.3,
-     "net_pnl": -267.2706,
-     "gross_pnl": 38.1535,
-     "costs": 305.4246,
-     "expectancy": -0.1258,
-     "gross_profit_factor": 1.039,
-     "net_profit_factor": 0.774,
-     "max_drawdown_usdt": 273.125,
-     "long_closed": 926,
-     "short_closed": 1198
-    },
-    "60m": {
-     "closed": 557,
-     "win": 199,
-     "lose": 358,
-     "breakeven": 0,
-     "liquidation": 0,
-     "win_rate_pct": 35.7,
-     "net_pnl": -98.1198,
-     "gross_pnl": -13.4185,
-     "costs": 84.7013,
-     "expectancy": -0.1762,
-     "gross_profit_factor": 0.975,
-     "net_profit_factor": 0.835,
-     "max_drawdown_usdt": 121.1046,
-     "long_closed": 199,
-     "short_closed": 358
-    },
-    "15m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.018 < 1.25",
-      "OOS Net PF 0.787 < 1.15",
-      "kul expectancy -0.1258 manfi/sifar"
-     ]
-    },
-    "60m_gate": {
-     "passed": false,
-     "reasons": [
-      "OOS Gross PF 1.028 < 1.25",
-      "OOS Net PF 0.892 < 1.15",
-      "kul expectancy -0.1762 manfi/sifar"
-     ]
-    }
-   }
-  },
-  {
-   "name": "Al Brooks",
-   "market": "E-mini S&P 5m price action",
-   "strategy": "Bar-by-bar price action, 20 EMA; trend with trend, range buy low sell high",
-   "risk": "Trader's Equation positive; reward>=risk; never double up after losses",
-   "entry_rule": "H2/L2 second pullback to 20 EMA; buy stop above signal bar",
-   "exit_rule": "Scalp 1-1.5x risk, swing measured move 2-4x; partial + breakeven",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.onetrend.app/books/en/al-brooks-price-action-summary.html",
-   "confidence": "medium"
-  },
-  {
-   "name": "Bill Lipschutz",
-   "market": "FX G10/options",
-   "strategy": "Discretionary macro FX scenarios via options, price-action check",
-   "risk": "Define max loss before entry, ~3:1 ideal, avoid correlated concentration, cut size losing streak",
-   "entry_rule": "Start small, add as market confirms scenario",
-   "exit_rule": "Lighten as fundamentals/price change; exit if premise lost",
-   "case": "not-public / no verified entry-exit case — reported >$300M/yr for Salomon mid-1980s, no single trade",
-   "source": "https://openmarketjournal.com/learn/giants/bill-lipschutz",
-   "confidence": "medium"
-  },
-  {
-   "name": "Andrew Krieger",
-   "market": "FX options",
-   "strategy": "Aggressive currency options on vulnerable currency after crash",
-   "risk": "FAILURE-LESSON scale: reported $700M limit, up to 400:1 options leverage — bot mein mana",
-   "entry_rule": "Short NZD via put options late Oct 1987 after Black Monday",
-   "exit_rule": "Cover after NZD fell ~5% in hours (reported)",
-   "case": "Kiwi trade 1987: short NZD, NZD fell ~5% in hours, Bankers Trust profit ~$300M reported (press/own account, not bank records); bonus ~$3M reported",
-   "source": "https://www.investopedia.com/articles/forex/100515/these-are-most-famous-forex-traders-ever.asp",
-   "confidence": "medium"
-  },
-  {
-   "name": "Peter Brandt",
-   "market": "Global futures/FX/crypto charts",
-   "strategy": "Classical charting rectangles/triangles/head-shoulders, weekly to daily",
-   "risk": "Planned loss small % capital, size back from stop; 0.6-1% cited",
-   "entry_rule": "Decisive breakout through pattern boundary, buy-stop threshold",
-   "exit_rule": "Stop at pattern invalidation; breakeven ~1 week; partial at measured objective",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://openmarketjournal.com/learn/giants/peter-brandt",
-   "confidence": "medium"
-  },
-  {
-   "name": "Arthur Hayes",
-   "market": "Crypto macro",
-   "strategy": "Macro liquidity thesis: dollar liquidity expansion = long crypto",
-   "risk": "Directional book 5-10% of assets (interview summary)",
-   "entry_rule": "Add risk when dollar liquidity expands; no mechanical price entry in source",
-   "exit_rule": "Reduce when liquidity thesis changes; no mechanical exit in source",
-   "case": "not-public / no verified entry-exit case — interview summary claims 140% return that year on directional book, no trade entry/exit",
-   "source": "https://www.odaily.news/en/post/5214603",
-   "confidence": "medium"
-  },
-  {
-   "name": "GCR (Gigantic Rebirth)",
-   "market": "Crypto perps/altcoins",
-   "strategy": "Contrarian/reflexivity: fade crowded euphoric narratives, unlocks/distribution",
-   "risk": "Small exposure, predefined stop, avoid high leverage (secondary summary)",
-   "entry_rule": "Sentiment/leverage extremes + structural sellers, position opposite crowd",
-   "exit_rule": "Close if narrative backed by real fundamentals/flows",
-   "case": "Partial: Mar 2022 $10M wager LUNA below $92.40 within a year escrowed via Cobie + reported additional $10M short; settlement profit not in source",
-   "source": "https://www.htx.com.hr/feed/community/22622467?comment=1",
-   "confidence": "low"
-  },
-  {
-   "name": "Hsaka",
-   "market": "Crypto perps",
-   "strategy": "Short-term price-action/market-structure, leverage/crowding/funding/liquidations",
-   "risk": "No reliable public size/stop record; small positions, pre-set exits for style",
-   "entry_rule": "Key highs/lows break and hold (themes only, no formal rulebook)",
-   "exit_rule": "Not published formal rulebook",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://world-live-iota.vercel.app/master/hsaka-en.html",
-   "confidence": "low"
-  },
-  {
-   "name": "Cobie (Jordan Fish)",
-   "market": "Crypto tokens/launches",
-   "strategy": "Fundamentals/valuation: mcap vs FDV, unlocks, float, incentives",
-   "risk": "Track unlocks/float; beware low-float high-valuation launches",
-   "entry_rule": "Don't chase overpriced launches; wait better entry or sit out",
-   "exit_rule": "Not publicly documented",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://world-live-iota.vercel.app/master/cobie-en.html",
-   "confidence": "low"
-  },
-  {
-   "name": "Andrew Kang",
-   "market": "Crypto venture/tokens",
-   "strategy": "Early S-class teams, accumulate ownership, contrarian macro timing",
-   "risk": "Accumulate after 5-10x if conviction high (own post); no fixed stop stated",
-   "entry_rule": "Early teams excellent product, accumulate before liquidity scale",
-   "exit_rule": "Sell when market overheats (no precise trigger)",
-   "case": "not-public / no verified entry-exit case — own post claims $50k 2018 portfolio grew to fund-comparable by mid-2021, no verified single trade",
-   "source": "https://www.bitget.com/news/detail/12560603906924",
-   "confidence": "medium"
-  },
-  {
-   "name": "Mike Novogratz",
-   "market": "Macro/crypto Galaxy Digital",
-   "strategy": "Top-down macro, Bitcoin digital store of value, institutional adoption",
-   "risk": "Recommended 2-5% crypto allocation retail; thirds BTC/ETH/venture (reported)",
-   "entry_rule": "Accumulate early institutional thesis; named levels/ranges public",
-   "exit_rule": "No mechanical exit in source",
-   "case": "not-public / no verified entry-exit case — reported made $250M crypto 2016-2017; 20% net worth BTC/ETH by 2017 (reported)",
-   "source": "https://seedlist.com/investors/mike-novogratz",
-   "confidence": "medium"
-  },
-  {
-   "name": "Dan Morehead",
-   "market": "Crypto Pantera Capital",
-   "strategy": "Blockchain venture + liquid tokens, macro background",
-   "risk": "Diversified funds; concentrated SOL position reported 2025",
-   "entry_rule": "Early institutional vehicle; bought BTC ~$65 in 2013 launch",
-   "exit_rule": "Long-term hold/venture exits; no single-trade rule in source",
-   "case": "Pantera Bitcoin Fund launched 2013 BTC ~$65, rose >$1,000 by year-end (reported); lifetime return reported 131,165% net fees late 2024 — fund-level, not single trade exit",
-   "source": "https://seedlist.com/investors/dan-morehead",
-   "confidence": "medium"
-  },
-  {
-   "name": "Kyle Samani",
-   "market": "Crypto venture/liquid",
-   "strategy": "Thesis-driven: open finance/Web3, market structure/network effects",
-   "risk": "Concentrated high-conviction bets, not broad diversification",
-   "entry_rule": "Thesis+market structure+network effects align; doubled Solana",
-   "exit_rule": "Not stated in source",
-   "case": "not-public / no verified entry-exit case — Multicoin led Solana seed Mar 2018 at $0.04/SOL per source, no exit/profit given",
-   "source": "https://en.theblockbeats.news/news/27380",
-   "confidence": "medium"
-  },
-  {
-   "name": "Ari Paul",
-   "market": "Crypto hedge fund/derivatives",
-   "strategy": "Probability-weighted risk-sized exposure, asymmetric upside",
-   "risk": "Size by position: e.g. 1% BTC vs half savings; avoid uncompensated risk",
-   "entry_rule": "Size so expected return/risk favorable; sometimes flat is best",
-   "exit_rule": "Probability-weighted rebalance/flat; no fixed rule in source",
-   "case": "Reported Dec 2017 $1M BTC options position expiring 28 Dec 2018, described almost guaranteed total loss; Paul confirmed to CNBC as risk management; final P/L not verified",
-   "source": "https://news.bitcoin.com/1-million-btc-options-position-set-to-expire-on-dec-28/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Willy Woo",
-   "market": "Bitcoin on-chain",
-   "strategy": "NVT ratio valuation (mcap/on-chain volume), crypto P/E",
-   "risk": "High NVT ~70+ overvaluation risk; low ~30-50 accumulation zone (indicator)",
-   "entry_rule": "Low NVT vs usage = undervaluation signal (analytical)",
-   "exit_rule": "High NVT = price outpaced utility (analytical)",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.spark.money/glossary/nvt-ratio",
-   "confidence": "medium"
-  },
-  {
-   "name": "Raoul Pal",
-   "market": "Global macro/crypto",
-   "strategy": "Liquidity-first macro: global liquidity/debt cycle drives crypto/tech",
-   "risk": "Size for volatility; beginner rules: no leverage, quality tokens, avoid FOMO",
-   "entry_rule": "Accumulate when liquidity supports risk assets; avoid FOMO chase",
-   "exit_rule": "Cycle risk overlay; no precise trigger in source",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.institutionalinvestor.com/article/why-raoul-pal-went-all-crypto-and-where-he-sees-it-going-next",
-   "confidence": "high"
-  },
-  {
-   "name": "Su Zhu",
-   "market": "Crypto hedge fund 3AC (loss case)",
-   "strategy": "High-conviction leveraged concentrated crypto bets, borrowed billions",
-   "risk": "RISK FAILURE: leverage + concentration + no risk framework (MAS finding reported)",
-   "entry_rule": "Concentrated long LUNA/GBTC/stETH with borrowed money",
-   "exit_rule": "Forced liquidation 27 Jun 2022 BVI court order",
-   "case": "3AC collapse: ~$200M Luna position Feb 2022 rendered near worthless May 2022; creditor claims $3.5B; losses >$4.2B 2021-2022 reported",
-   "source": "https://en.wikipedia.org/wiki/Three_Arrows_Capital",
-   "confidence": "high"
-  },
-  {
-   "name": "Tom Sosnoff",
-   "market": "Listed options",
-   "strategy": "Sell short strangles OTM puts/calls, IV mean reversion",
-   "risk": "Liquid underlyings, control size, avoid IV Rank <30",
-   "entry_rule": "IV Rank >50 preferred, ~20 delta, ~45 DTE",
-   "exit_rule": "Close <=50% max profit; manage/roll near 21 DTE",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.thetaprofits.com/tom-sosnoffs-favorite-options-strategy-why-he-embraces-unlimited-risk/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Victor Niederhoffer",
-   "market": "S&P options/Thai (loss case)",
-   "strategy": "Statistical contrarian, selling OTM S&P puts",
-   "risk": "RISK FAILURE: excessive leverage short-vol; bigger put sales to recover Thai loss",
-   "entry_rule": "Sold ~20,000 S&P put contracts ~$4.15B notional (source)",
-   "exit_rule": "Forced covering/liquidation margin calls 27 Oct 1997 fall",
-   "case": "Puts sold $4-6, low $0.60, rose to $16; nearly $100M client capital lost one day reported, after ~$50M Thai loss",
-   "source": "https://app.porterandcompany.com/article/the-dark-side-of-options-trading",
-   "confidence": "medium"
-  },
-  {
-   "name": "Nick Leeson",
-   "market": "Nikkei futures/options (loss case)",
-   "strategy": "Unauthorized directional futures/options, hidden error account 88888",
-   "risk": "RISK FAILURE: no stop, doubling to recover, hid losses, front+back office same person",
-   "entry_rule": "Short straddle 16 Jan 1995 betting stability overnight (source)",
-   "exit_rule": "Forced collapse; fled 23 Feb 1995, Barings bankrupt 26 Feb 1995",
-   "case": "Losses £827M (~$1.4B) reported, twice Barings trading capital; Kobe earthquake 17 Jan 1995 crashed Nikkei against position",
-   "source": "https://www.investopedia.com/ask/answers/08/nick-leeson-barings-bank.asp",
-   "confidence": "high"
-  },
-  {
-   "name": "Julian Robertson",
-   "market": "Long/short equity Tiger",
-   "strategy": "Long best stocks, short worst, deep fundamental research",
-   "risk": "Price must match value; close fund rather than chase bubble",
-   "entry_rule": "Well-run companies sensible price long; weakening/expensive short",
-   "exit_rule": "Exit/close when market not understood; returned capital 30 Mar 2000",
-   "case": "not-public / no verified entry-exit case — Tiger $8M 1980 to $22B peak, reported 31.7%/yr 18 years after fees (summary)",
-   "source": "https://www.investopedia.com/terms/j/julian-robertson.asp",
-   "confidence": "medium"
-  },
-  {
-   "name": "Bill Hwang",
-   "market": "US equities swaps Archegos (loss case)",
-   "strategy": "Concentrated leveraged longs via total-return swaps",
-   "risk": "RISK FAILURE: hidden concentration/leverage, no bank saw full exposure",
-   "entry_rule": "Large economic long via swaps not direct shares",
-   "exit_rule": "Banks liquidated after margin default 26 Mar 2021",
-   "case": "ViacomCBS -27% 26 Mar 2021 in liquidations; Hwang loss est. $8B/10 days WSJ or $20B/2 days Bloomberg (conflicting reported)",
-   "source": "https://en.wikipedia.org/wiki/Archegos_Capital_Management",
-   "confidence": "medium"
-  },
-  {
-   "name": "James Cordier",
-   "market": "Options premium selling (loss case)",
-   "strategy": "Theta/premium selling",
-   "risk": "RISK FAILURE: concentration, inadequate hedging, sizing on historical vol (source grouping)",
-   "entry_rule": "Not documented in retrieved source",
-   "exit_rule": "Not documented in retrieved source",
-   "case": "Source describes $150M collapse and Catastrophic Loss Event email to 290 clients; no verified individual entry/exit",
-   "source": "https://www.navnoorbawaresearch.com/p/how-hedge-funds-monetise-options",
-   "confidence": "low"
-  },
-  {
-   "name": "Karen Bruton",
-   "market": "Index options (loss case)",
-   "strategy": "Sell index strangles OTM puts/calls",
-   "risk": "RISK FAILURE: rolling to defer realized losses (SEC allegations summary)",
-   "entry_rule": "Sell OTM index puts+calls short strangle",
-   "exit_rule": "Roll losers, month-end gain realization pushing losses later (alleged)",
-   "case": "SEC alleged >$50M unrealized losses; settled Sep 2018 no admission, $1.24M disgorgement + $250k penalty",
-   "source": "https://www.backtoast.com/famous-put-sellers",
-   "confidence": "medium"
-  },
-  {
-   "name": "Navinder Singh Sarao",
-   "market": "CME E-mini S&P (illegal case)",
-   "strategy": "Illegal spoofing/dynamic layering — MANA hai, sirf warning case",
-   "risk": "RISK/LEGAL FAILURE: manipulation, permanent bans",
-   "entry_rule": "4-6 huge sell orders away from ask (admitted conduct)",
-   "exit_rule": "Cancel spoof orders before execution",
-   "case": "Admitted artificial imbalance incl 6 May 2010 Flash Crash; >$38M sanctions incl $12,871,587.26 disgorgement (court/CFTC source)",
-   "source": "http://business.cch.com/srd/pr7486-16-11182016.pdf",
-   "confidence": "high"
-  },
-  {
-   "name": "Paul Rotter",
-   "market": "Eurex Bund futures scalping",
-   "strategy": "Very-short-term order-book scalping/market-making",
-   "risk": "Scale back losing, aggressive winning (source)",
-   "entry_rule": "Large order one side, others join, cancel and reverse as price approaches",
-   "exit_rule": "Scalp next 3-5 ticks",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://www.earn2trade.com/blog/paul-rotter/",
-   "confidence": "medium"
-  },
-  {
-   "name": "Tom Baldwin",
-   "market": "CBOT T-bond futures pit",
-   "strategy": "Pit scalping, tape/order-flow/crowd behavior",
-   "risk": "Scalping keeps mistakes small; wait when uncertain",
-   "entry_rule": "Contrarian when crowd overconfident/price fails react to news",
-   "exit_rule": "Wait favorable exit after decision; pyramid only profitable",
-   "case": "not-public / no verified entry-exit case",
-   "source": "https://en.forexclub.pl/Tom-Baldwin--the-man-who-could-move-the-bond-market/",
-   "confidence": "low"
-  }
- ],
- "common_themes": [
-  {
-   "theme": "cut_losses_fast",
-   "traders_count": 22,
-   "pct_of_50": 44.0,
-   "traders": [
-    "Jesse Livermore",
-    "Paul Tudor Jones",
-    "Stanley Druckenmiller",
-    "David Tepper",
-    "Steve Cohen",
-    "Ed Seykota",
-    "Richard Dennis",
-    "William Eckhardt",
-    "Larry Hite",
-    "Michael Marcus",
-    "Bruce Kovner",
-    "Mark Minervini",
-    "Nicolas Darvas",
-    "Dan Zanger",
-    "Kristjan Kullamägi",
-    "Linda Raschke",
-    "Al Brooks",
-    "Peter Brandt",
-    "GCR (Gigantic Rebirth)",
-    "Hsaka",
-    "Andrew Kang",
-    "Nick Leeson"
-   ]
-  },
-  {
-   "theme": "small_risk_per_trade",
-   "traders_count": 20,
-   "pct_of_50": 40.0,
-   "traders": [
-    "George Soros",
-    "Jim Simons",
-    "Ken Griffin",
-    "Ed Seykota",
-    "Richard Dennis",
-    "Larry Hite",
-    "Michael Marcus",
-    "Bruce Kovner",
-    "Marty Schwartz",
-    "Mark Minervini",
-    "Kristjan Kullamägi",
-    "Larry Williams",
-    "Bill Lipschutz",
-    "Peter Brandt",
-    "GCR (Gigantic Rebirth)",
-    "Hsaka",
-    "Ari Paul",
-    "Raoul Pal",
-    "Tom Sosnoff",
-    "Tom Baldwin"
-   ]
-  },
-  {
-   "theme": "moving_average_filter",
-   "traders_count": 20,
-   "pct_of_50": 40.0,
-   "traders": [
-    "Paul Tudor Jones",
-    "Jim Simons",
-    "Ray Dalio",
-    "Ed Seykota",
-    "William Eckhardt",
-    "Larry Hite",
-    "Michael Marcus",
-    "Marty Schwartz",
-    "Mark Minervini",
-    "William O'Neil",
-    "Kristjan Kullamägi",
-    "David Ryan",
-    "Linda Raschke",
-    "Larry Williams",
-    "Al Brooks",
-    "Bill Lipschutz",
-    "Peter Brandt",
-    "GCR (Gigantic Rebirth)",
-    "Hsaka",
-    "Tom Baldwin"
-   ]
-  },
-  {
-   "theme": "trend_following",
-   "traders_count": 17,
-   "pct_of_50": 34.0,
-   "traders": [
-    "Jesse Livermore",
-    "Paul Tudor Jones",
-    "Ed Seykota",
-    "Richard Dennis",
-    "William Eckhardt",
-    "Larry Hite",
-    "Michael Marcus",
-    "Bruce Kovner",
-    "Marty Schwartz",
-    "Mark Minervini",
-    "William O'Neil",
-    "Dan Zanger",
-    "Kristjan Kullamägi",
-    "David Ryan",
-    "Larry Williams",
-    "Al Brooks",
-    "Peter Brandt"
-   ]
-  },
-  {
-   "theme": "macro_liquidity",
-   "traders_count": 11,
-   "pct_of_50": 22.0,
-   "traders": [
-    "Paul Tudor Jones",
-    "George Soros",
-    "Stanley Druckenmiller",
-    "Ray Dalio",
-    "Bruce Kovner",
-    "Bill Lipschutz",
-    "Arthur Hayes",
-    "Andrew Kang",
-    "Mike Novogratz",
-    "Dan Morehead",
-    "Raoul Pal"
-   ]
-  },
-  {
-   "theme": "concentration_conviction",
-   "traders_count": 10,
-   "pct_of_50": 20.0,
-   "traders": [
-    "George Soros",
-    "Stanley Druckenmiller",
-    "Michael Marcus",
-    "Bill Lipschutz",
-    "Andrew Kang",
-    "Dan Morehead",
-    "Kyle Samani",
-    "Su Zhu",
-    "Bill Hwang",
-    "James Cordier"
-   ]
-  },
-  {
-   "theme": "risk_failure_leverage",
-   "traders_count": 10,
-   "pct_of_50": 20.0,
-   "traders": [
-    "Andrew Krieger",
-    "GCR (Gigantic Rebirth)",
-    "Hsaka",
-    "Raoul Pal",
-    "Su Zhu",
-    "Victor Niederhoffer",
-    "Nick Leeson",
-    "Bill Hwang",
-    "James Cordier",
-    "Karen Bruton"
-   ]
-  },
-  {
-   "theme": "let_winners_run",
-   "traders_count": 9,
-   "pct_of_50": 18.0,
-   "traders": [
-    "Jesse Livermore",
-    "George Soros",
-    "Stanley Druckenmiller",
-    "David Tepper",
-    "Larry Hite",
-    "Michael Marcus",
-    "David Ryan",
-    "Ari Paul",
-    "Tom Baldwin"
-   ]
-  },
-  {
-   "theme": "systematic_mechanical",
-   "traders_count": 9,
-   "pct_of_50": 18.0,
-   "traders": [
-    "Jim Simons",
-    "Ray Dalio",
-    "Ed Seykota",
-    "Richard Dennis",
-    "William Eckhardt",
-    "Larry Hite",
-    "Larry Williams",
-    "Arthur Hayes",
-    "Mike Novogratz"
-   ]
-  },
-  {
-   "theme": "contrarian_fade_crowd",
-   "traders_count": 6,
-   "pct_of_50": 12.0,
-   "traders": [
-    "David Tepper",
-    "GCR (Gigantic Rebirth)",
-    "Hsaka",
-    "Andrew Kang",
-    "Victor Niederhoffer",
-    "Tom Baldwin"
-   ]
-  },
-  {
-   "theme": "volume_confirmation",
-   "traders_count": 5,
-   "pct_of_50": 10.0,
-   "traders": [
-    "William O'Neil",
-    "Nicolas Darvas",
-    "Dan Zanger",
-    "David Ryan",
-    "Willy Woo"
-   ]
-  },
-  {
-   "theme": "never_average_down",
-   "traders_count": 4,
-   "pct_of_50": 8.0,
-   "traders": [
-    "Jesse Livermore",
-    "Mark Minervini",
-    "David Ryan",
-    "Linda Raschke"
-   ]
-  }
- ],
- "strategy_test": {
-  "generated_at_pkt": "2026-12-27T13:37:14.020620+05:00",
-  "ranking_15m_expectancy": [
-   "williams_pct_r",
-   "schwartz_10ema",
-   "verified16_default",
-   "raschke_holy_grail",
-   "ptj_200ma_probe",
-   "minervini_pivot",
-   "dennis_turtle_20",
-   "livermore_pivotal_breakout",
-   "seykota_ema_cross",
-   "darvas_box",
-   "oneil_breakout_volume"
   ],
-  "baseline_15m": {
-   "closed": 597,
-   "win": 225,
-   "lose": 372,
-   "gross_pnl": 45.5982,
-   "costs": 85.5314,
-   "net_pnl": -39.933,
-   "expectancy": -0.0669
+  "common_themes": [
+    {
+      "theme": "cut_losses_fast",
+      "traders_count": 22,
+      "pct_of_50": 44.0,
+      "traders": [
+        "Jesse Livermore",
+        "Paul Tudor Jones",
+        "Stanley Druckenmiller",
+        "David Tepper",
+        "Steve Cohen",
+        "Ed Seykota",
+        "Richard Dennis",
+        "William Eckhardt",
+        "Larry Hite",
+        "Michael Marcus",
+        "Bruce Kovner",
+        "Mark Minervini",
+        "Nicolas Darvas",
+        "Dan Zanger",
+        "Kristjan Kullamägi",
+        "Linda Raschke",
+        "Al Brooks",
+        "Peter Brandt",
+        "GCR (Gigantic Rebirth)",
+        "Hsaka",
+        "Andrew Kang",
+        "Nick Leeson"
+      ]
+    },
+    {
+      "theme": "small_risk_per_trade",
+      "traders_count": 20,
+      "pct_of_50": 40.0,
+      "traders": [
+        "George Soros",
+        "Jim Simons",
+        "Ken Griffin",
+        "Ed Seykota",
+        "Richard Dennis",
+        "Larry Hite",
+        "Michael Marcus",
+        "Bruce Kovner",
+        "Marty Schwartz",
+        "Mark Minervini",
+        "Kristjan Kullamägi",
+        "Larry Williams",
+        "Bill Lipschutz",
+        "Peter Brandt",
+        "GCR (Gigantic Rebirth)",
+        "Hsaka",
+        "Ari Paul",
+        "Raoul Pal",
+        "Tom Sosnoff",
+        "Tom Baldwin"
+      ]
+    },
+    {
+      "theme": "moving_average_filter",
+      "traders_count": 20,
+      "pct_of_50": 40.0,
+      "traders": [
+        "Paul Tudor Jones",
+        "Jim Simons",
+        "Ray Dalio",
+        "Ed Seykota",
+        "William Eckhardt",
+        "Larry Hite",
+        "Michael Marcus",
+        "Marty Schwartz",
+        "Mark Minervini",
+        "William O'Neil",
+        "Kristjan Kullamägi",
+        "David Ryan",
+        "Linda Raschke",
+        "Larry Williams",
+        "Al Brooks",
+        "Bill Lipschutz",
+        "Peter Brandt",
+        "GCR (Gigantic Rebirth)",
+        "Hsaka",
+        "Tom Baldwin"
+      ]
+    },
+    {
+      "theme": "trend_following",
+      "traders_count": 17,
+      "pct_of_50": 34.0,
+      "traders": [
+        "Jesse Livermore",
+        "Paul Tudor Jones",
+        "Ed Seykota",
+        "Richard Dennis",
+        "William Eckhardt",
+        "Larry Hite",
+        "Michael Marcus",
+        "Bruce Kovner",
+        "Marty Schwartz",
+        "Mark Minervini",
+        "William O'Neil",
+        "Dan Zanger",
+        "Kristjan Kullamägi",
+        "David Ryan",
+        "Larry Williams",
+        "Al Brooks",
+        "Peter Brandt"
+      ]
+    },
+    {
+      "theme": "macro_liquidity",
+      "traders_count": 11,
+      "pct_of_50": 22.0,
+      "traders": [
+        "Paul Tudor Jones",
+        "George Soros",
+        "Stanley Druckenmiller",
+        "Ray Dalio",
+        "Bruce Kovner",
+        "Bill Lipschutz",
+        "Arthur Hayes",
+        "Andrew Kang",
+        "Mike Novogratz",
+        "Dan Morehead",
+        "Raoul Pal"
+      ]
+    },
+    {
+      "theme": "concentration_conviction",
+      "traders_count": 10,
+      "pct_of_50": 20.0,
+      "traders": [
+        "George Soros",
+        "Stanley Druckenmiller",
+        "Michael Marcus",
+        "Bill Lipschutz",
+        "Andrew Kang",
+        "Dan Morehead",
+        "Kyle Samani",
+        "Su Zhu",
+        "Bill Hwang",
+        "James Cordier"
+      ]
+    },
+    {
+      "theme": "risk_failure_leverage",
+      "traders_count": 10,
+      "pct_of_50": 20.0,
+      "traders": [
+        "Andrew Krieger",
+        "GCR (Gigantic Rebirth)",
+        "Hsaka",
+        "Raoul Pal",
+        "Su Zhu",
+        "Victor Niederhoffer",
+        "Nick Leeson",
+        "Bill Hwang",
+        "James Cordier",
+        "Karen Bruton"
+      ]
+    },
+    {
+      "theme": "let_winners_run",
+      "traders_count": 9,
+      "pct_of_50": 18.0,
+      "traders": [
+        "Jesse Livermore",
+        "George Soros",
+        "Stanley Druckenmiller",
+        "David Tepper",
+        "Larry Hite",
+        "Michael Marcus",
+        "David Ryan",
+        "Ari Paul",
+        "Tom Baldwin"
+      ]
+    },
+    {
+      "theme": "systematic_mechanical",
+      "traders_count": 9,
+      "pct_of_50": 18.0,
+      "traders": [
+        "Jim Simons",
+        "Ray Dalio",
+        "Ed Seykota",
+        "Richard Dennis",
+        "William Eckhardt",
+        "Larry Hite",
+        "Larry Williams",
+        "Arthur Hayes",
+        "Mike Novogratz"
+      ]
+    },
+    {
+      "theme": "contrarian_fade_crowd",
+      "traders_count": 6,
+      "pct_of_50": 12.0,
+      "traders": [
+        "David Tepper",
+        "GCR (Gigantic Rebirth)",
+        "Hsaka",
+        "Andrew Kang",
+        "Victor Niederhoffer",
+        "Tom Baldwin"
+      ]
+    },
+    {
+      "theme": "volume_confirmation",
+      "traders_count": 5,
+      "pct_of_50": 10.0,
+      "traders": [
+        "William O'Neil",
+        "Nicolas Darvas",
+        "Dan Zanger",
+        "David Ryan",
+        "Willy Woo"
+      ]
+    },
+    {
+      "theme": "never_average_down",
+      "traders_count": 4,
+      "pct_of_50": 8.0,
+      "traders": [
+        "Jesse Livermore",
+        "Mark Minervini",
+        "David Ryan",
+        "Linda Raschke"
+      ]
+    }
+  ],
+  "strategy_test": {
+    "generated_at_pkt": "2026-12-27T13:37:14.020620+05:00",
+    "ranking_15m_expectancy": [
+      "williams_pct_r",
+      "schwartz_10ema",
+      "verified16_default",
+      "raschke_holy_grail",
+      "ptj_200ma_probe",
+      "minervini_pivot",
+      "dennis_turtle_20",
+      "livermore_pivotal_breakout",
+      "seykota_ema_cross",
+      "darvas_box",
+      "oneil_breakout_volume"
+    ],
+    "baseline_15m": {
+      "closed": 597,
+      "win": 225,
+      "lose": 372,
+      "gross_pnl": 45.5982,
+      "costs": 85.5314,
+      "net_pnl": -39.933,
+      "expectancy": -0.0669
+    },
+    "file": "data/trader_strategy_backtest.json"
   },
-  "file": "data/trader_strategy_backtest.json"
- }
+  "collector_merge": {
+    "collectors": 60,
+    "files": 60,
+    "traders_total": 60,
+    "case_source_files": 58,
+    "personal_case_not_public": 2,
+    "total_unique_source_links_per_file_sum": 712,
+    "common_strategies_default_16": [
+      "trend ke saath",
+      "breakout confirmation",
+      "pullback entry",
+      "relative strength/momentum",
+      "volume tasdeeq",
+      "ATR position sizing",
+      "risk cap chhota",
+      "stop entry se pehle",
+      "jeet daudne do RR>=1.5",
+      "haar jald kaato",
+      "averaging down mana",
+      "diversification/correlation cap",
+      "regime filter",
+      "cost/fees gate",
+      "journal lazmi",
+      "drawdown par size kam/profit gate"
+    ],
+    "paper_currency": "1000 se 10000 farzi, purani ginti alag",
+    "target_range": "50-100 traders, ab 60"
+  }
 }

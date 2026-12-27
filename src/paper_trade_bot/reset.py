@@ -37,6 +37,7 @@ Sirf paper/shadow farzi paisa, asal order/login kabhi nahi.
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -609,12 +610,29 @@ def load_cohorts(path: str | Path, config: dict | None = None) -> dict:
 
 
 def save_cohorts(path: str | Path, data: dict) -> None:
+    """Atomic write: tmp file, fsync, phir replace.
+
+    Beech mein crash/power jaye to purani file mehfooz rehti hai,
+    aadhi likhi file kabhi asal ledger nahi banti. Tmp naam mein
+    pid hai taake parallel run ek doosray ki tmp na kuchlay.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
-                   encoding="utf-8")
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    payload = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(payload)
+        fh.flush()
+        os.fsync(fh.fileno())
     tmp.replace(path)
+    try:
+        dir_fd = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
+    except OSError:
+        pass  # kuch filesystem par dir fsync nahi hota, replace atomic hai
 
 
 def cohort_stats(cohorts: dict) -> dict:
@@ -827,7 +845,13 @@ def load_daily_target(path: str | Path) -> dict:
     return data
 
 
-def save_daily_target(path: str | Path, data: dict) -> None:
+def save_daily_target(path: str | Path, data: dict,
+                      now: datetime | None = None) -> None:
+    # Save tartib ki kamzori theek (Chief haan 2026-12-27 14:16
+    # PKT): din ka record pehle banao, phir save karo. Pehle
+    # record sirf daily_line print par banta tha aur save us se
+    # pehle ho jata tha, is liye disk par days {} reh jata tha.
+    daily_day(data, now)
     save_cohorts(path, data)
 
 
