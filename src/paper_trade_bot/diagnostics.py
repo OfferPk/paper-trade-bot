@@ -1269,3 +1269,364 @@ def cost_band(stop_pct, target_pct, round_trip_cost_pct=0.14):
             "cost_band": band, "feasible": ratio >= 5,
             "min_stop_pct_for_5x": round(5 * round_trip_cost_pct / 1.5, 4),
             "diagnostic_only": True}
+
+
+def entry_context_tags(rsi=None, obv_weak=False, last_candle_red=False):
+    """Claude 2026-12-26 20:56: late-entry diagnostic tags, qaida nahi.
+
+    RSI hadd lagana QAIDA-TABDEELI hai (shart: 100 alag resolved
+    RSI>=80 signals, 4 hafte, net R baqi se wazeh kharab). Yeh sirf
+    tag record karta hai, trade nahi rokta.
+    """
+    tags = []
+    if rsi is not None and float(rsi) >= 80:
+        tags.append("rsi_ge_80")
+    if rsi is not None and float(rsi) >= 89:
+        # Claude 2026-12-26 23:56: rsi_ge_89 tag QAIDON KE ANDAR,
+        # RSI hadd QAIDA-TABDEELI (100 resolved + 4 hafte shart).
+        tags.append("rsi_ge_89")
+    if obv_weak:
+        tags.append("obv_weak")
+    if last_candle_red:
+        tags.append("last_candle_red")
+    return {"tags": tags, "rsi": rsi, "diagnostic_only": True}
+
+
+def dry_run_decision(now, cooldown_until, gates_pass_symbols):
+    """Claude 2026-12-26 20:56: dry-run aur execute ek faisla dikhayein.
+
+    Diagnostic helper hai, execution qaida nahi badalta. Cooldown mein
+    blocked_by=cooldown aur khatam waqt, "trade khulti" kabhi nahi.
+    Do gates-pass hon to chuna hua aur doosra wajah samet dikhta hai.
+    now/cooldown_until datetime (timezone-aware) ya None.
+    """
+    symbols = list(gates_pass_symbols or [])
+    if cooldown_until is not None and now is not None and now < cooldown_until:
+        return {"blocked_by": "cooldown",
+                "cooldown_until": cooldown_until.isoformat(),
+                "chosen": None,
+                "gates_pass": symbols,
+                "others": [{"symbol": s, "reason": "cooldown"}
+                           for s in symbols],
+                "would_open": False, "diagnostic_only": True}
+    chosen = symbols[0] if symbols else None
+    return {"blocked_by": None, "cooldown_until": None,
+            "chosen": chosen, "gates_pass": symbols,
+            "others": [{"symbol": s, "reason": "ek waqt mein ek trade, "
+                        "pehla gates-pass chuna gaya"}
+                       for s in symbols[1:]],
+            "would_open": chosen is not None,
+            "diagnostic_only": True}
+
+
+def repeated_signal_event_audit(records):
+    """ChatGPT 2026-12-26 22:56: repeated dry-run pass ek hi event ho sakta hai.
+
+    Diagnostic sirf: same symbol + same direction + overlapping horizon
+    (default 24h) ek event_id mein cluster, taake independent sample
+    artificially bara na dikhe. Timestamp/direction ghayb ho to
+    INSUFFICIENT_DATA, assumption se event count nahi. NO_FILL par
+    net R None, fabricated P&L nahi. Original record tabdeel nahi hota,
+    koi qaida/execution nahi badalta.
+    """
+    from copy import deepcopy
+    from datetime import datetime, timezone
+
+    def parse_ts(value):
+        if value is None:
+            return None
+        if isinstance(value, (int, float)):
+            return float(value)
+        try:
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+
+    seen, rows, insufficient = set(), [], False
+    for rec in records or []:
+        rec = deepcopy(rec)
+        sid = rec.get("signal_id")
+        if sid is not None:
+            if sid in seen:
+                continue
+            seen.add(sid)
+        ts = parse_ts(rec.get("timestamp"))
+        if ts is None or not rec.get("direction") or not rec.get("symbol"):
+            insufficient = True
+        fill = rec.get("fill_status") or "PENDING"
+        net_r = rec.get("net_r") if fill == "RESOLVED" else None
+        rows.append({"signal_id": sid, "symbol": rec.get("symbol"),
+                     "direction": rec.get("direction"), "_ts": ts,
+                     "horizon_hours": float(rec.get("horizon_hours") or 24),
+                     "score": rec.get("score"),
+                     "friction_r": rec.get("friction_r"),
+                     "volume_ratio": rec.get("volume_ratio"),
+                     "regime": rec.get("regime"),
+                     "gate_config_version": rec.get("gate_config_version"),
+                     "horizon_status": fill, "net_r": net_r,
+                     "event_id": None})
+    if insufficient or not rows:
+        for r in rows:
+            r.pop("_ts", None)
+        return {"symbol": rows[0]["symbol"] if rows else None,
+                "signal_count": len(rows),
+                "independent_event_count": None,
+                "repeated_signal": None, "events": [],
+                "signals": rows, "verdict": "INSUFFICIENT_DATA",
+                "strategy_rule_changed": False,
+                "execution_performed": False, "diagnostic_only": True}
+    rows.sort(key=lambda r: r["_ts"])
+    events = []
+    for r in rows:
+        placed = None
+        for ev in events:
+            if (ev["symbol"] == r["symbol"]
+                    and ev["direction"] == r["direction"]
+                    and r["_ts"] < ev["_end"]):
+                placed = ev
+                break
+        if placed is None:
+            placed = {"event_id": "ev-%d" % (len(events) + 1),
+                      "symbol": r["symbol"], "direction": r["direction"],
+                      "_end": r["_ts"] + r["horizon_hours"] * 3600,
+                      "signal_ids": []}
+            events.append(placed)
+        else:
+            placed["_end"] = max(placed["_end"],
+                                 r["_ts"] + r["horizon_hours"] * 3600)
+        r["event_id"] = placed["event_id"]
+        placed["signal_ids"].append(r["signal_id"])
+    for r in rows:
+        r.pop("_ts", None)
+    for ev in events:
+        ev.pop("_end", None)
+    return {"symbol": rows[0]["symbol"], "signal_count": len(rows),
+            "independent_event_count": len(events),
+            "repeated_signal": len(events) < len(rows),
+            "events": events, "signals": rows, "verdict": "OK",
+            "strategy_rule_changed": False,
+            "execution_performed": False, "diagnostic_only": True}
+
+
+def learning_gate_shadow_record(action, realized_r=None, size_fraction=1.0):
+    """Claude 2026-12-26 23:56: learning gate shadow A/B, qaida nahi badalta.
+
+    Gate barqarar (Chief learning-loop hukm); saath har blocked signal
+    virtual resolve hoga aur half-size wale ka full-size R bhi rakha
+    jayega. Faisla shart: gate ke baad ke 100 alag blocked signals +
+    4 hafte; blocked net R baqi se wazeh kharab ho to gate rakhein,
+    warna hatane ka sawal Chief ke saamne. Aadha size USDT nuqsan
+    ghatata hai, R/edge behtar nahi karta.
+    action: "block" | "half_size" | "full". realized_r virtual/asal R
+    (None = abhi resolved nahi). size_fraction asal size ka hissa.
+    """
+    if action not in ("block", "half_size", "full"):
+        return {"valid": False, "reason": "unknown_action",
+                "diagnostic_only": True}
+    frac = float(size_fraction) if size_fraction else 1.0
+    full_size_r = None
+    if realized_r is not None and frac > 0:
+        # R size se azad paimana hai; full-size R wahi R hai, USDT
+        # asar size ke hisaab se alag record hota hai.
+        full_size_r = round(float(realized_r), 6)
+    return {
+        "valid": True,
+        "gate_action": action,
+        "virtual_resolve_required": action == "block",
+        "resolved": realized_r is not None,
+        "realized_r": realized_r,
+        "full_size_r": full_size_r,
+        "size_fraction": frac,
+        "usdt_effect_fraction_of_full": frac,
+        "decision_rule": ("100 alag blocked signals gate ke baad + "
+                          "4 hafte; blocked net R wazeh kharab to gate "
+                          "barqarar, warna Chief se hatane ka sawal"),
+        "diagnostic_only": True,
+    }
+
+
+def sleeve_execution_record(sleeve, opened, skip_reason=None, size=None,
+                            liquidation_price=None, pnl_usdt=None):
+    """Claude 2026-12-27 02:56: sleeve satah ka record, qaida nahi.
+
+    Wallet fixed ticket hai: half_size wahan skip ban jata hai
+    (skip_reason=fixed_ticket_cannot_half). Yeh execution rukawat hai,
+    alag natija nahi; win/lose sirf signal satah par gina jayega.
+    """
+    return {"sleeve": sleeve, "opened": bool(opened),
+            "skip_reason": None if opened else skip_reason,
+            "size": size, "liquidation_price": liquidation_price,
+            "pnl_usdt": pnl_usdt, "counts_as_outcome": False,
+            "diagnostic_only": True}
+
+
+def signal_level_record(signal_id, gate_decision, canonical_r=None,
+                        sleeves=None):
+    """Ek signal, ek faisla, ek canonical R (Claude 2026-12-27 02:56).
+
+    canonical_r sleeve size se azad hai; ME volume 1.797x par 50x
+    khula, wallet skip — phir bhi signal satah par ek hi win.
+    sleeves: sleeve_execution_record ki list.
+    """
+    outcome = None
+    if canonical_r is not None:
+        outcome = ("win" if canonical_r > 0 else
+                   "lose" if canonical_r < 0 else "breakeven")
+    return {"signal_id": signal_id, "gate_decision": gate_decision,
+            "canonical_r": canonical_r, "outcome": outcome,
+            "sleeves": list(sleeves or []),
+            "wallet_half_size_becomes_skip": True,
+            "combined_sleeve_net_reportable": False,
+            "diagnostic_only": True}
+
+
+def canonical_r_consistency(records):
+    """Ek signal_id ke do mukhtalif canonical R kabhi nahi (Claude).
+
+    records: signal_level_record jaisay dict. None R (unresolved)
+    takrao nahi; resolved R aapas mein barabar honay chahiyein.
+    """
+    by_id = {}
+    conflicts = []
+    for rec in records or []:
+        sid = rec.get("signal_id")
+        r = rec.get("canonical_r")
+        if sid is None or r is None:
+            continue
+        if sid in by_id and abs(by_id[sid] - r) > 1e-9:
+            conflicts.append({"signal_id": sid,
+                              "r_values": [by_id[sid], r]})
+        else:
+            by_id[sid] = r
+    return {"valid": not conflicts, "conflicts": conflicts,
+            "signals_checked": len(by_id), "diagnostic_only": True}
+
+
+def extension_context_record(cum_15m_move_pct=None):
+    """Extension-top shak: sirf passive log, block kabhi nahi.
+
+    Claude 2026-12-27: cum_15m_move_pct bucket descriptive column hai,
+    random-entry faislay se alag. Block QAIDA-TABDEELI hai: unseen
+    data par 100+ flagged aur kharch baad net R wazeh kharab chahiye.
+    """
+    bucket = None
+    if cum_15m_move_pct is not None:
+        v = abs(float(cum_15m_move_pct))
+        bucket = ("<0.5" if v < 0.5 else "0.5-1.0" if v < 1.0
+                  else "1.0-2.0" if v < 2.0 else ">=2.0")
+    return {"cum_15m_move_pct": cum_15m_move_pct, "bucket": bucket,
+            "blocks_entry": False, "descriptive_only": True,
+            "decision_rule": ("block QAIDA-TABDEELI: unseen data, "
+                              "100+ flagged, kharch baad net R wazeh "
+                              "kharab, Chief manzoori"),
+            "diagnostic_only": True}
+
+
+def cross_exchange_reason_class(reason_text):
+    """Cross-exchange reject ki teen wajahen alag gino (Claude #24).
+
+    no_coverage: doosri exchange par instrument hi nahi.
+    api_error: HTTP error (maslan binance HTTP 400 — symbol format
+    ghalat ho sakta hai, jaanch baqi).
+    price_mismatch: qeemat mili magar farq hadd se zyada.
+    Qaida sakht barqarar: tasdeeq ke baghair entry QAIDA-TABDEELI hai.
+    Pehli do wajah walay signals virtual resolve ho saktay hain,
+    account se bahar; yeh function sirf ginti/tag hai, entry nahi kholta.
+    """
+    text = str(reason_text or "").lower()
+    if "farq" in text and ("hadd" in text or "%" in text):
+        cls = "price_mismatch"
+    elif "http" in text:
+        cls = "api_error"
+    elif "instrument" in text or "maujood nahi" in text:
+        cls = "no_coverage"
+    else:
+        cls = "unknown"
+    return {"class": cls,
+            "virtual_resolve_allowed": cls in ("no_coverage", "api_error"),
+            "blocks_entry": True,
+            "decision_rule": ("tasdeeq ke baghair entry ya teesri exchange "
+                              "jorna QAIDA-TABDEELI hai"),
+            "diagnostic_only": True}
+
+
+def wide_stop_short_tag(direction, stop_distance_pct, registered=True):
+    """Wide-stop short sirf diagnostic tag (Claude #24 pre-registration).
+
+    Wide = stop >= 0.50%. ORCA/STRN wins is shart likhne se pehle ke
+    hain, saboot mein shamil nahi (registered=False par counts_for_proof
+    False). Faisla shart: is ke baad ke 100 alag resolved wide shorts
+    + 4 hafte, net R musbat, din-group bootstrap 97.5% nichla kinara
+    > 0, narrow shorts se behtar; gross R alag dikhana lazmi kyunke
+    chaura stop kharch ko R mein khud chhota kar deta hai. Tag entry
+    kabhi nahi rokta aur stop chaura karna QAIDA-TABDEELI hai.
+    """
+    wide = (stop_distance_pct is not None
+            and float(stop_distance_pct) >= 0.50)
+    is_short = str(direction or "").lower() == "short"
+    return {"tag": "wide_stop_short" if (wide and is_short) else None,
+            "wide": wide, "is_short": is_short,
+            "counts_for_proof": bool(wide and is_short and registered),
+            "blocks_entry": False,
+            "decision_rule": ("100 alag resolved wide shorts (shart ke "
+                              "baad walay) + 4 hafte + net R musbat + "
+                              "bootstrap 97.5% nichla kinara > 0 + "
+                              "narrow se behtar; gross R alag"),
+            "diagnostic_only": True}
+
+
+def sleeve_outcome_invariant(entry, sleeves=("50x", "100x", "wallet")):
+    """Har passed signal par har sleeve ka theek ek nateeja (Claude #25).
+
+    Nateeja ya opened hai ya skipped + wajah. DOS 2026-12-27 11:56
+    signal passed tha, opened_sleeves khaali, skipped_reasons mein
+    sirf 100x wajah thi — 50x (usi coin ki khuli position) aur wallet
+    ki wajah ghayb. Yeh function sirf jaanch hai, entry nahi kholta,
+    record nahi badalta. Wajah ka naam symbol_position_open hona
+    chahiye jab usi coin ki position pehle se khuli ho.
+    """
+    opened = list(entry.get("opened_sleeves") or [])
+    reasons = list(entry.get("skipped_reasons") or [])
+    violations = []
+    for sleeve in sleeves:
+        has_reason = any(str(r).startswith(f"{sleeve}:") for r in reasons)
+        if sleeve in opened and has_reason:
+            violations.append({"sleeve": sleeve,
+                               "violation": "opened_and_skipped"})
+        elif sleeve not in opened and not has_reason:
+            violations.append({"sleeve": sleeve,
+                               "violation": "missing_skip_reason"})
+    return {"ok": not violations, "violations": violations,
+            "expected_skip_reason_when_open": "symbol_position_open",
+            "diagnostic_only": True}
+
+
+def same_coin_resignal(previous, current, open_symbol=None):
+    """Ek hi coin ka doosra signal: dedupe bug ya resignal (Claude #25).
+
+    signal_id ya candle_open_time_ms ek ho to dedupe bug; alag hon to
+    same_coin_resignal=True aur primary saboot mein nahi ginna. DOS
+    11:41 aur 11:56 candle alag thay (14 minute farq), is liye
+    resignal hai, dedupe bug nahi. Tag entry kabhi nahi rokta;
+    cooldown lagana QAIDA-TABDEELI hai.
+    """
+    same_id = (previous.get("signal_id") is not None
+               and previous.get("signal_id") == current.get("signal_id"))
+    same_candle = (previous.get("candle_open_time_ms") is not None
+                   and previous.get("candle_open_time_ms")
+                   == current.get("candle_open_time_ms"))
+    same_symbol = previous.get("symbol") == current.get("symbol")
+    dedupe_bug = bool(same_symbol and (same_id or same_candle))
+    resignal = bool(same_symbol and not dedupe_bug)
+    return {"same_symbol": same_symbol, "dedupe_bug": dedupe_bug,
+            "same_coin_resignal": resignal,
+            "counts_as_primary": not resignal and not dedupe_bug,
+            "position_already_open": bool(
+                open_symbol and open_symbol == current.get("symbol")),
+            "blocks_entry": False,
+            "decision_rule": ("cooldown QAIDA-TABDEELI: 100 alag "
+                              "resolved + 30 flagged + Chief manzoori"),
+            "diagnostic_only": True}

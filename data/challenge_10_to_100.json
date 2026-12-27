@@ -1434,6 +1434,18 @@
       "regime": "choppy",
       "price": 5.769,
       "candle_open_time_ms": 1798264800000
+    },
+    {
+      "at": "2026-12-26T17:57:21.846655+05:00",
+      "strategy": "shadow_sniper",
+      "symbol": "MXUSDT",
+      "reason": "mean se 2.09 ATR neechay, liquidity sweep wick, target mean 1.4144",
+      "target_mean": 1.41442,
+      "shadow_only": true,
+      "score": 15.5,
+      "regime": "trending",
+      "price": 1.4114,
+      "candle_open_time_ms": 1798282800000
     }
   ],
   "cooldown_until": "2026-12-27T00:00:00+00:00",
@@ -8385,9 +8397,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 1574.22,
+          "move_pct": -0.221,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T18:57:32.674940+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "target",
@@ -8474,9 +8491,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 49280.27,
+          "move_pct": -1.137,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T18:57:32.674940+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -8566,9 +8588,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 60.03,
+          "move_pct": -2.974,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T18:57:32.674940+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -9107,9 +9134,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 7.807,
+          "move_pct": -1.799,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T18:57:32.674940+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -9381,9 +9413,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 1574.22,
+          "move_pct": -1.208,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -9656,9 +9693,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -2.917,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -9748,9 +9790,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.06385,
+          "move_pct": -3.913,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -9929,9 +9976,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 69.23,
+          "move_pct": -1.606,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -10019,9 +10071,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 49280.27,
+          "move_pct": -1.593,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -10109,9 +10166,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.8042,
+          "move_pct": -1.999,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -10202,9 +10264,14 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 465.95,
+          "move_pct": -0.948,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "time_stop",
@@ -10290,9 +10357,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 1574.22,
+          "move_pct": -1.42,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "seq_status": "resolved",
       "resolve_attempts": 2,
       "last_attempt_reason": "resolved",
@@ -10378,9 +10450,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": 1.167,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "target",
@@ -10467,9 +10544,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.8042,
+          "move_pct": -2.177,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "seq_status": "resolved",
       "resolve_attempts": 2,
       "last_attempt_reason": "resolved",
@@ -10560,9 +10642,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.06385,
+          "move_pct": -3.535,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T19:57:45.218738+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -10835,9 +10922,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.051,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -10928,9 +11020,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 60.03,
+          "move_pct": -3.287,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11107,9 +11204,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 5.726,
+          "move_pct": -5.214,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11198,9 +11300,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 49280.27,
+          "move_pct": -2.155,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11291,9 +11398,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 465.95,
+          "move_pct": -1.085,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11470,9 +11582,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": -0.359,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "seq_status": "resolved",
       "resolve_attempts": 2,
       "last_attempt_reason": "resolved",
@@ -11560,9 +11677,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.10593,
+          "move_pct": -4.671,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11651,9 +11773,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 1574.22,
+          "move_pct": -2.322,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11744,9 +11871,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.412,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11838,9 +11970,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 7.807,
+          "move_pct": -2.741,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T20:57:05.234616+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -11934,9 +12071,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.572,
+          "move_pct": -4.555,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -12213,9 +12355,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.8042,
+          "move_pct": -2.533,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -12308,9 +12455,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 60.03,
+          "move_pct": -3.721,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -12407,9 +12559,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": -0.288,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -12606,9 +12763,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.412,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -12805,9 +12967,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 5.108,
+          "move_pct": -3.019,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "resolved_at": "2026-12-25T22:26:17.635042+05:00",
       "resolve_basis": "sequential_closed_candles_sl_first",
       "outcome": "stop",
@@ -18160,13 +18327,28 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 367.54,
+          "move_pct": -0.024,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 367.7,
+      "gross_r": 0.02,
+      "net_r": -0.295,
+      "mfe_r": 0.0656,
+      "mae_r": 0.3796,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "TAOUSDT",
@@ -18244,13 +18426,28 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 175.78,
+          "move_pct": 1.384,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 172.47,
+      "gross_r": -0.294,
+      "net_r": -0.462,
+      "mfe_r": 0.0388,
+      "mae_r": 0.8304,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "CTUSDT",
@@ -18329,7 +18526,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.1517,
+          "move_pct": 0.931,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
@@ -18424,13 +18626,28 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.09196,
+          "move_pct": 1.636,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.0909,
+      "gross_r": 0.1796,
+      "net_r": 0.0636,
+      "mfe_r": 0.4361,
+      "mae_r": 0.5387,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "OZOUSDT",
@@ -18511,13 +18728,28 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.048,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2099,
+      "gross_r": 0.4516,
+      "net_r": 0.0466,
+      "mfe_r": 0.4516,
+      "mae_r": 0.1935,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "WUSDT",
@@ -18692,13 +18924,28 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 997.76,
+          "move_pct": -0.688,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 1004.39,
+      "gross_r": -0.0213,
+      "net_r": -0.2503,
+      "mfe_r": 0.4135,
+      "mae_r": 0.2795,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "KIIUSDT",
@@ -18777,13 +19024,28 @@
           "data_gap": false,
           "at": "2026-12-26T11:58:09.077549+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.08659,
+          "move_pct": -0.265,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.08648,
+      "gross_r": -0.888,
+      "net_r": -1.568,
+      "mfe_r": 0.2351,
+      "mae_r": 0.9664,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "OZOUSDT",
@@ -18862,13 +19124,28 @@
           "data_gap": false,
           "at": "2026-12-26T11:58:09.077549+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.096,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 2,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 3,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2092,
+      "gross_r": -0.0655,
+      "net_r": -0.4775,
+      "mfe_r": 0.3932,
+      "mae_r": 0.2622,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "BANKUSDT",
@@ -18947,13 +19224,28 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.01292,
+          "move_pct": -1.674,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 2,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 3,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.01293,
+      "gross_r": -0.8192,
+      "net_r": -0.9732,
+      "mfe_r": 0.5851,
+      "mae_r": 0.8192,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "OZOUSDT",
@@ -19034,13 +19326,28 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.191,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 2,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 3,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2092,
+      "gross_r": -0.204,
+      "net_r": -0.632,
+      "mfe_r": 0.272,
+      "mae_r": 0.408,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "BANKUSDT",
@@ -19114,14 +19421,34 @@
         "BTC/ETH macro filter fail"
       ],
       "horizons": {
-        "1": null,
-        "4": null,
+        "1": {
+          "price": 0.01292,
+          "move_pct": -1.599,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 0.01292,
+          "move_pct": -1.599,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
-      "seq_status": "tracking",
-      "resolve_attempts": 1,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 2,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.01292,
+      "gross_r": -0.793,
+      "net_r": -0.942,
+      "mfe_r": 0.6042,
+      "mae_r": 0.9062,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "symbol": "STARUSDT",
@@ -19198,7 +19525,20 @@
         "4": null,
         "24": null
       },
-      "status": "tracking"
+      "status": "tracking",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.0368,
+      "gross_r": -0.5099,
+      "net_r": -0.6989,
+      "mfe_r": 0.0,
+      "mae_r": 0.6798,
+      "seq_status": "resolved",
+      "resolution_tf": "1m",
+      "levels_derived": true,
+      "resolve_attempts": 1,
+      "last_attempt_reason": "resolved"
     },
     {
       "symbol": "WUSDT",
@@ -19280,7 +19620,20 @@
         "4": null,
         "24": null
       },
-      "status": "tracking"
+      "status": "tracking",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "stop",
+      "exit_price": 0.00640703828,
+      "gross_r": -1.0,
+      "net_r": -1.161,
+      "mfe_r": 0.3034,
+      "mae_r": 1.0413,
+      "seq_status": "resolved",
+      "resolution_tf": "1m",
+      "levels_derived": true,
+      "resolve_attempts": 1,
+      "last_attempt_reason": "resolved"
     },
     {
       "symbol": "LITUSDT",
@@ -19351,6 +19704,262 @@
         "HH/HL structure tasdeeq nahi",
         "ATR 2.06% darmiyana",
         "BTC/ETH macro filter fail"
+      ],
+      "horizons": {
+        "1": {
+          "price": 2.5908,
+          "move_pct": -1.808,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 2.5908,
+          "move_pct": -1.808,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "24": null
+      },
+      "status": "tracking",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "stop",
+      "exit_price": 2.557102275,
+      "gross_r": -1.0,
+      "net_r": -1.097,
+      "mfe_r": 0.0,
+      "mae_r": 1.4927,
+      "seq_status": "resolved",
+      "resolution_tf": "1m",
+      "levels_derived": true,
+      "resolve_attempts": 1,
+      "last_attempt_reason": "resolved"
+    },
+    {
+      "symbol": "JDONUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "JDONUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "rejected_counterfactual",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 83.45,
+      "score_bucket": "80-84",
+      "shadow_capped_score": 83.45,
+      "layers": {
+        "trend": 21.25,
+        "momentum": 20.0,
+        "volume": 10.4,
+        "structure": 16.8,
+        "volatility": 15.0
+      },
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0491,
+        "exit_fee_r": 0.0491,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.049,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.147,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "control_0.20_or_below",
+      "stop_distance_pct": 2.036,
+      "overextension": {
+        "rsi_1h": 55.35,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 0.3935,
+        "dist_24h_high_pct": -1.0493,
+        "would_block_overextended": false
+      },
+      "block_reasons": [
+        "scout_volume"
+      ],
+      "htf_aligned": false,
+      "htf_note": "HTF daily unconfirmed (1H macro label)",
+      "regime": "ranging",
+      "price_at_scan": 28.29,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 2.036,
+        "fee_r": 0.098,
+        "slippage_r": 0.049,
+        "friction_r": 0.147,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 45.9
+      },
+      "reject_reasons": [
+        "ADX 14.191754939568622 kamzor",
+        "volume 1.03 guna aam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "24h zone position 0.52"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking",
+      "seq_status": "tracking",
+      "resolve_attempts": 1,
+      "last_attempt_reason": "not_expired_yet"
+    },
+    {
+      "symbol": "SPCMUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "SPCMUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "rejected_counterfactual",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 83.05,
+      "score_bucket": "80-84",
+      "shadow_capped_score": 83.05,
+      "layers": {
+        "trend": 11.25,
+        "momentum": 20.0,
+        "volume": 12.8,
+        "structure": 24.0,
+        "volatility": 15.0
+      },
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0843,
+        "exit_fee_r": 0.0843,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.084,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.253,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "F3_above_0.25_0.30",
+      "stop_distance_pct": 1.186,
+      "overextension": {
+        "rsi_1h": 66.09,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 2.5153,
+        "dist_24h_high_pct": -0.3114,
+        "would_block_overextended": true
+      },
+      "block_reasons": [
+        "friction",
+        "scout_volume"
+      ],
+      "htf_aligned": false,
+      "htf_note": "HTF daily unconfirmed (1H macro label)",
+      "regime": "trending",
+      "price_at_scan": 0.0007043,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.186,
+        "fee_r": 0.169,
+        "slippage_r": 0.084,
+        "friction_r": 0.253,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.1
+      },
+      "reject_reasons": [
+        "EMA20>EMA50 (1H) nahi",
+        "EMA50>EMA200 (1H) nahi",
+        "volume 1.49 guna, spike 1.5 se kam",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "friction 0.25R hai, hadd 0.2R se zyada — reject"
+      ],
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "status": "tracking",
+      "seq_status": "tracking",
+      "resolve_attempts": 1,
+      "last_attempt_reason": "not_expired_yet"
+    },
+    {
+      "symbol": "TAOUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "TAOUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "rejected_counterfactual",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 81.2,
+      "score_bucket": "80-84",
+      "shadow_capped_score": 79.0,
+      "layers": {
+        "trend": 25.0,
+        "momentum": 20.0,
+        "volume": 3.2,
+        "structure": 18.0,
+        "volatility": 15.0
+      },
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0545,
+        "exit_fee_r": 0.0545,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.055,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.164,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "control_0.20_or_below",
+      "stop_distance_pct": 1.834,
+      "overextension": {
+        "rsi_1h": 64.04,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 1.5816,
+        "dist_24h_high_pct": -2.1977,
+        "would_block_overextended": true
+      },
+      "block_reasons": [
+        "scout_volume"
+      ],
+      "htf_aligned": false,
+      "htf_note": "HTF daily unconfirmed (1H macro label)",
+      "regime": "trending",
+      "price_at_scan": 175.78,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.834,
+        "fee_r": 0.109,
+        "slippage_r": 0.055,
+        "friction_r": 0.164,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 46.6
+      },
+      "reject_reasons": [
+        "volume 0.73 guna kam",
+        "OBV apni ausat se neechay",
+        "scout shart: volume 2 guna se kam, eligible nahi",
+        "HH/HL structure tasdeeq nahi"
       ],
       "horizons": {
         "1": null,
@@ -22419,9 +23028,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 49.2
       },
-      "status": "tracking",
+      "status": "expired_no_fill",
       "filled_at": null,
-      "outcome": null,
+      "outcome": "no_fill",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -22481,9 +23090,9 @@
         "max_friction_r": 0.2,
         "breakeven_win_rate_pct_at_min_rr": 56.5
       },
-      "status": "tracking",
+      "status": "expired_no_fill",
       "filled_at": null,
-      "outcome": null,
+      "outcome": "no_fill",
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     },
     {
@@ -22514,6 +23123,37 @@
       },
       "status": "tracking",
       "filled_at": "2026-12-26T07:00:00+00:00",
+      "outcome": null,
+      "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
+    },
+    {
+      "symbol": "SPCMUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "candle_open_time_ms": 1798282800000,
+      "score": 83.05,
+      "shadow_capped_score": 83.05,
+      "regime": "trending",
+      "price_at_scan": 0.0007043,
+      "limit_price": 0.00070151,
+      "fill_threshold": 0.00070116,
+      "fill_window_hours": 2.0,
+      "stop": 0.00069316,
+      "target": 0.00071405,
+      "friction_breakdown": {
+        "fee_pct_roundtrip": 0.2,
+        "slippage_pct_roundtrip": 0.1,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "total_cost_pct": 0.3,
+        "stop_distance_pct": 1.186,
+        "fee_r": 0.169,
+        "slippage_r": 0.084,
+        "friction_r": 0.253,
+        "max_friction_r": 0.2,
+        "breakeven_win_rate_pct_at_min_rr": 50.1
+      },
+      "status": "tracking",
+      "filled_at": null,
       "outcome": null,
       "note": "virtual shadow, koi order nahi; fill sirf limit se 0.05% neechay janay par"
     }
@@ -39757,6 +40397,669 @@
         }
       ],
       "candle_open_time_ms": 1798264800000
+    },
+    {
+      "at": "2026-12-26T17:57:21.846655+05:00",
+      "ranking": [
+        {
+          "rank": 1,
+          "symbol": "VRUSDT",
+          "kind": "scout",
+          "relative_strength": 26.548,
+          "score": 63.2,
+          "eligible": false,
+          "rotation_candidate": true
+        },
+        {
+          "rank": 2,
+          "symbol": "PLAYUSDT",
+          "kind": "scout",
+          "relative_strength": 19.357,
+          "score": 55.55,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 3,
+          "symbol": "INITUSDT",
+          "kind": "scout",
+          "relative_strength": 13.575,
+          "score": 56.97,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 4,
+          "symbol": "MEUSDT",
+          "kind": "scout",
+          "relative_strength": 13.459,
+          "score": 59.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 5,
+          "symbol": "ATUSDT",
+          "kind": "scout",
+          "relative_strength": 13.382,
+          "score": 32.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 6,
+          "symbol": "CCUSDT",
+          "kind": "scout",
+          "relative_strength": 12.608,
+          "score": 68.8,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 7,
+          "symbol": "USELESSUSDT",
+          "kind": "scout",
+          "relative_strength": 11.381,
+          "score": 63.2,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 8,
+          "symbol": "MOVRUSDT",
+          "kind": "scout",
+          "relative_strength": 10.458,
+          "score": 54.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 9,
+          "symbol": "CAPUSDT",
+          "kind": "scout",
+          "relative_strength": 10.046,
+          "score": 64.6,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 10,
+          "symbol": "SMARTUSDT",
+          "kind": "scout",
+          "relative_strength": 8.783,
+          "score": 68.28,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 11,
+          "symbol": "DEODUSDT",
+          "kind": "scout",
+          "relative_strength": 8.529,
+          "score": 63.7,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 12,
+          "symbol": "COREUSDT",
+          "kind": "scout",
+          "relative_strength": 7.702,
+          "score": 48.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 13,
+          "symbol": "HANDLUSDT",
+          "kind": "scout",
+          "relative_strength": 7.653,
+          "score": 71.6,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 14,
+          "symbol": "ZYLOUSDT",
+          "kind": "scout",
+          "relative_strength": 7.117,
+          "score": 79.15,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 15,
+          "symbol": "BLUAIUSDT",
+          "kind": "scout",
+          "relative_strength": 7.001,
+          "score": 44.52,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 16,
+          "symbol": "LITUSDT",
+          "kind": "scout",
+          "relative_strength": 6.502,
+          "score": 70.83,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 17,
+          "symbol": "ARTXUSDT",
+          "kind": "scout",
+          "relative_strength": 5.994,
+          "score": 75.2,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 18,
+          "symbol": "CTUSDT",
+          "kind": "scout",
+          "relative_strength": 5.233,
+          "score": 77.05,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 19,
+          "symbol": "TAOUSDT",
+          "kind": "scout",
+          "relative_strength": 4.871,
+          "score": 81.2,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 20,
+          "symbol": "IOUSDT",
+          "kind": "scout",
+          "relative_strength": 4.272,
+          "score": 92.65,
+          "eligible": true,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 21,
+          "symbol": "CAKEUSDT",
+          "kind": "scout",
+          "relative_strength": 3.883,
+          "score": 78.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 22,
+          "symbol": "SPCMUSDT",
+          "kind": "scout",
+          "relative_strength": 3.429,
+          "score": 83.05,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 23,
+          "symbol": "FNONUSDT",
+          "kind": "scout",
+          "relative_strength": 3.041,
+          "score": 55.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 24,
+          "symbol": "GOMININGUSDT",
+          "kind": "scout",
+          "relative_strength": 2.883,
+          "score": 65.35,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 25,
+          "symbol": "GEONUSDT",
+          "kind": "scout",
+          "relative_strength": 2.746,
+          "score": 72.8,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 26,
+          "symbol": "AGONUSDT",
+          "kind": "scout",
+          "relative_strength": 2.721,
+          "score": 68.5,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 27,
+          "symbol": "JDONUSDT",
+          "kind": "scout",
+          "relative_strength": 2.532,
+          "score": 83.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 28,
+          "symbol": "PROPSUSDT",
+          "kind": "scout",
+          "relative_strength": 2.453,
+          "score": 30.35,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 29,
+          "symbol": "OZOUSDT",
+          "kind": "scout",
+          "relative_strength": 2.345,
+          "score": 52.5,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 30,
+          "symbol": "PLONUSDT",
+          "kind": "scout",
+          "relative_strength": 2.265,
+          "score": 41.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 31,
+          "symbol": "GOLD(XAUT)USDT",
+          "kind": "scout",
+          "relative_strength": 2.177,
+          "score": 55.83,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 32,
+          "symbol": "KIIUSDT",
+          "kind": "scout",
+          "relative_strength": 2.163,
+          "score": 52.3,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 33,
+          "symbol": "COINDEPOUSDT",
+          "kind": "scout",
+          "relative_strength": 2.155,
+          "score": 26.5,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 34,
+          "symbol": "TRXUSDT",
+          "kind": "scout",
+          "relative_strength": 2.141,
+          "score": 40.25,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 35,
+          "symbol": "USDFUSDT",
+          "kind": "scout",
+          "relative_strength": 2.106,
+          "score": 56.2,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 36,
+          "symbol": "MAPUSDT",
+          "kind": "scout",
+          "relative_strength": 2.106,
+          "score": 30.88,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 37,
+          "symbol": "ULTIMAUSDT",
+          "kind": "scout",
+          "relative_strength": 2.104,
+          "score": 48.8,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 38,
+          "symbol": "ACNUSDT",
+          "kind": "scout",
+          "relative_strength": 2.06,
+          "score": 59.05,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 39,
+          "symbol": "BRLUSDT",
+          "kind": "scout",
+          "relative_strength": 2.048,
+          "score": 26.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 40,
+          "symbol": "STOCUSDT",
+          "kind": "scout",
+          "relative_strength": 2.014,
+          "score": 29.1,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 41,
+          "symbol": "ADIUSDT",
+          "kind": "scout",
+          "relative_strength": 1.909,
+          "score": 39.23,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 42,
+          "symbol": "CTMUSDT",
+          "kind": "scout",
+          "relative_strength": 1.902,
+          "score": 42.5,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 43,
+          "symbol": "NXTUSDT",
+          "kind": "scout",
+          "relative_strength": 1.82,
+          "score": 74.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 44,
+          "symbol": "CRVUSDT",
+          "kind": "scout",
+          "relative_strength": 1.818,
+          "score": 79.33,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 45,
+          "symbol": "MPONUSDT",
+          "kind": "scout",
+          "relative_strength": 1.801,
+          "score": 41.6,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 46,
+          "symbol": "MBGUSDT",
+          "kind": "scout",
+          "relative_strength": 1.714,
+          "score": 37.3,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 47,
+          "symbol": "MXUSDT",
+          "kind": "scout",
+          "relative_strength": 1.696,
+          "score": 15.5,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 48,
+          "symbol": "BTCMTUSDT",
+          "kind": "scout",
+          "relative_strength": 1.663,
+          "score": 63.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 49,
+          "symbol": "PUMPUSDT",
+          "kind": "scout",
+          "relative_strength": 1.591,
+          "score": 42.12,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 50,
+          "symbol": "BANKUSDT",
+          "kind": "scout",
+          "relative_strength": 1.567,
+          "score": 37.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 51,
+          "symbol": "XEFUSDT",
+          "kind": "scout",
+          "relative_strength": 1.567,
+          "score": 23.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 52,
+          "symbol": "LTCUSDT",
+          "kind": "scout",
+          "relative_strength": 1.233,
+          "score": 54.35,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 53,
+          "symbol": "HYPEUSDT",
+          "kind": "scout",
+          "relative_strength": 1.048,
+          "score": 43.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 54,
+          "symbol": "BNBUSDT",
+          "kind": "core",
+          "relative_strength": 0.994,
+          "score": 61.85,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 55,
+          "symbol": "CNPYUSDT",
+          "kind": "scout",
+          "relative_strength": 0.698,
+          "score": 29.35,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 56,
+          "symbol": "WLDUSDT",
+          "kind": "scout",
+          "relative_strength": 0.514,
+          "score": 58.75,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 57,
+          "symbol": "TIAUSDT",
+          "kind": "scout",
+          "relative_strength": 0.169,
+          "score": 34.35,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 58,
+          "symbol": "NEARUSDT",
+          "kind": "scout",
+          "relative_strength": 0.136,
+          "score": 34.0,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 59,
+          "symbol": "BTCUSDT",
+          "kind": "macro",
+          "relative_strength": 0.0,
+          "score": 35.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 60,
+          "symbol": "ETHUSDT",
+          "kind": "macro",
+          "relative_strength": -0.125,
+          "score": 49.95,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 61,
+          "symbol": "ZECUSDT",
+          "kind": "scout",
+          "relative_strength": -0.129,
+          "score": 46.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 62,
+          "symbol": "BCHUSDT",
+          "kind": "scout",
+          "relative_strength": -0.273,
+          "score": 35.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 63,
+          "symbol": "BAONUSDT",
+          "kind": "scout",
+          "relative_strength": -0.373,
+          "score": 51.62,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 64,
+          "symbol": "ASTERUSDT",
+          "kind": "scout",
+          "relative_strength": -0.39,
+          "score": 32.33,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 65,
+          "symbol": "LINKUSDT",
+          "kind": "core",
+          "relative_strength": -0.453,
+          "score": 24.45,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 66,
+          "symbol": "INJUSDT",
+          "kind": "scout",
+          "relative_strength": -0.913,
+          "score": 39.95,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 67,
+          "symbol": "XRPUSDT",
+          "kind": "core",
+          "relative_strength": -1.049,
+          "score": 31.43,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 68,
+          "symbol": "OPUSDT",
+          "kind": "scout",
+          "relative_strength": -1.181,
+          "score": 28.05,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 69,
+          "symbol": "DOGEUSDT",
+          "kind": "scout",
+          "relative_strength": -1.307,
+          "score": 25.8,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 70,
+          "symbol": "SOLUSDT",
+          "kind": "core",
+          "relative_strength": -1.646,
+          "score": 23.93,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 71,
+          "symbol": "ARBUSDT",
+          "kind": "scout",
+          "relative_strength": -1.83,
+          "score": 30.05,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 72,
+          "symbol": "SUIUSDT",
+          "kind": "scout",
+          "relative_strength": -2.322,
+          "score": 31.93,
+          "eligible": false,
+          "rotation_candidate": false
+        },
+        {
+          "rank": 73,
+          "symbol": "AVAXUSDT",
+          "kind": "core",
+          "relative_strength": -2.778,
+          "score": 25.8,
+          "eligible": false,
+          "rotation_candidate": false
+        }
+      ],
+      "candle_open_time_ms": 1798282800000
     }
   ],
   "universe_log": [
@@ -65087,6 +66390,963 @@
         "note": "data-missing aur kamzor signal alag cheezein hain; denominator 43 scored aur 160 universe alag rakho"
       },
       "source": "mexc:https://api.mexc.com/api/v3/ticker/24hr"
+    },
+    {
+      "at": "2026-12-26T17:57:21.846655+05:00",
+      "candle_open_time_ms": 1798282800000,
+      "universe_size": 160,
+      "liquidity_eligible": 166,
+      "min_quote_volume_usdt": 75000.0,
+      "rejected": {
+        "stablecoin": 5,
+        "blacklist": 5,
+        "leveraged": 4,
+        "low_liquidity": 870,
+        "not_usdt": 299,
+        "tokenized_equity": 155
+      },
+      "universe": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "ENAUSDT",
+        "DOGEUSDT",
+        "NEARUSDT",
+        "BNBUSDT",
+        "UNIUSDT",
+        "SUIUSDT",
+        "ADAUSDT",
+        "TAOUSDT",
+        "TRXUSDT",
+        "HYPEUSDT",
+        "LTCUSDT",
+        "PUMPUSDT",
+        "LINKUSDT",
+        "WLDUSDT",
+        "AVAXUSDT",
+        "LITUSDT",
+        "AEROUSDT",
+        "XLMUSDT",
+        "STRKUSDT",
+        "MBGUSDT",
+        "BCHUSDT",
+        "INJUSDT",
+        "ZECUSDT",
+        "KIIUSDT",
+        "ETHFIUSDT",
+        "GRAMUSDT",
+        "FETUSDT",
+        "HBARUSDT",
+        "XPLUSDT",
+        "FOXSYUSDT",
+        "TRUMPUSDT",
+        "ZROUSDT",
+        "MXUSDT",
+        "COINDEPOUSDT",
+        "GOLD(XAUT)USDT",
+        "DOTUSDT",
+        "CTUSDT",
+        "FILUSDT",
+        "GALAUSDT",
+        "CTMUSDT",
+        "ASTERUSDT",
+        "CRVUSDT",
+        "SKYAIUSDT",
+        "TIAUSDT",
+        "BANKUSDT",
+        "CAKEUSDT",
+        "JGGLUSDT",
+        "OZOUSDT",
+        "BAONUSDT",
+        "DEODUSDT",
+        "NXTUSDT",
+        "BTCMTUSDT",
+        "PROPSUSDT",
+        "ADIUSDT",
+        "PENDLEUSDT",
+        "USELESSUSDT",
+        "SPCMUSDT",
+        "STOCUSDT",
+        "ATSUSDT",
+        "MEYUSDT",
+        "BRLUSDT",
+        "FNONUSDT",
+        "ZBCNUSDT",
+        "ATLAUSDT",
+        "KAMIRAIUSDT",
+        "VRUSDT",
+        "ATOMUSDT",
+        "USDFUSDT",
+        "PLAYUSDT",
+        "RUNEUSDT",
+        "GEONUSDT",
+        "IOUSDT",
+        "WUSDT",
+        "KASUSDT",
+        "ELUSDT",
+        "BTWUSDT",
+        "RIVERUSDT",
+        "XEFUSDT",
+        "ULTIMAUSDT",
+        "EVAUSDT",
+        "BSBUSDT",
+        "PYTHUSDT",
+        "GRVTUSDT",
+        "WXTUSDT",
+        "MAONUSDT",
+        "MPONUSDT",
+        "JDONUSDT",
+        "MAPUSDT",
+        "HANDLUSDT",
+        "MUONUSDT",
+        "PLONUSDT",
+        "AGONUSDT",
+        "BEONUSDT",
+        "CNPYUSDT",
+        "CATIUSDT",
+        "APEUSDT",
+        "EDELUSDT",
+        "EVAAUSDT",
+        "STARUSDT",
+        "METANIAUSDT",
+        "KAITOUSDT",
+        "KEKIUSUSDT",
+        "DOSUSDT",
+        "ARBUSDT",
+        "WFIUSDT",
+        "BDCAUSDT",
+        "BIRBUSDT",
+        "FIGHTUSDT",
+        "ACNUSDT",
+        "ONDOUSDT",
+        "GOMININGUSDT",
+        "CASHCATUSDT",
+        "PMTUSDT",
+        "BKNUSDT",
+        "TBKUSDT",
+        "ATUSDT",
+        "UPCUSDT",
+        "WOJAKUSDT",
+        "SIRENUSDT",
+        "UNPUSDT",
+        "COREUSDT",
+        "CESUSDT",
+        "INITUSDT",
+        "ARTXUSDT",
+        "BZRUSDT",
+        "ZYLOUSDT",
+        "GOLD(PAXG)USDT",
+        "PONSUSDT",
+        "AKEUSDT",
+        "CAPUSDT",
+        "CLOUSDT",
+        "TLFUSDT",
+        "BULLAUSDT",
+        "STONKUSDT",
+        "IDOLUSDT",
+        "MOVEUSDT",
+        "4USDT",
+        "FHEUSDT",
+        "M87USDT",
+        "FARTCOINUSDT",
+        "AGTUSDT",
+        "BLESSUSDT",
+        "CCUSDT",
+        "HOMEUSDT",
+        "MONUSDT",
+        "BMTUSDT",
+        "QUBICUSDT",
+        "HGPTUSDT",
+        "MEUSDT",
+        "ELONUSDT",
+        "SMARTUSDT",
+        "OUSDT",
+        "AXISUSDT",
+        "BLUAIUSDT",
+        "MOVRUSDT",
+        "ETCHYUSDT"
+      ],
+      "candidates": [
+        {
+          "symbol": "VRUSDT",
+          "quote_volume": 224460.166906,
+          "change_24h_pct": 13.89,
+          "last_price": 0.003795,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 15.94,
+          "light_score": 82.29,
+          "tier": "candidate",
+          "light_rank": 1
+        },
+        {
+          "symbol": "PLAYUSDT",
+          "quote_volume": 202397.36444,
+          "change_24h_pct": 11.62,
+          "last_price": 0.00778,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 13.67,
+          "light_score": 76.3,
+          "tier": "candidate",
+          "light_rank": 2
+        },
+        {
+          "symbol": "USELESSUSDT",
+          "quote_volume": 257806.275326,
+          "change_24h_pct": 8.25,
+          "last_price": 0.126467,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 10.3,
+          "light_score": 71.21,
+          "tier": "candidate",
+          "light_rank": 3
+        },
+        {
+          "symbol": "INITUSDT",
+          "quote_volume": 97250.93103,
+          "change_24h_pct": 13.43,
+          "last_price": 0.2722,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 15.48,
+          "light_score": 68.74,
+          "tier": "candidate",
+          "light_rank": 4
+        },
+        {
+          "symbol": "ATUSDT",
+          "quote_volume": 105270.47793,
+          "change_24h_pct": 11.58,
+          "last_price": 0.05076,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 13.63,
+          "light_score": 65.92,
+          "tier": "candidate",
+          "light_rank": 5
+        },
+        {
+          "symbol": "LITUSDT",
+          "quote_volume": 1946413.116,
+          "change_24h_pct": 4.04,
+          "last_price": 2.5771,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 6.09,
+          "light_score": 61.91,
+          "tier": "candidate",
+          "light_rank": 6
+        },
+        {
+          "symbol": "DEODUSDT",
+          "quote_volume": 305752.004746,
+          "change_24h_pct": 5.52,
+          "last_price": 0.007339,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 7.57,
+          "light_score": 61.04,
+          "tier": "candidate",
+          "light_rank": 7
+        },
+        {
+          "symbol": "TAOUSDT",
+          "quote_volume": 3658854.44,
+          "change_24h_pct": 3.06,
+          "last_price": 176.71,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 5.11,
+          "light_score": 59.31,
+          "tier": "candidate",
+          "light_rank": 8
+        },
+        {
+          "symbol": "MEUSDT",
+          "quote_volume": 79429.31766,
+          "change_24h_pct": 10.96,
+          "last_price": 0.03259,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 13.01,
+          "light_score": 57.24,
+          "tier": "candidate",
+          "light_rank": 9
+        },
+        {
+          "symbol": "CAPUSDT",
+          "quote_volume": 93710.00707,
+          "change_24h_pct": 8.71,
+          "last_price": 0.10808,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 10.76,
+          "light_score": 56.11,
+          "tier": "candidate",
+          "light_rank": 10
+        },
+        {
+          "symbol": "COREUSDT",
+          "quote_volume": 98500.8897,
+          "change_24h_pct": 6.91,
+          "last_price": 0.0068,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 8.96,
+          "light_score": 51.67,
+          "tier": "candidate",
+          "light_rank": 11
+        },
+        {
+          "symbol": "CCUSDT",
+          "quote_volume": 83741.35063,
+          "change_24h_pct": 7.7,
+          "last_price": 0.09021,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 9.75,
+          "light_score": 50.37,
+          "tier": "candidate",
+          "light_rank": 12
+        },
+        {
+          "symbol": "CTUSDT",
+          "quote_volume": 591038.6688,
+          "change_24h_pct": 2.14,
+          "last_price": 0.1521,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 4.19,
+          "light_score": 48.89,
+          "tier": "candidate",
+          "light_rank": 13
+        },
+        {
+          "symbol": "TRXUSDT",
+          "quote_volume": 3351903.7645,
+          "change_24h_pct": 0.0,
+          "last_price": 0.2861,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.05,
+          "light_score": 45.52,
+          "tier": "candidate",
+          "light_rank": 14
+        },
+        {
+          "symbol": "ZYLOUSDT",
+          "quote_volume": 96683.67334,
+          "change_24h_pct": 5.37,
+          "last_price": 0.02274,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 7.42,
+          "light_score": 43.75,
+          "tier": "candidate",
+          "light_rank": 15
+        },
+        {
+          "symbol": "MBGUSDT",
+          "quote_volume": 1621569.8179,
+          "change_24h_pct": 0.09,
+          "last_price": 0.1018,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.14,
+          "light_score": 43.51,
+          "tier": "candidate",
+          "light_rank": 16
+        },
+        {
+          "symbol": "KIIUSDT",
+          "quote_volume": 1140219.71691,
+          "change_24h_pct": 0.12,
+          "last_price": 0.08662,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.17,
+          "light_score": 42.77,
+          "tier": "candidate",
+          "light_rank": 17
+        },
+        {
+          "symbol": "SPCMUSDT",
+          "quote_volume": 247694.6781363,
+          "change_24h_pct": 1.59,
+          "last_price": 0.0007052,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.64,
+          "light_score": 42.07,
+          "tier": "candidate",
+          "light_rank": 18
+        },
+        {
+          "symbol": "HYPEUSDT",
+          "quote_volume": 3326072.05,
+          "change_24h_pct": -0.95,
+          "last_price": 69.17,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.1,
+          "light_score": 41.09,
+          "tier": "candidate",
+          "light_rank": 19
+        },
+        {
+          "symbol": "WLDUSDT",
+          "quote_volume": 2696578.925,
+          "change_24h_pct": -0.91,
+          "last_price": 0.2596,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.14,
+          "light_score": 40.39,
+          "tier": "candidate",
+          "light_rank": 20
+        },
+        {
+          "symbol": "IOUSDT",
+          "quote_volume": 196019.19549,
+          "change_24h_pct": 1.91,
+          "last_price": 0.07234,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.96,
+          "light_score": 40.21,
+          "tier": "candidate",
+          "light_rank": 21
+        },
+        {
+          "symbol": "FNONUSDT",
+          "quote_volume": 231467.02,
+          "change_24h_pct": 1.38,
+          "last_price": 353.84,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.43,
+          "light_score": 40.05,
+          "tier": "candidate",
+          "light_rank": 22
+        },
+        {
+          "symbol": "GOLD(XAUT)USDT",
+          "quote_volume": 695903.15,
+          "change_24h_pct": 0.02,
+          "last_price": 3624.56,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.07,
+          "light_score": 39.92,
+          "tier": "candidate",
+          "light_rank": 23
+        },
+        {
+          "symbol": "SMARTUSDT",
+          "quote_volume": 78482.323429,
+          "change_24h_pct": 5.7,
+          "last_price": 0.003483,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 7.75,
+          "light_score": 39.74,
+          "tier": "candidate",
+          "light_rank": 24
+        },
+        {
+          "symbol": "LTCUSDT",
+          "quote_volume": 3321616.48,
+          "change_24h_pct": -1.27,
+          "last_price": 41.95,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.78,
+          "light_score": 39.45,
+          "tier": "candidate",
+          "light_rank": 25
+        },
+        {
+          "symbol": "BANKUSDT",
+          "quote_volume": 337170.19896,
+          "change_24h_pct": 0.38,
+          "last_price": 0.01303,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.43,
+          "light_score": 39.33,
+          "tier": "candidate",
+          "light_rank": 26
+        },
+        {
+          "symbol": "PUMPUSDT",
+          "quote_volume": 3152052.591764,
+          "change_24h_pct": -1.25,
+          "last_price": 0.003072,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.8,
+          "light_score": 39.32,
+          "tier": "candidate",
+          "light_rank": 27
+        },
+        {
+          "symbol": "CAKEUSDT",
+          "quote_volume": 329012.623,
+          "change_24h_pct": 0.26,
+          "last_price": 1.523,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.31,
+          "light_score": 38.58,
+          "tier": "candidate",
+          "light_rank": 28
+        },
+        {
+          "symbol": "COINDEPOUSDT",
+          "quote_volume": 742566.28011,
+          "change_24h_pct": -0.36,
+          "last_price": 0.10084,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.69,
+          "light_score": 38.45,
+          "tier": "candidate",
+          "light_rank": 29
+        },
+        {
+          "symbol": "MXUSDT",
+          "quote_volume": 757069.1682,
+          "change_24h_pct": -0.42,
+          "last_price": 1.4116,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.63,
+          "light_score": 38.41,
+          "tier": "candidate",
+          "light_rank": 30
+        },
+        {
+          "symbol": "NXTUSDT",
+          "quote_volume": 292406.53498,
+          "change_24h_pct": 0.45,
+          "last_price": 0.04193,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.5,
+          "light_score": 38.33,
+          "tier": "candidate",
+          "light_rank": 31
+        },
+        {
+          "symbol": "CTMUSDT",
+          "quote_volume": 531565.9365,
+          "change_24h_pct": -0.1,
+          "last_price": 0.195,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.95,
+          "light_score": 38.29,
+          "tier": "candidate",
+          "light_rank": 32
+        },
+        {
+          "symbol": "PROPSUSDT",
+          "quote_volume": 276136.648511,
+          "change_24h_pct": 0.52,
+          "last_price": 0.003475,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.57,
+          "light_score": 38.2,
+          "tier": "candidate",
+          "light_rank": 33
+        },
+        {
+          "symbol": "CRVUSDT",
+          "quote_volume": 449372.1488,
+          "change_24h_pct": -0.07,
+          "last_price": 0.14,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.98,
+          "light_score": 37.99,
+          "tier": "candidate",
+          "light_rank": 34
+        },
+        {
+          "symbol": "OZOUSDT",
+          "quote_volume": 306348.4842,
+          "change_24h_pct": 0.19,
+          "last_price": 0.2091,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.24,
+          "light_score": 37.83,
+          "tier": "candidate",
+          "light_rank": 35
+        },
+        {
+          "symbol": "MOVRUSDT",
+          "quote_volume": 77836.2104,
+          "change_24h_pct": 5.11,
+          "last_price": 0.0946,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 7.16,
+          "light_score": 36.25,
+          "tier": "candidate",
+          "light_rank": 36
+        },
+        {
+          "symbol": "ZECUSDT",
+          "quote_volume": 1167102.44,
+          "change_24h_pct": -1.45,
+          "last_price": 807.61,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.6,
+          "light_score": 36.02,
+          "tier": "candidate",
+          "light_rank": 37
+        },
+        {
+          "symbol": "ARTXUSDT",
+          "quote_volume": 96894.10852,
+          "change_24h_pct": 3.4,
+          "last_price": 0.11349,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 5.45,
+          "light_score": 35.45,
+          "tier": "candidate",
+          "light_rank": 38
+        },
+        {
+          "symbol": "ADIUSDT",
+          "quote_volume": 266073.9318,
+          "change_24h_pct": -0.14,
+          "last_price": 6.9429,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.91,
+          "light_score": 35.05,
+          "tier": "candidate",
+          "light_rank": 39
+        },
+        {
+          "symbol": "BCHUSDT",
+          "quote_volume": 1335543.2,
+          "change_24h_pct": -1.85,
+          "last_price": 185.1,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.2,
+          "light_score": 34.69,
+          "tier": "candidate",
+          "light_rank": 40
+        },
+        {
+          "symbol": "STOCUSDT",
+          "quote_volume": 244262.9813,
+          "change_24h_pct": -0.04,
+          "last_price": 0.9792,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.01,
+          "light_score": 34.62,
+          "tier": "candidate",
+          "light_rank": 41
+        },
+        {
+          "symbol": "GEONUSDT",
+          "quote_volume": 196529.89,
+          "change_24h_pct": 0.57,
+          "last_price": 367.8,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.62,
+          "light_score": 34.48,
+          "tier": "candidate",
+          "light_rank": 42
+        },
+        {
+          "symbol": "BRLUSDT",
+          "quote_volume": 242702.0492,
+          "change_24h_pct": 0.0,
+          "last_price": 0.1721,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.05,
+          "light_score": 34.14,
+          "tier": "candidate",
+          "light_rank": 43
+        },
+        {
+          "symbol": "BLUAIUSDT",
+          "quote_volume": 77875.582154,
+          "change_24h_pct": 4.53,
+          "last_price": 0.006707,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 6.58,
+          "light_score": 33.9,
+          "tier": "candidate",
+          "light_rank": 44
+        },
+        {
+          "symbol": "BTCMTUSDT",
+          "quote_volume": 283091.1982,
+          "change_24h_pct": -0.5,
+          "last_price": 0.6516,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.55,
+          "light_score": 33.89,
+          "tier": "candidate",
+          "light_rank": 45
+        },
+        {
+          "symbol": "CNPYUSDT",
+          "quote_volume": 140911.75084,
+          "change_24h_pct": 1.4,
+          "last_price": 0.03472,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.45,
+          "light_score": 33.14,
+          "tier": "candidate",
+          "light_rank": 46
+        },
+        {
+          "symbol": "HANDLUSDT",
+          "quote_volume": 153323.8626177,
+          "change_24h_pct": 1.07,
+          "last_price": 0.0016813,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.12,
+          "light_score": 32.77,
+          "tier": "candidate",
+          "light_rank": 47
+        },
+        {
+          "symbol": "USDFUSDT",
+          "quote_volume": 207821.5988,
+          "change_24h_pct": -0.01,
+          "last_price": 0.9959,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.04,
+          "light_score": 32.57,
+          "tier": "candidate",
+          "light_rank": 48
+        },
+        {
+          "symbol": "PLONUSDT",
+          "quote_volume": 149424.28,
+          "change_24h_pct": 1.04,
+          "last_price": 12.61,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.09,
+          "light_score": 32.19,
+          "tier": "candidate",
+          "light_rank": 49
+        },
+        {
+          "symbol": "BAONUSDT",
+          "quote_volume": 306306.22,
+          "change_24h_pct": -1.04,
+          "last_price": 163.26,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.01,
+          "light_score": 32.15,
+          "tier": "candidate",
+          "light_rank": 50
+        },
+        {
+          "symbol": "ASTERUSDT",
+          "quote_volume": 504778.2065,
+          "change_24h_pct": -1.74,
+          "last_price": 0.3993,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.31,
+          "light_score": 30.8,
+          "tier": "candidate",
+          "light_rank": 51
+        },
+        {
+          "symbol": "ACNUSDT",
+          "quote_volume": 112600.07546,
+          "change_24h_pct": 1.48,
+          "last_price": 0.002189,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 3.53,
+          "light_score": 30.21,
+          "tier": "candidate",
+          "light_rank": 52
+        },
+        {
+          "symbol": "TIAUSDT",
+          "quote_volume": 373505.8785,
+          "change_24h_pct": -1.78,
+          "last_price": 0.2427,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 0.27,
+          "light_score": 29.97,
+          "tier": "candidate",
+          "light_rank": 53
+        },
+        {
+          "symbol": "XEFUSDT",
+          "quote_volume": 177219.846601,
+          "change_24h_pct": -0.16,
+          "last_price": 0.0033837,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.89,
+          "light_score": 29.71,
+          "tier": "candidate",
+          "light_rank": 54
+        },
+        {
+          "symbol": "JDONUSDT",
+          "quote_volume": 154344.47,
+          "change_24h_pct": -0.03,
+          "last_price": 28.15,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.02,
+          "light_score": 28.32,
+          "tier": "candidate",
+          "light_rank": 55
+        },
+        {
+          "symbol": "MPONUSDT",
+          "quote_volume": 155662.22,
+          "change_24h_pct": -0.37,
+          "last_price": 42.96,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.68,
+          "light_score": 27.03,
+          "tier": "candidate",
+          "light_rank": 56
+        },
+        {
+          "symbol": "AGONUSDT",
+          "quote_volume": 147196.3,
+          "change_24h_pct": -0.08,
+          "last_price": 11.43,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.97,
+          "light_score": 27.01,
+          "tier": "candidate",
+          "light_rank": 57
+        },
+        {
+          "symbol": "GOMININGUSDT",
+          "quote_volume": 111985.4023,
+          "change_24h_pct": 0.8,
+          "last_price": 0.3113,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 2.85,
+          "light_score": 26.75,
+          "tier": "candidate",
+          "light_rank": 58
+        },
+        {
+          "symbol": "ULTIMAUSDT",
+          "quote_volume": 173086.43,
+          "change_24h_pct": -0.83,
+          "last_price": 997.54,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.22,
+          "light_score": 26.52,
+          "tier": "candidate",
+          "light_rank": 59
+        },
+        {
+          "symbol": "MAPUSDT",
+          "quote_volume": 153424.69134,
+          "change_24h_pct": -0.46,
+          "last_price": 0.00212,
+          "in_pool": false,
+          "rs_24h_vs_btc_pct": 1.59,
+          "light_score": 26.2,
+          "tier": "candidate",
+          "light_rank": 60
+        }
+      ],
+      "deep_scored": [
+        "IOUSDT",
+        "JDONUSDT",
+        "SPCMUSDT",
+        "TAOUSDT",
+        "CRVUSDT",
+        "ZYLOUSDT",
+        "CAKEUSDT",
+        "CTUSDT",
+        "ARTXUSDT",
+        "NXTUSDT",
+        "GEONUSDT",
+        "HANDLUSDT",
+        "LITUSDT",
+        "CCUSDT",
+        "AGONUSDT",
+        "SMARTUSDT",
+        "GOMININGUSDT",
+        "CAPUSDT",
+        "BTCMTUSDT",
+        "DEODUSDT",
+        "VRUSDT",
+        "USELESSUSDT",
+        "BNBUSDT",
+        "MEUSDT",
+        "ACNUSDT",
+        "WLDUSDT",
+        "INITUSDT",
+        "USDFUSDT",
+        "FNONUSDT",
+        "GOLD(XAUT)USDT",
+        "PLAYUSDT",
+        "MOVRUSDT",
+        "LTCUSDT",
+        "OZOUSDT",
+        "KIIUSDT",
+        "BAONUSDT",
+        "ETHUSDT",
+        "ULTIMAUSDT",
+        "COREUSDT",
+        "ZECUSDT",
+        "BLUAIUSDT",
+        "HYPEUSDT",
+        "CTMUSDT",
+        "PUMPUSDT",
+        "PLONUSDT",
+        "MPONUSDT",
+        "TRXUSDT",
+        "INJUSDT",
+        "ADIUSDT",
+        "BANKUSDT",
+        "MBGUSDT",
+        "BTCUSDT",
+        "BCHUSDT",
+        "TIAUSDT",
+        "NEARUSDT",
+        "ATUSDT",
+        "ASTERUSDT",
+        "SUIUSDT",
+        "XRPUSDT",
+        "MAPUSDT",
+        "PROPSUSDT",
+        "ARBUSDT",
+        "CNPYUSDT",
+        "STOCUSDT",
+        "OPUSDT",
+        "BRLUSDT",
+        "COINDEPOUSDT",
+        "AVAXUSDT",
+        "DOGEUSDT",
+        "LINKUSDT",
+        "SOLUSDT",
+        "XEFUSDT",
+        "MXUSDT"
+      ],
+      "over_80": [
+        "IOUSDT",
+        "JDONUSDT",
+        "SPCMUSDT",
+        "TAOUSDT"
+      ],
+      "over_80_exact_scores": {
+        "IOUSDT": 92.65,
+        "JDONUSDT": 83.45,
+        "SPCMUSDT": 83.05,
+        "TAOUSDT": 81.2
+      },
+      "score_buckets": {
+        "90+": 1,
+        "80-84": 3,
+        "70-79": 9,
+        "60-69": 10,
+        "60-": 50
+      },
+      "eligible": [
+        "IOUSDT"
+      ],
+      "gate_counts": {
+        "scout volume": 3,
+        "friction": 1
+      },
+      "universe_audit": {
+        "universe_size": 160,
+        "deep_scored_count": 73,
+        "universe_scored_count": 72,
+        "not_deep_scored_count": 88,
+        "not_deep_scored_reason": "light_scan_not_selected_for_deep_score",
+        "liquidity_rejected": {
+          "stablecoin": 5,
+          "blacklist": 5,
+          "leveraged": 4,
+          "low_liquidity": 870,
+          "not_usdt": 299,
+          "tokenized_equity": 155
+        },
+        "note": "data-missing aur kamzor signal alag cheezein hain; denominator 43 scored aur 160 universe alag rakho"
+      },
+      "source": "mexc:https://api.mexc.com/api/v3/ticker/24hr"
     }
   ],
   "capacity_blocked_log": [
@@ -65607,7 +67867,7 @@
       "seq_status": "data_gap_retry",
       "data_gap": "coverage 0/240 band 1m",
       "data_gap_reason": "missing_bars",
-      "resolve_attempts": 23,
+      "resolve_attempts": 24,
       "last_attempt_reason": "data_gap_coverage",
       "gap_code": "empty_response",
       "gap_requested_start": "2026-12-24T23:57:02.483851+05:00",
@@ -66296,8 +68556,18 @@
       },
       "candle_touch_is_fill": false,
       "horizons": {
-        "1": null,
-        "4": null,
+        "1": {
+          "price": 0.003499,
+          "move_pct": 0.72,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 0.003499,
+          "move_pct": 0.72,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
@@ -70196,6 +72466,82 @@
         24
       ],
       "status": "tracking"
+    },
+    {
+      "signal_id": "IOUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "signal_quality_decay",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "symbol": "IOUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "original_score": 92.65,
+      "original_price": 0.07262,
+      "regime": "ranging",
+      "immutable": true,
+      "readings": [],
+      "horizons_hours": [
+        1,
+        4,
+        24
+      ],
+      "status": "tracking"
+    },
+    {
+      "signal_id": "JDONUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "signal_quality_decay",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "symbol": "JDONUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "original_score": 83.45,
+      "original_price": 28.29,
+      "regime": "ranging",
+      "immutable": true,
+      "readings": [],
+      "horizons_hours": [
+        1,
+        4,
+        24
+      ],
+      "status": "tracking"
+    },
+    {
+      "signal_id": "SPCMUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "signal_quality_decay",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "symbol": "SPCMUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "original_score": 83.05,
+      "original_price": 0.0007043,
+      "regime": "trending",
+      "immutable": true,
+      "readings": [],
+      "horizons_hours": [
+        1,
+        4,
+        24
+      ],
+      "status": "tracking"
+    },
+    {
+      "signal_id": "TAOUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "signal_quality_decay",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "symbol": "TAOUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "original_score": 81.2,
+      "original_price": 175.78,
+      "regime": "trending",
+      "immutable": true,
+      "readings": [],
+      "horizons_hours": [
+        1,
+        4,
+        24
+      ],
+      "status": "tracking"
     }
   ],
   "scout_volume_rejected_log": [
@@ -70691,7 +73037,7 @@
       "gap_requested_end": "2026-12-25T07:58:07.445834+05:00",
       "gap_first_candle": null,
       "gap_last_candle": null,
-      "resolve_attempts": 12,
+      "resolve_attempts": 13,
       "last_attempt_reason": "data_gap_coverage"
     },
     {
@@ -74557,7 +76903,12 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -2.917,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.706,
@@ -74573,7 +76924,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -74697,7 +77048,12 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.06385,
+          "move_pct": -3.913,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.824,
@@ -74713,7 +77069,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -74975,7 +77331,12 @@
           "data_gap": false,
           "at": "2026-12-25T18:57:32.674940+05:00"
         },
-        "24": null
+        "24": {
+          "price": 69.23,
+          "move_pct": -1.606,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 1.305,
@@ -74991,7 +77352,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -75113,7 +77474,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": 1.167,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.795,
@@ -75129,7 +77495,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -75535,7 +77901,12 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.051,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.97,
@@ -75551,7 +77922,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -75951,7 +78322,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": -0.359,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 1.764,
@@ -75967,7 +78343,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -76092,7 +78468,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.412,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 1.062,
@@ -76108,7 +78489,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -76235,7 +78616,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.572,
+          "move_pct": -4.555,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 1.564,
@@ -76251,7 +78637,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -76663,7 +79049,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.1387,
+          "move_pct": -0.288,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 1.81,
@@ -76679,7 +79070,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -76957,7 +79348,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.04925,
+          "move_pct": -3.412,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.899,
@@ -76973,7 +79369,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -77251,7 +79647,12 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 5.108,
+          "move_pct": -3.019,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
       "volume_ratio_at_signal": 0.767,
@@ -77267,7 +79668,7 @@
       "hypothetical_fill_status": null,
       "hypothetical_net_r": null,
       "candle_touch_is_fill": false,
-      "status": "tracking",
+      "status": "resolved",
       "review_thresholds": {
         "initial": 30,
         "first_review": 100,
@@ -83126,7 +85527,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 367.54,
+          "move_pct": -0.024,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83153,9 +85559,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 4,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 5,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 367.7,
+      "gross_r": 0.02,
+      "net_r": 0.02,
+      "mfe_r": 0.0656,
+      "mae_r": 0.3796,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -83259,7 +85675,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.1517,
+          "move_pct": 0.931,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83404,7 +85825,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.048,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83431,9 +85857,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 4,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 5,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2099,
+      "gross_r": 0.4516,
+      "net_r": 0.4516,
+      "mfe_r": 0.4516,
+      "mae_r": 0.1935,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -83537,7 +85973,12 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 997.76,
+          "move_pct": -0.688,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83564,9 +86005,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 1004.39,
+      "gross_r": -0.0213,
+      "net_r": -0.0213,
+      "mfe_r": 0.4135,
+      "mae_r": 0.2795,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -83670,7 +86121,12 @@
           "data_gap": false,
           "at": "2026-12-26T11:58:09.077549+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.08659,
+          "move_pct": -0.265,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83697,9 +86153,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.08648,
+      "gross_r": -0.888,
+      "net_r": -0.888,
+      "mfe_r": 0.2351,
+      "mae_r": 0.9664,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -83803,7 +86269,12 @@
           "data_gap": false,
           "at": "2026-12-26T11:58:09.077549+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.096,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83830,9 +86301,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 3,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 4,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2092,
+      "gross_r": -0.0655,
+      "net_r": -0.0655,
+      "mfe_r": 0.3932,
+      "mae_r": 0.2622,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -83936,7 +86417,12 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.01292,
+          "move_pct": -1.674,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -83963,9 +86449,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 2,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 3,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.01293,
+      "gross_r": -0.8192,
+      "net_r": -0.8192,
+      "mfe_r": 0.5851,
+      "mae_r": 0.8192,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -84071,7 +86567,12 @@
           "data_gap": false,
           "at": "2026-12-26T12:59:19.909933+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.2091,
+          "move_pct": -0.191,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -84098,9 +86599,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 2,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 3,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.2092,
+      "gross_r": -0.204,
+      "net_r": -0.204,
+      "mfe_r": 0.272,
+      "mae_r": 0.408,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -84198,8 +86709,18 @@
       },
       "friction_band": "control_0.20_or_below",
       "horizons": {
-        "1": null,
-        "4": null,
+        "1": {
+          "price": 0.01292,
+          "move_pct": -1.599,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 0.01292,
+          "move_pct": -1.599,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -84226,9 +86747,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 1,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 2,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.01292,
+      "gross_r": -0.793,
+      "net_r": -0.793,
+      "mfe_r": 0.6042,
+      "mae_r": 0.9062,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -84354,9 +86885,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 1,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 2,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "time_stop",
+      "exit_price": 0.0368,
+      "gross_r": -0.5099,
+      "net_r": -0.5099,
+      "mfe_r": 0.0,
+      "mae_r": 0.6798,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -84484,9 +87025,19 @@
       },
       "same_coin_resignal": false,
       "overlaps_position": false,
-      "seq_status": "tracking",
-      "resolve_attempts": 1,
-      "last_attempt_reason": "not_expired_yet"
+      "seq_status": "resolved",
+      "resolve_attempts": 2,
+      "last_attempt_reason": "resolved",
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "stop",
+      "exit_price": 0.00640703828,
+      "gross_r": -1.0,
+      "net_r": -1.0,
+      "mfe_r": 0.3034,
+      "mae_r": 1.0413,
+      "resolution_tf": "1m",
+      "levels_derived": true
     },
     {
       "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
@@ -84584,8 +87135,18 @@
       },
       "friction_band": "control_0.20_or_below",
       "horizons": {
-        "1": null,
-        "4": null,
+        "1": {
+          "price": 2.5908,
+          "move_pct": -1.808,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 2.5908,
+          "move_pct": -1.808,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "data_version": "chatgpt_2026-12-25_0556_v1",
@@ -84611,7 +87172,400 @@
         "min_weeks": 8
       },
       "same_coin_resignal": false,
-      "overlaps_position": false
+      "overlaps_position": false,
+      "resolved_at": "2026-12-26T17:57:21.846655+05:00",
+      "resolve_basis": "sequential_closed_candles_sl_first",
+      "outcome": "stop",
+      "exit_price": 2.557102275,
+      "gross_r": -1.0,
+      "net_r": -1.0,
+      "mfe_r": 0.0,
+      "mae_r": 1.4927,
+      "seq_status": "resolved",
+      "resolution_tf": "1m",
+      "levels_derived": true,
+      "resolve_attempts": 1,
+      "last_attempt_reason": "resolved"
+    },
+    {
+      "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
+      "symbol": "JDONUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "JDONUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "scout_volume_rejected",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 83.45,
+      "score_bucket": "80-84",
+      "regime": "ranging",
+      "price_at_scan": 28.29,
+      "required_volume_ratio": 2.0,
+      "observed_volume_ratio": 1.033,
+      "volume_group": "1-2",
+      "vol_band": "1.0_to_1.5",
+      "stop_distance_pct": 2.036,
+      "overextension": {
+        "rsi_1h": 55.35,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 0.3935,
+        "dist_24h_high_pct": -1.0493,
+        "would_block_overextended": false
+      },
+      "stop_cap_pass": true,
+      "resolve_rule": {
+        "entry": "signal ke baad pehli dastyab qeemat",
+        "candles": "band 5m tarteeb se",
+        "time_stop_hours": 4,
+        "data_gap_after_hours": 5
+      },
+      "claude_review": {
+        "health_check_resolved": 30,
+        "decision_min_resolved": 100,
+        "decision_min_weeks": 4,
+        "control_2plus_min": 30
+      },
+      "raw_signal": {
+        "coin": "JDONUSDT",
+        "kind": "scout",
+        "candle_open_time_ms": 1798282800000,
+        "regime": "ranging",
+        "score": 83.45,
+        "score_layers": {
+          "trend": 21.25,
+          "momentum": 20.0,
+          "volume": 10.4,
+          "structure": 16.8,
+          "volatility": 15.0
+        },
+        "score_layer_max": {
+          "trend": 25.0,
+          "momentum": 20.0,
+          "volume": 16.0,
+          "structure": 24.0,
+          "volatility": 15.0
+        },
+        "volume_current": 235.67,
+        "volume_avg20": 228.101,
+        "volume_ratio": 1.033,
+        "spread_pct": null,
+        "stop_distance_pct": 2.036,
+        "gate_results": {
+          "eligible": false,
+          "block_reasons": [
+            "scout_volume"
+          ]
+        },
+        "price_at_scan": 28.29
+      },
+      "rejection_reason": "scout_volume",
+      "volume_sub_band": "C_1.0-1.49",
+      "primary_rejection_reason": "scout_volume",
+      "all_rejection_reasons": [
+        "scout_volume"
+      ],
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0491,
+        "exit_fee_r": 0.0491,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.049,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.147,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "control_0.20_or_below",
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "data_version": "chatgpt_2026-12-25_0556_v1",
+      "volume_ratio_at_signal": 1.033,
+      "volume_lookback_start": null,
+      "volume_lookback_end": null,
+      "volume_source_ts": "2026-12-26T12:58:04.155866+00:00",
+      "scout_threshold": 2.0,
+      "regime_at_signal": "ranging",
+      "btc_correlation_at_signal": null,
+      "counterfactual_1h_status": "PENDING",
+      "counterfactual_4h_status": "PENDING",
+      "counterfactual_24h_status": "PENDING",
+      "hypothetical_fill_status": null,
+      "hypothetical_net_r": null,
+      "candle_touch_is_fill": false,
+      "status": "tracking",
+      "review_thresholds": {
+        "initial": 30,
+        "first_review": 100,
+        "strong_review": 200,
+        "research_decision": 300,
+        "min_weeks": 8
+      },
+      "same_coin_resignal": false,
+      "overlaps_position": false,
+      "seq_status": "tracking",
+      "resolve_attempts": 1,
+      "last_attempt_reason": "not_expired_yet"
+    },
+    {
+      "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
+      "symbol": "SPCMUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "SPCMUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "scout_volume_rejected",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 83.05,
+      "score_bucket": "80-84",
+      "regime": "trending",
+      "price_at_scan": 0.0007043,
+      "required_volume_ratio": 2.0,
+      "observed_volume_ratio": 1.493,
+      "volume_group": "1-2",
+      "vol_band": "1.0_to_1.5",
+      "stop_distance_pct": 1.186,
+      "overextension": {
+        "rsi_1h": 66.09,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 2.5153,
+        "dist_24h_high_pct": -0.3114,
+        "would_block_overextended": true
+      },
+      "stop_cap_pass": true,
+      "resolve_rule": {
+        "entry": "signal ke baad pehli dastyab qeemat",
+        "candles": "band 5m tarteeb se",
+        "time_stop_hours": 4,
+        "data_gap_after_hours": 5
+      },
+      "claude_review": {
+        "health_check_resolved": 30,
+        "decision_min_resolved": 100,
+        "decision_min_weeks": 4,
+        "control_2plus_min": 30
+      },
+      "raw_signal": {
+        "coin": "SPCMUSDT",
+        "kind": "scout",
+        "candle_open_time_ms": 1798282800000,
+        "regime": "trending",
+        "score": 83.05,
+        "score_layers": {
+          "trend": 11.25,
+          "momentum": 20.0,
+          "volume": 12.8,
+          "structure": 24.0,
+          "volatility": 15.0
+        },
+        "score_layer_max": {
+          "trend": 25.0,
+          "momentum": 20.0,
+          "volume": 16.0,
+          "structure": 24.0,
+          "volatility": 15.0
+        },
+        "volume_current": 21629707.5,
+        "volume_avg20": 14491822.1,
+        "volume_ratio": 1.493,
+        "spread_pct": null,
+        "stop_distance_pct": 1.186,
+        "gate_results": {
+          "eligible": false,
+          "block_reasons": [
+            "friction",
+            "scout_volume"
+          ]
+        },
+        "price_at_scan": 0.0007043
+      },
+      "rejection_reason": "scout_volume",
+      "volume_sub_band": "C_1.0-1.49",
+      "primary_rejection_reason": "scout_volume",
+      "all_rejection_reasons": [
+        "friction",
+        "scout_volume"
+      ],
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0843,
+        "exit_fee_r": 0.0843,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.084,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.253,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "F3_above_0.25_0.30",
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "data_version": "chatgpt_2026-12-25_0556_v1",
+      "volume_ratio_at_signal": 1.493,
+      "volume_lookback_start": null,
+      "volume_lookback_end": null,
+      "volume_source_ts": "2026-12-26T12:57:42.950688+00:00",
+      "scout_threshold": 2.0,
+      "regime_at_signal": "trending",
+      "btc_correlation_at_signal": null,
+      "counterfactual_1h_status": "PENDING",
+      "counterfactual_4h_status": "PENDING",
+      "counterfactual_24h_status": "PENDING",
+      "hypothetical_fill_status": null,
+      "hypothetical_net_r": null,
+      "candle_touch_is_fill": false,
+      "status": "tracking",
+      "review_thresholds": {
+        "initial": 30,
+        "first_review": 100,
+        "strong_review": 200,
+        "research_decision": 300,
+        "min_weeks": 8
+      },
+      "same_coin_resignal": false,
+      "overlaps_position": false,
+      "seq_status": "tracking",
+      "resolve_attempts": 1,
+      "last_attempt_reason": "not_expired_yet"
+    },
+    {
+      "bucket": "SCOUT_VOLUME_REJECTED_80_PLUS",
+      "symbol": "TAOUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "TAOUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "scout_volume_rejected",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 81.2,
+      "score_bucket": "80-84",
+      "regime": "trending",
+      "price_at_scan": 175.78,
+      "required_volume_ratio": 2.0,
+      "observed_volume_ratio": 0.735,
+      "volume_group": "<1",
+      "vol_band": "0.5_to_1.0",
+      "stop_distance_pct": 1.834,
+      "overextension": {
+        "rsi_1h": 64.04,
+        "overextended_rsi_flag": false,
+        "dist_ema20_atr": 1.5816,
+        "dist_24h_high_pct": -2.1977,
+        "would_block_overextended": true
+      },
+      "stop_cap_pass": true,
+      "resolve_rule": {
+        "entry": "signal ke baad pehli dastyab qeemat",
+        "candles": "band 5m tarteeb se",
+        "time_stop_hours": 4,
+        "data_gap_after_hours": 5
+      },
+      "claude_review": {
+        "health_check_resolved": 30,
+        "decision_min_resolved": 100,
+        "decision_min_weeks": 4,
+        "control_2plus_min": 30
+      },
+      "raw_signal": {
+        "coin": "TAOUSDT",
+        "kind": "scout",
+        "candle_open_time_ms": 1798282800000,
+        "regime": "trending",
+        "score": 81.2,
+        "score_layers": {
+          "trend": 25.0,
+          "momentum": 20.0,
+          "volume": 3.2,
+          "structure": 18.0,
+          "volatility": 15.0
+        },
+        "score_layer_max": {
+          "trend": 25.0,
+          "momentum": 20.0,
+          "volume": 16.0,
+          "structure": 24.0,
+          "volatility": 15.0
+        },
+        "volume_current": 684.132,
+        "volume_avg20": 931.26325,
+        "volume_ratio": 0.735,
+        "spread_pct": null,
+        "stop_distance_pct": 1.834,
+        "gate_results": {
+          "eligible": false,
+          "block_reasons": [
+            "scout_volume"
+          ]
+        },
+        "price_at_scan": 175.78
+      },
+      "rejection_reason": "scout_volume",
+      "volume_sub_band": "B_0.5-0.99",
+      "primary_rejection_reason": "scout_volume",
+      "all_rejection_reasons": [
+        "scout_volume"
+      ],
+      "friction_components": {
+        "entry_fee_pct": 0.1,
+        "exit_fee_pct": 0.1,
+        "entry_fee_r": 0.0545,
+        "exit_fee_r": 0.0545,
+        "spread_pct": null,
+        "spread_note": "data nahi — public spread source tay nahi",
+        "slippage_pct_roundtrip": 0.1,
+        "slippage_r": 0.055,
+        "market_impact_pct": null,
+        "market_impact_note": "data nahi — andaza nahi lagaya",
+        "total_roundtrip_pct": 0.3,
+        "total_friction_r": 0.164,
+        "max_friction_r": 0.2
+      },
+      "friction_band": "control_0.20_or_below",
+      "horizons": {
+        "1": null,
+        "4": null,
+        "24": null
+      },
+      "data_version": "chatgpt_2026-12-25_0556_v1",
+      "volume_ratio_at_signal": 0.735,
+      "volume_lookback_start": null,
+      "volume_lookback_end": null,
+      "volume_source_ts": "2026-12-26T12:57:36.138209+00:00",
+      "scout_threshold": 2.0,
+      "regime_at_signal": "trending",
+      "btc_correlation_at_signal": null,
+      "counterfactual_1h_status": "PENDING",
+      "counterfactual_4h_status": "PENDING",
+      "counterfactual_24h_status": "PENDING",
+      "hypothetical_fill_status": null,
+      "hypothetical_net_r": null,
+      "candle_touch_is_fill": false,
+      "status": "tracking",
+      "review_thresholds": {
+        "initial": 30,
+        "first_review": 100,
+        "strong_review": 200,
+        "research_decision": 300,
+        "min_weeks": 8
+      },
+      "same_coin_resignal": false,
+      "overlaps_position": false,
+      "seq_status": "tracking",
+      "resolve_attempts": 1,
+      "last_attempt_reason": "not_expired_yet"
     }
   ],
   "scout_volume_control_log": [
@@ -84830,9 +87784,14 @@
           "data_gap": false,
           "at": "2026-12-25T20:57:05.234616+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.06385,
+          "move_pct": -3.535,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "claude_review": {
         "decision_min_resolved": 100,
         "decision_min_weeks": 4,
@@ -84904,9 +87863,14 @@
           "data_gap": false,
           "at": "2026-12-25T22:26:17.635042+05:00"
         },
-        "24": null
+        "24": {
+          "price": 0.10593,
+          "move_pct": -4.671,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        }
       },
-      "status": "tracking",
+      "status": "resolved",
       "claude_review": {
         "decision_min_resolved": 100,
         "decision_min_weeks": 4,
@@ -85915,8 +88879,18 @@
         "data_gap_after_hours": 5
       },
       "horizons": {
-        "1": null,
-        "4": null,
+        "1": {
+          "price": 0.003499,
+          "move_pct": 0.72,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "4": {
+          "price": 0.003499,
+          "move_pct": 0.72,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
@@ -86059,7 +89033,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 175.78,
+          "move_pct": 1.384,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
@@ -86128,7 +89107,12 @@
           "data_gap": false,
           "at": "2026-12-26T10:57:33.629576+05:00"
         },
-        "4": null,
+        "4": {
+          "price": 0.09196,
+          "move_pct": 1.636,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
         "24": null
       },
       "status": "tracking",
@@ -86264,6 +89248,73 @@
           "data_gap": false,
           "at": "2026-12-26T11:58:09.077549+05:00"
         },
+        "4": {
+          "price": 0.09196,
+          "move_pct": 2.588,
+          "data_gap": false,
+          "at": "2026-12-26T17:57:21.846655+05:00"
+        },
+        "24": null
+      },
+      "status": "tracking",
+      "claude_review": {
+        "decision_min_resolved": 100,
+        "decision_min_weeks": 4,
+        "control_2plus_min": 30
+      }
+    },
+    {
+      "bucket": "SCOUT_VOLUME_CONTROL_2PLUS",
+      "symbol": "IOUSDT",
+      "recorded_at": "2026-12-26T17:57:21.846655+05:00",
+      "signal_id": "IOUSDT:1798282800000",
+      "event_id": "scan:1798282800000",
+      "experiment_id": "scout_volume_control",
+      "shadow_label": "SHADOW/EXPERIMENTAL",
+      "candle_open_time_ms": 1798282800000,
+      "score": 92.65,
+      "volume_group": "2+",
+      "price_at_scan": 0.07262,
+      "observed_volume_ratio": 6.109,
+      "raw_signal": {
+        "coin": "IOUSDT",
+        "kind": "scout",
+        "candle_open_time_ms": 1798282800000,
+        "regime": "ranging",
+        "score": 92.65,
+        "score_layers": {
+          "trend": 21.25,
+          "momentum": 20.0,
+          "volume": 16.0,
+          "structure": 20.4,
+          "volatility": 15.0
+        },
+        "score_layer_max": {
+          "trend": 25.0,
+          "momentum": 20.0,
+          "volume": 16.0,
+          "structure": 24.0,
+          "volatility": 15.0
+        },
+        "volume_current": 512652.03,
+        "volume_avg20": 83917.8915,
+        "volume_ratio": 6.109,
+        "spread_pct": null,
+        "stop_distance_pct": 1.856,
+        "gate_results": {
+          "eligible": true,
+          "block_reasons": []
+        },
+        "price_at_scan": 0.07262
+      },
+      "resolve_rule": {
+        "entry": "signal ke baad pehli dastyab qeemat",
+        "candles": "band 5m tarteeb se",
+        "time_stop_hours": 4,
+        "data_gap_after_hours": 5
+      },
+      "horizons": {
+        "1": null,
         "4": null,
         "24": null
       },
@@ -86294,6 +89345,18 @@
       "account_blocked": true,
       "failed_trade_gates": [],
       "classification": "eligible_skip"
+    },
+    {
+      "symbol": "IOUSDT",
+      "score": 92.65,
+      "reason": "circuit breaker cooldown 2026-12-27T00:00:00+00:00 tak hai",
+      "at": "2026-12-26T17:57:21.846655+05:00",
+      "candle_open_time_ms": 1798282800000,
+      "trade_eligible": true,
+      "account_blocked": true,
+      "failed_trade_gates": [],
+      "classification": "eligible_skip",
+      "skip_reason": "circuit_breaker_cooldown"
     }
   ]
 }
