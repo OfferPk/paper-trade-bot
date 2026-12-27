@@ -62,8 +62,10 @@ from .wallet import (check_wallet_exit, load_wallet, open_wallet_trade,
                      save_wallet, wallet_hourly_line, wallet_stats, wcfg)
 from .reset import (ROTATION, _indicators, check_cohort_exit,
                     check_daily_exit, cohort_line, daily_line,
-                    entry_checklist, load_cohorts, load_daily_target,
-                    open_cohort_trade, open_daily_trade, profit_gate,
+                    entry_checklist, gate_rejection_counts,
+                    gate_rejection_line, load_cohorts, load_daily_target,
+                    merge_gate_counts, open_cohort_trade,
+                    open_daily_trade, profit_gate,
                     rcfg, rotation_schedule, save_cohorts,
                     save_daily_target, scalp_entries_enabled, signal_at,
                     timeframe_for_time)
@@ -1544,14 +1546,24 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                        config, label=f"{tf}m cohort")
     print(gate["reason"])
     signals = []
+    # Per-gate rejection counter (Chief haan): sirf read-only
+    # tashkhees, entry/exit/sizing/gate hadd nahi badalti.
+    gate_counts: dict = {}
+    gate_coins = 0
+    gate_data_fail = 0
     for symbol in cfg.get("coins", []):
+        gate_coins += 1
         try:
             candles = fetch_tf(symbol, tf)
         except DataError as exc:
+            gate_data_fail += 1
             print(f"{symbol} {tf}m DATA FAIL — {exc}")
             continue
         indicators = _indicators(candles)
         i = len(candles) - 1
+        merge_gate_counts(gate_counts, gate_rejection_counts(
+            candles, indicators, i, tf, config,
+            entry_override=float(candles[i]["close"])))
         sig = signal_at(candles, indicators, i, tf, config,
                         entry_override=float(candles[i]["close"]))
         if sig:
@@ -1561,6 +1573,8 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                   f"{sig['entry']:.6f} stop {sig['stop']:.6f} target "
                   f"{sig['target']:.6f} volume {sig['volume_ratio']}x "
                   f"RSI {sig['rsi']}")
+    print(gate_rejection_line(tf, gate_coins, gate_data_fail,
+                              gate_counts))
     if not signals:
         print(f"Is ghantay {tf}m koi entry nahi — sakht gates "
               "(trend/pullback/volume>=3/cost cap) pass nahi huay.")
