@@ -217,8 +217,17 @@ def entry_checklist(signal: dict, closed_trades: list[dict],
             blocks.append(
                 f"{symbol} par 7 din mein {len(week_losses)} haar — "
                 "coin 24 ghantay band")
+    # Trader library sabak checklist (Chief hukm 2026-12-27 13:21
+    # PKT): har entry par kaun se trader qaiday pass/fail log hon,
+    # hard fail entry block kare.
+    from .trader_library import evaluate_trader_checklist
+    library = evaluate_trader_checklist(signal, closed_trades,
+                                        config, now=now)
+    for fail in library["hard_fails"]:
+        blocks.append(f"trader-library: {fail}")
     return {"allowed": not blocks, "blocks": blocks,
             "strategy": strategy,
+            "trader_library": library,
             "timeframe_minutes": signal.get("timeframe_minutes")}
 
 
@@ -352,6 +361,10 @@ def signal_at(candles: list[dict], indicators: list[dict], i: int,
                 "stop_distance_pct": round(stop_pct, 4),
                 "target_distance_pct": round(target_pct, 4),
                 "volume_ratio": round(ind["volume_ratio"], 3),
+                "ema20": round(ind["ema20"], 8),
+                "ema50": round(ind["ema50"], 8),
+                "ema200": round(ind["ema200"], 8),
+                "atr": round(ind["atr"], 8),
                 "rsi": round(rsi, 2),
                 "signal_index": i,
                 "candle_open_time_ms": candles[i].get("open_time_ms")}
@@ -647,7 +660,8 @@ def open_cohort_trade(cohorts: dict, signal: dict,
     cohort.setdefault("signal_log", []).append({
         "at": now.isoformat(), "symbol": signal["symbol"],
         "direction": signal["direction"], "timeframe_minutes": tf,
-        "opened": not reasons, "reasons": reasons})
+        "opened": not reasons, "reasons": reasons,
+        "trader_library": check.get("trader_library")})
     if reasons:
         return None
     sign = 1.0 if signal["direction"] == "long" else -1.0
@@ -665,6 +679,7 @@ def open_cohort_trade(cohorts: dict, signal: dict,
              "signal": {k: signal.get(k) for k in (
                  "volume_ratio", "rsi", "stop_distance_pct",
                  "target_distance_pct")},
+             "trader_library": check.get("trader_library"),
              "shadow_only": True}
     cohort["open_trade"] = trade
     return trade
@@ -864,7 +879,8 @@ def open_daily_trade(data: dict, signal: dict,
         "at": now.isoformat(), "symbol": signal["symbol"],
         "direction": signal["direction"],
         "timeframe_minutes": signal["timeframe_minutes"],
-        "opened": not reasons, "reasons": reasons})
+        "opened": not reasons, "reasons": reasons,
+        "trader_library": check.get("trader_library")})
     if reasons:
         return None
     margin = float(day["balance"])
@@ -886,6 +902,7 @@ def open_daily_trade(data: dict, signal: dict,
              "signal": {k: signal.get(k) for k in (
                  "volume_ratio", "rsi", "stop_distance_pct",
                  "target_distance_pct")},
+             "trader_library": check.get("trader_library"),
              "shadow_only": True}
     day["open_trade"] = trade
     return trade

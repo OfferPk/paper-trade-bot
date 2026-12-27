@@ -1641,6 +1641,21 @@ def cmd_reset_report(args) -> int:
     return 0
 
 
+def cmd_trader_library(args) -> int:
+    """Trader library haalat: ginti, sabak checklist, source jaanch."""
+    from .trader_library import LIBRARY_RULES, library_stats, load_library
+    data = load_library()
+    s = library_stats(data)
+    print(f"Trader library: kul {s['traders']} trader, case source "
+          f"ke saath {s['cases_with_source']}, not-public "
+          f"{s['not_public']} — sirf public sources, andaza nahi")
+    for rule in LIBRARY_RULES:
+        print(f"  sabak: {rule['label']} "
+              f"({', '.join(rule['traders'][:3])}...)")
+    print("Har cohort entry par ye checklist pass/fail log hoti hai; "
+          "hard fail entry block karta hai.")
+    return 0
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -1781,6 +1796,11 @@ def build_parser() -> argparse.ArgumentParser:
         "reset-report",
         help="reset haalat: rotation, cohort/daily ginti, backtest gate")
     p_reset.set_defaults(func=cmd_reset_report)
+
+    p_lib = sub.add_parser(
+        "trader-library",
+        help="best 50 traders library ginti + sabak checklist")
+    p_lib.set_defaults(func=cmd_trader_library)
     return parser
 
 
