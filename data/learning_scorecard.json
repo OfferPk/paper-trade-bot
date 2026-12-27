@@ -1,13 +1,13 @@
 {
  "total": {
-  "closed": 61,
-  "win": 19,
+  "closed": 62,
+  "win": 20,
   "lose": 42,
   "breakeven": 0,
-  "net_pnl": -45.989942,
-  "expectancy": -0.753933,
-  "win_rate_pct": 31.1,
-  "costs": 20.201288
+  "net_pnl": -45.934993,
+  "expectancy": -0.740887,
+  "win_rate_pct": 32.3,
+  "costs": 20.228366
  },
  "lessons": {
   "stop_qareeb": {
@@ -60,11 +60,11 @@
    "costs": 0.009892
   },
   "jeet_pattern": {
-   "closed": 19,
-   "win": 19,
+   "closed": 20,
+   "win": 20,
    "lose": 0,
-   "net_pnl": 14.320514,
-   "costs": 5.181464
+   "net_pnl": 14.375463,
+   "costs": 5.208542
   }
  },
  "scorecard": {
@@ -80,14 +80,14 @@
     "costs": 20.148484
    },
    "short": {
-    "closed": 2,
-    "win": 2,
+    "closed": 3,
+    "win": 3,
     "lose": 0,
     "breakeven": 0,
-    "net_pnl": 0.344961,
-    "expectancy": 0.172481,
+    "net_pnl": 0.39991,
+    "expectancy": 0.133303,
     "win_rate_pct": 100.0,
-    "costs": 0.052804
+    "costs": 0.079882
    }
   },
   "leverage": {
@@ -112,14 +112,14 @@
     "costs": 0.034679
    },
    "50x": {
-    "closed": 40,
-    "win": 13,
+    "closed": 41,
+    "win": 14,
     "lose": 27,
     "breakeven": 0,
-    "net_pnl": -42.733383,
-    "expectancy": -1.068335,
-    "win_rate_pct": 32.5,
-    "costs": 18.384786
+    "net_pnl": -42.678434,
+    "expectancy": -1.040937,
+    "win_rate_pct": 34.1,
+    "costs": 18.411864
    }
   },
   "momentum": {
@@ -134,14 +134,14 @@
     "costs": 11.87614
    },
    "0.60-0.85": {
-    "closed": 16,
-    "win": 5,
+    "closed": 17,
+    "win": 6,
     "lose": 11,
     "breakeven": 0,
-    "net_pnl": -7.963245,
-    "expectancy": -0.497703,
-    "win_rate_pct": 31.2,
-    "costs": 3.718158
+    "net_pnl": -7.908296,
+    "expectancy": -0.465194,
+    "win_rate_pct": 35.3,
+    "costs": 3.745236
    },
    "<0.30": {
     "closed": 7,
@@ -176,14 +176,14 @@
     "costs": 9.99517
    },
    "<2": {
-    "closed": 13,
-    "win": 4,
+    "closed": 14,
+    "win": 5,
     "lose": 9,
     "breakeven": 0,
-    "net_pnl": -10.975612,
-    "expectancy": -0.844278,
-    "win_rate_pct": 30.8,
-    "costs": 6.254263
+    "net_pnl": -10.920663,
+    "expectancy": -0.780047,
+    "win_rate_pct": 35.7,
+    "costs": 6.281341
    },
    ">4": {
     "closed": 16,
@@ -228,14 +228,14 @@
     "costs": 0.019876
    },
    "na": {
-    "closed": 55,
-    "win": 17,
+    "closed": 56,
+    "win": 18,
     "lose": 38,
     "breakeven": 0,
-    "net_pnl": -45.880375,
-    "expectancy": -0.834189,
-    "win_rate_pct": 30.9,
-    "costs": 20.166609
+    "net_pnl": -45.825426,
+    "expectancy": -0.818311,
+    "win_rate_pct": 32.1,
+    "costs": 20.193687
    }
   },
   "tier": {
@@ -250,14 +250,14 @@
     "costs": 0.024789
    },
    "na": {
-    "closed": 55,
-    "win": 17,
+    "closed": 56,
+    "win": 18,
     "lose": 38,
     "breakeven": 0,
-    "net_pnl": -45.880375,
-    "expectancy": -0.834189,
-    "win_rate_pct": 30.9,
-    "costs": 20.166609
+    "net_pnl": -45.825426,
+    "expectancy": -0.818311,
+    "win_rate_pct": 32.1,
+    "costs": 20.193687
    },
    "scout": {
     "closed": 1,
@@ -302,14 +302,14 @@
     "costs": 0.148054
    },
    "subha_06-12": {
-    "closed": 3,
-    "win": 1,
+    "closed": 4,
+    "win": 2,
     "lose": 2,
     "breakeven": 0,
-    "net_pnl": 0.07361,
-    "expectancy": 0.024537,
-    "win_rate_pct": 33.3,
-    "costs": 0.059049
+    "net_pnl": 0.128559,
+    "expectancy": 0.03214,
+    "win_rate_pct": 50.0,
+    "costs": 0.086127
    }
   },
   "source": {
@@ -324,14 +324,14 @@
     "costs": 1.781823
    },
    "50x": {
-    "closed": 28,
-    "win": 10,
+    "closed": 29,
+    "win": 11,
     "lose": 18,
     "breakeven": 0,
-    "net_pnl": -2.331831,
-    "expectancy": -0.08328,
-    "win_rate_pct": 35.7,
-    "costs": 1.564404
+    "net_pnl": -2.276882,
+    "expectancy": -0.078513,
+    "win_rate_pct": 37.9,
+    "costs": 1.591482
    },
    "challenge": {
     "closed": 6,
@@ -368,14 +368,14 @@
    "action": "half_size"
   },
   "simt:short": {
-   "closed": 2,
-   "win": 2,
+   "closed": 3,
+   "win": 3,
    "lose": 0,
    "breakeven": 0,
-   "net_pnl": 0.344961,
-   "expectancy": 0.172481,
+   "net_pnl": 0.39991,
+   "expectancy": 0.133303,
    "win_rate_pct": 100.0,
-   "costs": 0.052804,
+   "costs": 0.079882,
    "action": "note_chhota_sample"
   },
   "leverage:100x": {
@@ -401,14 +401,14 @@
    "action": "note"
   },
   "leverage:50x": {
-   "closed": 40,
-   "win": 13,
+   "closed": 41,
+   "win": 14,
    "lose": 27,
    "breakeven": 0,
-   "net_pnl": -42.733383,
-   "expectancy": -1.068335,
-   "win_rate_pct": 32.5,
-   "costs": 18.384786,
+   "net_pnl": -42.678434,
+   "expectancy": -1.040937,
+   "win_rate_pct": 34.1,
+   "costs": 18.411864,
    "action": "half_size"
   },
   "momentum:0.30-0.60": {
@@ -423,14 +423,14 @@
    "action": "half_size"
   },
   "momentum:0.60-0.85": {
-   "closed": 16,
-   "win": 5,
+   "closed": 17,
+   "win": 6,
    "lose": 11,
    "breakeven": 0,
-   "net_pnl": -7.963245,
-   "expectancy": -0.497703,
-   "win_rate_pct": 31.2,
-   "costs": 3.718158,
+   "net_pnl": -7.908296,
+   "expectancy": -0.465194,
+   "win_rate_pct": 35.3,
+   "costs": 3.745236,
    "action": "note"
   },
   "momentum:<0.30": {
@@ -467,14 +467,14 @@
    "action": "half_size"
   },
   "volume:<2": {
-   "closed": 13,
-   "win": 4,
+   "closed": 14,
+   "win": 5,
    "lose": 9,
    "breakeven": 0,
-   "net_pnl": -10.975612,
-   "expectancy": -0.844278,
-   "win_rate_pct": 30.8,
-   "costs": 6.254263,
+   "net_pnl": -10.920663,
+   "expectancy": -0.780047,
+   "win_rate_pct": 35.7,
+   "costs": 6.281341,
    "action": "half_size"
   },
   "volume:>4": {
@@ -522,14 +522,14 @@
    "action": "note_chhota_sample"
   },
   "score:na": {
-   "closed": 55,
-   "win": 17,
+   "closed": 56,
+   "win": 18,
    "lose": 38,
    "breakeven": 0,
-   "net_pnl": -45.880375,
-   "expectancy": -0.834189,
-   "win_rate_pct": 30.9,
-   "costs": 20.166609,
+   "net_pnl": -45.825426,
+   "expectancy": -0.818311,
+   "win_rate_pct": 32.1,
+   "costs": 20.193687,
    "action": "note"
   },
   "tier:candidate": {
@@ -544,14 +544,14 @@
    "action": "tarjeeh"
   },
   "tier:na": {
-   "closed": 55,
-   "win": 17,
+   "closed": 56,
+   "win": 18,
    "lose": 38,
    "breakeven": 0,
-   "net_pnl": -45.880375,
-   "expectancy": -0.834189,
-   "win_rate_pct": 30.9,
-   "costs": 20.166609,
+   "net_pnl": -45.825426,
+   "expectancy": -0.818311,
+   "win_rate_pct": 32.1,
+   "costs": 20.193687,
    "action": "note"
   },
   "tier:scout": {
@@ -599,14 +599,14 @@
    "action": "note_chhota_sample"
   },
   "session:subha_06-12": {
-   "closed": 3,
-   "win": 1,
+   "closed": 4,
+   "win": 2,
    "lose": 2,
    "breakeven": 0,
-   "net_pnl": 0.07361,
-   "expectancy": 0.024537,
-   "win_rate_pct": 33.3,
-   "costs": 0.059049,
+   "net_pnl": 0.128559,
+   "expectancy": 0.03214,
+   "win_rate_pct": 50.0,
+   "costs": 0.086127,
    "action": "note_chhota_sample"
   },
   "source:100x": {
@@ -621,14 +621,14 @@
    "action": "note"
   },
   "source:50x": {
-   "closed": 28,
-   "win": 10,
+   "closed": 29,
+   "win": 11,
    "lose": 18,
    "breakeven": 0,
-   "net_pnl": -2.331831,
-   "expectancy": -0.08328,
-   "win_rate_pct": 35.7,
-   "costs": 1.564404,
+   "net_pnl": -2.276882,
+   "expectancy": -0.078513,
+   "win_rate_pct": 37.9,
+   "costs": 1.591482,
    "action": "note"
   },
   "source:challenge": {
@@ -654,5 +654,5 @@
    "action": "half_size"
   }
  },
- "sabak_satar": "Seekha sabak: sab se bara nuqsan stop_qareeb se (18 band, net -22.0981); kul costs 20.2013 USDT; rukay pattern momentum:<0.30, volume:>4, aadha size simt:long, leverage:50x, momentum:0.30-0.60, volume:2-4, volume:<2, session:raat_00-06, source:wallet20."
+ "sabak_satar": "Seekha sabak: sab se bara nuqsan stop_qareeb se (18 band, net -22.0981); kul costs 20.2284 USDT; rukay pattern momentum:<0.30, volume:>4, aadha size simt:long, leverage:50x, momentum:0.30-0.60, volume:2-4, volume:<2, session:raat_00-06, source:wallet20."
 }

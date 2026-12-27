@@ -31,6 +31,10 @@ def sig(**kw):
             "target_distance_pct": 2.0, "stop_distance_pct": 1.0,
             "rsi": 55.0, "candle_open_time_ms": 0}
     base.update(kw)
+    if base["direction"] == "short" and "stop" not in kw:
+        # Short mein stop oopar, target neechay (trader-library
+        # hard qaida: stop sahi simt par lazmi)
+        base["stop"], base["target"] = 101.0, 98.0
     return base
 
 
