@@ -69,6 +69,14 @@ from .reset import (ROTATION, _indicators, check_cohort_exit,
                     rcfg, rotation_schedule, save_cohorts,
                     save_daily_target, scalp_entries_enabled, signal_at,
                     timeframe_for_time)
+from .sympathy import (check_exit as sympathy_check_exit,
+                       find_candidates as sympathy_find,
+                       line as sympathy_line,
+                       load_ledger as load_sympathy,
+                       open_trade as sympathy_open,
+                       record_scan as sympathy_record,
+                       save_ledger as save_sympathy,
+                       verify_candidate as sympathy_verify)
 from .leverage import (LeverageError, check_shadow_exit, lcfg,
                        leverage_plan, load_experiment, open_first_eligible_signal,
                        open_shadow_trade,
@@ -1468,6 +1476,8 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                                          "data/daily_target.json"))
     cohorts = load_cohorts(cohorts_path, config)
     daily = load_daily_target(daily_path)
+    sympathy_path = str(REPO_ROOT / cfg.get("sympathy_file", "data/sympathy.json"))
+    sympathy = load_sympathy(sympathy_path)
     fetch = fetcher or fetch_klines_with_fallback
 
     def fetch_tf(symbol, minutes):
@@ -1516,12 +1526,22 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                       f"net {closed['pnl']:+.4f} USDT, din balance "
                       f"{closed['day_balance_after']:.4f} haalat "
                       f"{closed['day_status']}")
+    sym_trade = sympathy.get("open_trade")
+    if sym_trade and args.execute:
+        try:
+            sym_candles = fetch_tf(sym_trade["symbol"], int(sym_trade["timeframe_minutes"]))
+            sym_closed = sympathy_check_exit(sympathy, sym_candles, now=now)
+            if sym_closed:
+                print(f"EXIT sympathy {sym_closed['timeframe_minutes']}m {sym_closed['symbol']} {sym_closed['direction']} {sym_closed['outcome']} net {sym_closed['pnl']:+.4f} USDT ({sym_closed['exit_reason']})")
+        except DataError as exc:
+            print(f"Sympathy khuli {sym_trade['symbol']}: data nahi ({exc})")
     if tf is None:
         print("Cohort trial abhi shuru nahi — pehla ghanta "
               "2026-12-27 13:00 PKT 15m hai. Koi entry nahi.")
         if args.execute:
             save_cohorts(cohorts_path, cohorts)
             save_daily_target(daily_path, daily)
+            save_sympathy(sympathy_path, sympathy)
         print(cohort_line(cohorts))
         print(daily_line(daily, now))
         return 0
@@ -1549,6 +1569,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
     # Per-gate rejection counter (Chief haan): sirf read-only
     # tashkhees, entry/exit/sizing/gate hadd nahi badalti.
     gate_counts: dict = {}
+    candles_by_symbol = {}
     gate_coins = 0
     gate_data_fail = 0
     for symbol in cfg.get("coins", []):
@@ -1559,6 +1580,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
             gate_data_fail += 1
             print(f"{symbol} {tf}m DATA FAIL — {exc}")
             continue
+        candles_by_symbol[symbol] = candles
         indicators = _indicators(candles)
         i = len(candles) - 1
         merge_gate_counts(gate_counts, gate_rejection_counts(
@@ -1575,6 +1597,23 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                   f"RSI {sig['rsi']}")
     print(gate_rejection_line(tf, gate_coins, gate_data_fail,
                               gate_counts))
+    # Sympathy tareeqa (Chief 2026-12-28): finder alag, verifier
+    # alag. Entry sirf maujooda gates + checklist pass par.
+    sym_found = sympathy_find(candles_by_symbol, tf, config)
+    sym_decisions = []
+    for cand in sym_found["candidates"]:
+        verdict = sympathy_verify(cand, candles_by_symbol[cand["symbol"]], closed_all, config, now=now)
+        sym_decisions.append({"candidate": cand, **verdict})
+        print(f"SYMPATHY {tf}m leader {cand['leader']} {cand['leader_move_pct']:+.2f}% related {cand['symbol']} move {cand['candidate_move_pct']:+.2f}% corr {cand['correlation']:.2f} lag {cand['lag_pct']:.2f}% verifier {'APPROVED' if verdict['approved'] else 'REJECT: ' + '; '.join(verdict['reasons'][:2])}")
+    if args.execute:
+        sympathy_record(sympathy, sym_found, sym_decisions, tf, now=now)
+        for dec in sym_decisions:
+            if dec["approved"]:
+                sym_opened = sympathy_open(sympathy, dec["candidate"], dec["signal"], now=now)
+                if sym_opened:
+                    print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin 20 5x")
+                break
+    print(sympathy_line(sympathy, sym_found, sym_decisions))
     if not signals:
         print(f"Is ghantay {tf}m koi entry nahi — sakht gates "
               "(trend/pullback/volume>=3/cost cap) pass nahi huay.")
@@ -1610,6 +1649,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
     if args.execute:
         save_cohorts(cohorts_path, cohorts)
         save_daily_target(daily_path, daily)
+        save_sympathy(sympathy_path, sympathy)
     print(cohort_line(cohorts))
     print(daily_line(daily, now))
     return 0

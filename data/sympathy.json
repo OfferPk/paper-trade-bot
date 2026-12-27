@@ -1,0 +1,19 @@
+{
+ "paper_only": true,
+ "shadow_only": true,
+ "warning": "Sympathy cohort SHADOW: sirf farzi paisa, asal order/login kabhi nahi.",
+ "open_trade": null,
+ "closed_trades": [],
+ "scan_log": [
+  {
+   "at": "2026-12-28T00:34:17.163629+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  }
+ ]
+}

@@ -1702,3 +1702,92 @@ def cohort_rotation_confound(anchor_hour=13, timeframes=(15, 30, 60)):
             "rule_change": ("rotation badalna QAIDA-TABDEELI, "
                             "Chief faisla"),
             "blocks_entry": False, "diagnostic_only": True}
+
+
+def aa_test_verdict(upper_pass, lower_pass, seeds=200,
+                    positive_detect=None, max_false_pass=11):
+    """A/A harness jaanch ka faisla (Claude #27, QAIDON KE ANDAR).
+
+    Nakli signal bhi random entry hai, is liye sirf gross R farq ka
+    97.5% nichla kinara > 0 (oopar PASS) aur oopri kinara < 0
+    (neechay PASS) gina jata hai — net R shart nahi, kyunke kharch
+    ki wajah se random net aksar manfi hoga aur kharab harness bhi
+    saaf lagay ga. 200 seeds mein har simt taqreeban 5 ghalat PASS
+    mutawaqqa hain; 11 se zyada ho to harness nuqs, asal muqabla
+    nahi chalega. Positive control (+0.2R jora gaya) aksar pakra
+    na jaye to harness mein taaqat kam hai: asal FAIL ka matlab
+    "edge nahi" nahi hoga. Diagnostic hai, entry qaida nahi.
+    """
+    defect = upper_pass > max_false_pass or lower_pass > max_false_pass
+    weak = (positive_detect is not None and seeds
+            and positive_detect / seeds < 0.5)
+    return {"seeds": seeds, "upper_pass": upper_pass,
+            "lower_pass": lower_pass,
+            "expected_false_pass_each_side": seeds * 0.025,
+            "max_false_pass": max_false_pass,
+            "harness_defect": defect,
+            "positive_detect": positive_detect,
+            "low_power": bool(weak),
+            "real_comparison_allowed": not defect,
+            "blocks_entry": False, "diagnostic_only": True}
+
+
+def dry_run_counterfactual_record(symbol, episode_id, entry_price=None,
+                                  stop=None, target=None):
+    """Dry-run gates-pass ka counterfactual record (Claude #27).
+
+    record_type=counterfactual, source=dry_run: har ledger aur
+    win/loss ginti se bahar, entry saboot kabhi nahi. Ek coin ka
+    ek episode_id, taake har dry-run naya sample na banay. Entry
+    scan ke baad ki qeemat par, wahi fees/stop/target/time-stop
+    resolve mein lagtay hain (caller deta hai). Record bannay ya
+    resolve honay se challenge ledger hash nahi badalna chahiye —
+    yeh function koi ledger chhoota hi nahi.
+    """
+    return {"symbol": symbol, "episode_id": episode_id,
+            "record_type": "counterfactual", "source": "dry_run",
+            "entry_price": entry_price, "stop": stop,
+            "target": target, "counts_as_entry": False,
+            "counts_in_win_loss": False,
+            "blocks_entry": False, "diagnostic_only": True}
+
+
+def shadow_cap_and_gate_consistency_audit(candidates, expected_config_hash=None):
+    """Shadow-cap + gate consistency audit (ChatGPT 2026-12-27 19:01).
+
+    Raw score kabhi overwrite nahi, cap deterministic, ghayb component
+    zero nahi (DATA_GAP), config mismatch flag, capped signal effective
+    pass mein nahi gina jata. Diagnostic sirf, entry/ledger nahi chhoota.
+    """
+    raw80 = [c for c in candidates if (c.get("raw_score") or 0) >= 80]
+    capped = [c for c in raw80 if c.get("shadow_cap_applied")]
+    effective80 = [c for c in raw80
+                   if (c.get("effective_score") or 0) >= 80]
+    issues = []
+    seen = {}
+    for c in candidates:
+        sid = c.get("signal_id")
+        if sid is not None:
+            key = (sid, c.get("cap_config_version"))
+            if key in seen and seen[key] != c.get("effective_score"):
+                issues.append({"signal_id": sid,
+                               "issue": "NON_DETERMINISTIC_CAP"})
+            seen[key] = c.get("effective_score")
+        if c.get("score_components") is None or any(
+                v is None for v in (c.get("score_components") or {}).values()):
+            issues.append({"signal_id": sid, "issue": "DATA_GAP_COMPONENT"})
+        if (expected_config_hash is not None
+                and c.get("gate_config_hash") != expected_config_hash):
+            issues.append({"signal_id": sid, "issue": "CONFIG_MISMATCH"})
+        if (c.get("shadow_cap_applied")
+                and (c.get("effective_score") or 0) >= 80
+                and c.get("counted_as_effective_pass")):
+            issues.append({"signal_id": sid,
+                           "issue": "CAPPED_COUNTED_AS_PASS"})
+    return {"raw_80plus": len(raw80), "effective_80plus": len(effective80),
+            "shadow_capped": len(capped),
+            "reconciles": len(raw80) == len(effective80) + len(
+                [c for c in raw80 if (c.get("effective_score") or 0) < 80]),
+            "issues": issues,
+            "verdict": "OK" if not issues else "ISSUES_FOUND",
+            "blocks_entry": False, "diagnostic_only": True}
