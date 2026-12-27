@@ -404,6 +404,11 @@
   "gate_min_oos_trades": 30,
   "daily_target_file": "data/daily_target.json",
   "daily_max_trades": 12,
-  "profit_gate_min_trades": 10
+  "profit_gate_min_trades": 10,
+  "default_strategy": "verified16_default",
+  "default_strategy_note": "Chief 2026-12-27 13:31 PKT: 16 verified traders common strategy default, failure cases anti-rule",
+  "paper_account_file": "data/paper_1000_to_10000.json",
+  "paper_start_balance": 1000,
+  "paper_target_balance": 10000
  }
 }
