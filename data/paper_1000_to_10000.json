@@ -1,0 +1,48 @@
+{
+ "paper_only": true,
+ "shadow_only": true,
+ "warning": "Sirf farzi paisa, asal order/login kabhi nahi. 1000 se 10000 hadaf hai, zamanat nahi.",
+ "created_pkt": "2026-12-27T13:31:46.472035+05:00",
+ "currency": "USDT farzi",
+ "start_balance": 1000.0,
+ "target_balance": 10000.0,
+ "balance": 1000.0,
+ "open_trade": null,
+ "closed_trades": [],
+ "default_strategy": "verified16_default",
+ "old_balances_snapshot": {
+  "live_spot_1000": {
+   "balance": 1000,
+   "closed": 0
+  },
+  "wallet_20": {
+   "balance": 159.598448,
+   "closed": 12,
+   "win": 3,
+   "lose": 9
+  },
+  "cohorts": {
+   "15m": {
+    "closed": 0
+   },
+   "30m": {
+    "closed": 0
+   },
+   "60m": {
+    "closed": 0
+   }
+  },
+  "leverage_sleeves": {
+   "50x": {
+    "balance": 7.723118,
+    "closed": 29
+   },
+   "100x": {
+    "balance": 6.853008,
+    "closed": 15
+   }
+  },
+  "daily_10_to_100": "alag cohort, data/daily_target.json",
+  "note": "purani ginti alag mehfooz, naya hisaab in mein shamil nahi hota"
+ }
+}

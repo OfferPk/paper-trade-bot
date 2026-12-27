@@ -1657,6 +1657,33 @@ def cmd_trader_library(args) -> int:
     return 0
 
 
+def cmd_trader_strategies(args) -> int:
+    """One-by-one trader strategy test + 1000->10000 hisaab."""
+    import json as _json
+    from .trader_strategies import ensure_paper_account
+    account = ensure_paper_account()
+    print(f"Naya paper hisaab: balance {account['balance']:.4f} / "
+          f"target {account['target_balance']:.0f} farzi USDT, "
+          f"band {len(account['closed_trades'])}, default "
+          f"{account['default_strategy']} — purani ginti alag mehfooz")
+    path = REPO_ROOT / "data" / "trader_strategy_backtest.json"
+    if not path.exists():
+        print("Backtest file nahi hai — pehle trader_strategies chalao")
+        return 0
+    r = _json.loads(path.read_text(encoding="utf-8"))
+    for key in r["ranking_15m_expectancy"]:
+        s = r["strategies"][key]
+        f = s["per_timeframe"]["15m"]["full"]
+        g = s["per_timeframe"]["60m"]["full"]
+        print(f"  {s['trader']}: 15m band {f['closed']} win {f['win']} "
+              f"lose {f['lose']} net {f['net_pnl']:+.4f} | 60m band "
+              f"{g['closed']} win {g['win']} lose {g['lose']} net "
+              f"{g['net_pnl']:+.4f} | gate "
+              f"{s['per_timeframe']['15m']['gate']['passed']}/"
+              f"{s['per_timeframe']['60m']['gate']['passed']}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="paper-trade-bot",
@@ -1801,6 +1828,10 @@ def build_parser() -> argparse.ArgumentParser:
         "trader-library",
         help="best 50 traders library ginti + sabak checklist")
     p_lib.set_defaults(func=cmd_trader_library)
+    p_ts = sub.add_parser(
+        "trader-strategies",
+        help="one-by-one trader strategy test + 1000 se 10000 hisaab")
+    p_ts.set_defaults(func=cmd_trader_strategies)
     return parser
 
 
