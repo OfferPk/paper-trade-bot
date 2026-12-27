@@ -4,12 +4,16 @@
 flip/revenge cooldown, backtest gate, daily 10->100 out, profit
 gate. Sirf farzi paisa.
 """
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import datetime, timedelta
 
 from paper_trade_bot.reset import (
     PKT, aggregate, backtest_cohort, backtest_gate, check_cohort_exit,
     check_daily_exit, daily_day, daily_stats, entry_checklist,
+    load_daily_target, save_daily_target,
     new_cohorts, new_daily_target, open_cohort_trade, open_daily_trade,
     postmortem_rules, profit_gate, rotation_schedule,
     scalp_entries_enabled, signal_at, summarize_cohort,
@@ -233,6 +237,33 @@ class TestCohortDaily(unittest.TestCase):
                                            now=NOW))
         stats = daily_stats(daily2)
         self.assertEqual(stats["days_target_hit"], 1)
+
+    def test_daily_record_disk_par_mehfooz(self):
+        # Chief haan 2026-12-27 14:16 PKT: save tartib theek,
+        # din record disk par mehfooz, days {} nahi rehta.
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "daily_target.json"
+            daily = new_daily_target()
+            self.assertEqual(daily["days"], {})
+            save_daily_target(path, daily, now=NOW)
+            on_disk = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIn("2026-12-27", on_disk["days"])
+            self.assertEqual(
+                on_disk["days"]["2026-12-27"]["balance"], 10.0)
+            self.assertEqual(
+                on_disk["days"]["2026-12-27"]["status"], "active")
+            reloaded = load_daily_target(path)
+            self.assertEqual(
+                reloaded["days"]["2026-12-27"]["start_balance"], 10.0)
+            # Atomic write: tmp file peeche nahi rehti
+            self.assertEqual(list(Path(td).glob("*.tmp")), [])
+            # Dobara save purani file saaf badalta hai
+            daily["days"]["2026-12-27"]["balance"] = 12.5
+            save_daily_target(path, daily, now=NOW)
+            self.assertEqual(
+                load_daily_target(path)["days"]["2026-12-27"]
+                ["balance"], 12.5)
+            self.assertEqual(list(Path(td).glob("*.tmp")), [])
 
     def test_daily_loss_floor_out(self):
         daily = new_daily_target()

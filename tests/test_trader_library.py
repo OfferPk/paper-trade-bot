@@ -29,10 +29,10 @@ def good_signal(**over):
 
 
 class TestTraderLibraryData(unittest.TestCase):
-    def test_library_loads_50_with_sources(self):
+    def test_library_loads_60_with_sources(self):
         data = load_library()
         stats = library_stats(data)
-        self.assertEqual(stats["traders"], 50)
+        self.assertEqual(stats["traders"], 60)
         self.assertGreater(stats["cases_with_source"], 0)
         for t in data["traders"]:
             self.assertTrue(t["source"].startswith("http"), t["name"])

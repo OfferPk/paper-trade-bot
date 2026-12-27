@@ -2,5 +2,16 @@
  "paper_only": true,
  "shadow_only": true,
  "warning": "Daily 10 se 100 SHADOW cohort: sirf farzi paisa, asal order/login kabhi nahi. Roz 10x zamanat nahi, aksar din target nahi milega — exact ginti hi saboot hai.",
- "days": {}
+ "days": {
+  "2026-12-27": {
+   "date": "2026-12-27",
+   "start_balance": 10.0,
+   "balance": 10.0,
+   "target": 100.0,
+   "status": "active",
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
+  }
+ }
 }

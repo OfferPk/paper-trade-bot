@@ -541,3 +541,91 @@ averaging down. Baqi fail log hotay hain.
 - Case: not-public / no verified entry-exit case
 - Source: https://en.forexclub.pl/Tom-Baldwin--the-man-who-could-move-the-bond-market/
 - Confidence: low
+
+## Collector merge — 60 agents, 60 files (2026-12-27)
+
+Collector ginti 60 (har trader par alag agent, batchon mein), files 60 `docs/trader-cases/`, kul traders 60 (hadaf 50-100 ke andar), case source wali files 58, personal case not-public 2 (Al Brooks, Tom Sosnoff), source links kul 712. Sirf public data.
+
+### 16 verified common strategies — default
+
+1. trend ke saath
+2. breakout confirmation
+3. pullback entry
+4. relative strength/momentum
+5. volume tasdeeq
+6. ATR position sizing
+7. risk cap chhota
+8. stop entry se pehle
+9. jeet daudne do RR>=1.5
+10. haar jald kaato
+11. averaging down mana
+12. diversification/correlation cap
+13. regime filter
+14. cost/fees gate
+15. journal lazmi
+16. drawdown par size kam/profit gate
+
+Paper currency: **1000 se 10000 farzi**, purani ginti alag rakhi jayegi. Jeet waada nahi, profit/backtest gate barqarar.
+
+### Case files index
+
+- Jesse Livermore: `docs/trader-cases/jesse-livermore.md` sources 12
+- Paul Tudor Jones: `docs/trader-cases/paul-tudor-jones.md` sources 9
+- George Soros: `docs/trader-cases/george-soros.md` sources 14
+- Stanley Druckenmiller: `docs/trader-cases/stanley-druckenmiller.md` sources 14
+- Jim Simons: `docs/trader-cases/jim-simons.md` sources 15
+- Ray Dalio: `docs/trader-cases/ray-dalio.md` sources 8
+- David Tepper: `docs/trader-cases/david-tepper.md` sources 15
+- Steve Cohen: `docs/trader-cases/steve-cohen.md` sources 9
+- Ken Griffin: `docs/trader-cases/ken-griffin.md` sources 11
+- Ed Seykota: `docs/trader-cases/ed-seykota.md` sources 11
+- Richard Dennis: `docs/trader-cases/richard-dennis.md` sources 8
+- William Eckhardt: `docs/trader-cases/william-eckhardt.md` sources 9
+- Larry Hite: `docs/trader-cases/larry-hite.md` sources 17
+- Michael Marcus: `docs/trader-cases/michael-marcus.md` sources 10
+- Bruce Kovner: `docs/trader-cases/bruce-kovner.md` sources 9
+- Marty Schwartz: `docs/trader-cases/marty-schwartz.md` sources 8
+- Mark Minervini: `docs/trader-cases/mark-minervini.md` sources 7
+- William O'Neil: `docs/trader-cases/william-o-neil.md` sources 9
+- Nicolas Darvas: `docs/trader-cases/nicolas-darvas.md` sources 14
+- Dan Zanger: `docs/trader-cases/dan-zanger.md` sources 12
+- Kristjan Kullamägi: `docs/trader-cases/kristjan-kullamagi.md` sources 8
+- David Ryan: `docs/trader-cases/david-ryan.md` sources 10
+- Linda Raschke: `docs/trader-cases/linda-raschke.md` sources 23
+- Larry Williams: `docs/trader-cases/larry-williams.md` sources 19
+- Al Brooks: `docs/trader-cases/al-brooks.md` sources 14
+- Bill Lipschutz: `docs/trader-cases/bill-lipschutz.md` sources 11
+- Andrew Krieger: `docs/trader-cases/andrew-krieger.md` sources 8
+- Peter Brandt: `docs/trader-cases/peter-brandt.md` sources 10
+- Arthur Hayes: `docs/trader-cases/arthur-hayes.md` sources 18
+- GCR (Gigantic Rebirth): `docs/trader-cases/gcr-gigantic-rebirth.md` sources 8
+- Hsaka: `docs/trader-cases/hsaka.md` sources 11
+- Cobie (Jordan Fish): `docs/trader-cases/cobie-jordan-fish.md` sources 22
+- Andrew Kang: `docs/trader-cases/andrew-kang.md` sources 11
+- Mike Novogratz: `docs/trader-cases/mike-novogratz.md` sources 16
+- Dan Morehead: `docs/trader-cases/dan-morehead.md` sources 17
+- Kyle Samani: `docs/trader-cases/kyle-samani.md` sources 16
+- Ari Paul: `docs/trader-cases/ari-paul.md` sources 15
+- Willy Woo: `docs/trader-cases/willy-woo.md` sources 15
+- Raoul Pal: `docs/trader-cases/raoul-pal.md` sources 12
+- Su Zhu: `docs/trader-cases/su-zhu.md` sources 14
+- Tom Sosnoff: `docs/trader-cases/tom-sosnoff.md` sources 13
+- Victor Niederhoffer: `docs/trader-cases/victor-niederhoffer.md` sources 10
+- Nick Leeson: `docs/trader-cases/nick-leeson.md` sources 5
+- Julian Robertson: `docs/trader-cases/julian-robertson.md` sources 10
+- Bill Hwang: `docs/trader-cases/bill-hwang.md` sources 15
+- James Cordier: `docs/trader-cases/james-cordier.md` sources 7
+- Karen Bruton: `docs/trader-cases/karen-bruton.md` sources 8
+- Navinder Singh Sarao: `docs/trader-cases/navinder-singh-sarao.md` sources 7
+- Paul Rotter: `docs/trader-cases/paul-rotter.md` sources 5
+- Tom Baldwin: `docs/trader-cases/tom-baldwin.md` sources 7
+- John Paulson: `docs/trader-cases/john-paulson.md` sources 12
+- Michael Burry: `docs/trader-cases/michael-burry.md` sources 16
+- David Einhorn: `docs/trader-cases/david-einhorn.md` sources 20
+- Blair Hull: `docs/trader-cases/blair-hull.md` sources 9
+- Toby Crabel: `docs/trader-cases/toby-crabel.md` sources 12
+- Jeff Yass: `docs/trader-cases/jeff-yass.md` sources 10
+- David Shaw: `docs/trader-cases/david-shaw.md` sources 15
+- Cliff Asness: `docs/trader-cases/cliff-asness.md` sources 13
+- Israel Englander: `docs/trader-cases/israel-englander.md` sources 9
+- Boaz Weinstein: `docs/trader-cases/boaz-weinstein.md` sources 10
