@@ -11,9 +11,10 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 from paper_trade_bot.reset import (
-    PKT, aggregate, backtest_cohort, backtest_gate, check_cohort_exit,
-    check_daily_exit, daily_day, daily_stats, entry_checklist,
-    load_daily_target, save_daily_target,
+    GATE_NAMES, PKT, aggregate, backtest_cohort, backtest_gate,
+    check_cohort_exit, check_daily_exit, daily_day, daily_stats,
+    entry_checklist, gate_rejection_counts, gate_rejection_line,
+    load_daily_target, merge_gate_counts, save_daily_target,
     new_cohorts, new_daily_target, open_cohort_trade, open_daily_trade,
     postmortem_rules, profit_gate, rotation_schedule,
     scalp_entries_enabled, signal_at, summarize_cohort,
@@ -276,6 +277,60 @@ class TestCohortDaily(unittest.TestCase):
         closed = check_daily_exit(daily, candles,
                                   now=NOW + timedelta(minutes=30))
         self.assertEqual(closed["day_status"], "loss_out")
+
+
+class TestGateRejectionCounter(unittest.TestCase):
+    """Chief haan: per-gate counter sirf tashkhees, qaida nahi badla."""
+
+    def test_volume_gate_exact_ginti(self):
+        # Volume ratio 1.0 (<3): dono simtain volume gate par rukti hain
+        candles = make_candles(300)
+        ind = _indicators(candles)
+        counts = gate_rejection_counts(
+            candles, ind, len(candles) - 1, 15, CONFIG,
+            entry_override=candles[-1]["close"])
+        self.assertEqual(counts["volume"], 2)
+        self.assertEqual(sum(counts.values()), 2)
+        self.assertIsNone(signal_at(
+            candles, ind, len(candles) - 1, 15, CONFIG,
+            entry_override=candles[-1]["close"]))
+
+    def test_data_tayyar_nahi_exact(self):
+        candles = make_candles(100)
+        ind = _indicators(candles)
+        counts = gate_rejection_counts(
+            candles, ind, len(candles) - 1, 15, CONFIG,
+            entry_override=candles[-1]["close"])
+        self.assertEqual(counts["data_not_ready"], 2)
+        self.assertEqual(sum(counts.values()), 2)
+
+    def test_signal_aur_ginti_mel_khati_hai(self):
+        # Har index par: signal hai to signal ginti >=1, nahi to 0;
+        # kul jod hamesha 2. Qaida nahi badla is ka saboot.
+        candles = make_candles(600)
+        for j in range(0, 600, 37):
+            candles[j] = {**candles[j], "volume": 500.0}
+        ind = _indicators(candles)
+        for i in range(210, 599):
+            counts = gate_rejection_counts(candles, ind, i, 15, CONFIG)
+            self.assertEqual(sum(counts.values()), 2, i)
+            self.assertEqual(set(counts), set(GATE_NAMES))
+            sig = signal_at(candles, ind, i, 15, CONFIG)
+            self.assertEqual(sig is not None, counts["signal"] >= 1, i)
+
+    def test_merge_aur_summary_line_exact(self):
+        total = {}
+        merge_gate_counts(total, {"volume": 2, "signal": 0})
+        merge_gate_counts(total, {"volume": 1, "trend": 1})
+        self.assertEqual(total["volume"], 3)
+        self.assertEqual(total["trend"], 1)
+        line = gate_rejection_line(15, coins=10, data_fail=1,
+                                   counts=total)
+        self.assertIn("Gate diagnostic 15m", line)
+        self.assertIn("coin 10 data_fail 1 direction_check 4", line)
+        self.assertIn("volume>=3=3", line)
+        self.assertIn("trend_ema50_200=1", line)
+        self.assertIn("signal=0", line)
 
 
 if __name__ == "__main__":

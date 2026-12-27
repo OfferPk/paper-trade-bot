@@ -299,26 +299,59 @@ def _indicators(candles: list[dict]):
     return out
 
 
-def signal_at(candles: list[dict], indicators: list[dict], i: int,
-              timeframe_minutes: int,
-              config: dict | None = None,
-              entry_override: float | None = None) -> dict | None:
-    """Band candle i par signal hai ya nahi — pehle se tay qaiday."""
+# Per-gate rejection counter (Chief haan 2026-12-27): sirf
+# read-only tashkhees. Har direction-check pehle fail honay walay
+# gate par gina jata hai taake kul jod direction-checks ke barabar
+# rahe. Entry/exit/sizing/gate hadd bilkul nahi badalti — signal
+# wohi hai jo pehle tha, sirf rukawat ki ginti saath milti hai.
+GATE_NAMES = ("data_not_ready", "volume", "trend", "price_vs_ema200",
+              "pullback_touch", "reclaim", "anti_chase", "rsi",
+              "cost_cap", "signal")
+GATE_LABELS = {
+    "data_not_ready": "data_tayyar_nahi",
+    "volume": "volume>=3",
+    "trend": "trend_ema50_200",
+    "price_vs_ema200": "qeemat_ema200_taraf",
+    "pullback_touch": "pullback_ema20_chhua",
+    "reclaim": "ema20_reclaim",
+    "anti_chase": "anti_chase_1atr",
+    "rsi": "rsi_hadd",
+    "cost_cap": "cost_cap",
+    "signal": "signal",
+}
+
+
+def _signal_and_gate_counts(candles, indicators, i,
+                            timeframe_minutes, config=None,
+                            entry_override=None):
+    """Signal + per-gate ginti, ek hi jaanch, do natijay.
+
+    Dono simtain (long/short) parkhi jati hain taake ginti mukammal
+    ho; signal pehli kamyab simt ka hi banta hai (long pehle),
+    bilkul pehle jaisa.
+    """
+    counts = {name: 0 for name in GATE_NAMES}
     cfg = rcfg(config or {})
     if i < 210 or (entry_override is None and i + 1 >= len(candles)):
-        return None
+        counts["data_not_ready"] = 2
+        return None, counts
     ind, prev = indicators[i], indicators[i - 1]
     if ind["atr"] is None or ind["rsi"] is None \
             or ind["volume_ratio"] is None:
-        return None
+        counts["data_not_ready"] = 2
+        return None, counts
     if ind["volume_ratio"] < float(cfg.get("min_volume_ratio", 3.0)):
-        return None
+        counts["volume"] = 2
+        return None, counts
     close = float(candles[i]["close"])
     prev_close = float(candles[i - 1]["close"])
+    first_signal = None
     for direction, sign in (("long", 1.0), ("short", -1.0)):
         if sign * (ind["ema50"] - ind["ema200"]) <= 0:
+            counts["trend"] += 1
             continue
         if sign * (close - ind["ema200"]) <= 0:
+            counts["price_vs_ema200"] += 1
             continue
         # Pullback: pichli 8 candles mein EMA20 chhua
         touched = False
@@ -329,19 +362,25 @@ def signal_at(candles: list[dict], indicators: list[dict], i: int,
             if sign < 0 and float(candles[j]["high"]) >= e20 * 0.999:
                 touched = True
         if not touched:
+            counts["pullback_touch"] += 1
             continue
         # Reclaim: pichli close EMA20 ke galat taraf, ab sahi taraf
         if sign * (prev_close - prev["ema20"]) > 0:
+            counts["reclaim"] += 1
             continue
         if sign * (close - ind["ema20"]) <= 0:
+            counts["reclaim"] += 1
             continue
         # Anti-chase: EMA20 se 1 ATR se zyada door nahi
         if abs(close - ind["ema20"]) > ind["atr"]:
+            counts["anti_chase"] += 1
             continue
         rsi = ind["rsi"]
         if direction == "long" and not (40.0 <= rsi <= 70.0):
+            counts["rsi"] += 1
             continue
         if direction == "short" and not (30.0 <= rsi <= 60.0):
+            counts["rsi"] += 1
             continue
         entry = float(entry_override if entry_override is not None
                       else candles[i + 1]["open"])
@@ -353,8 +392,12 @@ def signal_at(candles: list[dict], indicators: list[dict], i: int,
         target_pct = stop_pct * float(cfg.get("target_rr", 2.0))
         if target_pct < ROUND_TRIP_COST_PCT * float(
                 cfg.get("cost_cap_multiple", 3.0)):
-            return None
-        return {"symbol": candles[i].get("symbol"),
+            counts["cost_cap"] += 1
+            continue
+        counts["signal"] += 1
+        if first_signal is None:
+            first_signal = {
+                "symbol": candles[i].get("symbol"),
                 "strategy": f"cohort_{timeframe_minutes}m",
                 "timeframe_minutes": timeframe_minutes,
                 "direction": direction, "price": entry,
@@ -369,7 +412,52 @@ def signal_at(candles: list[dict], indicators: list[dict], i: int,
                 "rsi": round(rsi, 2),
                 "signal_index": i,
                 "candle_open_time_ms": candles[i].get("open_time_ms")}
-    return None
+    return first_signal, counts
+
+
+def signal_at(candles: list[dict], indicators: list[dict], i: int,
+              timeframe_minutes: int,
+              config: dict | None = None,
+              entry_override: float | None = None) -> dict | None:
+    """Band candle i par signal hai ya nahi — pehle se tay qaiday."""
+    signal, _counts = _signal_and_gate_counts(
+        candles, indicators, i, timeframe_minutes, config,
+        entry_override)
+    return signal
+
+
+def gate_rejection_counts(candles: list[dict],
+                          indicators: list[dict], i: int,
+                          timeframe_minutes: int,
+                          config: dict | None = None,
+                          entry_override: float | None = None) -> dict:
+    """Sirf tashkhees: har simt kis gate par ruki, exact ginti.
+
+    Kul jod hamesha 2 (long+short direction-check) hota hai.
+    Koi qaida, hadd ya signal nahi badalta.
+    """
+    _signal, counts = _signal_and_gate_counts(
+        candles, indicators, i, timeframe_minutes, config,
+        entry_override)
+    return counts
+
+
+def merge_gate_counts(total: dict, counts: dict) -> dict:
+    for name in GATE_NAMES:
+        total[name] = total.get(name, 0) + counts.get(name, 0)
+    return total
+
+
+def gate_rejection_line(timeframe_minutes: int, coins: int,
+                        data_fail: int, counts: dict) -> str:
+    """Ek summary line: kis gate par kitni direction-check ruki."""
+    checks = sum(counts.get(name, 0) for name in GATE_NAMES)
+    parts = " ".join(
+        f"{GATE_LABELS[name]}={counts.get(name, 0)}"
+        for name in GATE_NAMES)
+    return (f"Gate diagnostic {timeframe_minutes}m (sirf tashkhees, "
+            f"qaida nahi badla): coin {coins} data_fail {data_fail} "
+            f"direction_check {checks} | {parts}")
 
 
 def backtest_cohort(candles: list[dict], timeframe_minutes: int,

@@ -1630,3 +1630,75 @@ def same_coin_resignal(previous, current, open_symbol=None):
             "decision_rule": ("cooldown QAIDA-TABDEELI: 100 alag "
                               "resolved + 30 flagged + Chief manzoori"),
             "diagnostic_only": True}
+
+
+def per_gate_blocking_counts(candidates):
+    """Har gate ki rukay + akele-isi-par-rukay ginti (Claude #26).
+
+    Har candidate par tamam gates ka PASS/FAIL hona chahiye, sirf
+    pehla fail nahi — warna zero-signal cohort ghantay ki asal wajah
+    andaza rehti hai. Barabari lazmi: evaluated = passed + rejected.
+    Yeh ginti gate naram karne ka jawaz nahi banti; sirf diagnostic
+    hai, entry nahi rokta/kholta, record nahi badalta.
+
+    candidates: [{"symbol":..., "gates": {"trend": True/False, ...}}]
+    """
+    evaluated = len(candidates)
+    passed = 0
+    blocked_by = {}
+    solely_blocked_by = {}
+    incomplete = []
+    for cand in candidates:
+        gates = cand.get("gates") or {}
+        if not gates:
+            incomplete.append(cand.get("symbol"))
+            continue
+        failed = [g for g, ok in gates.items() if not ok]
+        if not failed:
+            passed += 1
+            continue
+        for gate in failed:
+            blocked_by[gate] = blocked_by.get(gate, 0) + 1
+        if len(failed) == 1:
+            gate = failed[0]
+            solely_blocked_by[gate] = solely_blocked_by.get(gate, 0) + 1
+    rejected = evaluated - passed - len(incomplete)
+    return {"evaluated": evaluated, "passed": passed,
+            "rejected": rejected,
+            "incomplete_gate_records": incomplete,
+            "blocked_by": blocked_by,
+            "solely_blocked_by": solely_blocked_by,
+            "invariant_ok": evaluated == passed + rejected
+            + len(incomplete),
+            "blocks_entry": False,
+            "note": ("ginti gate naram karne ka jawaz nahi; "
+                     "QAIDA-TABDEELI Chief manzoori se"),
+            "diagnostic_only": True}
+
+
+def cohort_rotation_confound(anchor_hour=13, timeframes=(15, 30, 60)):
+    """Rotation ka waqt-confound nuqs (Claude #26, QAIDA-TABDEELI note).
+
+    24 ghantay 3 cohort par poore taqseem hote hain, is liye har
+    timeframe har roz wohi tay ghanton par aata hai — timeframe ka
+    farq aur din ke waqt ka farq alag nahi ho sakta. Rotation Chief
+    ka hukm hai, is liye badalna QAIDA-TABDEELI hai; QAIDON KE ANDAR
+    hal: teeno timeframe har band candle par sirf virtual record,
+    baghair entry ke, cohort nateejay alag. Sample dheere banega:
+    backtest 597 trades/saal ka teesra hissa takhmeenan 0.55
+    trade/roz, 100 trades mein taqreeban 6 mahine.
+    """
+    hours = {tf: sorted({(anchor_hour + i) % 24
+                         for i in range(24)
+                         if timeframes[i % len(timeframes)] == tf})
+             for tf in timeframes}
+    return {"hours_by_timeframe": hours,
+            "confounded_with_time_of_day": True,
+            "est_trades_per_day_per_cohort": 0.55,
+            "est_months_to_100_trades": 6,
+            "within_rules_fix": ("teeno timeframe har band candle par "
+                                 "virtual record, entry nahi, cohort "
+                                 "nateejay alag"),
+            "rule_change": ("rotation badalna QAIDA-TABDEELI, "
+                            "Chief faisla"),
+            "blocks_entry": False, "diagnostic_only": True}
