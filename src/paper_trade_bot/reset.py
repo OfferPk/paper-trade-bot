@@ -1074,14 +1074,18 @@ def daily_line(data: dict, now: datetime | None = None) -> str:
 
 
 def fetch_okx_15m(symbol: str, days: int = 365,
-                  opener=None) -> list[dict]:
+                  opener=None, end_ms: int | None = None) -> list[dict]:
     """OKX public history-candles 15m, bina key, pagination.
 
     Binance mirror bulk tareekhi data par 418 rok laga de to ye
     fallback hai. Sirf confirm=1 (band) candles rakhi jati hain.
+    end_ms diya jaye to window usi par freeze hota hai: start usi se
+    banta hai aur end_ms ke baad band honay wali candle nahi aati.
+    end_ms=None par bartao bilkul pehle jaisa (abhi ka waqt).
     """
     inst = symbol[:-4] + "-USDT" if symbol.endswith("USDT") else symbol
-    end_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    if end_ms is None:
+        end_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     start_ms = end_ms - days * 24 * 3600 * 1000
     candles = {}
     after = end_ms
@@ -1106,7 +1110,8 @@ def fetch_okx_15m(symbol: str, days: int = 365,
             break
         for row in rows:
             ts = int(row[0])
-            if ts < start_ms or str(row[8]) != "1":
+            if (ts < start_ms or ts + 15 * 60 * 1000 > end_ms
+                    or str(row[8]) != "1"):
                 continue
             candles[ts] = {"symbol": symbol, "open_time_ms": ts,
                            "open": float(row[1]), "high": float(row[2]),

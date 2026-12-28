@@ -69,6 +69,7 @@ from .reset import (ROTATION, _indicators, check_cohort_exit,
                     rcfg, rotation_schedule, save_cohorts,
                     save_daily_target, scalp_entries_enabled, signal_at,
                     timeframe_for_time)
+from .danger_skills import line as danger_line, load_shadow as load_danger, save_shadow as save_danger, scan_shadow as danger_scan
 from .sympathy import (check_exit as sympathy_check_exit,
                        find_candidates as sympathy_find,
                        line as sympathy_line,
@@ -1614,6 +1615,11 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                     print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin 20 5x")
                 break
     print(sympathy_line(sympathy, sym_found, sym_decisions))
+    danger_path=str(REPO_ROOT/"data"/"danger_skills.json"); danger=load_danger(danger_path)
+    danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now)
+    if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
+    print(danger_line(danger,danger_found))
+    if args.execute: save_danger(danger_path,danger)
     if not signals:
         print(f"Is ghantay {tf}m koi entry nahi — sakht gates "
               "(trend/pullback/volume>=3/cost cap) pass nahi huay.")

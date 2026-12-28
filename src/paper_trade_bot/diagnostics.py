@@ -1791,3 +1791,46 @@ def shadow_cap_and_gate_consistency_audit(candidates, expected_config_hash=None)
             "issues": issues,
             "verdict": "OK" if not issues else "ISSUES_FOUND",
             "blocks_entry": False, "diagnostic_only": True}
+
+
+def trade_list_reconciliation(rows, expected_total, expected_per_coin=None):
+    """Trade-level list vs purani summary milan (Claude report #30).
+
+    Har coin closed/win/gross pehle, phir kul. Farq ho to coin wazeh,
+    numbers zabardasti nahi milaye jatay, A/A rokna caller ka kaam.
+    Diagnostic sirf, strategy/entry/ledger nahi chhoota.
+    """
+    per_coin = {}
+    for r in rows:
+        c = per_coin.setdefault(r.get("symbol"), {"closed": 0, "win": 0,
+                                                  "lose": 0, "gross_pnl": 0.0})
+        c["closed"] += 1
+        net = r.get("net_pnl")
+        if net is None:
+            net = (r.get("gross_pnl") or 0.0) - (r.get("costs") or 0.0)
+        if net > 0:
+            c["win"] += 1
+        elif net < 0:
+            c["lose"] += 1
+        c["gross_pnl"] = round(c["gross_pnl"] + (r.get("gross_pnl") or 0.0), 4)
+    total = {"closed": sum(c["closed"] for c in per_coin.values()),
+             "win": sum(c["win"] for c in per_coin.values()),
+             "lose": sum(c["lose"] for c in per_coin.values()),
+             "gross_pnl": round(sum(c["gross_pnl"] for c in per_coin.values()), 4)}
+    mismatches = []
+    for field in ("closed", "win", "lose", "gross_pnl"):
+        if field in expected_total and total[field] != expected_total[field]:
+            mismatches.append({"scope": "total", "field": field,
+                               "expected": expected_total[field],
+                               "got": total[field]})
+    for coin, exp in (expected_per_coin or {}).items():
+        got = per_coin.get(coin, {"closed": 0, "win": 0, "lose": 0,
+                                  "gross_pnl": 0.0})
+        for field in ("closed", "win", "lose", "gross_pnl"):
+            if field in exp and got[field] != exp[field]:
+                mismatches.append({"scope": coin, "field": field,
+                                   "expected": exp[field], "got": got[field]})
+    return {"per_coin": per_coin, "total": total, "mismatches": mismatches,
+            "reconciles": not mismatches,
+            "aa_may_proceed": not mismatches,
+            "blocks_entry": False, "diagnostic_only": True}
