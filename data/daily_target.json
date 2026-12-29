@@ -18,6 +18,16 @@
    "start_balance": 10.0,
    "balance": 10.0,
    "target": 100.0,
+   "status": "expired",
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
+  },
+  "2026-12-29": {
+   "date": "2026-12-29",
+   "start_balance": 10.0,
+   "balance": 10.0,
+   "target": 100.0,
    "status": "active",
    "open_trade": null,
    "closed_trades": [],

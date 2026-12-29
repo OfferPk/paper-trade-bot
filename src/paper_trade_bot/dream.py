@@ -2247,6 +2247,13 @@ def score_coin(symbol: str, kind: str, ds1h: DataSet,
     _e20, _e50 = ema(ds1h.closes, 20), ema(ds1h.closes, 50)
     _direction = ("short" if _e20 is not None and _e50 is not None
                   and _e20 < _e50 else "long")
+    # Claude report #38: challenge spot long-only hai. Short simt
+    # sirf diagnostic/observation hai; long wali score/gates par
+    # "tamam gates pass" keh kar long trade kholna bug hai.
+    if _direction == "short" and eligible:
+        eligible = False
+        reasons.append(
+            "simt short — challenge long-only, short sirf observation")
     return DreamScore(
         symbol=symbol, kind=kind, tier=tier_for_symbol(symbol, config),
         price=price, regime=regime_info["regime"],
@@ -2527,6 +2534,9 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
                          *, now: datetime) -> dict:
     """80+ score par shadow trade — tamam risk sharaait ke saath."""
     dcfg = config["dream"]
+    if getattr(score, "direction", "long") == "short":
+        raise DreamError(
+            "simt short hai — challenge long-only, short trade nahi khulti")
     if not score.eligible or score.total < float(dcfg["min_score"]):
         raise DreamError(
             f"score {score.total} hai, {dcfg['min_score']}+ chahiye — trade nahi")
@@ -2624,6 +2634,9 @@ def open_challenge_trade(challenge: dict, score: DreamScore, config: dict,
         "indicators": score.indicators, "regime": score.regime,
         "signals": [s["strategy"] for s in score.signals],
         "entry": score.entry, "entry_fill": round(entry_fill, 8),
+        "entry_price_basis": getattr(score, "entry_price_basis", "live_ticker"),
+        "entry_price_source": getattr(score, "entry_price_source", None),
+        "entry_price_at_pkt": getattr(score, "entry_price_at_pkt", None),
         "stop": score.stop, "target": score.target,
         "trailing_stop": score.stop if phase_for(bal, config) == "trailing" else None,
         "quantity": round(quantity, 8),

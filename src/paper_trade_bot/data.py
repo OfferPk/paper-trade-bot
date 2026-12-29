@@ -438,6 +438,68 @@ def fetch_klines_with_fallback(symbol: str, config: dict,
     raise DataError("qeemat kisi source se nahi mili: " + " | ".join(errors))
 
 
+# --- Live entry price (Chief faisla 2026-12-29 10:26 PKT) ---
+# Signal band candles se hi banta hai (lookahead mana), lekin ENTRY
+# qeemat live ticker se li jati hai, purani band candle close se
+# kabhi nahi. Live qeemat na mile to entry rukti hai, andaza nahi.
+PKT_TZ = timezone(timedelta(hours=5))
+
+def parse_live_price(payload, exchange: str) -> float:
+    """MEXC/Binance {price}, OKX {data:[{last}]} jawab se qeemat."""
+    try:
+        if exchange == "okx":
+            if not isinstance(payload, dict) or str(payload.get("code")) != "0":
+                raise DataError(f"okx live ticker error: {payload}")
+            price = float(payload["data"][0]["last"])
+        else:
+            if not isinstance(payload, dict) or "price" not in payload:
+                raise DataError(f"{exchange} live ticker error: {payload}")
+            price = float(payload["price"])
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise DataError(f"{exchange} live qeemat kharab hai: {payload}") from exc
+    if price <= 0:
+        raise DataError(f"{exchange} live qeemat sifar/manfi hai: {price}")
+    return price
+
+def fetch_live_price(symbol: str, config: dict, opener=None) -> dict:
+    """Live ticker qeemat, source+waqt ke saath. Bina key/login.
+
+    Wapsi: {symbol, price, source, fetched_at_pkt}. Koi source na
+    mile to DataError — purani candle qeemat par entry kabhi nahi.
+    """
+    symbol = symbol.upper()
+    ex_cfg = config.get("exchange", {})
+    order = []
+    for name in ([ex_cfg.get("primary", "mexc"), ex_cfg.get("fallback")]
+                 + list(ex_cfg.get("sources", [])) + ["okx"]):
+        if name and str(name).lower() not in order:
+            order.append(str(name).lower())
+    timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    errors = []
+    for exchange in order:
+        base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
+        if not base:
+            continue
+        if exchange == "okx":
+            inst = symbol[:-4] + "-USDT" if symbol.endswith("USDT") else symbol
+            url = f"{base}/api/v5/market/ticker?instId={inst}"
+        else:
+            url = f"{base}/api/v3/ticker/price?symbol={symbol}"
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+        try:
+            with (opener or _default_opener)(request, timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            price = parse_live_price(payload, exchange)
+        except Exception as exc:  # agla source, warna saaf error
+            errors.append(f"{exchange}: {exc}")
+            continue
+        return {"symbol": symbol, "price": price,
+                "source": f"{exchange}:{url}",
+                "fetched_at_pkt": datetime.now(PKT_TZ).isoformat()}
+    raise DataError("live qeemat kisi source se nahi mili, entry "
+                    "purani qeemat par nahi hogi: " + " | ".join(errors))
+
 def fetch_public_extras(symbol: str, config: dict, opener=None) -> dict:
     """Funding rate / open interest / order-book imbalance — sirf log.
 

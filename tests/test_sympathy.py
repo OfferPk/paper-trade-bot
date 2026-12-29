@@ -37,7 +37,7 @@ class SympathyTest(unittest.TestCase):
     def test_verifier_separate_rejects_without_existing_gates(self):
         found = find_candidates(self.data, 15, {})
         cand = found["candidates"][0]
-        verdict = verify_candidate(cand, self.data["LAGUSDT"], [], {})
+        verdict = verify_candidate(cand, self.data["LAGUSDT"], [], {}, live_price={"price": 50.0, "source": "test:live", "fetched_at_pkt": "2026-12-29T10:26:00+05:00"})
         self.assertFalse(verdict["approved"])
         self.assertTrue(any("gates" in r for r in verdict["reasons"]))
 

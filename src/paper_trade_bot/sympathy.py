@@ -111,7 +111,7 @@ def find_candidates(candles_by_symbol, timeframe_minutes, config=None):
 
 
 def verify_candidate(candidate, candles, closed_trades, config=None,
-                     now=None):
+                     now=None, live_price=None):
     """Verifier: finder se alag, maujooda gates par mana kar sakta hai."""
     now = now or datetime.now(PKT)
     reasons = []
@@ -119,9 +119,18 @@ def verify_candidate(candidate, candles, closed_trades, config=None,
         reasons.append("saboot kam — no trade")
     indicators = _indicators(candles)
     i = len(candles) - 1
+    # Chief 2026-12-29: entry live qeemat, purani close kabhi nahi.
+    if not live_price or float(live_price.get("price", 0)) <= 0:
+        return {"approved": False,
+                "reasons": reasons + ["live qeemat nahi mili — entry purani qeemat par nahi hogi"],
+                "signal": None, "verifier": "sympathy_verifier_separate"}
     signal = signal_at(candles, indicators, i,
                        int(candidate["timeframe_minutes"]), config,
-                       entry_override=float(candles[i]["close"]))
+                       entry_override=float(live_price["price"]))
+    if signal is not None:
+        signal["entry_price_basis"] = "live_ticker"
+        signal["entry_price_source"] = live_price.get("source")
+        signal["entry_price_at_pkt"] = live_price.get("fetched_at_pkt")
     if signal is None:
         reasons.append("maujooda cohort gates pass nahi — no trade")
     elif signal["direction"] != candidate["direction"]:
@@ -194,6 +203,9 @@ def open_trade(ledger, candidate, signal, now=None):
              "opened_at": now.isoformat(),
              "entry_candle_open_time_ms": candidate.get(
                  "decision_candle_open_time_ms"),
+             "entry_price_basis": signal.get("entry_price_basis", "live_ticker"),
+             "entry_price_source": signal.get("entry_price_source"),
+             "entry_price_at_pkt": signal.get("entry_price_at_pkt"),
              "evidence": {k: candidate.get(k) for k in (
                  "leader_move_pct", "candidate_move_pct", "lag_pct",
                  "correlation", "correlation_lookback")},

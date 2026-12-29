@@ -1834,3 +1834,291 @@ def trade_list_reconciliation(rows, expected_total, expected_per_coin=None):
             "reconciles": not mismatches,
             "aa_may_proceed": not mismatches,
             "blocks_entry": False, "diagnostic_only": True}
+
+
+def parity_v2_exit_code(reason):
+    """Claude report #37: parity_v2 label code, v1 FAIL record barqarar.
+
+    Dono time-stop label ek code TIME_STOP; baqi wajahen apnay code mein.
+    Diagnostic sirf, ledger record nahi badalta.
+    """
+    r = str(reason or "").strip().lower()
+    if r.startswith("time-stop"):
+        return "TIME_STOP"
+    if r.startswith("stop"):
+        return "STOP_LOSS"
+    if r.startswith("target"):
+        return "TARGET"
+    return r.upper().replace(" ", "_") or "UNKNOWN"
+
+
+def parity_v2_cash_ok(rows, initial_capital, ledger_cash):
+    """Claude #37: 6-decimal rows ke jama par hadd 0.5e-6 fi row.
+
+    6 rows par 3e-6. Yeh parity_v2 shart hai, v1 (1e-6) FAIL rehta hai.
+    """
+    total = sum(r.get("pnl") or 0.0 for r in rows)
+    tol = 0.5e-6 * max(len(rows), 1)
+    return {"total_pnl": round(total, 9), "tolerance": tol,
+            "cash_diff": abs((initial_capital + total) - ledger_cash),
+            "cash_ok_v2": abs((initial_capital + total) - ledger_cash) <= tol,
+            "diagnostic_only": True}
+
+
+def entry_source_classification(entry, current_1m, last_closed_1h_close):
+    """Claude #37: entry qeemat kahan se aayi, diagnostic sirf.
+
+    Entry aakhri band 1h candle close ke barabar ho aur maujooda minute
+    candle se bahar ho to STALE_1H_CLOSE: scan :57 par entry taqreeban
+    57 minute purani qeemat hai, live qeemat nahi. Record nahi badalta,
+    entry qaida badalna QAIDA-TABDEELI/Chief faisla hai.
+    """
+    lo = (current_1m or {}).get("l")
+    hi = (current_1m or {}).get("h")
+    inside = lo is not None and hi is not None and lo <= entry <= hi
+    distance = None
+    if lo is not None and hi is not None:
+        distance = 0.0 if inside else (entry - lo if entry < lo else entry - hi)
+    matches_1h = (last_closed_1h_close is not None
+                  and abs(entry - last_closed_1h_close) < 1e-12)
+    if matches_1h and not inside:
+        verdict = "STALE_1H_CLOSE"
+    elif inside:
+        verdict = "INSIDE_CURRENT_1M"
+    else:
+        verdict = "OUTSIDE_UNEXPLAINED"
+    return {"entry": entry, "inside_current_1m": inside,
+            "distance_from_current_1m": distance,
+            "matches_last_closed_1h_close": matches_1h,
+            "verdict": verdict, "blocks_entry": False,
+            "diagnostic_only": True}
+
+
+def stale_live_entry_replay(trade, candles_1m, *, slippage_pct=0.05,
+                            round_trip_cost_pct=0.30,
+                            time_stop_hours=4.0):
+    """Claude report #38: stale vs live entry alag replay, ledger nahi badalta.
+
+    live_entry faislay (opened_at) ke baad wali pehli 1m candle ka
+    open hai, slippage samet. Stop/target feesad wahi, time-stop
+    opened_at se, kharch wahi. Exit 1m candles tartib se: gap-open
+    par open, ek candle mein dono kinare hon to stop pehle.
+    """
+    from datetime import datetime, timedelta, timezone
+    opened = datetime.fromisoformat(str(trade["opened_at"]))
+    if opened.tzinfo is None:
+        opened = opened.replace(tzinfo=timezone.utc)
+    horizon = opened + timedelta(hours=float(time_stop_hours))
+    rows = []
+    for c in candles_1m or []:
+        ts = c.get("open_time")
+        if isinstance(ts, (int, float)):
+            ts = datetime.fromtimestamp(ts / 1000.0, tz=timezone.utc)
+        elif isinstance(ts, str):
+            ts = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if ts is None:
+            continue
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        rows.append((ts, c))
+    rows.sort(key=lambda x: x[0])
+    live_rows = [(ts, c) for ts, c in rows if ts > opened]
+    stale = float(trade["entry"])
+    risk_dist = abs(stale - float(trade["stop"]))
+    actual_risk = float(trade.get("actual_risk") or 0.0)
+    r_stale = (float(trade["pnl"]) / actual_risk
+               if actual_risk else None)
+    base = {"symbol": trade.get("symbol"),
+            "opened_at": trade.get("opened_at"),
+            "stale_entry": stale, "stale_entry_flag": True,
+            "R_stale": round(r_stale, 6) if r_stale is not None else None,
+            "diagnostic_only": True, "blocks_entry": False}
+    if not live_rows or risk_dist <= 0 or not actual_risk:
+        return {**base, "live_entry": None, "drift_R": None,
+                "R_live": None, "delta": None,
+                "exit_reason_live": "data_gap"}
+    live_ts, first = live_rows[0]
+    live_raw = float(first["open"])
+    live_entry = live_raw * (1.0 + float(slippage_pct) / 100.0)
+    stop_pct = risk_dist / stale
+    target_pct = abs(float(trade["target"]) - stale) / stale
+    stop = live_entry * (1.0 - stop_pct)
+    target = live_entry * (1.0 + target_pct)
+    exit_price = exit_reason = None
+    last_close = None
+    for ts, c in live_rows:
+        if ts >= horizon:
+            break
+        o, h, l, cl = (float(c["open"]), float(c["high"]),
+                       float(c["low"]), float(c["close"]))
+        last_close = cl
+        if o <= stop:
+            exit_price, exit_reason = o, "STOP_LOSS_GAP"
+            break
+        if o >= target:
+            exit_price, exit_reason = o, "TARGET_GAP"
+            break
+        if l <= stop:
+            exit_price, exit_reason = stop, "STOP_LOSS"
+            break
+        if h >= target:
+            exit_price, exit_reason = target, "TARGET"
+            break
+    if exit_price is None:
+        if last_close is None:
+            return {**base, "live_entry": live_entry, "drift_R": None,
+                    "R_live": None, "delta": None,
+                    "exit_reason_live": "data_gap"}
+        exit_price, exit_reason = last_close, "TIME_STOP"
+    qty = float(trade.get("quantity") or 0.0)
+    gross = qty * (exit_price - live_entry)
+    costs = qty * live_entry * float(round_trip_cost_pct) / 100.0
+    r_live = (gross - costs) / actual_risk
+    return {**base, "live_entry": round(live_entry, 8),
+            "live_entry_at": live_ts.isoformat(),
+            "drift_R": round((live_entry - stale) / risk_dist, 6),
+            "stop_live": round(stop, 8), "target_live": round(target, 8),
+            "exit_price_live": round(exit_price, 8),
+            "exit_reason_live": exit_reason,
+            "R_live": round(r_live, 6),
+            "delta": round(r_live - r_stale, 6)}
+
+
+def sweep_breakdown(trades):
+    """Claude report #39: sweep maujooda saal tafseel (sirf diagnostic).
+
+    Net mahina aur coin ke hisaab se, aur 5 sab se bari jeetein
+    nikal kar baqi net. Qaida nahi badalta, entry block nahi karta.
+    """
+    from datetime import datetime, timezone
+    by_month, by_coin = {}, {}
+    for t in trades or []:
+        net = float(t.get("pnl") or 0.0)
+        coin = t.get("symbol") or "unknown"
+        by_coin[coin] = round(by_coin.get(coin, 0.0) + net, 6)
+        ms = t.get("opened_at_ms")
+        if ms:
+            month = datetime.fromtimestamp(
+                ms / 1000.0, tz=timezone.utc).strftime("%Y-%m")
+        else:
+            month = str(t.get("opened_at") or "unknown")[:7]
+        by_month[month] = round(by_month.get(month, 0.0) + net, 6)
+    nets = sorted((float(t.get("pnl") or 0.0) for t in trades or []),
+                  reverse=True)
+    top5 = nets[:5]
+    total = round(sum(nets), 6)
+    return {"closed": len(nets), "net_total": total,
+            "by_month": dict(sorted(by_month.items())),
+            "by_coin": dict(sorted(by_coin.items())),
+            "top5_wins": [round(x, 6) for x in top5],
+            "net_without_top5": round(total - sum(top5), 6),
+            "diagnostic_only": True, "blocks_entry": False}
+
+
+def sweep_unseen_verdict(*, closed, net_r_lower_975,
+                         signal_minus_random_gross_r_lower):
+    """Claude report #39: an-dekha saal PASS shartein, pehle se tay.
+
+    PASS sirf jab band >=100, ausat net R ka 97.5% nichla kinara
+    (hafta bootstrap) >0, aur signal-random gross R nichla kinara
+    >0. 100 se kam INCONCLUSIVE, warna FAIL. PASS bhi sirf
+    umeedwar hai, entry qaida nahi badalta.
+    """
+    if closed is None or int(closed) < 100:
+        verdict = "INCONCLUSIVE"
+    elif (net_r_lower_975 is not None and net_r_lower_975 > 0
+          and signal_minus_random_gross_r_lower is not None
+          and signal_minus_random_gross_r_lower > 0):
+        verdict = "PASS_CANDIDATE_ONLY"
+    else:
+        verdict = "FAIL"
+    return {"verdict": verdict, "closed": closed,
+            "min_closed": 100,
+            "net_r_lower_975": net_r_lower_975,
+            "signal_minus_random_gross_r_lower":
+                signal_minus_random_gross_r_lower,
+            "settings_retune_after_fail": False,
+            "diagnostic_only": True, "blocks_entry": False}
+
+
+def same_engine_stale_live_delta(trade, candles_1m, *,
+                                 slippage_pct=0.05,
+                                 round_trip_cost_pct=0.30,
+                                 time_stop_hours=4.0):
+    """Claude report #39: R_stale aur R_live ek hi candles/engine se.
+
+    Purana delta ledger (MEXC) R_stale aur OKX R_live mila raha tha,
+    is liye delta mein exchange farq bhi tha. Yahan dono entry
+    (stale qeemat aur live pehli 1m open) ek hi candle set aur ek
+    hi exit/cost engine se gine jatay hain. Ledger nahi badalta.
+    """
+    from datetime import datetime, timedelta, timezone
+    opened = datetime.fromisoformat(str(trade["opened_at"]))
+    if opened.tzinfo is None:
+        opened = opened.replace(tzinfo=timezone.utc)
+    horizon = opened + timedelta(hours=float(time_stop_hours))
+    rows = []
+    for c in candles_1m or []:
+        ts = c.get("open_time")
+        if isinstance(ts, (int, float)):
+            ts = datetime.fromtimestamp(ts / 1000.0, tz=timezone.utc)
+        elif isinstance(ts, str):
+            ts = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if ts is None:
+            continue
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        if opened < ts < horizon:
+            rows.append((ts, c))
+    rows.sort(key=lambda x: x[0])
+    stale = float(trade["entry"])
+    risk_dist = abs(stale - float(trade["stop"]))
+    actual_risk = float(trade.get("actual_risk") or 0.0)
+    qty = float(trade.get("quantity") or 0.0)
+    base = {"symbol": trade.get("symbol"), "diagnostic_only": True,
+            "blocks_entry": False, "same_candles_same_engine": True}
+    if not rows or risk_dist <= 0 or not actual_risk or not qty:
+        return {**base, "R_stale_same_engine": None,
+                "R_live_same_engine": None, "delta_same_engine": None,
+                "exit_reason": "data_gap"}
+    stop_pct = risk_dist / stale
+    target_pct = abs(float(trade["target"]) - stale) / stale
+
+    def replay(entry):
+        stop = entry * (1.0 - stop_pct)
+        target = entry * (1.0 + target_pct)
+        exit_price = exit_reason = last_close = None
+        for _ts, c in rows:
+            o, h, l, cl = (float(c["open"]), float(c["high"]),
+                           float(c["low"]), float(c["close"]))
+            last_close = cl
+            if o <= stop:
+                exit_price, exit_reason = o, "STOP_LOSS_GAP"
+                break
+            if o >= target:
+                exit_price, exit_reason = o, "TARGET_GAP"
+                break
+            if l <= stop:
+                exit_price, exit_reason = stop, "STOP_LOSS"
+                break
+            if h >= target:
+                exit_price, exit_reason = target, "TARGET"
+                break
+        if exit_price is None:
+            exit_price, exit_reason = last_close, "TIME_STOP"
+        gross = qty * (exit_price - entry)
+        costs = qty * entry * float(round_trip_cost_pct) / 100.0
+        return (gross - costs) / actual_risk, exit_reason
+
+    live_entry = float(rows[0][1]["open"]) * (
+        1.0 + float(slippage_pct) / 100.0)
+    r_stale, reason_stale = replay(stale)
+    r_live, reason_live = replay(live_entry)
+    return {**base, "stale_entry": stale,
+            "live_entry": round(live_entry, 8),
+            "drift_R": round((live_entry - stale) / risk_dist, 6),
+            "R_stale_same_engine": round(r_stale, 6),
+            "R_live_same_engine": round(r_live, 6),
+            "delta_same_engine": round(r_live - r_stale, 6),
+            "exit_reason_stale": reason_stale,
+            "exit_reason_live": reason_live}
