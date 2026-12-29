@@ -19,7 +19,8 @@ from pathlib import Path
 from .backtest import run_backtest
 from .checklist import evaluate
 from .data import (DataError, check_fresh, check_fresh_hours,
-                   fetch_http_json, fetch_klines_with_fallback, load_csv)
+                   fetch_http_json, fetch_klines_with_fallback, fetch_live_price,
+                   load_csv)
 from .ledger import (LedgerError, check_exits, consecutive_losses,
                      load_ledger, losses_on_day, paper_buy, save_ledger,
                      stats)
@@ -403,7 +404,7 @@ def _dream_datasets(args, config, fetcher=None, extra_symbols=None):
 
 
 def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
-                   extras_fetcher=None) -> int:
+                   extras_fetcher=None, live_fetcher=None) -> int:
     """Har ghantay dream scan: score, regime, shadow signals.
 
     Dry-run default hai — challenge ledger nahi badalti. --execute
@@ -615,6 +616,27 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                       ("90+", "85-89", "80-84", "70-79", "60-69", "60-"))
           + " | exact score 2-decimal print hota hai, 79.75 ko 80 nahi ginna jayega")
     eligible = [s for s in scores if s.eligible]
+    # Chief faisla 2026-12-29 10:26 PKT: entry LIVE ticker qeemat
+    # par, purani band 1H candle close par kabhi nahi. Stop/target
+    # faasla waisa hi, sirf entry ke hisaab se shift. Live na mile
+    # to woh coin eligible nahi rehta.
+    if eligible and args.execute and not challenge.get("open_trade"):
+        live_eligible = []
+        for s in eligible:
+            try:
+                live = (live_fetcher or fetch_live_price)(s.symbol, config)
+            except Exception as exc:
+                print(f"{s.symbol} LIVE QEEMAT FAIL — entry band: {exc}")
+                continue
+            delta = float(live["price"]) - float(s.entry)
+            s.entry = float(live["price"]); s.price = float(live["price"])
+            s.stop = float(s.stop) + delta
+            s.target = float(s.target) + delta
+            s.entry_price_basis = "live_ticker"
+            s.entry_price_source = live.get("source")
+            s.entry_price_at_pkt = live.get("fetched_at_pkt")
+            live_eligible.append(s)
+        eligible = live_eligible
     if eligible and not challenge.get("open_trade"):
         if args.execute:
             # Claude 2026-12-25: top coin hadd par rukay to wajah
@@ -1455,7 +1477,7 @@ def _candle_dicts(ds, symbol):
             for c in ds.candles]
 
 
-def cmd_cohort_scan(args, fetcher=None) -> int:
+def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
     """15m/30m/1H rotation cohort + daily 10->100, sirf farzi.
 
     Rotation waqt PKT se tay hai: 2026-12-27 13:00 PKT 15m,
@@ -1571,6 +1593,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
     # tashkhees, entry/exit/sizing/gate hadd nahi badalti.
     gate_counts: dict = {}
     candles_by_symbol = {}
+    live_by_symbol = {}
     gate_coins = 0
     gate_data_fail = 0
     for symbol in cfg.get("coins", []):
@@ -1584,18 +1607,31 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
         candles_by_symbol[symbol] = candles
         indicators = _indicators(candles)
         i = len(candles) - 1
+        # Chief faisla 2026-12-29 10:26 PKT: signal band candles
+        # se, entry LIVE ticker qeemat par. Live na mile to is
+        # coin ki entry band, purani close kabhi nahi.
+        try:
+            live = (live_fetcher or fetch_live_price)(symbol, config)
+        except Exception as exc:
+            gate_data_fail += 1
+            print(f"{symbol} {tf}m LIVE QEEMAT FAIL — entry band: {exc}")
+            continue
+        live_by_symbol[symbol] = live
         merge_gate_counts(gate_counts, gate_rejection_counts(
             candles, indicators, i, tf, config,
-            entry_override=float(candles[i]["close"])))
+            entry_override=float(live["price"])))
         sig = signal_at(candles, indicators, i, tf, config,
-                        entry_override=float(candles[i]["close"]))
+                        entry_override=float(live["price"]))
         if sig:
             sig["symbol"] = symbol
+            sig["entry_price_basis"] = "live_ticker"
+            sig["entry_price_source"] = live.get("source")
+            sig["entry_price_at_pkt"] = live.get("fetched_at_pkt")
             signals.append(sig)
             print(f"SIGNAL {tf}m {symbol} {sig['direction']} entry "
                   f"{sig['entry']:.6f} stop {sig['stop']:.6f} target "
                   f"{sig['target']:.6f} volume {sig['volume_ratio']}x "
-                  f"RSI {sig['rsi']}")
+                  f"RSI {sig['rsi']} live-qeemat {sig['entry_price_source']} {sig['entry_price_at_pkt']}")
     print(gate_rejection_line(tf, gate_coins, gate_data_fail,
                               gate_counts))
     # Sympathy tareeqa (Chief 2026-12-28): finder alag, verifier
@@ -1603,7 +1639,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
     sym_found = sympathy_find(candles_by_symbol, tf, config)
     sym_decisions = []
     for cand in sym_found["candidates"]:
-        verdict = sympathy_verify(cand, candles_by_symbol[cand["symbol"]], closed_all, config, now=now)
+        verdict = sympathy_verify(cand, candles_by_symbol[cand["symbol"]], closed_all, config, now=now, live_price=live_by_symbol.get(cand["symbol"]))
         sym_decisions.append({"candidate": cand, **verdict})
         print(f"SYMPATHY {tf}m leader {cand['leader']} {cand['leader_move_pct']:+.2f}% related {cand['symbol']} move {cand['candidate_move_pct']:+.2f}% corr {cand['correlation']:.2f} lag {cand['lag_pct']:.2f}% verifier {'APPROVED' if verdict['approved'] else 'REJECT: ' + '; '.join(verdict['reasons'][:2])}")
     if args.execute:
@@ -1616,7 +1652,7 @@ def cmd_cohort_scan(args, fetcher=None) -> int:
                 break
     print(sympathy_line(sympathy, sym_found, sym_decisions))
     danger_path=str(REPO_ROOT/"data"/"danger_skills.json"); danger=load_danger(danger_path)
-    danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now)
+    danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now,live_prices=live_by_symbol)
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)

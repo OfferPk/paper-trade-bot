@@ -102,7 +102,7 @@ def load_shadow(path=None):
     if p.exists(): return json.loads(p.read_text())
     return {"paper_only":True,"scans":0,"candidates":0,"open_trade":None,"closed_trades":[]}
 def save_shadow(path,ledger): save_cohorts(path,ledger)
-def scan_shadow(candles_by_symbol,tf,ledger=None,now=None):
+def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
     ledger=ledger if ledger is not None else load_shadow(); now=now or datetime.now(PKT)
     found=[]
     btc=candles_by_symbol.get("BTCUSDT")
@@ -111,13 +111,16 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None):
         ind=_indicators(candles)
         for key,_ in SKILLS:
             sig=signal_for(key,candles,ind,len(candles)-2,btc if symbol!="BTCUSDT" else None)
-            if sig: found.append({"symbol":symbol,"skill":key,**sig,"decision_price":float(candles[-1]["close"])})
+            if sig:
+                live=(live_prices or {}).get(symbol)
+                found.append({"symbol":symbol,"skill":key,**sig,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None})
     ledger["scans"]=ledger.get("scans",0)+1; ledger["candidates"]=ledger.get("candidates",0)+len(found)
     ledger["last_scan"]={"at_pkt":now.isoformat(),"timeframe_minutes":tf,"found":found}
     opened=None
-    if found and not ledger.get("open_trade"):
-        f=found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
-        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"opened_at_pkt":now.isoformat(),"paper_only":True}
+    live_found=[f for f in found if f.get("decision_price")]
+    if live_found and not ledger.get("open_trade"):
+        f=live_found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
+        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"paper_only":True}
         ledger["open_trade"]=opened
     return ledger,found,opened
 def line(ledger,found):
