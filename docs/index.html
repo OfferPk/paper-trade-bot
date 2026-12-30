@@ -1,0 +1,29 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chief Paper Portfolio $1000</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1220;color:#eef2ff}main{max-width:520px;margin:auto;padding:18px}
+h1{font-size:22px}.sub{color:#9fb0d0;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.card{background:#16213c;border-radius:16px;padding:16px}.big{font-size:30px;font-weight:800}.lbl{color:#9fb0d0;font-size:13px}
+.win{color:#34d399}.lose{color:#f87171}.trade{background:#16213c;border-radius:14px;padding:12px;margin:8px 0;font-size:14px}
+button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;width:100%}</style></head>
+<body><main><h1>Chief Paper Portfolio</h1><div class="sub" id="sub">Sirf farzi paisa — asal paisa nahi</div>
+<div class="grid">
+<div class="card"><div class="lbl">Balance (farzi $)</div><div class="big" id="bal">…</div></div>
+<div class="card"><div class="lbl">Net munafa/nuqsan</div><div class="big" id="net">…</div></div>
+<div class="card"><div class="lbl">Total Trade</div><div class="big" id="tt">…</div></div>
+<div class="card"><div class="lbl">Khuli Trade</div><div class="big" id="open" style="font-size:19px">…</div></div>
+<div class="card"><div class="lbl">Total Win</div><div class="big win" id="tw">…</div></div>
+<div class="card"><div class="lbl">Total Lose</div><div class="big lose" id="tl">…</div></div>
+</div><button onclick="load()">Taaza karo</button><h2>Har Trade</h2><div id="list"></div></main>
+<script>
+async function load(){const r=await fetch('library/portfolio.json?t='+Date.now());const p=await r.json();
+bal.textContent='$'+p.balance.toFixed(2);net.textContent=(p.net_pnl>=0?'+':'')+p.net_pnl.toFixed(2);
+net.className='big '+(p.net_pnl>=0?'win':'lose');tt.textContent=p.total_trade;tw.textContent=p.total_win;tl.textContent=p.total_lose;
+open.textContent=p.open_trade?p.open_trade.symbol+' '+p.open_trade.direction:'Koi nahi';
+sub.textContent='Shuru $1000 farzi · '+p.strategy+' · update '+p.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT';
+list.innerHTML=(p.closed_trades||[]).slice().reverse().map(t=>'<div class="trade"><b>'+t.symbol+'</b> '+t.direction+
+' · <span class="'+(t.outcome=='win'?'win':'lose')+'">'+t.outcome.toUpperCase()+' '+(t.pnl>=0?'+':'')+t.pnl.toFixed(4)+'</span><br>Entry '+t.entry+
+' → Exit '+t.exit+' ('+t.exit_reason+')<br><span class="lbl">'+(t.exit_at||'').replace('T',' ').slice(0,16)+' PKT · '+t.skill+'</span></div>').join('')
+||'<div class="trade">Abhi koi band trade nahi. Pehli trade par yahan win/lose aayega.</div>';}
+load();
+</script></body></html>
