@@ -71,6 +71,7 @@ from .reset import (ROTATION, _indicators, check_cohort_exit,
                     save_daily_target, scalp_entries_enabled, signal_at,
                     timeframe_for_time)
 from .danger_skills import line as danger_line, load_shadow as load_danger, save_shadow as save_danger, scan_shadow as danger_scan
+from .portfolio import load_portfolio, sync_portfolio, save_portfolio, line as portfolio_line
 from .sympathy import (check_exit as sympathy_check_exit,
                        find_candidates as sympathy_find,
                        line as sympathy_line,
@@ -1656,6 +1657,8 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
+    portfolio=sync_portfolio(load_portfolio(),danger,now=now); print(portfolio_line(portfolio))
+    if args.execute: save_portfolio(portfolio)
     if not signals:
         print(f"Is ghantay {tf}m koi entry nahi — sakht gates "
               "(trend/pullback/volume>=3/cost cap) pass nahi huay.")

@@ -114,15 +114,60 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
             if sig:
                 live=(live_prices or {}).get(symbol)
                 found.append({"symbol":symbol,"skill":key,**sig,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None})
+    _open=ledger.get("open_trade")
+    if _open and _open.get("symbol") in candles_by_symbol:
+        check_open_trade(ledger,candles_by_symbol[_open["symbol"]],tf,now=now)
     ledger["scans"]=ledger.get("scans",0)+1; ledger["candidates"]=ledger.get("candidates",0)+len(found)
     ledger["last_scan"]={"at_pkt":now.isoformat(),"timeframe_minutes":tf,"found":found}
     opened=None
     live_found=[f for f in found if f.get("decision_price")]
     if live_found and not ledger.get("open_trade"):
         f=live_found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
-        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"paper_only":True}
+        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"paper_only":True}
         ledger["open_trade"]=opened
     return ledger,found,opened
+
+HOLD_HOURS = {"falling_market_short":48,"oversold_bounce":24,"capitulation_reversal":48,
+ "sympathy_short_lagging":24,"volume_spike_reversal":24,"liquidity_sweep_divergence":48}
+def check_open_trade(ledger,candles,tf,now=None):
+    """Live danger shadow exit — backtest wala max-hold, horizon bounded.
+
+    Claude Report #43: backtest mein hold_hours hai, live mein exit check
+    gayab tha — jorna bug fix hai, qaida tabdeeli nahi. Stop/target sirf
+    entry ke baad aur deadline ke andar band candles par; horizon ke baad
+    wala stop/target kabhi nahi gina jata, data na ho to data_gap.
+    exit_at candle close boundary hai, andar ka lamha nahi banaya jata:
+    exit_bar_open_at/close_at/interval/exit_detected_at alag fields.
+    """
+    now=now or datetime.now(PKT); trade=ledger.get("open_trade")
+    if not trade: return None
+    opened=datetime.fromisoformat(trade.get("entry_price_at_pkt") or trade["opened_at_pkt"])
+    hold=HOLD_HOURS.get(trade.get("skill"),48); deadline=opened+timedelta(hours=hold)
+    sign=1.0 if trade["direction"]=="long" else -1.0; tf_ms=tf*60_000
+    in_horizon=sorted([c for c in candles if (c.get("open_time_ms") or 0)>int(opened.timestamp()*1000)
+        and (c.get("open_time_ms") or 0)+tf_ms<=int(deadline.timestamp()*1000)],key=lambda c:c["open_time_ms"])
+    exit_price=exit_reason=None; exit_bar=None
+    for c in in_horizon:
+        h,l=float(c["high"]),float(c["low"])
+        if l<=trade["stop"] if sign>0 else h>=trade["stop"]: exit_price,exit_reason=trade["stop"],"stop"
+        elif h>=trade["target"] if sign>0 else l<=trade["target"]: exit_price,exit_reason=trade["target"],"target"
+        if exit_reason: exit_bar=c; break
+    if exit_reason is None:
+        if now<deadline: return None
+        if not in_horizon:
+            trade["data_gap"]=True; trade["data_gap_reason"]="max-hold guzra, in-horizon band candle nahi"; return None
+        exit_bar=in_horizon[-1]; exit_price,exit_reason=float(exit_bar["close"]),"time_stop"
+    exit_close=datetime.fromtimestamp((exit_bar["open_time_ms"]+tf_ms)/1000,tz=PKT)
+    holding=max(0.0,(exit_close-opened).total_seconds()/60.0); costs=_costs(holding)
+    gross=sign*NOTIONAL*(exit_price/trade["entry"]-1.0); pnl=max(gross-costs,-MARGIN)
+    closed={**trade,"exit":exit_price,"exit_reason":exit_reason,"outcome":"win" if pnl>0 else "lose" if pnl<0 else "breakeven",
+      "pnl":round(pnl,6),"gross_pnl":round(gross,6),"costs":round(costs,6),"holding_minutes":round(holding,2),
+      "hold_hours":hold,"max_hold_deadline_pkt":deadline.isoformat(),"exit_at":exit_close.isoformat(),
+      "exit_bar_open_at":datetime.fromtimestamp(exit_bar["open_time_ms"]/1000,tz=PKT).isoformat(),
+      "exit_bar_close_at":exit_close.isoformat(),"exit_bar_interval_minutes":tf,"exit_detected_at":now.isoformat(),
+      "evidence_bucket":"delayed_signal"}
+    ledger.setdefault("closed_trades",[]).append(closed); ledger["open_trade"]=None
+    return closed
 def line(ledger,found):
     s=summarize_cohort(ledger.get("closed_trades",[]))
     return f"Danger skill shadow: found {len(found)} band {s['closed']} win {s['win']} lose {s['lose']} net {s['net_pnl']:+.4f} khuli {ledger.get('open_trade')}"

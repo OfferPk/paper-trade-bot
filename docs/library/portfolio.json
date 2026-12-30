@@ -1,0 +1,20 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
+ "chief_order_pkt": "2026-12-30T14:20:00+05:00",
+ "started_at_pkt": "2026-12-30T14:21:00.565034+05:00",
+ "strategy": "danger_skills (liquidity_sweep_divergence gate-pass, baqi shadow)",
+ "currency": "USDT farzi",
+ "start_balance": 1000.0,
+ "balance": 1000.0,
+ "total_trade": 0,
+ "total_win": 0,
+ "total_lose": 0,
+ "total_breakeven": 0,
+ "gross_pnl": 0,
+ "costs": 0,
+ "net_pnl": 0,
+ "open_trade": null,
+ "closed_trades": [],
+ "updated_at_pkt": "2026-12-30T14:21:01.858778+05:00"
+}
