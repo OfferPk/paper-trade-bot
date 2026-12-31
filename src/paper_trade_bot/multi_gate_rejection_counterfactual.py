@@ -142,3 +142,95 @@ def multi_gate_rejection_counterfactual_v1(records):
             "cohorts": cohorts, "verdict": verdict,
             "diagnostic_only": True, "blocks_entry": False,
             "counts_in_win_loss": False}
+
+
+# --- v2 (ChatGPT 2026-12-31 23:00 PKT): reconciliation groups ---
+_V2_REASONS = {"macro": "MACRO", "macro_filter": "MACRO",
+               "scout_volume": "SCOUT_VOLUME", "scout-volume": "SCOUT_VOLUME",
+               "volume": "SCOUT_VOLUME", "stop_cap": "STOP_CAP",
+               "stop-cap": "STOP_CAP", "stopcap": "STOP_CAP"}
+V2_GROUPS = ("MACRO_ONLY", "SCOUT_VOLUME", "STOP_CAP", "MULTIPLE_GATE_OVERLAP")
+
+
+def _v2_labels(record):
+    score = record.get("effective_score", record.get("raw_score"))
+    if score is None or score < 80:
+        return []
+    reasons = list(record.get("all_rejection_reasons") or [])
+    if record.get("primary_rejection_reason"):
+        reasons.append(record["primary_rejection_reason"])
+    labels = []
+    for r in reasons:
+        lab = _V2_REASONS.get(str(r).lower())
+        if lab and lab not in labels:
+            labels.append(lab)
+    return labels
+
+
+def multi_gate_rejection_counterfactual_reconciliation_v2(records):
+    """Diagnostic only: HYPE macro-only, TAKE multiple-gate = one event.
+
+    Groups keep every label; overlapping signals sharing event_id count
+    once. NO_FILL / missing cost -> net R None (never zero). <30 resolved
+    independent events per group, or completeness/clustering <95%, is
+    INSUFFICIENT_DATA; 50/group is only an exploratory target.
+    """
+    rows = copy.deepcopy(list(records))
+    seen, unique, duplicates = set(), [], 0
+    for rec in rows:
+        key = rec.get("signal_id")
+        if key is not None and key in seen:
+            duplicates += 1
+            continue
+        if key is not None:
+            seen.add(key)
+        unique.append(rec)
+    labelled = [(r, _v2_labels(r)) for r in unique]
+    labelled = [(r, l) for r, l in labelled if l]
+    events = {r["event_id"] for r, _ in labelled if r.get("event_id")}
+    uncertain = sum(1 for r, _ in labelled if not r.get("event_id"))
+    total = len(labelled) * len(_REQUIRED)
+    present = sum(1 for r, _ in labelled for k in _REQUIRED if r.get(k) is not None)
+    completeness = present / total if total else 0.0
+    clustering = (len(labelled) - uncertain) / len(labelled) if labelled else 0.0
+
+    def group_of(labels):
+        if len(labels) > 1:
+            return "MULTIPLE_GATE_OVERLAP"
+        return "MACRO_ONLY" if labels == ["MACRO"] else labels[0]
+
+    groups = {}
+    for group in V2_GROUPS:
+        members = [(r, l) for r, l in labelled if group_of(l) == group]
+        member_events = {r["event_id"] for r, _ in members if r.get("event_id")}
+        horizons, resolved_events = {}, set()
+        for horizon in HORIZONS:
+            statuses, net_rs, counted, no_fill = {}, [], set(), 0
+            for rec, _ in members:
+                result = (rec.get("horizon_results") or {}).get(horizon) or {}
+                status = result.get("status") or "PENDING"
+                statuses[status] = statuses.get(status, 0) + 1
+                if result.get("fill_status") == "NO_FILL":
+                    no_fill += 1
+                net, event = _net_r(result), rec.get("event_id")
+                if net is not None and event and event not in counted:
+                    counted.add(event); net_rs.append(net); resolved_events.add(event)
+            horizons[horizon] = {"statuses": statuses, "no_fill": no_fill,
+                                 **_stats(net_rs)}
+        n = len(resolved_events)
+        verdict = ("INSUFFICIENT_DATA" if n < 30 or completeness < 0.95
+                   or clustering < 0.95 else
+                   "EXPLORATORY" if n < 50 else "EXPLORATORY_TARGET_MET")
+        groups[group] = {"candidates": len(members),
+                         "independent_events": len(member_events),
+                         "resolved_independent_events": n,
+                         "labels_preserved": sorted({x for _, l in members for x in l}),
+                         "horizons": horizons, "verdict": verdict}
+    return {"observations": len(rows), "unique_candidates": len(unique),
+            "duplicate_observations": duplicates,
+            "labelled_candidates": len(labelled),
+            "independent_events": len(events),
+            "event_cluster_uncertain": uncertain,
+            "data_completeness": completeness, "clustering_accuracy": clustering,
+            "groups": groups, "diagnostic_only": True, "blocks_entry": False,
+            "counts_in_win_loss": False, "qaida_tabdeeli": "NONE"}

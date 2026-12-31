@@ -156,8 +156,12 @@ def check_open_trade(ledger,candles,tf,now=None):
         and (c.get("open_time_ms") or 0)+tf_ms<=int(deadline.timestamp()*1000)],key=lambda c:c["open_time_ms"])
     exit_price=exit_reason=None; exit_bar=None
     for c in in_horizon:
-        h,l=float(c["high"]),float(c["low"])
-        if l<=trade["stop"] if sign>0 else h>=trade["stop"]: exit_price,exit_reason=trade["stop"],"stop"
+        o,h,l=float(c["open"]),float(c["high"]),float(c["low"])
+        # Claude 2026-12-31 23:05: gap-open stop se paar ho to fill open par,
+        # stop par nahi (short: open stop se oopar; long: open stop se neechay).
+        # Ek hi candle mein stop+target hon to stop pehle (neechay tartib).
+        if (o<=trade["stop"] if sign>0 else o>=trade["stop"]): exit_price,exit_reason=o,"stop_gap_open"
+        elif l<=trade["stop"] if sign>0 else h>=trade["stop"]: exit_price,exit_reason=trade["stop"],"stop"
         elif h>=trade["target"] if sign>0 else l<=trade["target"]: exit_price,exit_reason=trade["target"],"target"
         if exit_reason: exit_bar=c; break
     if exit_reason is None:

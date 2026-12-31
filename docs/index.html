@@ -14,7 +14,7 @@ button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18
 <div class="card"><div class="lbl">Khuli Trade</div><div class="big" id="open" style="font-size:19px">…</div></div>
 <div class="card"><div class="lbl">Total Win</div><div class="big win" id="tw">…</div></div>
 <div class="card"><div class="lbl">Total Lose</div><div class="big lose" id="tl">…</div></div>
-</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Slippage Diary</h2><div class="sub">candle-close vs live entry farq — dair kitna edge kha rahi hai (sirf report, qaida nahi badalta)</div><div id="slippage"></div><h2>Session Diary</h2><div class="sub">band trade entry waqt PKT — nuqsan kis session mein zyada hai (sirf report, qaida nahi badalta)</div><div id="session"></div><h2>Market Breadth</h2><div class="sub">danger entry par market ki haalat — girti market mein skill ka saboot (sirf report, qaida nahi badalta)</div><div id="breadth"></div><h2>Har Trade</h2><div id="list"></div></main>
+</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Slippage Diary</h2><div class="sub">candle-close vs live entry farq — dair kitna edge kha rahi hai (sirf report, qaida nahi badalta)</div><div id="slippage"></div><h2>Session Diary</h2><div class="sub">band trade entry waqt PKT — nuqsan kis session mein zyada hai (sirf report, qaida nahi badalta)</div><div id="session"></div><h2>Market Breadth</h2><div class="sub">danger entry par market ki haalat — girti market mein skill ka saboot (sirf report, qaida nahi badalta)</div><div id="breadth"></div><h2>Coin Repeat Offenders</h2><div class="sub">kis coin par signal bar bar rukta hai ya nuqsan zyada hai (sirf report, coin ban/qaida nahi badalta)</div><div id="coin"></div><h2>Har Trade</h2><div id="list"></div></main>
 <script>
 async function load(){const r=await fetch('library/portfolio.json?t='+Date.now());const p=await r.json();
 bal.textContent='$'+p.balance.toFixed(2);net.textContent=(p.net_pnl>=0?'+':'')+p.net_pnl.toFixed(2);
@@ -57,6 +57,12 @@ if(s.khuli_trade)html+='<div class="trade">Khuli '+s.khuli_trade.symbol+' '+s.kh
 html+='<div class="sub">'+s.saboot_note+' Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
 document.getElementById('breadth').innerHTML=html;
 }catch(e){document.getElementById('breadth').innerHTML='<div class="trade">Market breadth data abhi nahi aaya.</div>';}}
-const _load=load;load=async()=>{await _load();health();slippage();sessionDiary();breadthDiary();};
+async function coinDiary(){try{const r=await fetch('library/coin-offenders.json?t='+Date.now());const s=await r.json();
+const k=s.kul;document.getElementById('coin').innerHTML='<div class="trade">Kul coin '+k.coin+' · band '+k.band+' · win '+k.win+' · lose '+k.lose+' · net '+(k.net_pnl>=0?'+':'')+k.net_pnl.toFixed(4)+'<br><span class="lbl">rukay signal unique '+k.rukay_signal_unique+' · '+s.saboot_halat+'</span></div>'
++(s.repeat_offender_top10||[]).slice(0,10).map(c=>{const cls=c.net_pnl>0?'win':(c.net_pnl<0?'lose':'lbl');const top=(c.top_wajah&&c.top_wajah[0])?c.top_wajah[0].wajah+' ('+c.top_wajah[0].ginti+')':'—';
+return '<div class="trade"><b>'+c.symbol+'</b> · score '+c.offender_score+' · band '+c.band+' · win '+c.win+' · lose '+c.lose+' · rukay '+c.rukay_signal+'<br><span class="'+cls+'">net '+(c.net_pnl>=0?'+':'')+c.net_pnl.toFixed(4)+'</span> · expectancy '+(c.expectancy==null?'—':c.expectancy)+' · win '+(c.win_ratio_pct==null?'—':c.win_ratio_pct+'%')+'<br><span class="lbl">nuqsan hissa '+c.kul_nuqsan_ka_hissa_pct+'% · rukay hissa '+c.kul_rukay_ka_hissa_pct+'% · '+c.sample_halat+'/'+c.repeat_ishara+'<br>top wajah: '+top+'</span></div>';}).join('')
++'<div class="sub">'+s.saboot_note+' Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
+}catch(e){document.getElementById('coin').innerHTML='<div class="trade">Coin offenders data abhi nahi aaya.</div>';}}
+const _load=load;load=async()=>{await _load();health();slippage();sessionDiary();breadthDiary();coinDiary();};
 load();
 </script></body></html>
