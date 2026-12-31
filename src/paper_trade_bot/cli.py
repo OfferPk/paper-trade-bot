@@ -1746,6 +1746,21 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                       * float(found.get("stop_dist") or 0)),
                 entry=found["decision_price"],
                 detail="danger skill shadow signal")
+    if args.execute:
+        # Market breadth diary: candidate/entry snapshot sirf asal
+        # execute scan par darj, dry-run par nahi. Sirf report hai,
+        # fail ho to scan/entry par koi asar nahi.
+        try:
+            from .market_breadth import record_event as _breadth_record
+            for found in danger_found:
+                _breadth_record("candidate", found,
+                                found.get("market_breadth"), now=now)
+            if danger_opened:
+                _breadth_record("entry", danger_opened,
+                                danger_opened.get("market_breadth"),
+                                now=now)
+        except Exception:
+            pass
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
@@ -1910,6 +1925,28 @@ def cmd_session_diary(args) -> int:
         print(line)
     print("Snapshot: docs/library/session-diary.json "
           "(dashboard par Session Diary hissa)")
+    return 0
+
+
+def cmd_market_breadth(args) -> int:
+    """Danger entry market breadth diary: sirf report."""
+    from .market_breadth import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/market-breadth.json "
+          "(dashboard par Market Breadth hissa)")
+    return 0
+
+
+def cmd_coin_offenders(args) -> int:
+    """Coin repeat-offender list: sirf report."""
+    from .coin_offenders import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/coin-offenders.json "
+          "(dashboard par Coin Offenders hissa)")
     return 0
 
 
@@ -2099,6 +2136,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="band trade entry waqt/session ginti diary "
              "(sirf report, qaida nahi badalta)")
     p_session.set_defaults(func=cmd_session_diary)
+
+    p_breadth = sub.add_parser(
+        "market-breadth",
+        help="danger entry market breadth snapshot diary "
+             "(sirf report, qaida nahi badalta)")
+    p_breadth.set_defaults(func=cmd_market_breadth)
+
+    p_coin = sub.add_parser(
+        "coin-offenders",
+        help="coin-wise repeat-offender list: rukay signal/nuqsan "
+             "(sirf report, qaida nahi badalta)")
+    p_coin.set_defaults(func=cmd_coin_offenders)
     return parser
 
 

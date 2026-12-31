@@ -224,6 +224,8 @@ class ContinuousScanner:
             _session_snapshot()
             from .market_breadth import write_snapshot as _breadth_snapshot
             _breadth_snapshot()
+            from .coin_offenders import write_snapshot as _coin_snapshot
+            _coin_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
