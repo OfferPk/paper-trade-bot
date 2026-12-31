@@ -1,0 +1,153 @@
+{
+ "paper_only": true,
+ "warning": "Sirf jaanch/report hai, trade qaida nahi badalta. Sirf farzi paisa.",
+ "updated_at_pkt": "2026-12-31T16:30:36.677962+05:00",
+ "current_hour_pkt": "2026-12-31T16:00",
+ "is_ghantay": {
+  "mexc": {
+   "koshish": 307,
+   "ok": 307,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 1285.2,
+   "p95_latency_ms": 2001.0,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:30:31.067652+05:00",
+   "aakhri_ghalti": null
+  },
+  "binance": {
+   "koshish": 12,
+   "ok": 12,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 1280.0,
+   "p95_latency_ms": 1508.4,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:30:34.574322+05:00",
+   "aakhri_ghalti": null
+  },
+  "okx": {
+   "koshish": 1,
+   "ok": 1,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 809.7,
+   "p95_latency_ms": 809.7,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:09:23.417636+05:00",
+   "aakhri_ghalti": null
+  }
+ },
+ "pichlay_24_ghantay": {
+  "mexc": {
+   "koshish": 307,
+   "ok": 307,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 1285.2,
+   "p95_latency_ms": 2001.0,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:30:31.067652+05:00",
+   "aakhri_ghalti": null
+  },
+  "binance": {
+   "koshish": 12,
+   "ok": 12,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 1280.0,
+   "p95_latency_ms": 1508.4,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:30:34.574322+05:00",
+   "aakhri_ghalti": null
+  },
+  "okx": {
+   "koshish": 1,
+   "ok": 1,
+   "timeout": 0,
+   "http_error": 0,
+   "network": 0,
+   "data_fail": 0,
+   "fail": 0,
+   "kamyabi_pct": 100.0,
+   "ausat_latency_ms": 809.7,
+   "p95_latency_ms": 809.7,
+   "health": "theek",
+   "aakhri_kamyabi_pkt": "2026-12-31T16:09:23.417636+05:00",
+   "aakhri_ghalti": null
+  }
+ },
+ "history_ghantay_war": [
+  {
+   "hour_pkt": "2026-12-31T16:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 307,
+     "ok": 307,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1285.2,
+     "p95_latency_ms": 2001.0,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T16:30:31.067652+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 12,
+     "ok": 12,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1280.0,
+     "p95_latency_ms": 1508.4,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T16:30:34.574322+05:00",
+     "aakhri_ghalti": null
+    },
+    "okx": {
+     "koshish": 1,
+     "ok": 1,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 809.7,
+     "p95_latency_ms": 809.7,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T16:09:23.417636+05:00",
+     "aakhri_ghalti": null
+    }
+   }
+  }
+ ],
+ "kul_events": 320
+}

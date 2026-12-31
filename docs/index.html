@@ -14,7 +14,7 @@ button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18
 <div class="card"><div class="lbl">Khuli Trade</div><div class="big" id="open" style="font-size:19px">…</div></div>
 <div class="card"><div class="lbl">Total Win</div><div class="big win" id="tw">…</div></div>
 <div class="card"><div class="lbl">Total Lose</div><div class="big lose" id="tl">…</div></div>
-</div><button onclick="load()">Taaza karo</button><h2>Har Trade</h2><div id="list"></div></main>
+</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Har Trade</h2><div id="list"></div></main>
 <script>
 async function load(){const r=await fetch('library/portfolio.json?t='+Date.now());const p=await r.json();
 bal.textContent='$'+p.balance.toFixed(2);net.textContent=(p.net_pnl>=0?'+':'')+p.net_pnl.toFixed(2);
@@ -23,7 +23,18 @@ open.textContent=p.open_trade?p.open_trade.symbol+' '+p.open_trade.direction:'Ko
 sub.textContent='Shuru $1000 farzi · '+p.strategy+' · update '+p.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT';
 list.innerHTML=(p.closed_trades||[]).slice().reverse().map(t=>'<div class="trade"><b>'+t.symbol+'</b> '+t.direction+
 ' · <span class="'+(t.outcome=='win'?'win':'lose')+'">'+t.outcome.toUpperCase()+' '+(t.pnl>=0?'+':'')+t.pnl.toFixed(4)+'</span><br>Entry '+t.entry+
-' → Exit '+t.exit+' ('+t.exit_reason+')<br><span class="lbl">'+(t.exit_at||'').replace('T',' ').slice(0,16)+' PKT · '+t.skill+'</span></div>').join('')
+' → Exit '+t.exit+' ('+t.exit_reason+')'+(t.evidence_bucket=='delayed_signal'?' · <span class="lbl">delayed signal — waqt-par saboot nahi</span>':'')+'<br><span class="lbl">'+(t.exit_at||'').replace('T',' ').slice(0,16)+' PKT · '+t.skill+'</span></div>').join('')
 ||'<div class="trade">Abhi koi band trade nahi. Pehli trade par yahan win/lose aayega.</div>';}
+async function health(){try{const r=await fetch('library/exchange-health.json?t='+Date.now());const h=await r.json();
+healthEl=document.getElementById('health');
+healthEl.innerHTML=['mexc','binance','okx'].map(n=>{const b=h.is_ghantay[n],d=h.pichlay_24_ghantay[n];
+const cls=b.health=='theek'?'win':(b.health=='data_nahi'?'lbl':'lose');
+return '<div class="trade"><b>'+n.toUpperCase()+'</b> · <span class="'+cls+'">'+b.health+'</span><br>Is ghantay: koshish '+b.koshish+
+' · ok '+b.ok+' · timeout '+b.timeout+' · http '+b.http_error+' · network '+b.network+' · data_fail '+b.data_fail+
+'<br><span class="lbl">kamyabi '+(b.kamyabi_pct==null?'—':b.kamyabi_pct+'%')+' · ausat '+(b.ausat_latency_ms==null?'—':b.ausat_latency_ms+'ms')+
+' · 24h koshish '+d.koshish+' fail '+d.fail+' kamyabi '+(d.kamyabi_pct==null?'—':d.kamyabi_pct+'%')+'</span></div>';}).join('')
++'<div class="sub">Ghanta '+h.current_hour_pkt.replace('T',' ')+' PKT · update '+h.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
+}catch(e){document.getElementById('health').innerHTML='<div class="trade">Exchange health data abhi nahi aaya.</div>';}}
+const _load=load;load=async()=>{await _load();health();};
 load();
 </script></body></html>

@@ -14,6 +14,7 @@ dikha sakta hai, is liye yeh sakhti code mein hai, sirf docs mein nahi.
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -383,25 +384,45 @@ def fetch_exchange_klines(exchange: str, symbol: str, config: dict,
     request = urllib.request.Request(
         url, headers={"User-Agent": "paper-trade-bot (paper only)"})
     timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    from . import exchange_health as _eh
+    _t = _eh.timer()
     try:
         with (opener or _default_opener)(request, timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
+        if opener is None:
+            _eh.record(exchange, "klines", "http_error", _t.ms(),
+                       f"HTTP {exc.code} {symbol}")
         raise DataError(
             f"{exchange} HTTP {exc.code} — qeemat nahi mili ({url})") from exc
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+    except (urllib.error.URLError, TimeoutError, OSError,
+            http.client.HTTPException) as exc:
+        if opener is None:
+            _eh.record(exchange, "klines", _eh.classify_error(exc),
+                       _t.ms(), f"{symbol} {exc}")
         raise DataError(f"{exchange} se rabta nahi hua: {exc}") from exc
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        if opener is None:
+            _eh.record(exchange, "klines", "data_fail", _t.ms(),
+                       f"{symbol} jawab JSON nahi")
         raise DataError(f"{exchange} jawab JSON nahi hai") from exc
     fetched_at = datetime.now(timezone.utc).isoformat()
     source = f"{exchange}:{url}"
-    if exchange == "okx":
-        candles = parse_okx_candles(payload, symbol, source, fetched_at)
-    else:
-        candles = parse_exchange_klines(payload, symbol, exchange,
-                                        source, fetched_at)
-    candles, dropped = closed_candles(candles, requested_interval)
-    validate_candles(candles, min_bars=min_bars)
+    try:
+        if exchange == "okx":
+            candles = parse_okx_candles(payload, symbol, source, fetched_at)
+        else:
+            candles = parse_exchange_klines(payload, symbol, exchange,
+                                            source, fetched_at)
+        candles, dropped = closed_candles(candles, requested_interval)
+        validate_candles(candles, min_bars=min_bars)
+    except DataError as exc:
+        if opener is None:
+            _eh.record(exchange, "klines", "data_fail", _t.ms(),
+                       f"{symbol} {exc}")
+        raise
+    if opener is None:
+        _eh.record(exchange, "klines", "ok", _t.ms(), symbol)
     return DataSet(symbol=symbol.upper(), candles=candles,
                    source=source, fetched_at=fetched_at,
                    interval=requested_interval,
@@ -487,13 +508,21 @@ def fetch_live_price(symbol: str, config: dict, opener=None) -> dict:
             url = f"{base}/api/v3/ticker/price?symbol={symbol}"
         request = urllib.request.Request(
             url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+        from . import exchange_health as _eh
+        _t = _eh.timer()
         try:
             with (opener or _default_opener)(request, timeout) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             price = parse_live_price(payload, exchange)
         except Exception as exc:  # agla source, warna saaf error
+            if opener is None:
+                _eh.record(exchange, "live_price",
+                           _eh.classify_error(exc), _t.ms(),
+                           f"{symbol} {exc}")
             errors.append(f"{exchange}: {exc}")
             continue
+        if opener is None:
+            _eh.record(exchange, "live_price", "ok", _t.ms(), symbol)
         return {"symbol": symbol, "price": price,
                 "source": f"{exchange}:{url}",
                 "fetched_at_pkt": datetime.now(PKT_TZ).isoformat()}
@@ -691,17 +720,34 @@ def fetch_mexc_universe(config: dict, opener=None) -> dict:
     request = urllib.request.Request(
         url, headers={"User-Agent": "paper-trade-bot (paper only)"})
     timeout = int(config.get("data", {}).get("timeout_seconds", 20))
+    from . import exchange_health as _eh
+    _t = _eh.timer()
     try:
         with (opener or _default_opener)(request, timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
+        if opener is None:
+            _eh.record("mexc", "universe", "http_error", _t.ms(),
+                       f"HTTP {exc.code}")
         raise DataError(f"mexc universe HTTP {exc.code} ({url})") from exc
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+    except (urllib.error.URLError, TimeoutError, OSError,
+            http.client.HTTPException) as exc:
+        if opener is None:
+            _eh.record("mexc", "universe", _eh.classify_error(exc),
+                       _t.ms(), str(exc))
         raise DataError(f"mexc universe se rabta nahi hua: {exc}") from exc
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        if opener is None:
+            _eh.record("mexc", "universe", "data_fail", _t.ms(),
+                       "jawab JSON nahi")
         raise DataError("mexc universe jawab JSON nahi hai") from exc
     if not isinstance(payload, list):
+        if opener is None:
+            _eh.record("mexc", "universe", "data_fail", _t.ms(),
+                       "jawab list nahi")
         raise DataError("mexc universe jawab list nahi hai")
+    if opener is None:
+        _eh.record("mexc", "universe", "ok", _t.ms(), "")
     result = select_universe(payload, config)
     result["source"] = f"mexc:{url}"
     result["fetched_at"] = datetime.now(timezone.utc).isoformat()
