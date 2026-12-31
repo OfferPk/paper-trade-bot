@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "scans": 83,
+ "scans": 86,
  "candidates": 11,
  "open_trade": {
   "symbol": "XRPUSDT",
@@ -84,8 +84,8 @@
   }
  ],
  "last_scan": {
-  "at_pkt": "2026-12-31T23:01:21.240680+05:00",
-  "timeframe_minutes": 30,
+  "at_pkt": "2027-01-01T00:31:27.352582+05:00",
+  "timeframe_minutes": 60,
   "found": []
  }
 }
