@@ -14,7 +14,7 @@ button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18
 <div class="card"><div class="lbl">Khuli Trade</div><div class="big" id="open" style="font-size:19px">…</div></div>
 <div class="card"><div class="lbl">Total Win</div><div class="big win" id="tw">…</div></div>
 <div class="card"><div class="lbl">Total Lose</div><div class="big lose" id="tl">…</div></div>
-</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Har Trade</h2><div id="list"></div></main>
+</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Slippage Diary</h2><div class="sub">candle-close vs live entry farq — dair kitna edge kha rahi hai (sirf report, qaida nahi badalta)</div><div id="slippage"></div><h2>Har Trade</h2><div id="list"></div></main>
 <script>
 async function load(){const r=await fetch('library/portfolio.json?t='+Date.now());const p=await r.json();
 bal.textContent='$'+p.balance.toFixed(2);net.textContent=(p.net_pnl>=0?'+':'')+p.net_pnl.toFixed(2);
@@ -35,6 +35,12 @@ return '<div class="trade"><b>'+n.toUpperCase()+'</b> · <span class="'+cls+'">'
 ' · 24h koshish '+d.koshish+' fail '+d.fail+' kamyabi '+(d.kamyabi_pct==null?'—':d.kamyabi_pct+'%')+'</span></div>';}).join('')
 +'<div class="sub">Ghanta '+h.current_hour_pkt.replace('T',' ')+' PKT · update '+h.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
 }catch(e){document.getElementById('health').innerHTML='<div class="trade">Exchange health data abhi nahi aaya.</div>';}}
-const _load=load;load=async()=>{await _load();health();};
+async function slippage(){try{const r=await fetch('library/slippage-diary.json?t='+Date.now());const s=await r.json();
+const h=s.is_ghantay,d=s.pichlay_24_ghantay;
+document.getElementById('slippage').innerHTML='<div class="trade">Is ghantay signal '+h.signal+' · adverse '+h.adverse+' · favourable '+h.favourable+'<br>ausat adverse '+(h.ausat_adverse_bps==null?'—':h.ausat_adverse_bps+' bps')+' · p95 '+(h.p95_adverse_bps==null?'—':h.p95_adverse_bps+' bps')+' · delayed '+h.delayed_120s_se_zyada+'<br><span class="lbl">24h signal '+d.signal+' · adverse '+d.adverse+' · ausat '+(d.ausat_adverse_bps==null?'—':d.ausat_adverse_bps+' bps')+' · median '+(d.median_adverse_bps==null?'—':d.median_adverse_bps+' bps')+' · sab se bura '+(d.sab_se_bura_adverse_bps==null?'—':d.sab_se_bura_adverse_bps+' bps')+' · ausat age '+(d.ausat_signal_age_seconds==null?'—':d.ausat_signal_age_seconds+'s')+' · edge khaya ausat '+(d.ausat_edge_khaya_r==null?'—':d.ausat_edge_khaya_r+'R')+'</span></div>'
++(s.aakhri_signal||[]).slice(0,5).map(x=>'<div class="trade"><b>'+x.symbol+'</b> '+x.direction+' · '+x.source+' '+x.timeframe_minutes+'m<br>candle-close '+x.candle_close+' → live '+x.live_price+' · <span class="'+(x.halat=='adverse'?'lose':'win')+'">'+x.halat+' '+x.adverse_bps+' bps</span><br><span class="lbl">age '+(x.signal_age_seconds==null?'—':x.signal_age_seconds+'s')+' · '+(x.live_at_pkt||'').replace('T',' ').slice(0,16)+' PKT</span></div>').join('')
++'<div class="sub">Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
+}catch(e){document.getElementById('slippage').innerHTML='<div class="trade">Slippage diary data abhi nahi aaya.</div>';}}
+const _load=load;load=async()=>{await _load();health();slippage();};
 load();
 </script></body></html>

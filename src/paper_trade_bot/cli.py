@@ -91,6 +91,30 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
 
 
+def _diary_record(source, symbol, direction, timeframe_minutes,
+                  candle_close, live_price, candle_open_time_ms=None,
+                  live_at=None, live_source=None, stop=None,
+                  entry=None, detail="", candle_close_at=None):
+    """Slippage diary: sirf log, qaida/entry kabhi nahi badalta."""
+    try:
+        from .slippage_diary import record as _record
+        close_at = candle_close_at
+        if close_at is None and candle_open_time_ms and timeframe_minutes:
+            close_at = datetime.fromtimestamp(
+                (int(candle_open_time_ms)
+                 + int(timeframe_minutes) * 60_000) / 1000, tz=PKT)
+        stop_distance = None
+        if stop is not None and entry is not None:
+            stop_distance = abs(float(entry) - float(stop))
+        return _record(
+            source, symbol, direction, timeframe_minutes,
+            candle_close, live_price, candle_close_at=close_at,
+            live_at=live_at, live_source=live_source,
+            stop_distance=stop_distance, detail=detail)
+    except Exception:
+        return None
+
+
 def _load_config(path: str | None) -> dict:
     cfg_path = Path(path) if path else REPO_ROOT / "config.json"
     with cfg_path.open(encoding="utf-8") as fh:
@@ -631,6 +655,12 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
                 print(f"{s.symbol} LIVE QEEMAT FAIL — entry band: {exc}")
                 continue
             delta = float(live["price"]) - float(s.entry)
+            _diary_record(
+                "dream", s.symbol, "long", 60, s.entry, live["price"],
+                candle_open_time_ms=getattr(s, "candle_open_time_ms", None),
+                live_at=live.get("fetched_at_pkt"),
+                live_source=live.get("source"), stop=s.stop,
+                entry=live["price"], detail="dream eligible shadow signal")
             s.entry = float(live["price"]); s.price = float(live["price"])
             s.stop = float(s.stop) + delta
             s.target = float(s.target) + delta
@@ -1070,7 +1100,8 @@ def cmd_dream_report(args) -> int:
     return 0
 
 
-def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
+def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
+                   live_fetcher=None) -> int:
     """Tez 1m/3m/5m scalp scan + 50x/100x leverage shadow hisaab.
 
     Dry-run default hai — koi ledger nahi badalti. --execute sirf
@@ -1218,6 +1249,28 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None) -> int:
     print(f"Scalp signal: {len(passed)}/{len(signals)} coins par bana "
           f"(long {sum(1 for s in passed if s.get('direction') == 'long')} "
           f"short {sum(1 for s in passed if s.get('direction') == 'short')})")
+    # Slippage diary (Chief 2026-12-31): passed shadow signal par
+    # candle-close vs live farq sirf log; entry qeemat nahi badalti.
+    if passed and (fetcher is None or live_fetcher is not None):
+        for sig in passed:
+            try:
+                live = (live_fetcher or fetch_live_price)(
+                    sig["symbol"], config)
+            except Exception:
+                continue
+            ds = datasets.get(sig["symbol"])
+            last = ds.last if ds is not None else None
+            _diary_record(
+                "scalp_5m", sig["symbol"], sig.get("direction", "long"),
+                5, sig["price"], live["price"],
+                candle_close_at=(
+                    datetime.fromtimestamp(
+                        (int(last.open_time_ms) + 60_000) / 1000, tz=PKT)
+                    if last is not None
+                    and getattr(last, "open_time_ms", None) else None),
+                live_at=live.get("fetched_at_pkt"),
+                live_source=live.get("source"), stop=sig.get("stop"),
+                entry=sig["price"], detail="scalp passed shadow signal")
     # Chief hukm 2026-12-25: tries double (do exchanges), signal par
     # cross-exchange tasdeeq gate — farq zyada ho to reject.
     sources = config.get("exchange", {}).get("sources", ["mexc"])
@@ -1629,6 +1682,13 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
             sig["entry_price_basis"] = "live_ticker"
             sig["entry_price_source"] = live.get("source")
             sig["entry_price_at_pkt"] = live.get("fetched_at_pkt")
+            _diary_record(
+                f"cohort_{tf}m", symbol, sig["direction"], tf,
+                candles[-1]["close"], live["price"],
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                live_at=live.get("fetched_at_pkt"),
+                live_source=live.get("source"), stop=sig.get("stop"),
+                entry=sig.get("entry"), detail="cohort shadow signal")
             signals.append(sig)
             print(f"SIGNAL {tf}m {symbol} {sig['direction']} entry "
                   f"{sig['entry']:.6f} stop {sig['stop']:.6f} target "
@@ -1653,8 +1713,39 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                     print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin 20 5x")
                 break
     print(sympathy_line(sympathy, sym_found, sym_decisions))
+    for dec in sym_decisions:
+        cand = dec["candidate"]
+        live = live_by_symbol.get(cand["symbol"])
+        candles = candles_by_symbol.get(cand["symbol"]) or []
+        if live and candles:
+            _diary_record(
+                "sympathy", cand["symbol"], cand["direction"], tf,
+                candles[-1]["close"], live["price"],
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                live_at=live.get("fetched_at_pkt"),
+                live_source=live.get("source"),
+                stop=(dec.get("signal") or {}).get("stop"),
+                entry=(dec.get("signal") or {}).get("entry"),
+                detail="sympathy candidate shadow signal")
     danger_path=str(REPO_ROOT/"data"/"danger_skills.json"); danger=load_danger(danger_path)
     danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now,live_prices=live_by_symbol)
+    for found in danger_found:
+        candles = candles_by_symbol.get(found["symbol"]) or []
+        # Danger signal dusri aakhri band candle par banta hai.
+        signal_candle = candles[-2] if len(candles) >= 2 else None
+        if found.get("decision_price") and signal_candle:
+            _diary_record(
+                f"danger_{found['skill']}", found["symbol"],
+                found["direction"], tf, signal_candle["close"],
+                found["decision_price"],
+                candle_open_time_ms=signal_candle.get("open_time_ms"),
+                live_at=found.get("entry_price_at_pkt"),
+                live_source=found.get("entry_price_source"),
+                stop=(found["decision_price"]
+                      - (1 if found["direction"] == "long" else -1)
+                      * float(found.get("stop_dist") or 0)),
+                entry=found["decision_price"],
+                detail="danger skill shadow signal")
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
@@ -1797,6 +1888,17 @@ def cmd_exchange_health(args) -> int:
         print(line)
     print("Snapshot: docs/library/exchange-health.json "
           "(dashboard par Exchange Health hissa)")
+    return 0
+
+
+def cmd_slippage_diary(args) -> int:
+    """Slippage diary: candle-close vs live farq, sirf report."""
+    from .slippage_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/slippage-diary.json "
+          "(dashboard par Slippage Diary hissa)")
     return 0
 
 
@@ -1974,6 +2076,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="mexc/binance/okx timeout/data_fail ghantay-war scoreboard "
              "(sirf jaanch, qaida nahi badalta)")
     p_eh.set_defaults(func=cmd_exchange_health)
+
+    p_sd = sub.add_parser(
+        "slippage-diary",
+        help="candle-close vs live entry farq diary "
+             "(sirf report, qaida nahi badalta)")
+    p_sd.set_defaults(func=cmd_slippage_diary)
     return parser
 
 

@@ -3362,3 +3362,118 @@ def historical_sweep_window_replay_integrity_v1(old_rows, new_rows, *,
         "execution": "NONE", "rule_change": "NONE",
         "ledger_mutations": 0,
     }
+
+
+def dry_run_pass_vs_rejected_signal_quality_audit_v1(records):
+    """ChatGPT CEO 2026-12-31 16:57 PKT diagnostic (qaida tabdeeli nahi).
+
+    All-gates-pass dry-run (AERO) banam gate-rejected (ATOM/QONE scout-volume,
+    LIT stop-cap, BNB friction) signal quality, mojooda diagnostics silsilay
+    ke andar -- naya standalone module nahi, execution/ledger mutation 0.
+    Har signal ka unique event_id, duplicate ek baar. 1H/4H/24H outcome alag,
+    hypothetical fill banam NO_FILL alag; NO_FILL/PENDING/DATA_GAP par net R
+    None, P&L guess nahi. Future candle (candle signal se pehle band na ho)
+    invalid. Cost double-count flag, ghayb cost None zero nahi. Delayed
+    signal timely saboot se alag. Completeness ya event clustering 95% se
+    kam ho to verdict INSUFFICIENT_DATA, edge ka dawa nahi.
+    """
+    horizons = ("1h", "4h", "24h")
+    seen, rows, duplicates = set(), [], 0
+    for rec in records or []:
+        eid = rec.get("event_id")
+        if eid is not None and eid in seen:
+            duplicates += 1
+            continue
+        if eid is not None:
+            seen.add(eid)
+        decision = rec.get("decision")
+        group = ("all_gates_pass" if decision == "DRY_RUN_PASS"
+                 else "rejected:" + str(rec.get("rejection_reason") or "unknown"))
+        costs = rec.get("costs") or {}
+        components = [costs.get(k) for k in
+                      ("fees_r", "slippage_r", "spread_r", "funding_r")]
+        cost_total = (None if any(c is None for c in components)
+                      else round(sum(components), 10))
+        outcomes = {}
+        for h in horizons:
+            o = (rec.get("outcomes") or {}).get(h) or {}
+            status = o.get("status") or "PENDING"
+            fill = o.get("fill_status")
+            net_r = o.get("net_r")
+            candle_ts, signal_ts = o.get("candle_start_ms"), rec.get("signal_ts_ms")
+            if (candle_ts is not None and signal_ts is not None
+                    and candle_ts < signal_ts):
+                status, net_r = "INVALID_FUTURE_CANDLE", None
+            if status != "RESOLVED" or fill == "NO_FILL":
+                net_r = None
+                if fill == "NO_FILL" and status == "RESOLVED":
+                    status = "NO_FILL"
+            outcomes[h] = {"status": status, "fill_status": fill,
+                           "net_r": net_r}
+        rows.append({
+            "event_id": eid, "symbol": rec.get("symbol"), "group": group,
+            "regime": rec.get("regime"),
+            "evidence_bucket": rec.get("evidence_bucket") or "timely",
+            "cost_total_r": cost_total,
+            "cost_double_counted": costs.get("double_counted") is True,
+            "outcomes": outcomes,
+        })
+    total_slots = len(rows) * len(horizons)
+    resolved_slots = sum(1 for r in rows for h in horizons
+                         if r["outcomes"][h]["status"] == "RESOLVED")
+    completeness = (resolved_slots / total_slots) if total_slots else 0.0
+    raw = len(records or [])
+    clustering = (len(rows) / raw) if raw else 0.0
+
+    def stats(values):
+        if not values:
+            return {"resolved": 0, "net_r": None, "expectancy_r": None,
+                    "profit_factor": None, "avg_win_r": None,
+                    "avg_loss_r": None, "max_drawdown_r": None}
+        wins = [v for v in values if v > 0]
+        losses = [v for v in values if v < 0]
+        peak = dd = run = 0.0
+        for v in values:
+            run += v; peak = max(peak, run); dd = min(dd, run - peak)
+        return {
+            "resolved": len(values), "net_r": round(sum(values), 10),
+            "expectancy_r": round(sum(values) / len(values), 10),
+            "profit_factor": (round(sum(wins) / abs(sum(losses)), 10)
+                              if losses else None),
+            "avg_win_r": round(sum(wins) / len(wins), 10) if wins else None,
+            "avg_loss_r": (round(sum(losses) / len(losses), 10)
+                           if losses else None),
+            "max_drawdown_r": round(dd, 10),
+        }
+
+    groups = {}
+    for r in rows:
+        g = groups.setdefault(r["group"], {"events": 0, "delayed_events": 0,
+                                           "symbols": {}, "regimes": {},
+                                           "horizons": {}})
+        g["events"] += 1
+        if r["evidence_bucket"] == "delayed":
+            g["delayed_events"] += 1
+        g["symbols"][r["symbol"]] = g["symbols"].get(r["symbol"], 0) + 1
+        g["regimes"][r["regime"]] = g["regimes"].get(r["regime"], 0) + 1
+    for name, g in groups.items():
+        timely = [r for r in rows if r["group"] == name
+                  and r["evidence_bucket"] != "delayed"]
+        for h in horizons:
+            g["horizons"][h] = stats(
+                [r["outcomes"][h]["net_r"] for r in timely
+                 if r["outcomes"][h]["status"] == "RESOLVED"
+                 and r["outcomes"][h]["net_r"] is not None])
+    verdict = ("INSUFFICIENT_DATA"
+               if completeness < 0.95 or clustering < 0.95 or len(rows) < 30
+               else "REVIEWABLE")
+    return {
+        "version": "dry_run_pass_vs_rejected_signal_quality_audit_v1",
+        "records": rows, "groups": groups,
+        "unique_events": len(rows), "duplicate_events": duplicates,
+        "completeness": round(completeness, 10),
+        "event_clustering": round(clustering, 10),
+        "verdict": verdict,
+        "execution": "NONE", "rule_change": "NONE",
+        "ledger_mutations": 0,
+    }
