@@ -1902,6 +1902,17 @@ def cmd_slippage_diary(args) -> int:
     return 0
 
 
+def cmd_session_diary(args) -> int:
+    """Session/time-of-day diary: band trade waqt ginti, sirf report."""
+    from .session_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/session-diary.json "
+          "(dashboard par Session Diary hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2082,6 +2093,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="candle-close vs live entry farq diary "
              "(sirf report, qaida nahi badalta)")
     p_sd.set_defaults(func=cmd_slippage_diary)
+
+    p_session = sub.add_parser(
+        "session-diary",
+        help="band trade entry waqt/session ginti diary "
+             "(sirf report, qaida nahi badalta)")
+    p_session.set_defaults(func=cmd_session_diary)
     return parser
 
 

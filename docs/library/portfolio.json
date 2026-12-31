@@ -7,14 +7,30 @@
  "currency": "USDT farzi",
  "start_balance": 1000.0,
  "balance": 1001.908144,
- "total_trade": 1,
+ "total_trade": 2,
  "total_win": 1,
  "total_lose": 0,
  "total_breakeven": 0,
  "gross_pnl": 2.050892,
  "costs": 0.142748,
  "net_pnl": 1.908144,
- "open_trade": null,
+ "open_trade": {
+  "symbol": "XRPUSDT",
+  "skill": "falling_market_short",
+  "direction": "short",
+  "timeframe_minutes": 60,
+  "entry": 0.7437,
+  "stop": 0.7538026583243796,
+  "target": 0.7184433541890509,
+  "margin": 20.0,
+  "leverage": 5.0,
+  "hold_hours": 48,
+  "opened_at_pkt": "2026-12-31T21:01:08.569513+05:00",
+  "entry_price_basis": "live_ticker",
+  "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT",
+  "entry_price_at_pkt": "2026-12-31T21:01:19.298757+05:00",
+  "paper_only": true
+ },
  "closed_trades": [
   {
    "symbol": "CRVUSDT",
@@ -48,5 +64,5 @@
    "evidence_bucket": "delayed_signal"
   }
  ],
- "updated_at_pkt": "2026-12-31T19:31:07.748071+05:00"
+ "updated_at_pkt": "2026-12-31T22:31:21.443974+05:00"
 }

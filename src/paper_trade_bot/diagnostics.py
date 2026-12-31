@@ -3477,3 +3477,44 @@ def dry_run_pass_vs_rejected_signal_quality_audit_v1(records):
         "execution": "NONE", "rule_change": "NONE",
         "ledger_mutations": 0,
     }
+
+
+def seen_sweep_status(*, ran, matched=None):
+    """Claude Report #54: barabari chali hi na ho to not_run, farq nikle to not_reproduced."""
+    if not ran:
+        return "not_run"
+    return "reproduced" if matched else "not_reproduced"
+
+
+def save_seen_candles(coins, fetch, out, start_ms=1766880000000,
+                      end_ms=1798416000000, step_ms=900_000):
+    """Claude Report #54 QAIDON KE ANDAR: seen-window candles mehfooz.
+
+    fetch(coin, start_ms, end_ms) adapter candle dicts deta hai jin mein
+    ts (open time ms) ho. Har coin ek file, maujood file dobara fetch
+    nahi hoti. Entry qaida nahi badalta, execution NONE.
+    """
+    import hashlib as _hashlib
+    import json as _json
+    import pathlib as _pathlib
+    out = _pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    results = []
+    for coin in coins:
+        path = out / f"{coin}_{start_ms}_{end_ms}.json"
+        if not path.exists():
+            rows = sorted(fetch(coin, start_ms, end_ms), key=lambda r: r["ts"])
+            ts = [r["ts"] for r in rows]
+            assert ts and len(ts) == len(set(ts)), (coin, "empty/duplicate")
+            assert start_ms <= ts[0] and ts[-1] < end_ms, (coin, "window")
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(_json.dumps(rows))
+            tmp.replace(path)
+        rows = _json.loads(path.read_text())
+        results.append({
+            "coin": coin, "rows": len(rows),
+            "missing": (end_ms - start_ms) // step_ms - len(rows),
+            "sha256": _hashlib.sha256(path.read_bytes()).hexdigest(),
+            "path": str(path), "execution": "NONE", "rule_change": "NONE",
+        })
+    return results

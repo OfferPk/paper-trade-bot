@@ -220,6 +220,10 @@ class ContinuousScanner:
             write_snapshot()
             from .slippage_diary import write_snapshot as _diary_snapshot
             _diary_snapshot()
+            from .session_diary import write_snapshot as _session_snapshot
+            _session_snapshot()
+            from .market_breadth import write_snapshot as _breadth_snapshot
+            _breadth_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

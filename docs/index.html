@@ -14,7 +14,7 @@ button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18
 <div class="card"><div class="lbl">Khuli Trade</div><div class="big" id="open" style="font-size:19px">…</div></div>
 <div class="card"><div class="lbl">Total Win</div><div class="big win" id="tw">…</div></div>
 <div class="card"><div class="lbl">Total Lose</div><div class="big lose" id="tl">…</div></div>
-</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Slippage Diary</h2><div class="sub">candle-close vs live entry farq — dair kitna edge kha rahi hai (sirf report, qaida nahi badalta)</div><div id="slippage"></div><h2>Har Trade</h2><div id="list"></div></main>
+</div><button onclick="load()">Taaza karo</button><h2>Exchange Health</h2><div class="sub">mexc / binance / okx — is ghantay timeout/data_fail ginti (sirf jaanch, qaida nahi badalta)</div><div id="health"></div><h2>Slippage Diary</h2><div class="sub">candle-close vs live entry farq — dair kitna edge kha rahi hai (sirf report, qaida nahi badalta)</div><div id="slippage"></div><h2>Session Diary</h2><div class="sub">band trade entry waqt PKT — nuqsan kis session mein zyada hai (sirf report, qaida nahi badalta)</div><div id="session"></div><h2>Market Breadth</h2><div class="sub">danger entry par market ki haalat — girti market mein skill ka saboot (sirf report, qaida nahi badalta)</div><div id="breadth"></div><h2>Har Trade</h2><div id="list"></div></main>
 <script>
 async function load(){const r=await fetch('library/portfolio.json?t='+Date.now());const p=await r.json();
 bal.textContent='$'+p.balance.toFixed(2);net.textContent=(p.net_pnl>=0?'+':'')+p.net_pnl.toFixed(2);
@@ -41,6 +41,22 @@ document.getElementById('slippage').innerHTML='<div class="trade">Is ghantay sig
 +(s.aakhri_signal||[]).slice(0,5).map(x=>'<div class="trade"><b>'+x.symbol+'</b> '+x.direction+' · '+x.source+' '+x.timeframe_minutes+'m<br>candle-close '+x.candle_close+' → live '+x.live_price+' · <span class="'+(x.halat=='adverse'?'lose':'win')+'">'+x.halat+' '+x.adverse_bps+' bps</span><br><span class="lbl">age '+(x.signal_age_seconds==null?'—':x.signal_age_seconds+'s')+' · '+(x.live_at_pkt||'').replace('T',' ').slice(0,16)+' PKT</span></div>').join('')
 +'<div class="sub">Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
 }catch(e){document.getElementById('slippage').innerHTML='<div class="trade">Slippage diary data abhi nahi aaya.</div>';}}
-const _load=load;load=async()=>{await _load();health();slippage();};
+async function sessionDiary(){try{const r=await fetch('library/session-diary.json?t='+Date.now());const s=await r.json();
+const k=s.kul;document.getElementById('session').innerHTML='<div class="trade">Kul band '+k.band+' · win '+k.win+' · lose '+k.lose+' · net '+(k.net_pnl>=0?'+':'')+k.net_pnl.toFixed(4)+'<br><span class="lbl">expectancy '+(k.expectancy==null?'—':k.expectancy)+' · costs '+k.costs.toFixed(4)+' · '+s.saboot_halat+'</span></div>'
++['raat_00-06','subha_06-12','din_12-18','shaam_18-24'].map(key=>{const b=s.entry_session_wise[key];const cls=b.net_pnl>0?'win':(b.net_pnl<0?'lose':'lbl');
+return '<div class="trade"><b>'+b.label+'</b> · band '+b.band+' · win '+b.win+' · lose '+b.lose+'<br><span class="'+cls+'">net '+(b.net_pnl>=0?'+':'')+b.net_pnl.toFixed(4)+'</span> · expectancy '+(b.expectancy==null?'—':b.expectancy)+' · win '+(b.win_ratio_pct==null?'—':b.win_ratio_pct+'%')+'<br><span class="lbl">PF '+(b.profit_factor==null?'—':b.profit_factor)+' · kul nuqsan hissa '+(b.kul_nuqsan_ka_hissa_pct==null?'—':b.kul_nuqsan_ka_hissa_pct+'%')+' · '+b.sample_halat+'</span></div>';}).join('')
++'<div class="sub">'+s.saboot_note+' Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
+}catch(e){document.getElementById('session').innerHTML='<div class="trade">Session diary data abhi nahi aaya.</div>';}}
+async function breadthDiary(){try{const r=await fetch('library/market-breadth.json?t='+Date.now());const s=await r.json();
+let html='<div class="trade">Candidate snapshot '+s.kul_candidate_snapshot+' · entry snapshot '+s.kul_entry_snapshot+'<br><span class="lbl">snapshot walay band '+s.snapshot_walay_band_trade+' · bina snapshot band '+s.bina_snapshot_band_trade+' · '+s.saboot_halat+'</span></div>';
+html+=['girti_market','kamzor','mili_juli','mazboot','barhti_market'].map(k=>{const o=s.band_trade_outcome_regime_wise[k];const c=s.candidate_regime_wise[k],e=s.entry_regime_wise[k];if(!c&&!e&&!o.band)return '';
+const cls=o.net_pnl>0?'win':(o.net_pnl<0?'lose':'lbl');
+return '<div class="trade"><b>'+k+'</b> · candidate '+c+' · entry '+e+' · band '+o.band+' · win '+o.win+' · lose '+o.lose+'<br><span class="'+cls+'">net '+(o.net_pnl>=0?'+':'')+o.net_pnl.toFixed(4)+'</span> · expectancy '+(o.expectancy==null?'—':o.expectancy)+' · PF '+(o.profit_factor==null?'—':o.profit_factor)+'<br><span class="lbl">'+o.sample_halat+'</span></div>';}).join('');
+html+=(s.aakhri_snapshot||[]).slice(0,5).map(x=>{const b=x.breadth||{};return '<div class="trade"><b>'+x.symbol+'</b> '+x.direction+' · '+x.skill+' · '+x.kind+'<br>regime <b>'+x.regime+'</b> · neechay '+(b.neechay_pct==null?'—':b.neechay_pct+'%')+' · median '+(b.median_harkat_4candle_pct==null?'—':b.median_harkat_4candle_pct+'%')+' · BTC '+(b.btc_harkat_4candle_pct==null?'—':b.btc_harkat_4candle_pct+'%')+'<br><span class="lbl">SMA50 neechay '+(b.sma50_se_neechay_pct==null?'—':b.sma50_se_neechay_pct+'%')+' · nayi low '+(b.nayi_low20_pct==null?'—':b.nayi_low20_pct+'%')+' · '+(x.at_pkt||'').replace('T',' ').slice(0,16)+' PKT</span></div>';}).join('');
+if(s.khuli_trade)html+='<div class="trade">Khuli '+s.khuli_trade.symbol+' '+s.khuli_trade.direction+' · '+s.khuli_trade.skill+'<br><span class="lbl">entry snapshot '+(s.khuli_trade.entry_snapshot_hai?'hai':'nahi — ye feature entry ke baad aaya')+'</span></div>';
+html+='<div class="sub">'+s.saboot_note+' Update '+s.updated_at_pkt.replace('T',' ').slice(0,16)+' PKT</div>';
+document.getElementById('breadth').innerHTML=html;
+}catch(e){document.getElementById('breadth').innerHTML='<div class="trade">Market breadth data abhi nahi aaya.</div>';}}
+const _load=load;load=async()=>{await _load();health();slippage();sessionDiary();breadthDiary();};
 load();
 </script></body></html>
