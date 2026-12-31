@@ -1151,6 +1151,137 @@
       "btc_regime": "uptrend",
       "status": "tracking",
       "outcome": null
+    },
+    {
+      "symbol": "BTCUSDT",
+      "recorded_at": "2027-01-01T00:57:05.883189+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=121",
+      "price": 49998.0,
+      "failed_points": [
+        "b",
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [
+        "momentum (RSI 50.3)"
+      ],
+      "hypothetical_entry": 49998.0,
+      "hypothetical_stop": 46277.19186858965,
+      "hypothetical_target": 55579.21219711552,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 47701.51,
+      "support_high": 47743.65,
+      "distance_above_support_pct": 4.72,
+      "distance_in_atr": 0.909,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "recorded_at": "2027-01-01T00:57:05.883189+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=121",
+      "price": 1596.47,
+      "failed_points": [
+        "c",
+        "d",
+        "h"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 1596.47,
+      "hypothetical_stop": 1471.165197759264,
+      "hypothetical_target": 1784.4272033611041,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 1523.29,
+      "support_high": 1552.28,
+      "distance_above_support_pct": 2.85,
+      "distance_in_atr": 0.529,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "recorded_at": "2027-01-01T00:57:05.883189+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=121",
+      "price": 60.4,
+      "failed_points": [
+        "a",
+        "c",
+        "d"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 60.4,
+      "hypothetical_stop": 55.58957958386728,
+      "hypothetical_target": 67.61563062419908,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 58.1,
+      "support_high": 59.25,
+      "distance_above_support_pct": 1.94,
+      "distance_in_atr": 0.359,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "BNBUSDT",
+      "recorded_at": "2027-01-01T00:57:05.883189+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BNBUSDT&interval=1d&limit=121",
+      "price": 463.78,
+      "failed_points": [
+        "c",
+        "d"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 463.78,
+      "hypothetical_stop": 435.0782208750894,
+      "hypothetical_target": 506.8326686873658,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 451.5,
+      "support_high": 458.66,
+      "distance_above_support_pct": 1.12,
+      "distance_in_atr": 0.268,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "XRPUSDT",
+      "recorded_at": "2027-01-01T00:57:05.883189+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=XRPUSDT&interval=1d&limit=121",
+      "price": 0.7573,
+      "failed_points": [
+        "a",
+        "c",
+        "d"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 0.7573,
+      "hypothetical_stop": 0.6982795295306914,
+      "hypothetical_target": 0.8458307057039629,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 0.7356,
+      "support_high": 0.7484,
+      "distance_above_support_pct": 1.19,
+      "distance_in_atr": 0.226,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
     }
   ]
 }

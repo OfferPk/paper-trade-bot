@@ -228,6 +228,8 @@ class ContinuousScanner:
             _coin_snapshot()
             from .exit_reason_audit import write_snapshot as _exit_snapshot
             _exit_snapshot()
+            from .open_trade_board import write_snapshot as _open_snapshot
+            _open_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
