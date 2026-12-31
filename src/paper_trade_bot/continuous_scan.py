@@ -218,6 +218,8 @@ class ContinuousScanner:
             # report hai; fail ho to scan par koi asar nahi.
             from .exchange_health import write_snapshot
             write_snapshot()
+            from .slippage_diary import write_snapshot as _diary_snapshot
+            _diary_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
