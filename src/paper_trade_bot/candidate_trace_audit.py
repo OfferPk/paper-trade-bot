@@ -201,3 +201,126 @@ def scout_volume_rejection_quality_reconciliation(records):
         "scout_gate_unchanged": SCOUT_GATE,
         "rule_change": None,
     }
+
+
+def scout_volume_rejection_vs_pass_quality_audit(records):
+    """ChatGPT 2026-12-31 20:56 diagnostic: rejected bands vs pass.
+
+    Scout-volume 2x gate unchanged, rule_change None. All-gates-pass
+    observations (e.g. SOL dry-run) alag group mein hain, rejected
+    bands se mix nahi. Same symbol+direction+episode ek independent
+    event; duplicate event_id ek baar. NO_FILL/PENDING net R nahi
+    banta, delayed record timely evidence se bahar (alag ginti),
+    ghayb horizon None (zero guess nahi). Har horizon 1H/4H/24H
+    alag expectancy/PF/DD. Band verdict: 50 independent resolved
+    exploratory target; 30 se kam ya completeness <95% to
+    INSUFFICIENT_DATA.
+    """
+    seen_events, seen_episodes, unique = set(), set(), []
+    duplicates = clustered = 0
+    for rec in records or []:
+        eid = rec.get("event_id")
+        if eid is not None and eid in seen_events:
+            duplicates += 1
+            continue
+        episode = rec.get("episode_id") or eid
+        key = None
+        if rec.get("symbol") is not None and episode is not None:
+            key = (rec.get("symbol"), rec.get("direction"), episode)
+        if key is not None and key in seen_episodes:
+            clustered += 1
+            continue
+        if eid is not None:
+            seen_events.add(eid)
+        if key is not None:
+            seen_episodes.add(key)
+        unique.append(rec)
+
+    def _is_pass(rec):
+        if rec.get("all_gates_pass") is True:
+            return True
+        return str(rec.get("final_decision") or "").lower() in (
+            "pass", "dry_run_pass", "all_gates_pass", "gates_pass")
+
+    groups = {b: [] for b in _BANDS}
+    groups["all_gates_pass"] = []
+    delayed_excluded = 0
+    for rec in unique:
+        if rec.get("delayed") is True:
+            delayed_excluded += 1
+            continue
+        if _is_pass(rec):
+            groups["all_gates_pass"].append(rec)
+            continue
+        band = scout_volume_cohort(
+            rec.get("scout_volume_ratio", rec.get("volume_ratio")))
+        if band is not None:
+            groups[band].append(rec)
+
+    def _horizon(items, field):
+        nets = []
+        for rec in items:
+            status = str(rec.get("hypothetical_fill_status")
+                         or rec.get("fill_status") or "").upper()
+            if status in ("NO_FILL", "PENDING"):
+                continue
+            if rec.get(field) is not None:
+                nets.append(float(rec[field]))
+        gains = sum(n for n in nets if n > 0)
+        losses = -sum(n for n in nets if n < 0)
+        cum = peak = max_dd = 0.0
+        for n in nets:
+            cum += n
+            peak = max(peak, cum)
+            max_dd = max(max_dd, peak - cum)
+        return {
+            "resolved": len(nets),
+            "expectancy_net_r": (round(sum(nets) / len(nets), 10)
+                                 if nets else None),
+            "profit_factor": (round(gains / losses, 10)
+                              if losses else None),
+            "max_drawdown_r": round(max_dd, 10) if nets else None,
+        }
+
+    out = {}
+    for name, items in groups.items():
+        present = sum(
+            1 for r in items for f in _REQUIRED
+            if (r.get(f) if f != "scout_volume_ratio"
+                else r.get(f, r.get("volume_ratio"))) is not None)
+        completeness = (present / (len(items) * len(_REQUIRED))
+                        if items else 0.0)
+        horizons = {h: _horizon(items, f"net_r_{h}")
+                    for h in ("1h", "4h", "24h")}
+        resolved_24h = horizons["24h"]["resolved"]
+        def _conc(key):
+            vals = [r.get(key) for r in items if r.get(key)]
+            return (round(max(vals.count(v) for v in set(vals))
+                          / len(vals), 6) if vals else None)
+        out[name] = {
+            "independent_events": len(items),
+            "completeness": round(completeness, 6),
+            "horizons": horizons,
+            "coin_concentration": _conc("symbol"),
+            "regime_concentration": _conc("regime"),
+            "exploratory_target": 50,
+            "verdict": ("READY_FOR_REVIEW"
+                        if resolved_24h >= 50
+                        and completeness >= MIN_COMPLETENESS
+                        else "INSUFFICIENT_DATA"),
+        }
+    total = len(records or [])
+    clustering_accuracy = (
+        round((total - duplicates) / total, 6) if total else None)
+    return {
+        "version": "scout_volume_rejection_vs_pass_quality_audit_v1",
+        "input_records": total,
+        "unique_events": len(unique),
+        "duplicate_events_skipped": duplicates,
+        "clustered_overlaps_skipped": clustered,
+        "delayed_excluded_from_timely": delayed_excluded,
+        "clustering_accuracy": clustering_accuracy,
+        "groups": out,
+        "scout_gate_unchanged": SCOUT_GATE,
+        "rule_change": None,
+    }

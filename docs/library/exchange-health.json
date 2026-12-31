@@ -1,119 +1,119 @@
 {
  "paper_only": true,
  "warning": "Sirf jaanch/report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2026-12-31T19:53:30.353569+05:00",
- "current_hour_pkt": "2026-12-31T19:00",
+ "updated_at_pkt": "2026-12-31T22:48:52.490890+05:00",
+ "current_hour_pkt": "2026-12-31T22:00",
  "is_ghantay": {
   "mexc": {
-   "koshish": 1023,
-   "ok": 1023,
+   "koshish": 675,
+   "ok": 675,
    "timeout": 0,
    "http_error": 0,
    "network": 0,
    "data_fail": 0,
    "fail": 0,
    "kamyabi_pct": 100.0,
-   "ausat_latency_ms": 1525.8,
-   "p95_latency_ms": 2037.1,
+   "ausat_latency_ms": 1309.8,
+   "p95_latency_ms": 2027.3,
    "health": "theek",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:01.374062+05:00",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:45:43.524794+05:00",
    "aakhri_ghalti": null
   },
   "binance": {
-   "koshish": 47,
-   "ok": 28,
+   "koshish": 15,
+   "ok": 12,
    "timeout": 0,
-   "http_error": 15,
-   "network": 4,
+   "http_error": 1,
+   "network": 2,
    "data_fail": 0,
-   "fail": 19,
-   "kamyabi_pct": 59.6,
-   "ausat_latency_ms": 1173.0,
-   "p95_latency_ms": 1602.5,
-   "health": "kharab",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:06.920197+05:00",
+   "fail": 3,
+   "kamyabi_pct": 80.0,
+   "ausat_latency_ms": 1160.6,
+   "p95_latency_ms": 1502.6,
+   "health": "kamzor",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:35:43.516371+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2026-12-31T19:51:09.756189+05:00",
+    "at_pkt": "2026-12-31T22:45:44.453548+05:00",
     "outcome": "network",
     "operation": "klines",
-    "detail": "DOTUSDT Remote end closed connection without response"
+    "detail": "QONEUSDT Remote end closed connection without response"
    }
   },
   "okx": {
-   "koshish": 19,
-   "ok": 2,
+   "koshish": 3,
+   "ok": 1,
    "timeout": 0,
-   "http_error": 8,
-   "network": 2,
-   "data_fail": 7,
-   "fail": 17,
-   "kamyabi_pct": 10.5,
-   "ausat_latency_ms": 573.0,
-   "p95_latency_ms": 717.0,
+   "http_error": 0,
+   "network": 1,
+   "data_fail": 1,
+   "fail": 2,
+   "kamyabi_pct": 33.3,
+   "ausat_latency_ms": 760.9,
+   "p95_latency_ms": 919.3,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:10.387717+05:00",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:10:47.350518+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2026-12-31T19:51:08.922639+05:00",
-    "outcome": "network",
+    "at_pkt": "2026-12-31T22:45:45.373347+05:00",
+    "outcome": "data_fail",
     "operation": "klines",
-    "detail": "PYTHUSDT Remote end closed connection without response"
+    "detail": "QONEUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
    }
   }
  },
  "pichlay_24_ghantay": {
   "mexc": {
-   "koshish": 3795,
-   "ok": 3795,
+   "koshish": 6799,
+   "ok": 6799,
    "timeout": 0,
    "http_error": 0,
    "network": 0,
    "data_fail": 0,
    "fail": 0,
    "kamyabi_pct": 100.0,
-   "ausat_latency_ms": 1451.2,
-   "p95_latency_ms": 2103.3,
+   "ausat_latency_ms": 1380.8,
+   "p95_latency_ms": 2023.8,
    "health": "theek",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:01.374062+05:00",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:45:43.524794+05:00",
    "aakhri_ghalti": null
   },
   "binance": {
-   "koshish": 156,
-   "ok": 114,
+   "koshish": 314,
+   "ok": 211,
    "timeout": 0,
-   "http_error": 28,
-   "network": 14,
+   "http_error": 48,
+   "network": 55,
    "data_fail": 0,
-   "fail": 42,
-   "kamyabi_pct": 73.1,
-   "ausat_latency_ms": 1174.0,
-   "p95_latency_ms": 1500.3,
+   "fail": 103,
+   "kamyabi_pct": 67.2,
+   "ausat_latency_ms": 1186.2,
+   "p95_latency_ms": 1508.4,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:06.920197+05:00",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:35:43.516371+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2026-12-31T19:51:09.756189+05:00",
+    "at_pkt": "2026-12-31T22:45:44.453548+05:00",
     "outcome": "network",
     "operation": "klines",
-    "detail": "DOTUSDT Remote end closed connection without response"
+    "detail": "QONEUSDT Remote end closed connection without response"
    }
   },
   "okx": {
-   "koshish": 43,
-   "ok": 18,
+   "koshish": 104,
+   "ok": 46,
    "timeout": 0,
-   "http_error": 8,
-   "network": 2,
-   "data_fail": 15,
-   "fail": 25,
-   "kamyabi_pct": 41.9,
-   "ausat_latency_ms": 598.6,
-   "p95_latency_ms": 790.8,
+   "http_error": 27,
+   "network": 8,
+   "data_fail": 23,
+   "fail": 58,
+   "kamyabi_pct": 44.2,
+   "ausat_latency_ms": 598.0,
+   "p95_latency_ms": 821.8,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2026-12-31T19:51:10.387717+05:00",
+   "aakhri_kamyabi_pkt": "2026-12-31T22:10:47.350518+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2026-12-31T19:51:08.922639+05:00",
-    "outcome": "network",
+    "at_pkt": "2026-12-31T22:45:45.373347+05:00",
+    "outcome": "data_fail",
     "operation": "klines",
-    "detail": "PYTHUSDT Remote end closed connection without response"
+    "detail": "QONEUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
    }
   }
  },
@@ -302,53 +302,53 @@
    "hour_pkt": "2026-12-31T19:00",
    "exchanges": {
     "mexc": {
-     "koshish": 1023,
-     "ok": 1023,
+     "koshish": 1088,
+     "ok": 1088,
      "timeout": 0,
      "http_error": 0,
      "network": 0,
      "data_fail": 0,
      "fail": 0,
      "kamyabi_pct": 100.0,
-     "ausat_latency_ms": 1525.8,
-     "p95_latency_ms": 2037.1,
+     "ausat_latency_ms": 1498.2,
+     "p95_latency_ms": 2021.6,
      "health": "theek",
-     "aakhri_kamyabi_pkt": "2026-12-31T19:51:01.374062+05:00",
+     "aakhri_kamyabi_pkt": "2026-12-31T19:55:50.123757+05:00",
      "aakhri_ghalti": null
     },
     "binance": {
-     "koshish": 47,
-     "ok": 28,
+     "koshish": 51,
+     "ok": 30,
      "timeout": 0,
      "http_error": 15,
-     "network": 4,
+     "network": 6,
      "data_fail": 0,
-     "fail": 19,
-     "kamyabi_pct": 59.6,
-     "ausat_latency_ms": 1173.0,
+     "fail": 21,
+     "kamyabi_pct": 58.8,
+     "ausat_latency_ms": 1176.5,
      "p95_latency_ms": 1602.5,
      "health": "kharab",
-     "aakhri_kamyabi_pkt": "2026-12-31T19:51:06.920197+05:00",
+     "aakhri_kamyabi_pkt": "2026-12-31T19:55:52.331716+05:00",
      "aakhri_ghalti": {
-      "at_pkt": "2026-12-31T19:51:09.756189+05:00",
+      "at_pkt": "2026-12-31T19:55:55.620023+05:00",
       "outcome": "network",
       "operation": "klines",
-      "detail": "DOTUSDT Remote end closed connection without response"
+      "detail": "GRAMUSDT Remote end closed connection without response"
      }
     },
     "okx": {
-     "koshish": 19,
-     "ok": 2,
+     "koshish": 21,
+     "ok": 4,
      "timeout": 0,
      "http_error": 8,
      "network": 2,
      "data_fail": 7,
      "fail": 17,
-     "kamyabi_pct": 10.5,
-     "ausat_latency_ms": 573.0,
+     "kamyabi_pct": 19.0,
+     "ausat_latency_ms": 576.7,
      "p95_latency_ms": 717.0,
      "health": "kharab",
-     "aakhri_kamyabi_pkt": "2026-12-31T19:51:10.387717+05:00",
+     "aakhri_kamyabi_pkt": "2026-12-31T19:55:56.225396+05:00",
      "aakhri_ghalti": {
       "at_pkt": "2026-12-31T19:51:08.922639+05:00",
       "outcome": "network",
@@ -357,7 +357,187 @@
      }
     }
    }
+  },
+  {
+   "hour_pkt": "2026-12-31T20:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 1436,
+     "ok": 1436,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1241.5,
+     "p95_latency_ms": 1908.4,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T20:58:48.524469+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 83,
+     "ok": 53,
+     "timeout": 0,
+     "http_error": 11,
+     "network": 19,
+     "data_fail": 0,
+     "fail": 30,
+     "kamyabi_pct": 63.9,
+     "ausat_latency_ms": 1257.8,
+     "p95_latency_ms": 1554.3,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2026-12-31T20:55:54.088683+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T20:55:55.286273+05:00",
+      "outcome": "network",
+      "operation": "klines",
+      "detail": "FIGHTUSDT Remote end closed connection without response"
+     }
+    },
+    "okx": {
+     "koshish": 30,
+     "ok": 16,
+     "timeout": 0,
+     "http_error": 9,
+     "network": 2,
+     "data_fail": 3,
+     "fail": 14,
+     "kamyabi_pct": 53.3,
+     "ausat_latency_ms": 658.9,
+     "p95_latency_ms": 901.9,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2026-12-31T20:50:40.631098+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T20:55:55.773788+05:00",
+      "outcome": "network",
+      "operation": "klines",
+      "detail": "FIGHTUSDT Remote end closed connection without response"
+     }
+    }
+   }
+  },
+  {
+   "hour_pkt": "2026-12-31T21:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 828,
+     "ok": 828,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1382.8,
+     "p95_latency_ms": 1957.7,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T21:55:32.156811+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 56,
+     "ok": 30,
+     "timeout": 0,
+     "http_error": 8,
+     "network": 18,
+     "data_fail": 0,
+     "fail": 26,
+     "kamyabi_pct": 53.6,
+     "ausat_latency_ms": 1118.4,
+     "p95_latency_ms": 1490.0,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2026-12-31T21:55:35.872065+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T21:55:33.255215+05:00",
+      "outcome": "network",
+      "operation": "klines",
+      "detail": "BTCUSDT Remote end closed connection without response"
+     }
+    },
+    "okx": {
+     "koshish": 26,
+     "ok": 9,
+     "timeout": 0,
+     "http_error": 10,
+     "network": 3,
+     "data_fail": 4,
+     "fail": 17,
+     "kamyabi_pct": 34.6,
+     "ausat_latency_ms": 507.0,
+     "p95_latency_ms": 686.8,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2026-12-31T21:55:33.942465+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T21:40:36.620114+05:00",
+      "outcome": "http_error",
+      "operation": "klines",
+      "detail": "HTTP 403 SPCMUSDT"
+     }
+    }
+   }
+  },
+  {
+   "hour_pkt": "2026-12-31T22:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 675,
+     "ok": 675,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1309.8,
+     "p95_latency_ms": 2027.3,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2026-12-31T22:45:43.524794+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 15,
+     "ok": 12,
+     "timeout": 0,
+     "http_error": 1,
+     "network": 2,
+     "data_fail": 0,
+     "fail": 3,
+     "kamyabi_pct": 80.0,
+     "ausat_latency_ms": 1160.6,
+     "p95_latency_ms": 1502.6,
+     "health": "kamzor",
+     "aakhri_kamyabi_pkt": "2026-12-31T22:35:43.516371+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T22:45:44.453548+05:00",
+      "outcome": "network",
+      "operation": "klines",
+      "detail": "QONEUSDT Remote end closed connection without response"
+     }
+    },
+    "okx": {
+     "koshish": 3,
+     "ok": 1,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 1,
+     "data_fail": 1,
+     "fail": 2,
+     "kamyabi_pct": 33.3,
+     "ausat_latency_ms": 760.9,
+     "p95_latency_ms": 919.3,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2026-12-31T22:10:47.350518+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2026-12-31T22:45:45.373347+05:00",
+      "outcome": "data_fail",
+      "operation": "klines",
+      "detail": "QONEUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+     }
+    }
+   }
   }
  ],
- "kul_events": 3994
+ "kul_events": 7217
 }

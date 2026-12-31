@@ -106,6 +106,14 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
     ledger=ledger if ledger is not None else load_shadow(); now=now or datetime.now(PKT)
     found=[]
     btc=candles_by_symbol.get("BTCUSDT")
+    # Market breadth snapshot (Chief 2026-12-31 22:42 PKT): sirf
+    # report hai, candidate/entry chunna ya qaida nahi badalta.
+    # Fail ho to scan nahi rukta, snapshot khaali rehta hai.
+    try:
+        from .market_breadth import compute_breadth
+        breadth=compute_breadth(candles_by_symbol,tf,now=now)
+    except Exception:
+        breadth=None
     for symbol,candles in candles_by_symbol.items():
         if len(candles)<212: continue
         ind=_indicators(candles)
@@ -113,7 +121,7 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
             sig=signal_for(key,candles,ind,len(candles)-2,btc if symbol!="BTCUSDT" else None)
             if sig:
                 live=(live_prices or {}).get(symbol)
-                found.append({"symbol":symbol,"skill":key,**sig,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None})
+                found.append({"symbol":symbol,"skill":key,**sig,"timeframe_minutes":tf,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None,"market_breadth":breadth})
     _open=ledger.get("open_trade")
     if _open and _open.get("symbol") in candles_by_symbol:
         check_open_trade(ledger,candles_by_symbol[_open["symbol"]],tf,now=now)
@@ -123,7 +131,7 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
     live_found=[f for f in found if f.get("decision_price")]
     if live_found and not ledger.get("open_trade"):
         f=live_found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
-        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"paper_only":True}
+        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"market_breadth":f.get("market_breadth"),"paper_only":True}
         ledger["open_trade"]=opened
     return ledger,found,opened
 
