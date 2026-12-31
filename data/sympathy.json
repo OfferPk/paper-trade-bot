@@ -2841,6 +2841,120 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-12-31T23:31:27.359409+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T00:01:34.862788+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -7.7757
+    },
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -4.3511
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -3.8818
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -3.5724
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -3.3204
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.2706
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -3.1722
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -2.0093
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T00:31:27.352582+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -7.7757
+    },
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -4.3511
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -3.8818
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -3.5724
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -3.3204
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.2706
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -3.1722
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -2.0093
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
   }
  ]
 }

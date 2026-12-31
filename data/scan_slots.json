@@ -127,6 +127,33 @@
    "slot_start_pkt": "2026-12-31T23:00:00+05:00",
    "status": "completed"
   },
+  "cohort-scan:2026-12-31T23:30:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:31:27.320510+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2026-12-31T23:31:42.338102+05:00",
+   "paper_only": true,
+   "pid": 15429,
+   "slot_start_pkt": "2026-12-31T23:30:00+05:00",
+   "status": "completed"
+  },
+  "cohort-scan:2027-01-01T00:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:01:34.759914+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-01T00:01:56.167483+05:00",
+   "paper_only": true,
+   "pid": 48124,
+   "slot_start_pkt": "2027-01-01T00:00:00+05:00",
+   "status": "completed"
+  },
+  "cohort-scan:2027-01-01T00:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:31:27.325556+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-01T00:31:40.571309+05:00",
+   "paper_only": true,
+   "pid": 76531,
+   "slot_start_pkt": "2027-01-01T00:30:00+05:00",
+   "status": "completed"
+  },
   "scalp-scan:2026-12-31T15:40:00+05:00": {
    "claimed_at_pkt": "2026-12-31T15:40:57.462502+05:00",
    "command": "scalp-scan",
@@ -963,7 +990,142 @@
    "pid": 11017,
    "slot_start_pkt": "2026-12-31T23:20:00+05:00",
    "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:25:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:25:27.380062+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:25:37.548947+05:00",
+   "paper_only": true,
+   "pid": 12424,
+   "slot_start_pkt": "2026-12-31T23:25:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:30:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:30:27.790514+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:30:39.507737+05:00",
+   "paper_only": true,
+   "pid": 14856,
+   "slot_start_pkt": "2026-12-31T23:30:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:35:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:35:33.361572+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:35:48.464386+05:00",
+   "paper_only": true,
+   "pid": 18967,
+   "slot_start_pkt": "2026-12-31T23:35:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:40:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:40:34.971321+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:40:51.054375+05:00",
+   "paper_only": true,
+   "pid": 22517,
+   "slot_start_pkt": "2026-12-31T23:40:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:45:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:45:30.456222+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:45:42.754102+05:00",
+   "paper_only": true,
+   "pid": 25212,
+   "slot_start_pkt": "2026-12-31T23:45:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:50:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:50:27.874992+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:50:39.567906+05:00",
+   "paper_only": true,
+   "pid": 29808,
+   "slot_start_pkt": "2026-12-31T23:50:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2026-12-31T23:55:00+05:00": {
+   "claimed_at_pkt": "2026-12-31T23:55:27.478720+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2026-12-31T23:55:38.275710+05:00",
+   "paper_only": true,
+   "pid": 40713,
+   "slot_start_pkt": "2026-12-31T23:55:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:00:31.817482+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:00:49.461649+05:00",
+   "paper_only": true,
+   "pid": 46327,
+   "slot_start_pkt": "2027-01-01T00:00:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:05:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:05:09.857179+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:05:25.971786+05:00",
+   "paper_only": true,
+   "pid": 51376,
+   "slot_start_pkt": "2027-01-01T00:05:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:10:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:10:30.475379+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:10:51.159255+05:00",
+   "paper_only": true,
+   "pid": 55230,
+   "slot_start_pkt": "2027-01-01T00:10:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:15:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:15:27.867877+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:15:40.964427+05:00",
+   "paper_only": true,
+   "pid": 59907,
+   "slot_start_pkt": "2027-01-01T00:15:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:20:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:20:27.681756+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:20:38.370656+05:00",
+   "paper_only": true,
+   "pid": 71066,
+   "slot_start_pkt": "2027-01-01T00:20:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:25:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:25:27.382114+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:25:37.346783+05:00",
+   "paper_only": true,
+   "pid": 73884,
+   "slot_start_pkt": "2027-01-01T00:25:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:30:27.667400+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:30:45.104896+05:00",
+   "paper_only": true,
+   "pid": 76257,
+   "slot_start_pkt": "2027-01-01T00:30:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-01T00:35:00+05:00": {
+   "claimed_at_pkt": "2027-01-01T00:35:27.369725+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-01T00:35:38.729858+05:00",
+   "paper_only": true,
+   "pid": 78413,
+   "slot_start_pkt": "2027-01-01T00:35:00+05:00",
+   "status": "completed"
   }
  },
- "updated_at_pkt": "2026-12-31T23:20:46.874658+05:00"
+ "updated_at_pkt": "2027-01-01T00:35:38.729858+05:00"
 }

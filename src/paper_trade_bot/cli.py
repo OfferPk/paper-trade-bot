@@ -1950,6 +1950,17 @@ def cmd_coin_offenders(args) -> int:
     return 0
 
 
+def cmd_exit_reason_audit(args) -> int:
+    """Exit-reason audit pack: stop/target/time net, sirf report."""
+    from .exit_reason_audit import report_lines, write_snapshot
+    audit = write_snapshot()
+    for line in report_lines(audit):
+        print(line)
+    print("Snapshot: docs/library/exit-reason-audit.json "
+          "(dashboard par Exit Reason Audit hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2148,6 +2159,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="coin-wise repeat-offender list: rukay signal/nuqsan "
              "(sirf report, qaida nahi badalta)")
     p_coin.set_defaults(func=cmd_coin_offenders)
+
+    p_exit = sub.add_parser(
+        "exit-reason-audit",
+        help="band trade stop/target/time-exit alag net audit "
+             "(sirf report, qaida nahi badalta)")
+    p_exit.set_defaults(func=cmd_exit_reason_audit)
     return parser
 
 
