@@ -234,3 +234,89 @@ def multi_gate_rejection_counterfactual_reconciliation_v2(records):
             "data_completeness": completeness, "clustering_accuracy": clustering,
             "groups": groups, "diagnostic_only": True, "blocks_entry": False,
             "counts_in_win_loss": False, "qaida_tabdeeli": "NONE"}
+
+
+# --- integrity v2 (ChatGPT 2027-01-01 01:07 PKT, chat (8)) ---
+def multi_gate_counterfactual_integrity_reconciliation_v2(records,
+                                                          open_positions=None):
+    """Diagnostic only: GOLD(XAUT) raw 86.47/cap75 choppy+friction+macro
+    is ONE counterfactual event, never a paper entry or win/loss.
+    Per-gate PASS/FAIL and primary reason preserved; incomplete candle or
+    pre-signal outcome candle -> INVALID with no P&L; NO_FILL/PENDING/
+    DATA_GAP -> net R None; cost components that do not reconcile with a
+    stated total are flagged, never double-counted; open positions (e.g.
+    XRP short) stay out of closed stats. Completeness or clustering
+    below 95% -> INSUFFICIENT_DATA. QAIDA-TABDEELI: NONE.
+    """
+    rows = copy.deepcopy(list(records))
+    open_syms = {p.get("symbol") for p in (open_positions or []) if p}
+    seen, unique, duplicates = set(), [], 0
+    for rec in rows:
+        key = rec.get("signal_id")
+        if key is not None and key in seen:
+            duplicates += 1
+            continue
+        if key is not None:
+            seen.add(key)
+        unique.append(rec)
+    labelled = [r for r in unique
+                if (r.get("raw_score") or 0) >= 80
+                and (r.get("all_rejection_reasons")
+                     or r.get("primary_rejection_reason"))]
+    events = {r["event_id"] for r in labelled if r.get("event_id")}
+    uncertain = sum(1 for r in labelled if not r.get("event_id"))
+    total = len(labelled) * len(_REQUIRED)
+    present = sum(1 for r in labelled for k in _REQUIRED
+                  if r.get(k) is not None)
+    completeness = present / total if total else 0.0
+    clustering = (len(labelled) - uncertain) / len(labelled) \
+        if labelled else 0.0
+    horizons, resolved_events, flags = {}, set(), []
+    for horizon in HORIZONS:
+        statuses, net_rs, counted = {}, [], set()
+        for rec in labelled:
+            result = (rec.get("horizon_results") or {}).get(horizon) or {}
+            status = result.get("status") or "PENDING"
+            if result.get("candle_complete") is False:
+                status = "INVALID"
+            start, signal_ts = result.get("outcome_start"), \
+                rec.get("signal_timestamp")
+            if start and signal_ts and str(start) < str(signal_ts):
+                status = "INVALID"  # pre-signal candle: lookahead, no credit
+            statuses[status] = statuses.get(status, 0) + 1
+            if status != "RESOLVED":
+                continue
+            comps = result.get("cost_components")
+            if comps is not None and result.get("cost_r") is not None \
+                    and abs(sum(comps.values()) - result["cost_r"]) > 1e-9:
+                flags.append({"signal_id": rec.get("signal_id"),
+                              "horizon": horizon,
+                              "flag": "COST_RECONCILIATION_MISMATCH"})
+                continue  # never guess / double-count costs
+            net, event = _net_r(result), rec.get("event_id")
+            if net is not None and event and event not in counted:
+                counted.add(event); net_rs.append(net)
+                resolved_events.add(event)
+        horizons[horizon] = {"statuses": statuses, **_stats(net_rs)}
+    verdict = "INSUFFICIENT_DATA" if completeness < 0.95 \
+        or clustering < 0.95 or len(resolved_events) < 30 \
+        else "EXPLORATORY"
+    return {"observations": len(rows), "unique_candidates": len(unique),
+            "duplicate_observations": duplicates,
+            "labelled_candidates": len(labelled),
+            "independent_events": len(events),
+            "event_cluster_uncertain": uncertain,
+            "resolved_independent_events": len(resolved_events),
+            "data_completeness": completeness,
+            "clustering_accuracy": clustering,
+            "gate_results": {r.get("signal_id"): r.get("gate_results")
+                             for r in labelled},
+            "primary_rejection_reasons": {
+                r.get("signal_id"): r.get("primary_rejection_reason")
+                for r in labelled},
+            "horizons": horizons, "integrity_flags": flags,
+            "open_positions_excluded_from_closed_stats": sorted(
+                s for s in open_syms if s),
+            "verdict": verdict, "diagnostic_only": True,
+            "blocks_entry": False, "counts_in_win_loss": False,
+            "qaida_tabdeeli": "NONE"}

@@ -1961,6 +1961,17 @@ def cmd_exit_reason_audit(args) -> int:
     return 0
 
 
+def cmd_open_trade_board(args) -> int:
+    """Open-trade umar/faasla board: khuli trade ek satar, sirf report."""
+    from .open_trade_board import report_lines, write_snapshot
+    board = write_snapshot()
+    for line in report_lines(board):
+        print(line)
+    print("Snapshot: docs/library/open-trade-board.json "
+          "(dashboard par Open Trade Board hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2165,6 +2176,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="band trade stop/target/time-exit alag net audit "
              "(sirf report, qaida nahi badalta)")
     p_exit.set_defaults(func=cmd_exit_reason_audit)
+
+    p_open = sub.add_parser(
+        "open-trade-board",
+        help="khuli farzi trade umar aur stop/target faasla ek satar "
+             "(sirf report, qaida nahi badalta)")
+    p_open.set_defaults(func=cmd_open_trade_board)
     return parser
 
 
