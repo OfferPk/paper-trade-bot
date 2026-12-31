@@ -1,0 +1,30 @@
+[Unit]
+Description=Paper Trade lagatar scan (sirf farzi paisa)
+After=local-fs.target
+DefaultDependencies=no
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/paper-trade-bot/repo
+Environment=PYTHONPATH=/home/hatch/workspace/paper-trade-bot/repo/src
+Environment=TZ=Asia/Karachi
+Environment=HTTP_PROXY=http://hatch-egress-proxy:3128
+Environment=HTTPS_PROXY=http://hatch-egress-proxy:3128
+Environment=http_proxy=http://hatch-egress-proxy:3128
+Environment=https_proxy=http://hatch-egress-proxy:3128
+Environment=NO_PROXY=localhost,127.0.0.1,::1
+Environment=no_proxy=localhost,127.0.0.1,::1
+ExecStart=/usr/bin/python3 -m paper_trade_bot.cli continuous-scan --log-dir /home/hatch/workspace/goals/paper-trade-seekhna-farzi-paisa/hidden_files
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=20
+TimeoutStopSec=20
+KillMode=control-group
+MemoryMax=512M
+CPUQuota=50%
+StandardOutput=append:/home/hatch/workspace/goals/paper-trade-seekhna-farzi-paisa/hidden_files/continuous-scan-service.log
+StandardError=append:/home/hatch/workspace/goals/paper-trade-seekhna-farzi-paisa/hidden_files/continuous-scan-service.log
+
+[Install]
+WantedBy=default.target

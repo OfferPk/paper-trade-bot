@@ -93,3 +93,111 @@ def candidate_trace_matrix(candidates):
         "scout_gate_unchanged": SCOUT_GATE,
         "rule_change": None,
     }
+
+
+_BANDS = ("very_low_below_0.5x", "low_0.5_0.99x", "moderate_1.0_1.49x",
+          "near_threshold_1.5_below_2x", "control_2x_plus")
+_REQUIRED = ("event_id", "symbol", "regime", "scout_volume_ratio",
+             "hypothetical_fill_status", "net_r_1h", "net_r_4h", "net_r_24h")
+
+
+def scout_volume_rejection_quality_reconciliation(records):
+    """ChatGPT 2026-12-31 diagnostic: scout-volume bands reconcile.
+
+    Gate 2x unchanged. Duplicate event_id ek baar, NO_FILL/PENDING
+    kabhi profit/loss nahi (net R None), incomplete/future candle
+    invalid, ghayb cost par net check None (zero guess nahi),
+    double-counted cost flag. Band verdict: resolved <30 ya
+    completeness <95% to INSUFFICIENT_DATA; exploratory target 50.
+    """
+    seen, unique, duplicates = set(), [], 0
+    for rec in records or []:
+        eid = rec.get("event_id")
+        if eid is not None and eid in seen:
+            duplicates += 1
+            continue
+        if eid is not None:
+            seen.add(eid)
+        unique.append(rec)
+    bands = {b: [] for b in _BANDS}
+    invalid = no_fill = pending = resolved_total = 0
+    cost_flags = []
+    for rec in unique:
+        ratio = rec.get("scout_volume_ratio", rec.get("volume_ratio"))
+        band = scout_volume_cohort(ratio)
+        status = str(rec.get("hypothetical_fill_status")
+                     or rec.get("fill_status") or "").upper()
+        sig, out = rec.get("signal_timestamp_utc"), rec.get("outcome_timestamp_utc")
+        bad_candle = (rec.get("candle_complete") is False
+                      or (sig and out and str(out) <= str(sig)))
+        fees, spread, slip = (rec.get("fees_r"), rec.get("spread_r"),
+                              rec.get("slippage_r"))
+        total_cost = rec.get("total_cost_r")
+        if None in (fees, spread, slip) or total_cost is None:
+            cost_check = None
+        else:
+            cost_check = abs((fees + spread + slip) - total_cost) <= 1e-9
+            if not cost_check:
+                cost_flags.append(rec.get("event_id"))
+        if bad_candle:
+            invalid += 1
+            kind = "invalid"
+        elif status == "NO_FILL":
+            no_fill += 1
+            kind = "no_fill"
+        elif status != "FILLED" or rec.get("net_r_24h") is None:
+            pending += 1
+            kind = "pending"
+        else:
+            resolved_total += 1
+            kind = "resolved"
+        if band is not None:
+            bands[band].append((rec, kind, cost_check))
+    out_bands = {}
+    for band, items in bands.items():
+        resolved = [r for r, k, _ in items if k == "resolved"]
+        nets = [float(r["net_r_24h"]) for r in resolved]
+        present = sum(1 for r, _, _ in items for f in _REQUIRED
+                      if (r.get(f) if f != "scout_volume_ratio" else
+                          r.get(f, r.get("volume_ratio"))) is not None)
+        completeness = present / (len(items) * len(_REQUIRED)) if items else 0.0
+        gains = sum(n for n in nets if n > 0)
+        losses = -sum(n for n in nets if n < 0)
+        cum = peak = max_dd = 0.0
+        for n in nets:
+            cum += n
+            peak = max(peak, cum)
+            max_dd = max(max_dd, peak - cum)
+        def _conc(key):
+            vals = [r.get(key) for r, _, _ in items if r.get(key)]
+            return (round(max(vals.count(v) for v in set(vals)) / len(vals), 6)
+                    if vals else None)
+        out_bands[band] = {
+            "independent_events": len(items),
+            "resolved": len(resolved),
+            "completeness": round(completeness, 6),
+            "expectancy_net_r_24h": (round(sum(nets) / len(nets), 10)
+                                     if nets else None),
+            "profit_factor": (round(gains / losses, 10) if losses else None),
+            "max_drawdown_r": round(max_dd, 10) if nets else None,
+            "coin_concentration": _conc("symbol"),
+            "regime_concentration": _conc("regime"),
+            "exploratory_target": 50,
+            "verdict": ("READY_FOR_REVIEW" if len(resolved) >= 30
+                        and completeness >= MIN_COMPLETENESS
+                        else "INSUFFICIENT_DATA"),
+        }
+    return {
+        "version": "scout_volume_rejection_quality_reconciliation_v1",
+        "input_records": len(records or []),
+        "unique_events": len(unique),
+        "duplicate_events_skipped": duplicates,
+        "invalid_candle": invalid, "no_fill": no_fill,
+        "pending": pending, "resolved": resolved_total,
+        "reconciled": (len(unique) == invalid + no_fill + pending
+                       + resolved_total),
+        "cost_double_count_flags": cost_flags,
+        "bands": out_bands,
+        "scout_gate_unchanged": SCOUT_GATE,
+        "rule_change": None,
+    }

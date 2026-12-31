@@ -483,3 +483,87 @@ def effective_80plus_audit(signals, now=None):
         "verdict": verdict, "execution_performed": False,
         "rule_changed": False, "ledger_touched": False,
     }
+
+
+def dry_run_pass_counterfactual_integrity_audit_v2(signals, now=None,
+                                                  expected_config_hash=None):
+    """ChatGPT CEO 2026-12-31 diagnostic: dry-run pass sirf counterfactual.
+
+    Pure function hai: execution/ledger mutation kabhi nahi. Incomplete ya
+    future candle INVALID, ghayb candle DATA_GAP, adhoora horizon PENDING,
+    NO_FILL par P&L None, unverified fill FILL_UNVERIFIED. Duplicate
+    signal_id ek baar, same symbol/direction 24h episode ek independent
+    event, multiple failed gates ek signal. Config mismatch par warning,
+    faisla tabdeel nahi. Completeness/clustering <95% ya resolved
+    independent events kam hon to INSUFFICIENT_DATA.
+    """
+    seen, records, warnings = set(), [], []
+    for sig in signals or []:
+        sid = sig.get("signal_id")
+        if sid is not None:
+            if sid in seen:
+                continue
+            seen.add(sid)
+        rec = effective_signal_record(sig, now=now)
+        rec["dry_run_only"] = True
+        rec["execution_performed"] = False
+        if (expected_config_hash is not None
+                and rec.get("gate_config_hash") is not None
+                and rec["gate_config_hash"] != expected_config_hash):
+            rec["config_warning"] = "CONFIG_MISMATCH"
+            warnings.append("CONFIG_MISMATCH:%s" % sid)
+        else:
+            rec["config_warning"] = None
+        if sig.get("candle_complete") is False or sig.get("future_candle"):
+            rec["resolver_status"] = "INVALID"
+            rec["net_r"] = None
+        elif sig.get("candles_missing"):
+            rec["resolver_status"] = "DATA_GAP"
+            rec["net_r"] = None
+        elif sig.get("fill_status") == "NO_FILL":
+            rec["resolver_status"] = "NO_FILL"
+            rec["net_r"] = None
+        elif sig.get("fill_verified") is False and sig.get("filled"):
+            rec["resolver_status"] = "FILL_UNVERIFIED"
+            rec["net_r"] = None
+        elif sig.get("horizons_complete") is False:
+            rec["resolver_status"] = "PENDING"
+            rec["net_r"] = None
+        records.append(rec)
+    events = []
+    for rec in records:
+        ts = _parse_ts(rec["signal_ts"])
+        assigned = rec.get("event_id")
+        if assigned is None and ts is not None:
+            for symbol, direction, start, event_id in events:
+                if (symbol == rec["symbol"] and direction == rec["direction"]
+                        and start <= ts < start + timedelta(hours=24)):
+                    assigned = event_id
+                    break
+        if assigned is None:
+            assigned = "evt-%s-%s" % (rec["symbol"], rec["signal_id"])
+        rec["event_id"] = assigned
+        if ts is not None and all(e[3] != assigned for e in events):
+            events.append((rec["symbol"], rec["direction"], ts, assigned))
+    total = len(records)
+    required = ("signal_id", "event_id", "symbol", "signal_ts", "score",
+                "gate_config_hash", "scout_volume_ratio")
+    complete = sum(1 for r in records
+                   if all(r[k] is not None for k in required)
+                   and r["total_friction_r"] is not None)
+    completeness = round(100.0 * complete / total, 2) if total else None
+    resolved_events = {r["event_id"] for r in records
+                       if r["resolver_status"] == "RESOLVED"}
+    verdict = ("INSUFFICIENT_DATA"
+               if len(resolved_events) < ACCEPTANCE_TIERS["initial"]
+               or (completeness is not None and completeness < 95)
+               else "REVIEWABLE")
+    return {
+        "audit_version": "dry-run-pass-counterfactual-integrity-audit-v2",
+        "records": records, "record_count": total,
+        "independent_event_count": len({r["event_id"] for r in records}),
+        "resolved_independent_events": len(resolved_events),
+        "completeness_pct": completeness, "warnings": warnings,
+        "verdict": verdict, "execution_performed": False,
+        "rule_changed": False, "ledger_touched": False,
+    }

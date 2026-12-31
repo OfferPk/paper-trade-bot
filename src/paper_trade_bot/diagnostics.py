@@ -2878,3 +2878,487 @@ def dry_run_pass_integrity_and_cost_audit_v1(records, now=None):
         "verdict": "READY_FOR_REVIEW" if ok else "INSUFFICIENT_DATA",
         "execution": "NONE", "rule_change": "NONE",
     }
+
+
+def dry_run_pass_rejection_transition_audit_v1(records, now=None):
+    """ChatGPT 2026-12-30 14:59 PKT diagnostic (qaida tabdeeli nahi).
+
+    Repeated dry-run pass (ARTX/ALGO) aur pass-se-reject transition (NEAR)
+    ka immutable snapshot audit: original signal kabhi overwrite nahi,
+    ek event ek baar gina jata hai, NO_FILL/incomplete/resolved alag,
+    delayed bucket (AERO) ordinary se alag, execution hamesha NONE.
+    Completeness/clustering 95% se kam ho to INSUFFICIENT_DATA.
+    """
+    import hashlib as _hashlib
+    import json as _json
+    from copy import deepcopy as _deepcopy
+    from datetime import datetime as _dt, timezone as _tz
+
+    def _parse(ts):
+        if ts is None:
+            return None
+        if isinstance(ts, (int, float)):
+            return _dt.fromtimestamp(ts, tz=_tz.utc)
+        try:
+            dt = _dt.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return dt if dt.tzinfo else dt.replace(tzinfo=_tz.utc)
+
+    now_dt = _parse(now) or _dt.now(_tz.utc)
+    rows, seen = [], set()
+    counted = complete = clustered = 0
+    for rec in records or []:
+        snapshot = _deepcopy(rec)
+        snap_hash = _hashlib.sha256(
+            _json.dumps(snapshot, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        event_id = rec.get("event_id")
+        duplicate = bool(event_id and event_id in seen)
+        if event_id:
+            seen.add(event_id)
+        signal_dt = _parse(rec.get("signal_time") or rec.get("timestamp"))
+        future = bool(signal_dt and signal_dt > now_dt)
+        incomplete = rec.get("candle_complete") is False
+        is_counted = not duplicate and not future and not incomplete
+        gates = rec.get("gates") or {}
+        gate_fail = [k for k, v in gates.items()
+                     if str(v).upper() == "FAIL"]
+        status_in = str(rec.get("status") or "").upper()
+        if status_in in ("NO_FILL", "DATA_GAP", "PENDING", "RESOLVED"):
+            outcome = status_in
+        elif rec.get("counterfactual_net_r") is not None:
+            outcome = "RESOLVED"
+        else:
+            outcome = "PENDING"
+        horizons = {}
+        for h in ("1h", "4h", "24h"):
+            v = (rec.get("horizons") or {}).get(h)
+            horizons[h] = v if v is not None else "PENDING"
+        delayed = bool(rec.get("delayed_tag"))
+        row = {
+            "event_id": event_id, "symbol": rec.get("symbol"),
+            "snapshot_hash": snap_hash, "snapshot": snapshot,
+            "counted": is_counted, "duplicate": duplicate,
+            "status": ("REJECTED_FUTURE" if future else
+                       "REJECTED_INCOMPLETE" if incomplete else
+                       "DUPLICATE" if duplicate else
+                       "DRY_RUN_PASS_UNEXECUTED" if not gate_fail
+                       else "REJECTED"),
+            "transition_from": rec.get("previous_status"),
+            "gate_fail": gate_fail,
+            "score": rec.get("score"), "rsi": rec.get("rsi"),
+            "volume_ratio": rec.get("volume_ratio"),
+            "friction_r": rec.get("friction_r"),
+            "macro_status": rec.get("macro_status"),
+            "gate_config_version": rec.get("gate_config_version"),
+            "outcome": outcome, "horizons": horizons,
+            "counterfactual_net_r": (None if outcome in
+                                     ("NO_FILL", "DATA_GAP", "PENDING")
+                                     else rec.get("counterfactual_net_r")),
+            "evidence_bucket": "delayed_signal" if delayed else "ordinary",
+            "execution": "NONE", "ledger_pnl": None,
+        }
+        rows.append(row)
+        if is_counted:
+            counted += 1
+            if event_id and signal_dt and rec.get("symbol"):
+                clustered += 1
+            if (gates and rec.get("gate_config_version")
+                    and rec.get("score") is not None
+                    and rec.get("volume_ratio") is not None
+                    and rec.get("friction_r") is not None):
+                complete += 1
+    completeness = round(100.0 * complete / counted, 2) if counted else 0.0
+    clustering = round(100.0 * clustered / counted, 2) if counted else 0.0
+    ok = counted > 0 and completeness >= 95.0 and clustering >= 95.0
+    return {
+        "version": "v1", "records": rows, "counted": counted,
+        "completeness_pct": completeness,
+        "event_clustering_pct": clustering,
+        "verdict": "READY_FOR_REVIEW" if ok else "INSUFFICIENT_DATA",
+        "execution": "NONE", "rule_change": "NONE",
+    }
+
+
+def danger_exit_audit_record(trade, candles_1m=None):
+    """Claude Report #47: band danger trade ki exit jaanch (diagnostic).
+
+    1m candles diye jayein to stop target se pehle laga ya nahi parkha
+    jata hai; history na mile to data_gap, andaza nahi. Exit bar ka
+    interval scan rotation se aata hai, skill timeframe se farq ho to
+    nishan lagta hai — qaida nahi badalta, record nahi badalta.
+    """
+    entry = float(trade["entry"]); stop = float(trade["stop"])
+    notional = float(trade.get("margin", 20.0)) * float(trade.get("leverage", 5.0))
+    risk = notional * abs(entry - stop) / entry
+    pnl = float(trade.get("pnl") or 0.0)
+    costs = float(trade.get("costs") or 0.0)
+    rec = {
+        "symbol": trade.get("symbol"),
+        "delayed": trade.get("evidence_bucket") == "delayed_signal",
+        "evidence_bucket": trade.get("evidence_bucket"),
+        "signal_age_seconds": trade.get("signal_age_seconds"),
+        "risk_usdt": round(risk, 6),
+        "net_r": round(pnl / risk, 4) if risk else None,
+        "cost_to_risk": round(costs / risk, 4) if risk else None,
+        "skill_timeframe_minutes": trade.get("timeframe_minutes"),
+        "exit_bar_interval_minutes": trade.get("exit_bar_interval_minutes"),
+        "interval_mismatch": (
+            trade.get("exit_bar_interval_minutes") is not None
+            and trade.get("exit_bar_interval_minutes") != trade.get("timeframe_minutes")),
+        "stop_before_target": None,
+        "data_gap": candles_1m is None,
+    }
+    if candles_1m is not None:
+        target = float(trade["target"])
+        long = trade.get("direction", "long") == "long"
+        stop_first = False
+        for c in candles_1m:
+            high, low = float(c["high"]), float(c["low"])
+            hit_stop = low <= stop if long else high >= stop
+            hit_target = high >= target if long else low <= target
+            if hit_stop:
+                stop_first = True
+                break
+            if hit_target:
+                break
+        rec["stop_before_target"] = stop_first
+        rec["candles_1m_checked"] = len(candles_1m)
+    return rec
+
+
+def dry_run_pass_fill_and_rejection_counterfactual_v1(records, now=None):
+    """ChatGPT 2026-12-30 17:07 PKT diagnostic (qaida tabdeeli nahi).
+
+    Dry-run pass (NEAR/DOT/ALGO) fill-verification aur friction/scout-volume
+    rejected 80+ (WFI/ETH/DOS/ARTX) counterfactual audit, mojooda
+    cross-audit/diagnostics silsilay ke andar -- naya standalone module nahi.
+    Original signal/signal_id immutable snapshot, ek event ek independent
+    sample, NO_FILL/DATA_GAP par P&L/win-loss/MFE/MAE None (zero nahi),
+    candle touch khud-ba-khud limit fill nahi, 1.96x volume 2x pass nahi,
+    friction components (fees/spread/slippage) sirf ek baar, ghayb
+    component par total None, horizons 1h/4h/24h alag, execution NONE.
+    Completeness/clustering 95% se kam ho to INSUFFICIENT_DATA.
+    """
+    import hashlib as _hashlib
+    import json as _json
+    from copy import deepcopy as _deepcopy
+    from datetime import datetime as _dt, timezone as _tz
+
+    def _parse(ts):
+        if ts is None:
+            return None
+        if isinstance(ts, (int, float)):
+            return _dt.fromtimestamp(ts, tz=_tz.utc)
+        try:
+            dt = _dt.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return dt if dt.tzinfo else dt.replace(tzinfo=_tz.utc)
+
+    now_dt = _parse(now) or _dt.now(_tz.utc)
+    rows, seen_events = [], set()
+    counted = complete = clustered = 0
+    for rec in records or []:
+        snapshot = _deepcopy(rec)
+        snap_hash = _hashlib.sha256(
+            _json.dumps(snapshot, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        event_id = rec.get("event_id")
+        duplicate = bool(event_id and event_id in seen_events)
+        if event_id:
+            seen_events.add(event_id)
+        signal_dt = _parse(rec.get("signal_time") or rec.get("timestamp"))
+        future = bool(signal_dt and signal_dt > now_dt)
+        incomplete = rec.get("candle_complete") is False
+        is_counted = not duplicate and not future and not incomplete
+        gates = rec.get("gates") or {}
+        gate_fail = [k for k, v in gates.items()
+                     if str(v).upper() == "FAIL"]
+        # Near-boundary volume kabhi pass nahi banta: 1.96x < 2x reject hi hai.
+        vol = rec.get("volume_ratio")
+        if vol is not None and vol < 2.0 and "scout_volume" not in gate_fail \
+                and rec.get("scout") is not False:
+            gate_fail = gate_fail + ["scout_volume"]
+        # Friction components sirf ek baar; ghayb component par total None.
+        parts = [rec.get("entry_fee_r"), rec.get("exit_fee_r"),
+                 rec.get("slippage_r"), rec.get("spread_r")]
+        friction_total = (round(sum(parts), 10)
+                          if all(p is not None for p in parts) else None)
+        if friction_total is not None and friction_total > 0.20 \
+                and "friction" not in gate_fail:
+            gate_fail = gate_fail + ["friction"]
+        # Fill verification: candle touch != fill; sirf verified fill par natija.
+        fill_status = str(rec.get("fill_status") or "").upper()
+        if fill_status not in ("VERIFIED_FILL", "NO_FILL", "DATA_GAP",
+                               "PENDING"):
+            fill_status = "PENDING"
+        horizons_in = rec.get("horizons") or {}
+        horizons = {}
+        for h in ("1h", "4h", "24h"):
+            v = horizons_in.get(h)
+            horizons[h] = v if (v is not None
+                                and fill_status == "VERIFIED_FILL") \
+                else "PENDING"
+        resolved = fill_status == "VERIFIED_FILL" and \
+            rec.get("counterfactual_gross_r") is not None and \
+            friction_total is not None
+        net_r = (round(rec["counterfactual_gross_r"] - friction_total, 10)
+                 if resolved else None)
+        row = {
+            "event_id": event_id, "signal_id": rec.get("signal_id"),
+            "symbol": rec.get("symbol"),
+            "snapshot_hash": snap_hash, "snapshot": snapshot,
+            "counted": is_counted, "duplicate": duplicate,
+            "status": ("REJECTED_FUTURE" if future else
+                       "REJECTED_INCOMPLETE" if incomplete else
+                       "DUPLICATE" if duplicate else
+                       "DRY_RUN_PASS_UNEXECUTED" if not gate_fail
+                       else "REJECTED"),
+            "gate_fail": gate_fail,
+            "score": rec.get("score"), "volume_ratio": vol,
+            "friction_total_r": friction_total,
+            "fill_status": fill_status,
+            "counterfactual_net_r": net_r,
+            "outcome": (None if not resolved else
+                        "win" if net_r > 0 else "lose" if net_r < 0
+                        else "flat"),
+            "mfe_r": rec.get("mfe_r") if resolved else None,
+            "mae_r": rec.get("mae_r") if resolved else None,
+            "horizons": horizons,
+            "live_ticker_ref": rec.get("live_ticker_ref"),
+            "execution": "NONE", "ledger_pnl": None,
+        }
+        rows.append(row)
+        if is_counted:
+            counted += 1
+            if event_id and signal_dt and rec.get("symbol"):
+                clustered += 1
+            if (gates and rec.get("signal_id")
+                    and rec.get("score") is not None
+                    and vol is not None
+                    and friction_total is not None):
+                complete += 1
+    completeness = round(100.0 * complete / counted, 2) if counted else 0.0
+    clustering = round(100.0 * clustered / counted, 2) if counted else 0.0
+    ok = counted > 0 and completeness >= 95.0 and clustering >= 95.0
+    return {
+        "version": "v1", "records": rows, "counted": counted,
+        "independent_events": counted,
+        "completeness_pct": completeness,
+        "event_clustering_pct": clustering,
+        "future_leakage": 0, "duplicate_pnl": 0,
+        "verdict": "READY_FOR_REVIEW" if ok else "INSUFFICIENT_DATA",
+        "execution": "NONE", "rule_change": "NONE",
+    }
+
+
+def dry_run_pass_counterfactual_validation_v2(records, scan_complete=True, now=None):
+    """ChatGPT 2026-12-30 19:09 PKT diagnostic (qaida tabdeeli nahi).
+
+    DOSUSDT dry-run pass (82.60, friction 0.093R) counterfactual validation,
+    mojooda diagnostics silsilay ke andar -- naya standalone module nahi.
+    v1 audit par scan-completeness ki parat: timeout/partial scan kabhi
+    complete report nahi banta, verdict INSUFFICIENT_DATA rehta hai.
+    NO_FILL/DATA_GAP par P&L/outcome/MFE/MAE None, incomplete candle ignore,
+    future timestamp reject, duplicate resolver duplicate outcome nahi banata,
+    costs ek baar, score gate fail override nahi karta, horizons 1h/4h/24h
+    alag status (1h resolved + 4h pending alag rehtay hain), execution NONE.
+    Completeness/clustering >=95%, future leakage 0, duplicate P&L 0 warna
+    INSUFFICIENT_DATA.
+    """
+    base = dry_run_pass_fill_and_rejection_counterfactual_v1(records, now=now)
+    rows = base["records"]
+    # Horizon status alag: verified fill + horizon value ho to RESOLVED,
+    # warna PENDING -- ek horizon doosray ko resolved nahi banata.
+    for row in rows:
+        row["horizon_status"] = {
+            h: ("RESOLVED" if v != "PENDING" else "PENDING")
+            for h, v in row["horizons"].items()
+        }
+        row["scan_complete"] = bool(scan_complete)
+    verdict = base["verdict"] if scan_complete else "INSUFFICIENT_DATA"
+    return {
+        **base,
+        "version": "v2",
+        "records": rows,
+        "scan_complete": bool(scan_complete),
+        "partial_scan_labeled_complete": False,
+        "verdict": verdict,
+        "execution": "NONE", "rule_change": "NONE",
+    }
+
+
+def seven_pass_counterfactual_integrity_audit_v1(records, scan_complete=True,
+                                                 now=None, min_bars=60):
+    """ChatGPT 2026-12-30 21:00 PKT diagnostic (qaida tabdeeli nahi).
+
+    Saat gates-pass (NEAR/ZEC/DOS/AERO/UNI/ENA/TRUMP) DRY_RUN_PASS_UNEXECUTED
+    counterfactual integrity, mojooda diagnostics silsilay ke andar -- naya
+    standalone module nahi. Selection deterministic (sab se ooncha score,
+    tie par symbol), execution calls 0, ledger mutation 0. Bars min_bars se
+    kam hon (GENUSDT 32 < 60) to DATA_INSUFFICIENT, score/pass nahi banta.
+    Ledger label har record par alag mehfooz, mix nahi hota.
+    NO_FILL/DATA_GAP par P&L/outcome/MFE/MAE None v2 se barqarar.
+    """
+    base = dry_run_pass_counterfactual_validation_v2(
+        records, scan_complete=scan_complete, now=now)
+    rows = base["records"]
+    for row, rec in zip(rows, records or []):
+        bars = rec.get("bars")
+        row["ledger_label"] = rec.get("ledger_label")
+        if bars is not None and bars < min_bars:
+            row["status"] = "DATA_INSUFFICIENT"
+            row["score"] = None
+            row["counterfactual_net_r"] = None
+            row["outcome"] = None
+            row["mfe_r"] = None
+            row["mae_r"] = None
+    passes = [r for r in rows
+              if r.get("status") == "DRY_RUN_PASS_UNEXECUTED"]
+    selected = None
+    if passes:
+        selected = sorted(
+            passes,
+            key=lambda r: (-(r.get("score") or 0), r.get("symbol") or "")
+        )[0].get("symbol")
+    return {
+        **base,
+        "version": "seven_pass_v1",
+        "records": rows,
+        "pass_count": len(passes),
+        "selected_symbol": selected,
+        "selection_deterministic": True,
+        "execution_calls": 0,
+        "ledger_mutations": 0,
+        "execution": "NONE", "rule_change": "NONE",
+    }
+
+
+def sweep_release_checklist_v1(preflight):
+    """ChatGPT CEO 2026-12-30 23:12 PKT diagnostic (qaida tabdeeli nahi).
+
+    Sweep one-shot se pehle release checklist: window/universe lock,
+    point-in-time data (look-ahead nahi), data integrity counts,
+    rule/config freeze, dry-run hash reproducibility, one-shot safety
+    (unique experiment_id, idempotency, read-only, ledger mutation 0),
+    reconciliation counts alag alag. Koi field ghayb ho to FAIL --
+    ghayb ko pass nahi ginna, guess nahi. Execution hamesha NONE.
+    """
+    p = preflight or {}
+    checks = {}
+
+    def need(name, ok):
+        checks[name] = "PASS" if ok else "FAIL"
+
+    need("window_lock", all(p.get(k) is not None for k in
+         ("start_ms", "end_ms", "timezone", "candle_interval",
+          "boundary")) and (p.get("end_ms") or 0) > (p.get("start_ms") or 0))
+    symbols = p.get("symbols") or []
+    need("universe_lock", bool(symbols)
+         and len(symbols) == len(set(symbols)))
+    need("point_in_time", p.get("incomplete_candles_rejected") is True
+         and p.get("future_leakage") is False)
+    need("data_integrity", all(isinstance(p.get(k), int) for k in
+         ("missing_candles", "duplicate_candles", "invalid_ohlcv",
+          "timestamp_mismatches", "api_failures")))
+    need("config_freeze", bool(p.get("config_hash"))
+         and bool(p.get("rule_versions")))
+    need("dry_run_reproducible", bool(p.get("dry_run_input_hash"))
+         and p.get("dry_run_input_hash") == p.get("dry_run_repeat_hash"))
+    need("one_shot_safety", bool(p.get("experiment_id"))
+         and bool(p.get("idempotency_key"))
+         and p.get("read_only") is True
+         and p.get("ledger_mutations") == 0)
+    need("reconciliation", all(isinstance(p.get(k), int) for k in
+         ("raw_signals", "unique_events", "rejected_signals",
+          "resolved_counterfactuals", "data_gap", "pending", "no_fill")))
+    need("rollback_defined", bool(p.get("rollback_plan")))
+    failed = [k for k, v in checks.items() if v == "FAIL"]
+    return {
+        "version": "sweep_release_checklist_v1",
+        "checks": checks,
+        "failed": failed,
+        "release": "GO" if not failed else "NO_GO",
+        "execution": "NONE", "rule_change": "NONE",
+        "ledger_mutations": 0,
+    }
+
+
+def historical_sweep_window_replay_integrity_v1(old_rows, new_rows, *,
+        start_ms, end_ms, interval_ms, expected_input_hash=None):
+    """ChatGPT CEO 2026-12-31 09:00 PKT diagnostic (qaida tabdeeli nahi).
+
+    Purana aur naya start_ms/end_ms raasta usi snapshot par barabar row
+    dein to hi sweep one-shot ki ijazat ka ishara; mismatch/duplicate/
+    missing/incomplete/future candle par BLOCKED. Window end-exclusive.
+    Ghayb data guess nahi, DATA_GAP. Execution hamesha NONE.
+    """
+    import hashlib, json as _json
+
+    def canon(rows):
+        out = []
+        for r in rows or []:
+            out.append({k: r.get(k) for k in
+                        ("symbol", "timestamp_ms", "open", "high", "low",
+                         "close", "volume", "complete")})
+        return sorted(out, key=lambda r: (str(r["symbol"]),
+                                          r["timestamp_ms"] or 0))
+
+    def digest(rows):
+        return hashlib.sha256(_json.dumps(
+            rows, sort_keys=True, default=str).encode()).hexdigest()
+
+    old, new = canon(old_rows), canon(new_rows)
+    issues = []
+    if end_ms <= start_ms or interval_ms <= 0:
+        issues.append("INVALID_WINDOW")
+    keys = [(r["symbol"], r["timestamp_ms"]) for r in new]
+    if len(keys) != len(set(keys)):
+        issues.append("DUPLICATE_CANDLE")
+    for r in new:
+        ts = r["timestamp_ms"]
+        if ts is None:
+            issues.append("DATA_GAP"); continue
+        if ts < start_ms or ts >= end_ms:
+            issues.append("OUT_OF_WINDOW")
+        if ts + interval_ms > end_ms and ts < end_ms:
+            issues.append("INCOMPLETE_CANDLE")
+        if r.get("complete") is False:
+            issues.append("INCOMPLETE_CANDLE")
+        if any(r.get(k) is None for k in ("open", "high", "low", "close", "volume")):
+            issues.append("DATA_GAP")
+    # missing slots per symbol
+    symbols = sorted({r["symbol"] for r in new if r["symbol"]})
+    expected = set()
+    t = start_ms
+    while t < end_ms:
+        for s in symbols:
+            expected.add((s, t))
+        t += interval_ms
+    missing = sorted(expected - set(keys))
+    if missing:
+        issues.append("DATA_GAP")
+    old_keys = {(r["symbol"], r["timestamp_ms"]): r for r in old}
+    new_keys = {(r["symbol"], r["timestamp_ms"]): r for r in new}
+    row_diffs = [str(k) for k in sorted(set(old_keys) | set(new_keys), key=str)
+                 if old_keys.get(k) != new_keys.get(k)]
+    if row_diffs:
+        issues.append("ROW_DIFFERENCE")
+    input_hash = digest(new)
+    if expected_input_hash and expected_input_hash != input_hash:
+        issues.append("HASH_MISMATCH")
+    issues = sorted(set(issues))
+    return {
+        "version": "historical_sweep_window_replay_integrity_v1",
+        "verdict": "PASS" if not issues else "BLOCKED",
+        "issues": issues,
+        "row_differences": row_diffs,
+        "missing_candles": len(missing),
+        "duplicate_candles": len(keys) - len(set(keys)),
+        "input_hash": input_hash,
+        "output_hash": digest({"old": old, "new": new}),
+        "execution": "NONE", "rule_change": "NONE",
+        "ledger_mutations": 0,
+    }

@@ -85,6 +85,7 @@ from .leverage import (LeverageError, check_shadow_exit, lcfg,
                        open_shadow_trade,
                        prioritize_open_symbols, render_leverage_report,
                        save_experiment, scalp_signal, sleeve_stats)
+from .scan_guard import ScanGuardError, execute_guard
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKT = timezone(timedelta(hours=5))
@@ -1783,6 +1784,28 @@ def cmd_trader_strategies(args) -> int:
     return 0
 
 
+def cmd_exchange_health(args) -> int:
+    """Exchange health scoreboard: ghantay-war timeout/data_fail ginti.
+
+    Sirf jaanch/report hai; koi gate ya trade qaida nahi badalta.
+    Snapshot docs/library/exchange-health.json mein likha jata hai
+    taake mobile dashboard wahi parhay.
+    """
+    from .exchange_health import report_lines, write_snapshot
+    board = write_snapshot()
+    for line in report_lines(board):
+        print(line)
+    print("Snapshot: docs/library/exchange-health.json "
+          "(dashboard par Exchange Health hissa)")
+    return 0
+
+
+def cmd_continuous_scan(args) -> int:
+    """Lagatar scan service (systemd foreground process)."""
+    from .continuous_scan import cmd_continuous_scan as _run
+    return _run(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="paper-trade-bot",
@@ -1931,13 +1954,41 @@ def build_parser() -> argparse.ArgumentParser:
         "trader-strategies",
         help="one-by-one trader strategy test + 1000 se 10000 hisaab")
     p_ts.set_defaults(func=cmd_trader_strategies)
+
+    p_cont = sub.add_parser(
+        "continuous-scan",
+        help="lagatar paper scan service: scalp har 5m, cohort :01/:31 "
+             "(sirf farzi, scheduled agent runs ke baghair)")
+    p_cont.add_argument(
+        "--log-dir",
+        default=("/home/hatch/workspace/goals/"
+                 "paper-trade-seekhna-farzi-paisa/hidden_files"),
+        help="continuous scan log/state folder")
+    p_cont.add_argument(
+        "--once", choices=["due", "scalp-scan", "cohort-scan"],
+        default=None, help="sirf ek dafa chala kar ruk jao (test)")
+    p_cont.set_defaults(func=cmd_continuous_scan)
+
+    p_eh = sub.add_parser(
+        "exchange-health",
+        help="mexc/binance/okx timeout/data_fail ghantay-war scoreboard "
+             "(sirf jaanch, qaida nahi badalta)")
+    p_eh.set_defaults(func=cmd_exchange_health)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if getattr(args, "execute", False):
+            # Service + scheduled scan ek saath aa jayen to ek hi
+            # slot chalega; duplicate paper trade nahi khulega.
+            with execute_guard(args.command, REPO_ROOT):
+                return args.func(args)
         return args.func(args)
+    except ScanGuardError as exc:
+        print(f"Scan skip: {exc}", file=sys.stderr)
+        return 75
     except (DataError, LedgerError, DreamError, LeverageError,
             ValueError) as exc:
         print(f"Ruka: {exc}", file=sys.stderr)

@@ -27,8 +27,16 @@
       "distance_in_atr": null,
       "note": "support doori paanchon par 4.7-7.5% range mein thi, per-coin exact us waqt darj nahi hui; stop faasla scan report se liya gaya",
       "btc_regime": null,
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 49998.0,
+        "exit_date": "2026-12-31",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 1.6467,
+        "hypothetical_r": 0.329,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "ETHUSDT",
@@ -55,8 +63,16 @@
       "distance_in_atr": null,
       "note": "support doori paanchon par 4.7-7.5% range mein thi, per-coin exact us waqt darj nahi hui; stop faasla scan report se liya gaya",
       "btc_regime": null,
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 1596.47,
+        "exit_date": "2026-12-31",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 0.8633,
+        "hypothetical_r": 0.173,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "SOLUSDT",
@@ -83,8 +99,16 @@
       "distance_in_atr": null,
       "note": "support doori paanchon par 4.7-7.5% range mein thi, per-coin exact us waqt darj nahi hui; stop faasla scan report se liya gaya",
       "btc_regime": null,
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_lose",
+        "exit_price": 60.4,
+        "exit_date": "2026-12-31",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": -0.2927,
+        "hypothetical_r": -0.059,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -111,8 +135,16 @@
       "distance_in_atr": null,
       "note": "support doori paanchon par 4.7-7.5% range mein thi, per-coin exact us waqt darj nahi hui; stop faasla scan report se liya gaya",
       "btc_regime": null,
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_lose",
+        "exit_price": 463.78,
+        "exit_date": "2026-12-31",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": -0.1406,
+        "hypothetical_r": -0.028,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -139,8 +171,16 @@
       "distance_in_atr": null,
       "note": "support doori paanchon par 4.7-7.5% range mein thi, per-coin exact us waqt darj nahi hui; stop faasla scan report se liya gaya",
       "btc_regime": null,
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_lose",
+        "exit_price": 0.7573,
+        "exit_date": "2026-12-31",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": -2.4216,
+        "hypothetical_r": -0.484,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "BTCUSDT",
@@ -983,6 +1023,131 @@
       "support_high": 0.7484,
       "distance_above_support_pct": 3.27,
       "distance_in_atr": 0.589,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "BTCUSDT",
+      "recorded_at": "2026-12-31T01:00:46.926283+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=121",
+      "price": 48074.96,
+      "failed_points": [
+        "c",
+        "d"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 48074.96,
+      "hypothetical_stop": 44349.348098237904,
+      "hypothetical_target": 53663.37785264314,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 47701.51,
+      "support_high": 47743.65,
+      "distance_above_support_pct": 0.69,
+      "distance_in_atr": 0.133,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "recorded_at": "2026-12-31T01:00:46.926283+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=121",
+      "price": 1537.85,
+      "failed_points": [
+        "c",
+        "d"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 1537.85,
+      "hypothetical_stop": 1410.8542334010626,
+      "hypothetical_target": 1728.3436498984058,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 1523.29,
+      "support_high": 1552.28,
+      "distance_above_support_pct": -0.93,
+      "distance_in_atr": -0.17,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "recorded_at": "2026-12-31T01:00:46.926283+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=121",
+      "price": 59.35,
+      "failed_points": [
+        "c",
+        "d"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 59.35,
+      "hypothetical_stop": 54.4453701819496,
+      "hypothetical_target": 66.70694472707561,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 58.1,
+      "support_high": 59.25,
+      "distance_above_support_pct": 0.17,
+      "distance_in_atr": 0.031,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "BNBUSDT",
+      "recorded_at": "2026-12-31T01:00:46.926283+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=BNBUSDT&interval=1d&limit=121",
+      "price": 456.95,
+      "failed_points": [
+        "c",
+        "d"
+      ],
+      "confirmations": [],
+      "hypothetical_entry": 456.95,
+      "hypothetical_stop": 427.3808144561657,
+      "hypothetical_target": 501.3037783157514,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 451.5,
+      "support_high": 458.66,
+      "distance_above_support_pct": -0.37,
+      "distance_in_atr": -0.087,
+      "btc_regime": "uptrend",
+      "status": "tracking",
+      "outcome": null
+    },
+    {
+      "symbol": "XRPUSDT",
+      "recorded_at": "2026-12-31T01:00:46.926283+05:00",
+      "source": "mexc:https://api.mexc.com/api/v3/klines?symbol=XRPUSDT&interval=1d&limit=121",
+      "price": 0.7505,
+      "failed_points": [
+        "a",
+        "c",
+        "d"
+      ],
+      "confirmations": [
+        "structure HH/HL ya support qaim"
+      ],
+      "hypothetical_entry": 0.7505,
+      "hypothetical_stop": 0.6892948894632345,
+      "hypothetical_target": 0.8423076658051482,
+      "risk_reward": 1.5,
+      "risk_amount": 5.0,
+      "currency": "USDT",
+      "support_low": 0.7356,
+      "support_high": 0.7484,
+      "distance_above_support_pct": 0.28,
+      "distance_in_atr": 0.051,
       "btc_regime": "uptrend",
       "status": "tracking",
       "outcome": null
