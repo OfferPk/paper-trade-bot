@@ -2,17 +2,17 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_hadaf": "Kharch ke baad musbat expectancy aur capital munafe mein; stop/target faasla MAE/MFE saboot se jaancha jaye.",
- "updated_at_pkt": "2027-01-01T21:27:43.019435+05:00",
+ "updated_at_pkt": "2027-01-01T21:51:28.305214+05:00",
  "groups": {
   "kul": {
-   "band_trade": 65,
+   "band_trade": 66,
    "win": 23,
-   "lose": 42,
-   "win_pct": 35.38,
-   "lose_pct": 64.62,
-   "net_pnl": -38.416211,
-   "costs": 20.682474,
-   "expectancy": -0.591019,
+   "lose": 43,
+   "win_pct": 34.85,
+   "lose_pct": 65.15,
+   "net_pnl": -39.440975,
+   "costs": 20.824325,
+   "expectancy": -0.597591,
    "mae_asal": {
     "ginti": 4,
     "ausat": 0.3124,
@@ -26,7 +26,7 @@
     "sab_se_zyada": 1.1034
    },
    "mae_hadd": {
-    "ginti": 39,
+    "ginti": 40,
     "ausat": 1.0,
     "median": 1.0,
     "sab_se_zyada": 1.0
@@ -38,15 +38,15 @@
     "sab_se_zyada": 2.5
    },
    "mae_maloom_nahi": 22,
-   "mfe_maloom_nahi": 39,
+   "mfe_maloom_nahi": 40,
    "giveback_r": {
     "ginti": 4,
     "ausat": 1.0447,
     "median": 0.906,
     "sab_se_zyada": 1.8547
    },
-   "target_r_ausat": 1.5308,
-   "nishan": "band 65 · sample ibtidai",
+   "target_r_ausat": 1.5379,
+   "nishan": "band 66 · sample ibtidai",
    "warning": null
   },
   "win": {
@@ -95,14 +95,14 @@
    "warning": "sample chhota, natija pakka nahi"
   },
   "lose": {
-   "band_trade": 42,
+   "band_trade": 43,
    "win": 0,
-   "lose": 42,
+   "lose": 43,
    "win_pct": 0.0,
    "lose_pct": 100.0,
-   "net_pnl": -60.310456,
-   "costs": 15.019824,
-   "expectancy": -1.435963,
+   "net_pnl": -61.33522,
+   "costs": 15.161675,
+   "expectancy": -1.4264,
    "mae_asal": {
     "ginti": 3,
     "ausat": 0.4066,
@@ -116,7 +116,7 @@
     "sab_se_zyada": 1.1034
    },
    "mae_hadd": {
-    "ginti": 39,
+    "ginti": 40,
     "ausat": 1.0,
     "median": 1.0,
     "sab_se_zyada": 1.0
@@ -128,26 +128,26 @@
     "sab_se_zyada": null
    },
    "mae_maloom_nahi": 0,
-   "mfe_maloom_nahi": 39,
+   "mfe_maloom_nahi": 40,
    "giveback_r": {
     "ginti": 3,
     "ausat": 1.2222,
     "median": 1.1701,
     "sab_se_zyada": 1.8547
    },
-   "target_r_ausat": 1.5,
-   "nishan": "band 42 · sample ibtidai",
+   "target_r_ausat": 1.5116,
+   "nishan": "band 43 · sample ibtidai",
    "warning": null
   },
   "stop_exit": {
-   "band_trade": 40,
+   "band_trade": 41,
    "win": 0,
-   "lose": 40,
+   "lose": 41,
    "win_pct": 0.0,
    "lose_pct": 100.0,
-   "net_pnl": -60.294663,
-   "costs": 15.009932,
-   "expectancy": -1.507367,
+   "net_pnl": -61.319427,
+   "costs": 15.151783,
+   "expectancy": -1.495596,
    "mae_asal": {
     "ginti": 1,
     "ausat": 0.3532,
@@ -161,7 +161,7 @@
     "sab_se_zyada": 0.8547
    },
    "mae_hadd": {
-    "ginti": 39,
+    "ginti": 40,
     "ausat": 1.0,
     "median": 1.0,
     "sab_se_zyada": 1.0
@@ -173,15 +173,15 @@
     "sab_se_zyada": null
    },
    "mae_maloom_nahi": 0,
-   "mfe_maloom_nahi": 39,
+   "mfe_maloom_nahi": 40,
    "giveback_r": {
     "ginti": 1,
     "ausat": 1.8547,
     "median": 1.8547,
     "sab_se_zyada": 1.8547
    },
-   "target_r_ausat": 1.5,
-   "nishan": "band 40 · sample ibtidai",
+   "target_r_ausat": 1.5122,
+   "nishan": "band 41 · sample ibtidai",
    "warning": null
   },
   "target_exit": {
@@ -370,14 +370,14 @@
   },
   "mae_1r_plus": {
    "label": "MAE 1R ya zyada",
-   "band_trade": 39,
+   "band_trade": 40,
    "win": 0,
-   "lose": 39,
+   "lose": 40,
    "win_pct": 0.0,
    "lose_pct": 100.0,
-   "net_pnl": -60.184883,
-   "costs": 15.000042,
-   "expectancy": -1.543202,
+   "net_pnl": -61.209647,
+   "costs": 15.141893,
+   "expectancy": -1.530241,
    "mae_asal": {
     "ginti": 0,
     "ausat": null,
@@ -391,7 +391,7 @@
     "sab_se_zyada": null
    },
    "mae_hadd": {
-    "ginti": 39,
+    "ginti": 40,
     "ausat": 1.0,
     "median": 1.0,
     "sab_se_zyada": 1.0
@@ -403,15 +403,15 @@
     "sab_se_zyada": null
    },
    "mae_maloom_nahi": 0,
-   "mfe_maloom_nahi": 39,
+   "mfe_maloom_nahi": 40,
    "giveback_r": {
     "ginti": 0,
     "ausat": null,
     "median": null,
     "sab_se_zyada": null
    },
-   "target_r_ausat": 1.5,
-   "nishan": "band 39 · sample ibtidai",
+   "target_r_ausat": 1.5125,
+   "nishan": "band 40 · sample ibtidai",
    "warning": null
   },
   "mae_maloom_nahi": {
@@ -542,6 +542,51 @@
    },
    "mae_maloom_nahi": 1,
    "mfe_maloom_nahi": 0,
+   "giveback_r": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_zyada": null
+   },
+   "target_r_ausat": 2.0,
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "cohort_30m": {
+   "band_trade": 1,
+   "win": 0,
+   "lose": 1,
+   "win_pct": 0.0,
+   "lose_pct": 100.0,
+   "net_pnl": -1.024764,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
+   "mae_asal": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_zyada": null
+   },
+   "mfe_asal": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_zyada": null
+   },
+   "mae_hadd": {
+    "ginti": 1,
+    "ausat": 1.0,
+    "median": 1.0,
+    "sab_se_zyada": 1.0
+   },
+   "mfe_hadd": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_zyada": null
+   },
+   "mae_maloom_nahi": 0,
+   "mfe_maloom_nahi": 1,
    "giveback_r": {
     "ginti": 0,
     "ausat": null,
@@ -2058,6 +2103,27 @@
    "paper_only": true
   },
   {
+   "source": "cohort_30m",
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "timeframe_minutes": 30,
+   "outcome": "lose",
+   "exit_kind": "stop",
+   "exit_reason": "stop",
+   "pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "mae_r": 1.0,
+   "mae_basis": "hadd_kam_az_kam",
+   "mfe_r": null,
+   "mfe_basis": "maloom_nahi",
+   "target_r": 2.0,
+   "exit_r": -1.0,
+   "realized_r": null,
+   "giveback_r": null,
+   "paper_only": true
+  },
+  {
    "source": "danger_skills",
    "symbol": "AEROUSDT",
    "direction": "long",
@@ -2102,14 +2168,14 @@
  ],
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 2,
+  "mirror_duplicate_chhoray": 3,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
    "leverage_100x": 15,
    "wallet_20": 12,
    "cohort_15m": 1,
-   "cohort_30m": 0,
+   "cohort_30m": 1,
    "cohort_60m": 0,
    "danger_skills": 2,
    "sympathy": 0,

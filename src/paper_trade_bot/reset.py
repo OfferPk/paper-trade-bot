@@ -48,9 +48,27 @@ from pathlib import Path
 PKT = timezone(timedelta(hours=5))
 ROTATION = (15, 30, 60)
 ROTATION_ANCHOR = datetime(2026, 12, 27, 13, 0, tzinfo=PKT)
-MARGIN = 20.0
+MARGIN = 20.0  # purana backtest baseline, tareekhi muqabla mehfooz
 LEVERAGE = 5.0
 NOTIONAL = MARGIN * LEVERAGE
+# Chief hukm 2027-01-01 21:44 PKT: "trade size barha do 50$ 100$ sy
+# trade lo taa k profit lose clearly pata chally". Agli live paper
+# entry margin 100 (50-100 range ka oopar wala sira), leverage 5x
+# wohi, notional 500. Gates/stop/target nahi badlay. Khuli trade
+# ka margin peeche se nahi badalta — exit trade ke apne margin/
+# notional par hota hai. Daily 10->100 sleeve apni had mein.
+LIVE_MARGIN = 100.0
+LIVE_NOTIONAL = LIVE_MARGIN * LEVERAGE
+
+
+def live_margin(config: dict | None = None) -> float:
+    """Nayi live entry margin, Chief range 50-100 ke andar lazmi."""
+    cfg = rcfg(config or {})
+    margin = float(cfg.get("margin", LIVE_MARGIN))
+    if not 50.0 <= margin <= 100.0:
+        raise ValueError(
+            f"live margin {margin} Chief range 50-100 se bahar hai")
+    return margin
 ROUND_TRIP_COST_PCT = (0.05 + 0.02) * 2  # taker+slippage dono taraf
 
 
@@ -778,8 +796,10 @@ def open_cohort_trade(cohorts: dict, signal: dict,
              "timeframe_label": f"{tf}m", "leverage": LEVERAGE,
              "entry": entry, "stop": float(signal["stop"]),
              "target": float(signal["target"]),
-             "liquidation_price": liq, "margin": MARGIN,
-             "notional": NOTIONAL, "opened_at": now.isoformat(),
+             "liquidation_price": liq, "margin": live_margin(config),
+             "notional": live_margin(config) * LEVERAGE,
+             "size_basis": "chief_2027-01-01_margin_50_100",
+             "opened_at": now.isoformat(),
              "entry_candle_open_time_ms": signal.get(
                  "candle_open_time_ms"),
              "entry_price_basis": signal.get("entry_price_basis",

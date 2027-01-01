@@ -391,7 +391,7 @@
     "cost_cap_multiple": 3.0,
     "stop_atr_multiplier": 1.5,
     "target_rr": 2.0,
-    "margin": 20.0,
+    "margin": 100.0,
     "leverage": 5,
     "flip_cooldown_minutes": 240,
     "revenge_cooldown_minutes": 120,
@@ -419,6 +419,7 @@
       "candidate_max_move_pct": 1.0,
       "candidate_max_leader_fraction": 0.35,
       "exhausted_move_pct": 2.0
-    }
+    },
+    "margin_note": "Chief hukm 2027-01-01 21:44 PKT trade size 50-100: agli cohort/danger/sympathy entry margin 100, leverage 5x wohi, notional 500. Gates/stop/target nahi badlay, khuli XRP margin20 peeche se nahi badla, daily 10->100 apni had mein. Sirf farzi paisa."
   }
 }

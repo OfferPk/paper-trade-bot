@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .indicators import correlation
-from .reset import (LEVERAGE, MARGIN, NOTIONAL, PKT, _indicators,
+from .reset import (LEVERAGE, LIVE_MARGIN, LIVE_NOTIONAL, PKT, _indicators,
                     check_cohort_exit, entry_checklist, rcfg,
                     save_cohorts, signal_at, summarize_cohort)
 
@@ -199,7 +199,8 @@ def open_trade(ledger, candidate, signal, now=None):
              "target": float(signal["target"]),
              "liquidation_price": entry * (
                  1.0 - sign * (100.0 / LEVERAGE - 0.5) / 100.0),
-             "margin": MARGIN, "notional": NOTIONAL,
+             "margin": LIVE_MARGIN, "notional": LIVE_NOTIONAL,
+             "size_basis": "chief_2027-01-01_margin_50_100",
              "opened_at": now.isoformat(),
              "entry_candle_open_time_ms": candidate.get(
                  "decision_candle_open_time_ms"),

@@ -1590,7 +1590,9 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                 print(f"EXIT {minutes}m {closed['symbol']} "
                       f"{closed['direction']} entry {closed['entry']:.6f} "
                       f"exit {closed['exit']:.6f} {closed['outcome']} "
-                      f"gross {closed['gross_pnl']:+.4f} costs "
+                      f"margin {closed.get('margin', 20):.2f} "
+                      f"{closed.get('leverage', 5):.0f}x gross "
+                      f"{closed['gross_pnl']:+.4f} costs "
                       f"{closed['costs']:.4f} net {closed['pnl']:+.4f} "
                       f"USDT ({closed['exit_reason']})")
             else:
@@ -1620,7 +1622,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
             sym_candles = fetch_tf(sym_trade["symbol"], int(sym_trade["timeframe_minutes"]))
             sym_closed = sympathy_check_exit(sympathy, sym_candles, now=now)
             if sym_closed:
-                print(f"EXIT sympathy {sym_closed['timeframe_minutes']}m {sym_closed['symbol']} {sym_closed['direction']} {sym_closed['outcome']} net {sym_closed['pnl']:+.4f} USDT ({sym_closed['exit_reason']})")
+                print(f"EXIT sympathy {sym_closed['timeframe_minutes']}m {sym_closed['symbol']} {sym_closed['direction']} {sym_closed['outcome']} margin {sym_closed.get('margin',20):.2f} {sym_closed.get('leverage',5):.0f}x net {sym_closed['pnl']:+.4f} USDT ({sym_closed['exit_reason']})")
         except DataError as exc:
             print(f"Sympathy khuli {sym_trade['symbol']}: data nahi ({exc})")
     if tf is None:
@@ -1720,7 +1722,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
             if dec["approved"]:
                 sym_opened = sympathy_open(sympathy, dec["candidate"], dec["signal"], now=now)
                 if sym_opened:
-                    print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin 20 5x")
+                    print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin {sym_opened['margin']:.2f} {sym_opened['leverage']:.0f}x notional {sym_opened['notional']:.2f}")
                 break
     print(sympathy_line(sympathy, sym_found, sym_decisions))
     for dec in sym_decisions:
@@ -1738,7 +1740,11 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                 entry=(dec.get("signal") or {}).get("entry"),
                 detail="sympathy candidate shadow signal")
     danger_path=str(REPO_ROOT/"data"/"danger_skills.json"); danger=load_danger(danger_path)
+    _danger_closed_before=len(danger.get("closed_trades",[]))
     danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now,live_prices=live_by_symbol)
+    if len(danger.get("closed_trades",[]))>_danger_closed_before:
+        _dc=danger["closed_trades"][-1]
+        print(f"EXIT danger-skill {_dc['timeframe_minutes']}m {_dc['symbol']} {_dc['direction']} {_dc['outcome']} margin {_dc.get('margin',20):.2f} {_dc.get('leverage',5):.0f}x gross {_dc['gross_pnl']:+.4f} costs {_dc['costs']:.4f} net {_dc['pnl']:+.4f} USDT ({_dc['exit_reason']})")
     for found in danger_found:
         candles = candles_by_symbol.get(found["symbol"]) or []
         # Danger signal aakhri band candle par banta hai (fetch
@@ -1773,7 +1779,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                                 now=now)
         except Exception:
             pass
-    if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} shadow farzi")
+    if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} margin {danger_opened['margin']:.2f} {danger_opened['leverage']:.0f}x notional {danger_opened['notional']:.2f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
     portfolio=sync_portfolio(load_portfolio(),danger,now=now); print(portfolio_line(portfolio))
@@ -1791,7 +1797,9 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                 print(f"ENTRY {tf}m {opened['symbol']} "
                       f"{opened['direction']} entry "
                       f"{opened['entry']:.6f} stop {opened['stop']:.6f} "
-                      f"target {opened['target']:.6f} margin 20 5x "
+                      f"target {opened['target']:.6f} margin "
+                      f"{opened['margin']:.2f} {opened['leverage']:.0f}x "
+                      f"notional {opened['notional']:.2f} "
                       f"wajah trend+pullback reclaim volume>=3")
                 # Daily-target wohi signal, alag ledger/ginti
                 dopened = open_daily_trade(daily, sig, closed_all,

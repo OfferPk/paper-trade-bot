@@ -1,14 +1,14 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, coin ban/qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T21:24:11.740772+05:00",
+ "updated_at_pkt": "2027-01-01T21:50:34.579983+05:00",
  "kul": {
   "coin": 82,
-  "band": 65,
+  "band": 66,
   "win": 23,
-  "lose": 42,
-  "net_pnl": -38.416211,
-  "costs": 20.682474,
+  "lose": 43,
+  "net_pnl": -39.440975,
+  "costs": 20.824325,
   "rukay_signal_unique": 863
  },
  "repeat_offender_top10": [
@@ -27,10 +27,10 @@
    "ausat_jeet": 2.304431,
    "ausat_haar": -1.716183,
    "profit_factor": 0.4476,
-   "kul_nuqsan_ka_hissa_pct": 17.1,
+   "kul_nuqsan_ka_hissa_pct": 16.8,
    "rukay_signal": 32,
    "kul_rukay_ka_hissa_pct": 3.7,
-   "offender_score": 20.8,
+   "offender_score": 20.5,
    "wajah_category_wise": {
     "volume": 10,
     "cost_fees": 10,
@@ -96,10 +96,10 @@
    "ausat_jeet": null,
    "ausat_haar": -4.59893,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 15.3,
+   "kul_nuqsan_ka_hissa_pct": 15.0,
    "rukay_signal": 17,
    "kul_rukay_ka_hissa_pct": 2.0,
-   "offender_score": 17.3,
+   "offender_score": 17.0,
    "wajah_category_wise": {
     "deegar": 7,
     "cost_fees": 6,
@@ -158,10 +158,10 @@
    "ausat_jeet": 0.225989,
    "ausat_haar": -5.123921,
    "profit_factor": 0.0221,
-   "kul_nuqsan_ka_hissa_pct": 17.0,
+   "kul_nuqsan_ka_hissa_pct": 16.7,
    "rukay_signal": 2,
    "kul_rukay_ka_hissa_pct": 0.2,
-   "offender_score": 17.2,
+   "offender_score": 16.9,
    "wajah_category_wise": {
     "liquidation_stop": 2,
     "rozana_hadd": 1
@@ -214,10 +214,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.308913,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.7,
+   "kul_nuqsan_ka_hissa_pct": 8.5,
    "rukay_signal": 37,
    "kul_rukay_ka_hissa_pct": 4.3,
-   "offender_score": 13.0,
+   "offender_score": 12.8,
    "wajah_category_wise": {
     "cohort_gates": 21,
     "cost_fees": 12,
@@ -277,10 +277,10 @@
    "ausat_jeet": 1.386348,
    "ausat_haar": -5.146639,
    "profit_factor": 1.6162,
-   "kul_nuqsan_ka_hissa_pct": 8.5,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 30,
    "kul_rukay_ka_hissa_pct": 3.5,
-   "offender_score": 12.0,
+   "offender_score": 11.9,
    "wajah_category_wise": {
     "rozana_hadd": 15,
     "cost_fees": 13,
@@ -324,6 +324,65 @@
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
+   "symbol": "NEARUSDT",
+   "band": 3,
+   "win": 0,
+   "lose": 3,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -4.778393,
+   "gross_pnl": -3.244514,
+   "costs": 1.533879,
+   "expectancy": -1.592798,
+   "ausat_jeet": null,
+   "ausat_haar": -1.592798,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 7.8,
+   "rukay_signal": 28,
+   "kul_rukay_ka_hissa_pct": 3.2,
+   "offender_score": 11.0,
+   "wajah_category_wise": {
+    "cost_fees": 21,
+    "rozana_hadd": 14,
+    "khuli_trade_capacity": 5
+   },
+   "top_wajah": [
+    {
+     "wajah": "rozana trade hadd poori",
+     "ginti": 14
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 6
+    },
+    {
+     "wajah": "pehle se khuli trade hai",
+     "ginti": 4
+    }
+   ],
+   "source_wise_band": {
+    "challenge_10_to_100": 1,
+    "leverage_100x": 1,
+    "wallet_20": 1
+   },
+   "source_wise_rukay": {
+    "wallet_20": 19,
+    "leverage": 9,
+    "challenge_capacity": 1
+   },
+   "direction_wise_band": {
+    "long": 3
+   },
+   "timeframe_wise_band": {
+    "5": 2,
+    "60": 1
+   },
+   "aakhri_ruka_signal_at": "2026-12-27T11:45:06.359899+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "bar_bar_rukta_ishara"
+  },
+  {
    "symbol": "CRVUSDT",
    "band": 2,
    "win": 1,
@@ -338,10 +397,10 @@
    "ausat_jeet": 1.908144,
    "ausat_haar": -4.442435,
    "profit_factor": 0.4295,
-   "kul_nuqsan_ka_hissa_pct": 7.4,
+   "kul_nuqsan_ka_hissa_pct": 7.2,
    "rukay_signal": 33,
    "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 11.2,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "rozana_hadd": 10,
     "cohort_gates": 9,
@@ -388,65 +447,6 @@
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
-   "symbol": "NEARUSDT",
-   "band": 3,
-   "win": 0,
-   "lose": 3,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": 0.0,
-   "net_pnl": -4.778393,
-   "gross_pnl": -3.244514,
-   "costs": 1.533879,
-   "expectancy": -1.592798,
-   "ausat_jeet": null,
-   "ausat_haar": -1.592798,
-   "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 7.9,
-   "rukay_signal": 28,
-   "kul_rukay_ka_hissa_pct": 3.2,
-   "offender_score": 11.1,
-   "wajah_category_wise": {
-    "cost_fees": 21,
-    "rozana_hadd": 14,
-    "khuli_trade_capacity": 5
-   },
-   "top_wajah": [
-    {
-     "wajah": "rozana trade hadd poori",
-     "ginti": 14
-    },
-    {
-     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
-     "ginti": 6
-    },
-    {
-     "wajah": "pehle se khuli trade hai",
-     "ginti": 4
-    }
-   ],
-   "source_wise_band": {
-    "challenge_10_to_100": 1,
-    "leverage_100x": 1,
-    "wallet_20": 1
-   },
-   "source_wise_rukay": {
-    "wallet_20": 19,
-    "leverage": 9,
-    "challenge_capacity": 1
-   },
-   "direction_wise_band": {
-    "long": 3
-   },
-   "timeframe_wise_band": {
-    "5": 2,
-    "60": 1
-   },
-   "aakhri_ruka_signal_at": "2026-12-27T11:45:06.359899+05:00",
-   "sample_halat": "kam_sample",
-   "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
    "symbol": "ZBCNUSDT",
    "band": 1,
    "win": 0,
@@ -461,10 +461,10 @@
    "ausat_jeet": null,
    "ausat_haar": -5.17358,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.6,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 5,
    "kul_rukay_ka_hissa_pct": 0.6,
-   "offender_score": 9.2,
+   "offender_score": 9.0,
    "wajah_category_wise": {
     "cross_exchange_tasdeeq": 2,
     "deegar": 2,
@@ -504,6 +504,67 @@
    "aakhri_ruka_signal_at": "2026-12-26T04:10:20.367037+05:00",
    "sample_halat": "kam_sample",
    "repeat_ishara": "aam"
+  },
+  {
+   "symbol": "LINKUSDT",
+   "band": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
+   "ausat_jeet": null,
+   "ausat_haar": -1.024764,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 1.7,
+   "rukay_signal": 33,
+   "kul_rukay_ka_hissa_pct": 3.8,
+   "offender_score": 5.5,
+   "wajah_category_wise": {
+    "cost_fees": 16,
+    "cohort_gates": 16,
+    "rozana_hadd": 8,
+    "deegar": 6,
+    "volume": 4,
+    "cross_exchange_tasdeeq": 2,
+    "khuli_trade_capacity": 2
+   },
+   "top_wajah": [
+    {
+     "wajah": "maujooda cohort gates pass nahi — no trade",
+     "ginti": 16
+    },
+    {
+     "wajah": "rozana trade hadd poori",
+     "ginti": 8
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 6
+    }
+   ],
+   "source_wise_band": {
+    "cohort_30m": 1
+   },
+   "source_wise_rukay": {
+    "sympathy": 16,
+    "wallet_20": 11,
+    "challenge": 6,
+    "leverage": 1
+   },
+   "direction_wise_band": {
+    "short": 1
+   },
+   "timeframe_wise_band": {
+    "30": 1
+   },
+   "aakhri_ruka_signal_at": "2027-01-01T17:31:04.721859+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
    "symbol": "SOLUSDT",
@@ -559,60 +620,6 @@
    "aakhri_ruka_signal_at": "2027-01-01T18:31:21.501392+05:00",
    "sample_halat": "band_trade_nahi",
    "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
-   "symbol": "BNBUSDT",
-   "band": 0,
-   "win": 0,
-   "lose": 0,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": null,
-   "net_pnl": 0,
-   "gross_pnl": 0,
-   "costs": 0,
-   "expectancy": null,
-   "ausat_jeet": null,
-   "ausat_haar": null,
-   "profit_factor": null,
-   "kul_nuqsan_ka_hissa_pct": 0.0,
-   "rukay_signal": 45,
-   "kul_rukay_ka_hissa_pct": 5.2,
-   "offender_score": 5.2,
-   "wajah_category_wise": {
-    "cohort_gates": 26,
-    "cost_fees": 19,
-    "deegar": 9,
-    "volume": 6,
-    "rozana_hadd": 5,
-    "cross_exchange_tasdeeq": 2
-   },
-   "top_wajah": [
-    {
-     "wajah": "maujooda cohort gates pass nahi — no trade",
-     "ginti": 26
-    },
-    {
-     "wajah": "MACD histogram musbat lekin kam ho raha hai",
-     "ginti": 5
-    },
-    {
-     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
-     "ginti": 5
-    }
-   ],
-   "source_wise_band": {},
-   "source_wise_rukay": {
-    "sympathy": 26,
-    "challenge": 9,
-    "wallet_20": 6,
-    "leverage": 5
-   },
-   "direction_wise_band": {},
-   "timeframe_wise_band": {},
-   "aakhri_ruka_signal_at": "2027-01-01T18:31:21.501392+05:00",
-   "sample_halat": "band_trade_nahi",
-   "repeat_ishara": "bar_bar_rukta_ishara"
   }
  ],
  "sab_se_zyada_nuqsan_top10": [
@@ -631,10 +638,10 @@
    "ausat_jeet": 0.225989,
    "ausat_haar": -5.123921,
    "profit_factor": 0.0221,
-   "kul_nuqsan_ka_hissa_pct": 17.0,
+   "kul_nuqsan_ka_hissa_pct": 16.7,
    "rukay_signal": 2,
    "kul_rukay_ka_hissa_pct": 0.2,
-   "offender_score": 17.2,
+   "offender_score": 16.9,
    "wajah_category_wise": {
     "liquidation_stop": 2,
     "rozana_hadd": 1
@@ -687,10 +694,10 @@
    "ausat_jeet": null,
    "ausat_haar": -4.59893,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 15.3,
+   "kul_nuqsan_ka_hissa_pct": 15.0,
    "rukay_signal": 17,
    "kul_rukay_ka_hissa_pct": 2.0,
-   "offender_score": 17.3,
+   "offender_score": 17.0,
    "wajah_category_wise": {
     "deegar": 7,
     "cost_fees": 6,
@@ -749,10 +756,10 @@
    "ausat_jeet": 2.304431,
    "ausat_haar": -1.716183,
    "profit_factor": 0.4476,
-   "kul_nuqsan_ka_hissa_pct": 17.1,
+   "kul_nuqsan_ka_hissa_pct": 16.8,
    "rukay_signal": 32,
    "kul_rukay_ka_hissa_pct": 3.7,
-   "offender_score": 20.8,
+   "offender_score": 20.5,
    "wajah_category_wise": {
     "volume": 10,
     "cost_fees": 10,
@@ -818,10 +825,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.308913,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.7,
+   "kul_nuqsan_ka_hissa_pct": 8.5,
    "rukay_signal": 37,
    "kul_rukay_ka_hissa_pct": 4.3,
-   "offender_score": 13.0,
+   "offender_score": 12.8,
    "wajah_category_wise": {
     "cohort_gates": 21,
     "cost_fees": 12,
@@ -881,10 +888,10 @@
    "ausat_jeet": null,
    "ausat_haar": -5.17358,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.6,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 5,
    "kul_rukay_ka_hissa_pct": 0.6,
-   "offender_score": 9.2,
+   "offender_score": 9.0,
    "wajah_category_wise": {
     "cross_exchange_tasdeeq": 2,
     "deegar": 2,
@@ -940,10 +947,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.592798,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 7.9,
+   "kul_nuqsan_ka_hissa_pct": 7.8,
    "rukay_signal": 28,
    "kul_rukay_ka_hissa_pct": 3.2,
-   "offender_score": 11.1,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "cost_fees": 21,
     "rozana_hadd": 14,
@@ -999,10 +1006,10 @@
    "ausat_jeet": 1.908144,
    "ausat_haar": -4.442435,
    "profit_factor": 0.4295,
-   "kul_nuqsan_ka_hissa_pct": 7.4,
+   "kul_nuqsan_ka_hissa_pct": 7.2,
    "rukay_signal": 33,
    "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 11.2,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "rozana_hadd": 10,
     "cohort_gates": 9,
@@ -1045,6 +1052,67 @@
     "15": 1
    },
    "aakhri_ruka_signal_at": "2026-12-31T18:31:15.658624+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "bar_bar_rukta_ishara"
+  },
+  {
+   "symbol": "LINKUSDT",
+   "band": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
+   "ausat_jeet": null,
+   "ausat_haar": -1.024764,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 1.7,
+   "rukay_signal": 33,
+   "kul_rukay_ka_hissa_pct": 3.8,
+   "offender_score": 5.5,
+   "wajah_category_wise": {
+    "cost_fees": 16,
+    "cohort_gates": 16,
+    "rozana_hadd": 8,
+    "deegar": 6,
+    "volume": 4,
+    "cross_exchange_tasdeeq": 2,
+    "khuli_trade_capacity": 2
+   },
+   "top_wajah": [
+    {
+     "wajah": "maujooda cohort gates pass nahi — no trade",
+     "ginti": 16
+    },
+    {
+     "wajah": "rozana trade hadd poori",
+     "ginti": 8
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 6
+    }
+   ],
+   "source_wise_band": {
+    "cohort_30m": 1
+   },
+   "source_wise_rukay": {
+    "sympathy": 16,
+    "wallet_20": 11,
+    "challenge": 6,
+    "leverage": 1
+   },
+   "direction_wise_band": {
+    "short": 1
+   },
+   "timeframe_wise_band": {
+    "30": 1
+   },
+   "aakhri_ruka_signal_at": "2027-01-01T17:31:04.721859+05:00",
    "sample_halat": "kam_sample",
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
@@ -1166,60 +1234,6 @@
    "aakhri_ruka_signal_at": "2026-12-27T10:24:35.701751+05:00",
    "sample_halat": "kam_sample",
    "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
-   "symbol": "RIVERUSDT",
-   "band": 1,
-   "win": 0,
-   "lose": 1,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": 0.0,
-   "net_pnl": -0.541448,
-   "gross_pnl": -0.473341,
-   "costs": 0.068107,
-   "expectancy": -0.541448,
-   "ausat_jeet": null,
-   "ausat_haar": -0.541448,
-   "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 0.9,
-   "rukay_signal": 3,
-   "kul_rukay_ka_hissa_pct": 0.3,
-   "offender_score": 1.2,
-   "wajah_category_wise": {
-    "deegar": 3,
-    "volume": 3
-   },
-   "top_wajah": [
-    {
-     "wajah": "scout shart: volume 2 guna se kam, eligible nahi",
-     "ginti": 3
-    },
-    {
-     "wajah": "qeemat POC andazay se 3% se zyada oopar",
-     "ginti": 3
-    },
-    {
-     "wajah": "scout_volume",
-     "ginti": 2
-    }
-   ],
-   "source_wise_band": {
-    "leverage_50x": 1
-   },
-   "source_wise_rukay": {
-    "challenge": 3,
-    "challenge_scout_volume": 2
-   },
-   "direction_wise_band": {
-    "long": 1
-   },
-   "timeframe_wise_band": {
-    "5": 1
-   },
-   "aakhri_ruka_signal_at": "2026-12-25T03:58:07.445834+05:00",
-   "sample_halat": "kam_sample",
-   "repeat_ishara": "aam"
   }
  ],
  "sab_se_zyada_rukay_top10": [
@@ -1461,10 +1475,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.308913,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.7,
+   "kul_nuqsan_ka_hissa_pct": 8.5,
    "rukay_signal": 37,
    "kul_rukay_ka_hissa_pct": 4.3,
-   "offender_score": 13.0,
+   "offender_score": 12.8,
    "wajah_category_wise": {
     "cohort_gates": 21,
     "cost_fees": 12,
@@ -1524,10 +1538,10 @@
    "ausat_jeet": 1.908144,
    "ausat_haar": -4.442435,
    "profit_factor": 0.4295,
-   "kul_nuqsan_ka_hissa_pct": 7.4,
+   "kul_nuqsan_ka_hissa_pct": 7.2,
    "rukay_signal": 33,
    "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 11.2,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "rozana_hadd": 10,
     "cohort_gates": 9,
@@ -1575,23 +1589,23 @@
   },
   {
    "symbol": "LINKUSDT",
-   "band": 0,
+   "band": 1,
    "win": 0,
-   "lose": 0,
+   "lose": 1,
    "breakeven": 0,
    "liquidation": 0,
-   "win_ratio_pct": null,
-   "net_pnl": 0,
-   "gross_pnl": 0,
-   "costs": 0,
-   "expectancy": null,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
    "ausat_jeet": null,
-   "ausat_haar": null,
-   "profit_factor": null,
-   "kul_nuqsan_ka_hissa_pct": 0.0,
+   "ausat_haar": -1.024764,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 1.7,
    "rukay_signal": 33,
    "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 3.8,
+   "offender_score": 5.5,
    "wajah_category_wise": {
     "cost_fees": 16,
     "cohort_gates": 16,
@@ -1615,17 +1629,23 @@
      "ginti": 6
     }
    ],
-   "source_wise_band": {},
+   "source_wise_band": {
+    "cohort_30m": 1
+   },
    "source_wise_rukay": {
     "sympathy": 16,
     "wallet_20": 11,
     "challenge": 6,
     "leverage": 1
    },
-   "direction_wise_band": {},
-   "timeframe_wise_band": {},
+   "direction_wise_band": {
+    "short": 1
+   },
+   "timeframe_wise_band": {
+    "30": 1
+   },
    "aakhri_ruka_signal_at": "2027-01-01T17:31:04.721859+05:00",
-   "sample_halat": "band_trade_nahi",
+   "sample_halat": "kam_sample",
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
@@ -1643,10 +1663,10 @@
    "ausat_jeet": 2.304431,
    "ausat_haar": -1.716183,
    "profit_factor": 0.4476,
-   "kul_nuqsan_ka_hissa_pct": 17.1,
+   "kul_nuqsan_ka_hissa_pct": 16.8,
    "rukay_signal": 32,
    "kul_rukay_ka_hissa_pct": 3.7,
-   "offender_score": 20.8,
+   "offender_score": 20.5,
    "wajah_category_wise": {
     "volume": 10,
     "cost_fees": 10,
@@ -1712,10 +1732,10 @@
    "ausat_jeet": 1.386348,
    "ausat_haar": -5.146639,
    "profit_factor": 1.6162,
-   "kul_nuqsan_ka_hissa_pct": 8.5,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 30,
    "kul_rukay_ka_hissa_pct": 3.5,
-   "offender_score": 12.0,
+   "offender_score": 11.9,
    "wajah_category_wise": {
     "rozana_hadd": 15,
     "cost_fees": 13,
@@ -1773,10 +1793,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.592798,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 7.9,
+   "kul_nuqsan_ka_hissa_pct": 7.8,
    "rukay_signal": 28,
    "kul_rukay_ka_hissa_pct": 3.2,
-   "offender_score": 11.1,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "cost_fees": 21,
     "rozana_hadd": 14,
@@ -1834,10 +1854,10 @@
    "ausat_jeet": 2.304431,
    "ausat_haar": -1.716183,
    "profit_factor": 0.4476,
-   "kul_nuqsan_ka_hissa_pct": 17.1,
+   "kul_nuqsan_ka_hissa_pct": 16.8,
    "rukay_signal": 32,
    "kul_rukay_ka_hissa_pct": 3.7,
-   "offender_score": 20.8,
+   "offender_score": 20.5,
    "wajah_category_wise": {
     "volume": 10,
     "cost_fees": 10,
@@ -1903,10 +1923,10 @@
    "ausat_jeet": null,
    "ausat_haar": -4.59893,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 15.3,
+   "kul_nuqsan_ka_hissa_pct": 15.0,
    "rukay_signal": 17,
    "kul_rukay_ka_hissa_pct": 2.0,
-   "offender_score": 17.3,
+   "offender_score": 17.0,
    "wajah_category_wise": {
     "deegar": 7,
     "cost_fees": 6,
@@ -1965,10 +1985,10 @@
    "ausat_jeet": 0.225989,
    "ausat_haar": -5.123921,
    "profit_factor": 0.0221,
-   "kul_nuqsan_ka_hissa_pct": 17.0,
+   "kul_nuqsan_ka_hissa_pct": 16.7,
    "rukay_signal": 2,
    "kul_rukay_ka_hissa_pct": 0.2,
-   "offender_score": 17.2,
+   "offender_score": 16.9,
    "wajah_category_wise": {
     "liquidation_stop": 2,
     "rozana_hadd": 1
@@ -2021,10 +2041,10 @@
    "ausat_jeet": null,
    "ausat_haar": -1.308913,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.7,
+   "kul_nuqsan_ka_hissa_pct": 8.5,
    "rukay_signal": 37,
    "kul_rukay_ka_hissa_pct": 4.3,
-   "offender_score": 13.0,
+   "offender_score": 12.8,
    "wajah_category_wise": {
     "cohort_gates": 21,
     "cost_fees": 12,
@@ -2084,10 +2104,10 @@
    "ausat_jeet": 1.386348,
    "ausat_haar": -5.146639,
    "profit_factor": 1.6162,
-   "kul_nuqsan_ka_hissa_pct": 8.5,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 30,
    "kul_rukay_ka_hissa_pct": 3.5,
-   "offender_score": 12.0,
+   "offender_score": 11.9,
    "wajah_category_wise": {
     "rozana_hadd": 15,
     "cost_fees": 13,
@@ -2131,6 +2151,65 @@
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
+   "symbol": "NEARUSDT",
+   "band": 3,
+   "win": 0,
+   "lose": 3,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -4.778393,
+   "gross_pnl": -3.244514,
+   "costs": 1.533879,
+   "expectancy": -1.592798,
+   "ausat_jeet": null,
+   "ausat_haar": -1.592798,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 7.8,
+   "rukay_signal": 28,
+   "kul_rukay_ka_hissa_pct": 3.2,
+   "offender_score": 11.0,
+   "wajah_category_wise": {
+    "cost_fees": 21,
+    "rozana_hadd": 14,
+    "khuli_trade_capacity": 5
+   },
+   "top_wajah": [
+    {
+     "wajah": "rozana trade hadd poori",
+     "ginti": 14
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 6
+    },
+    {
+     "wajah": "pehle se khuli trade hai",
+     "ginti": 4
+    }
+   ],
+   "source_wise_band": {
+    "challenge_10_to_100": 1,
+    "leverage_100x": 1,
+    "wallet_20": 1
+   },
+   "source_wise_rukay": {
+    "wallet_20": 19,
+    "leverage": 9,
+    "challenge_capacity": 1
+   },
+   "direction_wise_band": {
+    "long": 3
+   },
+   "timeframe_wise_band": {
+    "5": 2,
+    "60": 1
+   },
+   "aakhri_ruka_signal_at": "2026-12-27T11:45:06.359899+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "bar_bar_rukta_ishara"
+  },
+  {
    "symbol": "CRVUSDT",
    "band": 2,
    "win": 1,
@@ -2145,10 +2224,10 @@
    "ausat_jeet": 1.908144,
    "ausat_haar": -4.442435,
    "profit_factor": 0.4295,
-   "kul_nuqsan_ka_hissa_pct": 7.4,
+   "kul_nuqsan_ka_hissa_pct": 7.2,
    "rukay_signal": 33,
    "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 11.2,
+   "offender_score": 11.0,
    "wajah_category_wise": {
     "rozana_hadd": 10,
     "cohort_gates": 9,
@@ -2195,65 +2274,6 @@
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
-   "symbol": "NEARUSDT",
-   "band": 3,
-   "win": 0,
-   "lose": 3,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": 0.0,
-   "net_pnl": -4.778393,
-   "gross_pnl": -3.244514,
-   "costs": 1.533879,
-   "expectancy": -1.592798,
-   "ausat_jeet": null,
-   "ausat_haar": -1.592798,
-   "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 7.9,
-   "rukay_signal": 28,
-   "kul_rukay_ka_hissa_pct": 3.2,
-   "offender_score": 11.1,
-   "wajah_category_wise": {
-    "cost_fees": 21,
-    "rozana_hadd": 14,
-    "khuli_trade_capacity": 5
-   },
-   "top_wajah": [
-    {
-     "wajah": "rozana trade hadd poori",
-     "ginti": 14
-    },
-    {
-     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 5.0 guna se kam hai — fees edge kha jayengi, reject",
-     "ginti": 6
-    },
-    {
-     "wajah": "pehle se khuli trade hai",
-     "ginti": 4
-    }
-   ],
-   "source_wise_band": {
-    "challenge_10_to_100": 1,
-    "leverage_100x": 1,
-    "wallet_20": 1
-   },
-   "source_wise_rukay": {
-    "wallet_20": 19,
-    "leverage": 9,
-    "challenge_capacity": 1
-   },
-   "direction_wise_band": {
-    "long": 3
-   },
-   "timeframe_wise_band": {
-    "5": 2,
-    "60": 1
-   },
-   "aakhri_ruka_signal_at": "2026-12-27T11:45:06.359899+05:00",
-   "sample_halat": "kam_sample",
-   "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
    "symbol": "ZBCNUSDT",
    "band": 1,
    "win": 0,
@@ -2268,10 +2288,10 @@
    "ausat_jeet": null,
    "ausat_haar": -5.17358,
    "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 8.6,
+   "kul_nuqsan_ka_hissa_pct": 8.4,
    "rukay_signal": 5,
    "kul_rukay_ka_hissa_pct": 0.6,
-   "offender_score": 9.2,
+   "offender_score": 9.0,
    "wajah_category_wise": {
     "cross_exchange_tasdeeq": 2,
     "deegar": 2,
@@ -2311,6 +2331,67 @@
    "aakhri_ruka_signal_at": "2026-12-26T04:10:20.367037+05:00",
    "sample_halat": "kam_sample",
    "repeat_ishara": "aam"
+  },
+  {
+   "symbol": "LINKUSDT",
+   "band": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
+   "ausat_jeet": null,
+   "ausat_haar": -1.024764,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 1.7,
+   "rukay_signal": 33,
+   "kul_rukay_ka_hissa_pct": 3.8,
+   "offender_score": 5.5,
+   "wajah_category_wise": {
+    "cost_fees": 16,
+    "cohort_gates": 16,
+    "rozana_hadd": 8,
+    "deegar": 6,
+    "volume": 4,
+    "cross_exchange_tasdeeq": 2,
+    "khuli_trade_capacity": 2
+   },
+   "top_wajah": [
+    {
+     "wajah": "maujooda cohort gates pass nahi — no trade",
+     "ginti": 16
+    },
+    {
+     "wajah": "rozana trade hadd poori",
+     "ginti": 8
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 6
+    }
+   ],
+   "source_wise_band": {
+    "cohort_30m": 1
+   },
+   "source_wise_rukay": {
+    "sympathy": 16,
+    "wallet_20": 11,
+    "challenge": 6,
+    "leverage": 1
+   },
+   "direction_wise_band": {
+    "short": 1
+   },
+   "timeframe_wise_band": {
+    "30": 1
+   },
+   "aakhri_ruka_signal_at": "2027-01-01T17:31:04.721859+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
    "symbol": "SOLUSDT",
@@ -2598,61 +2679,6 @@
    },
    "aakhri_ruka_signal_at": "2026-12-31T23:01:21.240680+05:00",
    "sample_halat": "ibtidai_sample",
-   "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
-   "symbol": "LINKUSDT",
-   "band": 0,
-   "win": 0,
-   "lose": 0,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": null,
-   "net_pnl": 0,
-   "gross_pnl": 0,
-   "costs": 0,
-   "expectancy": null,
-   "ausat_jeet": null,
-   "ausat_haar": null,
-   "profit_factor": null,
-   "kul_nuqsan_ka_hissa_pct": 0.0,
-   "rukay_signal": 33,
-   "kul_rukay_ka_hissa_pct": 3.8,
-   "offender_score": 3.8,
-   "wajah_category_wise": {
-    "cost_fees": 16,
-    "cohort_gates": 16,
-    "rozana_hadd": 8,
-    "deegar": 6,
-    "volume": 4,
-    "cross_exchange_tasdeeq": 2,
-    "khuli_trade_capacity": 2
-   },
-   "top_wajah": [
-    {
-     "wajah": "maujooda cohort gates pass nahi — no trade",
-     "ginti": 16
-    },
-    {
-     "wajah": "rozana trade hadd poori",
-     "ginti": 8
-    },
-    {
-     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
-     "ginti": 6
-    }
-   ],
-   "source_wise_band": {},
-   "source_wise_rukay": {
-    "sympathy": 16,
-    "wallet_20": 11,
-    "challenge": 6,
-    "leverage": 1
-   },
-   "direction_wise_band": {},
-   "timeframe_wise_band": {},
-   "aakhri_ruka_signal_at": "2027-01-01T17:31:04.721859+05:00",
-   "sample_halat": "band_trade_nahi",
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
@@ -3330,10 +3356,10 @@
    "ausat_jeet": 0.921064,
    "ausat_haar": -0.193316,
    "profit_factor": 7.9409,
-   "kul_nuqsan_ka_hissa_pct": 1.0,
+   "kul_nuqsan_ka_hissa_pct": 0.9,
    "rukay_signal": 8,
    "kul_rukay_ka_hissa_pct": 0.9,
-   "offender_score": 1.9,
+   "offender_score": 1.8,
    "wajah_category_wise": {
     "deegar": 4,
     "volume": 4,
@@ -3697,67 +3723,6 @@
    "repeat_ishara": "aam"
   },
   {
-   "symbol": "ZROUSDT",
-   "band": 1,
-   "win": 0,
-   "lose": 1,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": 0.0,
-   "net_pnl": -0.273859,
-   "gross_pnl": -0.206422,
-   "costs": 0.067437,
-   "expectancy": -0.273859,
-   "ausat_jeet": null,
-   "ausat_haar": -0.273859,
-   "profit_factor": 0.0,
-   "kul_nuqsan_ka_hissa_pct": 0.5,
-   "rukay_signal": 5,
-   "kul_rukay_ka_hissa_pct": 0.6,
-   "offender_score": 1.1,
-   "wajah_category_wise": {
-    "liquidation_stop": 2,
-    "cross_exchange_tasdeeq": 1,
-    "deegar": 1,
-    "volume": 1,
-    "khuli_trade_capacity": 1,
-    "cost_fees": 1,
-    "rozana_hadd": 1
-   },
-   "top_wajah": [
-    {
-     "wajah": "100x: stop faasla 0.429% liquidation faaslay 0.500% ke 0.7 guna se zyada hai — signal reject",
-     "ginti": 1
-    },
-    {
-     "wajah": "100x: stop faasla 0.423% liquidation faaslay 0.500% ke 0.7 guna se zyada hai — signal reject",
-     "ginti": 1
-    },
-    {
-     "wajah": "ADX 19.627825041137587 kamzor",
-     "ginti": 1
-    }
-   ],
-   "source_wise_band": {
-    "leverage_50x": 1
-   },
-   "source_wise_rukay": {
-    "leverage": 2,
-    "wallet_20": 2,
-    "challenge": 1,
-    "challenge_scout_volume": 1
-   },
-   "direction_wise_band": {
-    "long": 1
-   },
-   "timeframe_wise_band": {
-    "5": 1
-   },
-   "aakhri_ruka_signal_at": "2026-12-26T21:44:49.662714+05:00",
-   "sample_halat": "kam_sample",
-   "repeat_ishara": "aam"
-  },
-  {
    "symbol": "KASUSDT",
    "band": 1,
    "win": 0,
@@ -3808,6 +3773,67 @@
     "5": 1
    },
    "aakhri_ruka_signal_at": "2026-12-25T03:58:07.445834+05:00",
+   "sample_halat": "kam_sample",
+   "repeat_ishara": "aam"
+  },
+  {
+   "symbol": "ZROUSDT",
+   "band": 1,
+   "win": 0,
+   "lose": 1,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": 0.0,
+   "net_pnl": -0.273859,
+   "gross_pnl": -0.206422,
+   "costs": 0.067437,
+   "expectancy": -0.273859,
+   "ausat_jeet": null,
+   "ausat_haar": -0.273859,
+   "profit_factor": 0.0,
+   "kul_nuqsan_ka_hissa_pct": 0.4,
+   "rukay_signal": 5,
+   "kul_rukay_ka_hissa_pct": 0.6,
+   "offender_score": 1.0,
+   "wajah_category_wise": {
+    "liquidation_stop": 2,
+    "cross_exchange_tasdeeq": 1,
+    "deegar": 1,
+    "volume": 1,
+    "khuli_trade_capacity": 1,
+    "cost_fees": 1,
+    "rozana_hadd": 1
+   },
+   "top_wajah": [
+    {
+     "wajah": "100x: stop faasla 0.429% liquidation faaslay 0.500% ke 0.7 guna se zyada hai — signal reject",
+     "ginti": 1
+    },
+    {
+     "wajah": "100x: stop faasla 0.423% liquidation faaslay 0.500% ke 0.7 guna se zyada hai — signal reject",
+     "ginti": 1
+    },
+    {
+     "wajah": "ADX 19.627825041137587 kamzor",
+     "ginti": 1
+    }
+   ],
+   "source_wise_band": {
+    "leverage_50x": 1
+   },
+   "source_wise_rukay": {
+    "leverage": 2,
+    "wallet_20": 2,
+    "challenge": 1,
+    "challenge_scout_volume": 1
+   },
+   "direction_wise_band": {
+    "long": 1
+   },
+   "timeframe_wise_band": {
+    "5": 1
+   },
+   "aakhri_ruka_signal_at": "2026-12-26T21:44:49.662714+05:00",
    "sample_halat": "kam_sample",
    "repeat_ishara": "aam"
   },
@@ -6064,14 +6090,14 @@
   },
   "band_trade": {
    "kharab_record": 0,
-   "mirror_duplicate_chhoray": 2,
+   "mirror_duplicate_chhoray": 3,
    "source_files": {
     "challenge_10_to_100": 6,
     "leverage_50x": 29,
     "leverage_100x": 15,
     "wallet_20": 12,
     "cohort_15m": 1,
-    "cohort_30m": 0,
+    "cohort_30m": 1,
     "cohort_60m": 0,
     "danger_skills": 2,
     "sympathy": 0,
