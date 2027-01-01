@@ -4734,3 +4734,177 @@ def gate_pass_candidate_execution_reconciliation_v1(candidates,
                     else "UNEXPLAINED_MISMATCH"),
         "paper_only": True,
     }
+
+
+def near_threshold_and_pass_counterfactual_reconciliation_v1(
+        pass_candidates, near_threshold, ledger_hashes_before=None,
+        ledger_hashes_after=None):
+    """ChatGPT CEO 2027-01-01 19:09 diagnostic: pass + near-threshold audit.
+
+    Sirf read-only audit: gates-pass dry-run candidates counterfactual
+    records hain (NOT_EXECUTED/NO_FILL/PENDING), asal paper fill ya P&L
+    kabhi nahi; near-threshold scout-volume exact unrounded ratio par
+    FAIL rehta hai (1.996 ko round karke 2.00 pass nahi); duplicate
+    signal/event ek baar; 1H/4H/24H incomplete horizon PENDING;
+    ledger hash pehle/baad barabar warna mismatch; qaida nahi badalta.
+    """
+    import copy, hashlib, json
+    rows, seen, duplicates = [], set(), 0
+    for cand in pass_candidates:
+        cand = copy.deepcopy(cand)
+        key = cand.get("signal_id") or cand.get("event_id")
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        horizons = {}
+        for h in ("1H", "4H", "24H"):
+            done = bool((cand.get("horizons") or {}).get(h, {}).get("complete"))
+            horizons[h] = {"status": "RESOLVED" if done else "PENDING",
+                           "hypothetical_net_r": (
+                               (cand.get("horizons") or {}).get(h, {})
+                               .get("hypothetical_net_r") if done else None)}
+        rows.append({
+            "signal_id": cand.get("signal_id"),
+            "event_id": cand.get("event_id"),
+            "symbol": cand.get("symbol"),
+            "timestamp": cand.get("timestamp"),
+            "score": cand.get("score"),
+            "status": "DRY_RUN_PASS",
+            "execution_status": "NOT_EXECUTED",
+            "paper_fill": "NO_FILL",
+            "actual_pnl": 0,
+            "research_status": "PENDING",
+            "counterfactual_entry": cand.get("counterfactual_entry"),
+            "horizons": horizons,
+            "ledger_mutations": 0,
+        })
+    nt = copy.deepcopy(near_threshold) if near_threshold else {}
+    ratio = nt.get("volume_ratio_unrounded", nt.get("volume_ratio"))
+    required = nt.get("required_ratio", 2.0)
+    near = {
+        "symbol": nt.get("symbol"),
+        "classification": "SCOUT_VOLUME_REJECTED_NEAR_THRESHOLD",
+        "volume_ratio_exact": ratio,
+        "required_ratio": required,
+        "difference": (round(required - ratio, 10)
+                       if isinstance(ratio, (int, float)) else None),
+        "gate_result": ("PASS" if isinstance(ratio, (int, float))
+                        and ratio >= required else "FAIL"),
+        "execution": "NONE",
+        "raw_volume": nt.get("raw_volume"),
+        "baseline_volume": nt.get("baseline_volume"),
+        "config_version": nt.get("config_version"),
+    }
+    mismatches = []
+    if len(rows) != 3:
+        mismatches.append({"kind": "pass_candidate_count",
+                           "expected": 3, "actual": len(rows)})
+    if near["gate_result"] != "FAIL":
+        mismatches.append({"kind": "near_threshold_not_fail",
+                           "symbol": near["symbol"]})
+    hashes_equal = None
+    if ledger_hashes_before is not None and ledger_hashes_after is not None:
+        hashes_equal = dict(ledger_hashes_before) == dict(ledger_hashes_after)
+        if not hashes_equal:
+            mismatches.append({"kind": "ledger_hash_changed"})
+    digest = hashlib.sha256(json.dumps(
+        {"rows": rows, "near": near}, sort_keys=True,
+        default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "pass_records": rows, "pass_count": len(rows),
+        "unique_signal_records": len({r["signal_id"] for r in rows}),
+        "duplicates_skipped": duplicates,
+        "near_threshold": near,
+        "actual_paper_fills": 0, "ledger_mutations": 0,
+        "ledger_hashes_equal": hashes_equal,
+        "mismatches": mismatches,
+        "audit_hash": digest,
+        "verdict": "RECONCILED" if not mismatches else "UNEXPLAINED_MISMATCH",
+        "paper_only": True,
+    }
+
+
+def two_pass_candidate_counterfactual_lifecycle_audit_v1(
+        pass_candidates, expected_pass=2):
+    """ChatGPT CEO 2027-01-01 21:07 diagnostic: two gate-pass lifecycle.
+
+    Sirf read-only audit: dono gates-pass dry-run candidates
+    counterfactual records hain (NOT_EXECUTED/NO_FILL, asal P&L 0),
+    GRVT ka hypothetical --execute note execution se alag; doosra pass
+    candidate reconcile hota hai; 1H/4H/24H horizon alag records,
+    incomplete PENDING aur net R None (win/lose nahi); duplicate
+    signal/event/horizon ek baar; fees/slippage double-count nahi
+    (ghayb cost par net None, zero guess nahi); input tabdeel nahi;
+    deterministic hash; qaida nahi badalta.
+    """
+    import copy, hashlib, json
+    rows, seen, duplicates, mismatches = [], set(), 0, []
+    for cand in pass_candidates:
+        cand = copy.deepcopy(cand)
+        key = cand.get("signal_id") or cand.get("event_id")
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        gates = cand.get("gates") or {}
+        gate_trace = {g: gates.get(g) for g in
+                      ("score_80plus", "friction", "scout_volume",
+                       "macro", "choppy", "anti_chase")}
+        if any(v is not True for v in gate_trace.values()):
+            mismatches.append({"kind": "gate_trace_incomplete_or_fail",
+                               "symbol": cand.get("symbol")})
+        horizons, seen_h = {}, set()
+        for h in ("1H", "4H", "24H"):
+            if h in seen_h:
+                continue
+            seen_h.add(h)
+            rec = (cand.get("horizons") or {}).get(h) or {}
+            done = bool(rec.get("complete"))
+            costs = rec.get("costs") or {}
+            fee, slip = costs.get("fee_r"), costs.get("slippage_r")
+            gross = rec.get("hypothetical_gross_r")
+            net = (gross - fee - slip
+                   if done and None not in (gross, fee, slip) else None)
+            horizons[h] = {
+                "status": "RESOLVED" if done and net is not None else "PENDING",
+                "hypothetical_gross_r": gross if done else None,
+                "fee_r": fee, "slippage_r": slip,
+                "hypothetical_net_r": net,
+                "outcome": (None if net is None else
+                            "win" if net > 0 else "lose" if net < 0 else "flat"),
+            }
+        rows.append({
+            "signal_id": cand.get("signal_id"),
+            "event_id": cand.get("event_id"),
+            "symbol": cand.get("symbol"),
+            "score": cand.get("score"),
+            "config_version": cand.get("config_version"),
+            "gate_trace": gate_trace,
+            "status": "DRY_RUN_PASS",
+            "execution_status": "NOT_EXECUTED",
+            "paper_fill": "NO_FILL",
+            "actual_pnl": 0,
+            "research_status": "PENDING",
+            "hypothetical_execute_note": bool(
+                cand.get("hypothetical_execute_note")),
+            "counterfactual_entry": cand.get("counterfactual_entry"),
+            "horizons": horizons,
+            "ledger_mutations": 0,
+        })
+    if len(rows) != expected_pass:
+        mismatches.append({"kind": "pass_candidate_count",
+                           "expected": expected_pass, "actual": len(rows)})
+    digest = hashlib.sha256(json.dumps(
+        rows, sort_keys=True, default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "records": rows, "pass_count": len(rows),
+        "unique_signal_records": len({r["signal_id"] for r in rows}),
+        "duplicates_skipped": duplicates,
+        "actual_paper_fills": 0, "ledger_mutations": 0,
+        "mismatches": mismatches, "audit_hash": digest,
+        "verdict": "RECONCILED" if not mismatches else "UNEXPLAINED_MISMATCH",
+        "paper_only": True,
+    }

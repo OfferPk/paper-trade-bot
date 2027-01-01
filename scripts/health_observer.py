@@ -7,9 +7,13 @@ to ok nahi. Per-coin candle waqt log mein nahi, is liye per-coin status
 unknown rehta hai (jhoota ok nahi). Paper only, qaida nahi badalta.
 """
 import json
+from datetime import datetime, timezone, timedelta
+
+PKT = timezone(timedelta(hours=5))
 
 
-def observe(rows, expected_slots):
+def observe(rows, expected_slots, source="manual", recorded_at=None):
+    recorded_at = recorded_at or datetime.now(PKT).isoformat()
     """Har expected slot ka ek record; duplicate slot doosra record nahi."""
     by_slot = {}
     for row in rows:
@@ -24,7 +28,9 @@ def observe(rows, expected_slots):
         if row is None:
             records.append({"slot_start_pkt": slot, "status": "missed_scan",
                             "per_coin_status": "unknown",
-                            "backfilled_into_count": False, "paper_only": True})
+                            "backfilled_into_count": False, "recorded_at": recorded_at,
+                            "source": source, "counts_toward_24h": source == "timer",
+                            "health": "incomplete", "paper_only": True})
             continue
         if row.get("status") == "completed" and row.get("exit_code") == 0:
             status = "ok"
@@ -39,8 +45,29 @@ def observe(rows, expected_slots):
             # log mein coin/candle waqt nahi: per-coin ok daawa nahi
             "per_coin_status": "unknown",
             "per_coin_reason": "coin_candle_time_not_in_log",
-            "paper_only": True})
+            "recorded_at": recorded_at, "source": source,
+            "counts_toward_24h": source == "timer",
+            "health": "incomplete", "paper_only": True})
     return records
+
+
+
+def danger_status(danger):
+    """Claude 2027-01-01 19:09: cohort ok danger sweep ka saboot nahi.
+
+    Danger ledger alag parho; coin/candle waqt na ho to per-coin unknown
+    aur health incomplete, ok ka jhoota daawa nahi.
+    """
+    last = (danger or {}).get("last_scan") or {}
+    if not last.get("at_pkt"):
+        return {"danger_status": "unknown", "per_coin_status": "unknown",
+                "health": "incomplete", "paper_only": True}
+    return {"danger_status": "scan_recorded",
+            "danger_last_scan_at_pkt": last.get("at_pkt"),
+            "danger_timeframe_minutes": last.get("timeframe_minutes"),
+            "per_coin_status": "unknown",
+            "per_coin_reason": "coin_candle_time_not_in_danger_ledger",
+            "health": "incomplete", "paper_only": True}
 
 
 def append_new(ledger_path, records):
@@ -60,14 +87,30 @@ def append_new(ledger_path, records):
     return new
 
 
+def parse_cli(argv):
+    """--source timer lazmi taake timer record manual se alag gina jaye."""
+    source = "manual"
+    args = []
+    it = iter(argv)
+    for arg in it:
+        if arg == "--source":
+            source = next(it)
+        elif arg.startswith("--source="):
+            source = arg.split("=", 1)[1]
+        else:
+            args.append(arg)
+    if source not in ("manual", "timer"):
+        raise ValueError("source sirf manual ya timer")
+    return args[0], args[1], args[2:], source
+
+
 if __name__ == "__main__":
     import sys
-    log_path, ledger_path = sys.argv[1], sys.argv[2]
-    slots = sys.argv[3:]
+    log_path, ledger_path, slots, source = parse_cli(sys.argv[1:])
     try:
         with open(log_path) as fh:
             rows = [json.loads(l) for l in fh if l.strip()]
-        written = append_new(ledger_path, observe(rows, slots))
+        written = append_new(ledger_path, observe(rows, slots, source=source))
         print(json.dumps({"written": len(written), "paper_only": True}))
     except Exception as exc:  # observer fail ho to scan par asar nahi
         print(json.dumps({"written": 0, "observer_error": str(exc),
