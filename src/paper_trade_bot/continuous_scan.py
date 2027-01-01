@@ -242,6 +242,9 @@ class ContinuousScanner:
             from .sample_confidence import (
                 write_snapshot as _sample_snapshot)
             _sample_snapshot()
+            from .open_trade_diary import (
+                write_snapshot as _diary2_snapshot)
+            _diary2_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

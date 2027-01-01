@@ -3344,6 +3344,129 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-01T16:31:47.542792+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T17:01:38.844140+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": 2.0662
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT"
+   ],
+   "candidates": 4,
+   "approved": 0,
+   "rejected": 4,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "BNBUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "LINKUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T17:31:04.721859+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 2.5663
+    },
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": 2.4093
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "NEARUSDT"
+   ],
+   "candidates": 5,
+   "approved": 0,
+   "rejected": 5,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "BNBUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "SOLUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "LINKUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
   }
  ]
 }
