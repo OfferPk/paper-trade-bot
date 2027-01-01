@@ -1,7 +1,7 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, exit/trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T21:50:56.899039+05:00",
+ "updated_at_pkt": "2027-01-01T22:53:35.616110+05:00",
  "category_tareef": [
   {
    "key": "stop",
@@ -33,47 +33,47 @@
   }
  ],
  "kul": {
-  "band": 66,
+  "band": 67,
   "win": 23,
-  "lose": 43,
+  "lose": 44,
   "breakeven": 0,
   "liquidation": 0,
-  "win_ratio_pct": 34.8,
-  "net_pnl": -39.440975,
-  "gross_pnl": -18.61665,
-  "costs": 20.824325,
-  "expectancy": -0.597591,
+  "win_ratio_pct": 34.3,
+  "net_pnl": -40.970942,
+  "gross_pnl": -19.975082,
+  "costs": 20.99586,
+  "expectancy": -0.611507,
   "ausat_jeet": 0.951924,
-  "ausat_haar": -1.4264,
-  "profit_factor": 0.357,
+  "ausat_haar": -1.428754,
+  "profit_factor": 0.3483,
   "kul_band_ka_hissa_pct": 100.0,
   "kul_nuqsan_ka_hissa_pct": 100.0,
   "sab_se_bari_haar": -9.861603,
-  "ausat_margin_return_pct": -11.6762,
+  "ausat_margin_return_pct": -11.6161,
   "sample_halat": "behtar_sample"
  },
  "exit_category_wise": {
   "stop": {
-   "band": 41,
+   "band": 42,
    "win": 0,
-   "lose": 41,
+   "lose": 42,
    "breakeven": 0,
    "liquidation": 0,
    "win_ratio_pct": 0.0,
-   "net_pnl": -61.319427,
-   "gross_pnl": -46.167644,
-   "costs": 15.151783,
-   "expectancy": -1.495596,
+   "net_pnl": -62.849394,
+   "gross_pnl": -47.526076,
+   "costs": 15.323318,
+   "expectancy": -1.496414,
    "ausat_jeet": null,
-   "ausat_haar": -1.495596,
+   "ausat_haar": -1.496414,
    "profit_factor": 0.0,
-   "kul_band_ka_hissa_pct": 62.1,
+   "kul_band_ka_hissa_pct": 62.7,
    "kul_nuqsan_ka_hissa_pct": 100.0,
    "sab_se_bari_haar": -9.861603,
-   "ausat_margin_return_pct": -35.842,
+   "ausat_margin_return_pct": -35.1708,
    "sample_halat": "behtar_sample",
    "raw_wajah_wise": {
-    "stop": 39,
+    "stop": 40,
     "stop-loss": 2
    },
    "source_wise": {
@@ -81,20 +81,21 @@
     "leverage_100x": 11,
     "wallet_20": 9,
     "challenge_10_to_100": 2,
+    "danger_skills": 1,
     "cohort_30m": 1
    },
    "timeframe_wise": {
     "5": 38,
-    "60": 2,
+    "60": 3,
     "30": 1
    },
    "direction_wise": {
     "long": 40,
-    "short": 1
+    "short": 2
    },
    "entry_session_wise": {
     "raat_00-06": 35,
-    "shaam_18-24": 4,
+    "shaam_18-24": 5,
     "din_12-18": 1,
     "subha_06-12": 1
    },
@@ -120,11 +121,11 @@
      "band": 2
     }
    ],
-   "hold_record": 41,
-   "ausat_hold_minutes": 20.11,
-   "median_hold_minutes": 9.93,
+   "hold_record": 42,
+   "ausat_hold_minutes": 55.68,
+   "median_hold_minutes": 10.31,
    "kam_hold_minutes": 0.38,
-   "zyada_hold_minutes": 191.97,
+   "zyada_hold_minutes": 1513.86,
    "label": "Stop"
   },
   "target": {
@@ -141,7 +142,7 @@
    "ausat_jeet": 1.038416,
    "ausat_haar": null,
    "profit_factor": null,
-   "kul_band_ka_hissa_pct": 31.8,
+   "kul_band_ka_hissa_pct": 31.3,
    "kul_nuqsan_ka_hissa_pct": 0.0,
    "sab_se_bari_haar": 0.051338,
    "ausat_margin_return_pct": 31.8494,
@@ -215,7 +216,7 @@
    "ausat_jeet": 0.04375,
    "ausat_haar": -0.007897,
    "profit_factor": 5.5405,
-   "kul_band_ka_hissa_pct": 6.1,
+   "kul_band_ka_hissa_pct": 6.0,
    "kul_nuqsan_ka_hissa_pct": 0.0,
    "sab_se_bari_haar": -0.012345,
    "ausat_margin_return_pct": 7.5137,
@@ -396,23 +397,23 @@
  },
  "raw_exit_reason_wise": {
   "stop": {
-   "band": 39,
+   "band": 40,
    "win": 0,
-   "lose": 39,
+   "lose": 40,
    "breakeven": 0,
    "liquidation": 0,
    "win_ratio_pct": 0.0,
-   "net_pnl": -61.141763,
-   "gross_pnl": -46.004783,
-   "costs": 15.13698,
-   "expectancy": -1.567738,
+   "net_pnl": -62.67173,
+   "gross_pnl": -47.363215,
+   "costs": 15.308515,
+   "expectancy": -1.566793,
    "ausat_jeet": null,
-   "ausat_haar": -1.567738,
+   "ausat_haar": -1.566793,
    "profit_factor": 0.0,
-   "kul_band_ka_hissa_pct": 59.1,
+   "kul_band_ka_hissa_pct": 59.7,
    "kul_nuqsan_ka_hissa_pct": 99.7,
    "sab_se_bari_haar": -9.861603,
-   "ausat_margin_return_pct": -33.7085,
+   "ausat_margin_return_pct": -33.057,
    "sample_halat": "behtar_sample"
   },
   "stop-loss": {
@@ -449,7 +450,7 @@
    "ausat_jeet": 1.038416,
    "ausat_haar": null,
    "profit_factor": null,
-   "kul_band_ka_hissa_pct": 31.8,
+   "kul_band_ka_hissa_pct": 31.3,
    "kul_nuqsan_ka_hissa_pct": 0.0,
    "sab_se_bari_haar": 0.051338,
    "ausat_margin_return_pct": 31.8494,
@@ -925,24 +926,24 @@
   },
   "danger_skills": {
    "stop": {
-    "band": 0,
+    "band": 1,
     "win": 0,
-    "lose": 0,
+    "lose": 1,
     "breakeven": 0,
     "liquidation": 0,
-    "win_ratio_pct": null,
-    "net_pnl": 0,
-    "gross_pnl": 0,
-    "costs": 0,
-    "expectancy": null,
+    "win_ratio_pct": 0.0,
+    "net_pnl": -1.529967,
+    "gross_pnl": -1.358432,
+    "costs": 0.171535,
+    "expectancy": -1.529967,
     "ausat_jeet": null,
-    "ausat_haar": null,
-    "profit_factor": null,
-    "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
-    "sab_se_bari_haar": null,
-    "ausat_margin_return_pct": null,
-    "sample_halat": "data_nahi"
+    "ausat_haar": -1.529967,
+    "profit_factor": 0.0,
+    "kul_band_ka_hissa_pct": 33.3,
+    "kul_nuqsan_ka_hissa_pct": 100.0,
+    "sab_se_bari_haar": -1.529967,
+    "ausat_margin_return_pct": -7.6498,
+    "sample_halat": "kam_sample"
    },
    "target": {
     "band": 2,
@@ -958,8 +959,8 @@
     "ausat_jeet": 3.242227,
     "ausat_haar": null,
     "profit_factor": null,
-    "kul_band_ka_hissa_pct": 100.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_band_ka_hissa_pct": 66.7,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": 1.908144,
     "ausat_margin_return_pct": 16.2111,
     "sample_halat": "kam_sample"
@@ -979,7 +980,7 @@
     "ausat_haar": null,
     "profit_factor": null,
     "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": null,
     "ausat_margin_return_pct": null,
     "sample_halat": "data_nahi"
@@ -999,7 +1000,7 @@
     "ausat_haar": null,
     "profit_factor": null,
     "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": null,
     "ausat_margin_return_pct": null,
     "sample_halat": "data_nahi"
@@ -1019,7 +1020,7 @@
     "ausat_haar": null,
     "profit_factor": null,
     "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": null,
     "ausat_margin_return_pct": null,
     "sample_halat": "data_nahi"
@@ -1039,7 +1040,7 @@
     "ausat_haar": null,
     "profit_factor": null,
     "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": null,
     "ausat_margin_return_pct": null,
     "sample_halat": "data_nahi"
@@ -1059,7 +1060,7 @@
     "ausat_haar": null,
     "profit_factor": null,
     "kul_band_ka_hissa_pct": 0.0,
-    "kul_nuqsan_ka_hissa_pct": null,
+    "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": null,
     "ausat_margin_return_pct": null,
     "sample_halat": "data_nahi"
@@ -1921,23 +1922,23 @@
   },
   "60": {
    "stop": {
-    "band": 2,
+    "band": 3,
     "win": 0,
-    "lose": 2,
+    "lose": 3,
     "breakeven": 0,
     "liquidation": 0,
     "win_ratio_pct": 0.0,
-    "net_pnl": -0.177664,
-    "gross_pnl": -0.162861,
-    "costs": 0.014803,
-    "expectancy": -0.088832,
+    "net_pnl": -1.707631,
+    "gross_pnl": -1.521293,
+    "costs": 0.186338,
+    "expectancy": -0.56921,
     "ausat_jeet": null,
-    "ausat_haar": -0.088832,
+    "ausat_haar": -0.56921,
     "profit_factor": 0.0,
-    "kul_band_ka_hissa_pct": 28.6,
-    "kul_nuqsan_ka_hissa_pct": 91.8,
-    "sab_se_bari_haar": -0.10978,
-    "ausat_margin_return_pct": -77.445,
+    "kul_band_ka_hissa_pct": 37.5,
+    "kul_nuqsan_ka_hissa_pct": 99.1,
+    "sab_se_bari_haar": -1.529967,
+    "ausat_margin_return_pct": -54.1799,
     "sample_halat": "kam_sample"
    },
    "target": {
@@ -1954,7 +1955,7 @@
     "ausat_jeet": 2.313824,
     "ausat_haar": null,
     "profit_factor": null,
-    "kul_band_ka_hissa_pct": 28.6,
+    "kul_band_ka_hissa_pct": 25.0,
     "kul_nuqsan_ka_hissa_pct": 0.0,
     "sab_se_bari_haar": 0.051338,
     "ausat_margin_return_pct": 66.5304,
@@ -1974,8 +1975,8 @@
     "ausat_jeet": 0.032552,
     "ausat_haar": -0.007897,
     "profit_factor": 2.0612,
-    "kul_band_ka_hissa_pct": 42.9,
-    "kul_nuqsan_ka_hissa_pct": 8.2,
+    "kul_band_ka_hissa_pct": 37.5,
+    "kul_nuqsan_ka_hissa_pct": 0.9,
     "sab_se_bari_haar": -0.012345,
     "ausat_margin_return_pct": 5.2411,
     "sample_halat": "kam_sample"
@@ -2065,26 +2066,26 @@
  "sab_se_zyada_nuqsan_category": {
   "key": "stop",
   "label": "Stop",
-  "band": 41,
+  "band": 42,
   "win": 0,
-  "lose": 41,
+  "lose": 42,
   "breakeven": 0,
   "liquidation": 0,
   "win_ratio_pct": 0.0,
-  "net_pnl": -61.319427,
-  "gross_pnl": -46.167644,
-  "costs": 15.151783,
-  "expectancy": -1.495596,
+  "net_pnl": -62.849394,
+  "gross_pnl": -47.526076,
+  "costs": 15.323318,
+  "expectancy": -1.496414,
   "ausat_jeet": null,
-  "ausat_haar": -1.495596,
+  "ausat_haar": -1.496414,
   "profit_factor": 0.0,
-  "kul_band_ka_hissa_pct": 62.1,
+  "kul_band_ka_hissa_pct": 62.7,
   "kul_nuqsan_ka_hissa_pct": 100.0,
   "sab_se_bari_haar": -9.861603,
-  "ausat_margin_return_pct": -35.842,
+  "ausat_margin_return_pct": -35.1708,
   "sample_halat": "behtar_sample",
   "raw_wajah_wise": {
-   "stop": 39,
+   "stop": 40,
    "stop-loss": 2
   },
   "source_wise": {
@@ -2092,20 +2093,21 @@
    "leverage_100x": 11,
    "wallet_20": 9,
    "challenge_10_to_100": 2,
+   "danger_skills": 1,
    "cohort_30m": 1
   },
   "timeframe_wise": {
    "5": 38,
-   "60": 2,
+   "60": 3,
    "30": 1
   },
   "direction_wise": {
    "long": 40,
-   "short": 1
+   "short": 2
   },
   "entry_session_wise": {
    "raat_00-06": 35,
-   "shaam_18-24": 4,
+   "shaam_18-24": 5,
    "din_12-18": 1,
    "subha_06-12": 1
   },
@@ -2131,11 +2133,11 @@
     "band": 2
    }
   ],
-  "hold_record": 41,
-  "ausat_hold_minutes": 20.11,
-  "median_hold_minutes": 9.93,
+  "hold_record": 42,
+  "ausat_hold_minutes": 55.68,
+  "median_hold_minutes": 10.31,
   "kam_hold_minutes": 0.38,
-  "zyada_hold_minutes": 191.97
+  "zyada_hold_minutes": 1513.86
  },
  "sab_se_behtar_category": {
   "key": "target",
@@ -2153,7 +2155,7 @@
   "ausat_jeet": 1.038416,
   "ausat_haar": null,
   "profit_factor": null,
-  "kul_band_ka_hissa_pct": 31.8,
+  "kul_band_ka_hissa_pct": 31.3,
   "kul_nuqsan_ka_hissa_pct": 0.0,
   "sab_se_bari_haar": 0.051338,
   "ausat_margin_return_pct": 31.8494,
@@ -2216,7 +2218,7 @@
  "saboot_note": "Exit wajah par dawa tab jab stop, target aur time_exit har ek mein kam az kam 20 band trade hon aur source/ticket size ka farq parkha jaye; is se pehle sirf ishara hai, qaida nahi badalna.",
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 3,
+  "mirror_duplicate_chhoray": 4,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -2225,7 +2227,7 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 2,
+   "danger_skills": 3,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
@@ -2254,6 +2256,29 @@
    "exit_category": "stop",
    "exit_reason_raw": "stop",
    "hold_minutes": 88.84
+  },
+  {
+   "source": "danger_skills",
+   "symbol": "XRPUSDT",
+   "direction": "short",
+   "timeframe_minutes": 60,
+   "opened_at_pkt": "2026-12-31T21:01:08.569513+05:00",
+   "exit_at_pkt": "2027-01-01T22:15:00+05:00",
+   "entry_session": "shaam_18-24",
+   "exit_session": "shaam_18-24",
+   "entry_hour_pkt": 21,
+   "entry_weekday": "jumerat",
+   "outcome": "lose",
+   "pnl": -1.529967,
+   "gross_pnl": -1.358432,
+   "costs": 0.171535,
+   "exit_reason": "stop",
+   "margin": 20.0,
+   "margin_return_pct": -7.6498,
+   "paper_only": true,
+   "exit_category": "stop",
+   "exit_reason_raw": "stop",
+   "hold_minutes": 1513.86
   },
   {
    "source": "danger_skills",
@@ -2438,29 +2463,6 @@
    "exit_category": "stop",
    "exit_reason_raw": "stop",
    "hold_minutes": 15.88
-  },
-  {
-   "source": "leverage_50x",
-   "symbol": "MEUSDT",
-   "direction": "long",
-   "timeframe_minutes": 5,
-   "opened_at_pkt": "2026-12-27T03:11:12.051604+05:00",
-   "exit_at_pkt": "2026-12-27T03:23:00+05:00",
-   "entry_session": "raat_00-06",
-   "exit_session": "raat_00-06",
-   "entry_hour_pkt": 3,
-   "entry_weekday": "itwar",
-   "outcome": "win",
-   "pnl": 0.17277,
-   "gross_pnl": 0.19888,
-   "costs": 0.02611,
-   "exit_reason": "target",
-   "margin": 0.372346,
-   "margin_return_pct": 46.4004,
-   "paper_only": true,
-   "exit_category": "target",
-   "exit_reason_raw": "target",
-   "hold_minutes": 11.8
   }
  ]
 }

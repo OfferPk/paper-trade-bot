@@ -1,7 +1,7 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T21:50:34.498803+05:00",
+ "updated_at_pkt": "2027-01-01T22:53:34.534478+05:00",
  "regime_tareef": "girti_market: 70%+ coins neechay aur median 4-candle harkat -0.30% ya zyada neechay; kamzor: 60%+ neechay ya median -0.15% neechay; barhti/mazboot is ka ulta; warna mili_juli. Sirf label hai, qaida nahi.",
  "kul_candidate_snapshot": 4,
  "kul_entry_snapshot": 0,
@@ -89,14 +89,8 @@
  },
  "band_trade_outcome_skill_wise": {},
  "snapshot_walay_band_trade": 0,
- "bina_snapshot_band_trade": 2,
- "khuli_trade": {
-  "symbol": "XRPUSDT",
-  "skill": "falling_market_short",
-  "direction": "short",
-  "opened_at_pkt": "2026-12-31T21:01:08.569513+05:00",
-  "entry_snapshot_hai": false
- },
+ "bina_snapshot_band_trade": 3,
+ "khuli_trade": null,
  "saboot_halat": "abhi_sample_kam_saboot_nahi",
  "saboot_note": "Girti market mein skill kaam karti hai, ye dawa tab jab girti_market regime mein kam az kam 20 band trade hon; is se pehle sirf ishara hai, qaida nahi badalna.",
  "aakhri_snapshot": [

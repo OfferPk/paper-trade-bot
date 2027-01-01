@@ -1,24 +1,8 @@
 {
  "paper_only": true,
- "scans": 128,
+ "scans": 130,
  "candidates": 15,
- "open_trade": {
-  "symbol": "XRPUSDT",
-  "skill": "falling_market_short",
-  "direction": "short",
-  "timeframe_minutes": 60,
-  "entry": 0.7437,
-  "stop": 0.7538026583243796,
-  "target": 0.7184433541890509,
-  "margin": 20.0,
-  "leverage": 5.0,
-  "hold_hours": 48,
-  "opened_at_pkt": "2026-12-31T21:01:08.569513+05:00",
-  "entry_price_basis": "live_ticker",
-  "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT",
-  "entry_price_at_pkt": "2026-12-31T21:01:19.298757+05:00",
-  "paper_only": true
- },
+ "open_trade": null,
  "closed_trades": [
   {
    "symbol": "AEROUSDT",
@@ -81,11 +65,42 @@
    "exit_bar_interval_minutes": 15,
    "exit_detected_at": "2026-12-31T04:02:46.589201+05:00",
    "evidence_bucket": "delayed_signal"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "skill": "falling_market_short",
+   "direction": "short",
+   "timeframe_minutes": 60,
+   "entry": 0.7437,
+   "stop": 0.7538026583243796,
+   "target": 0.7184433541890509,
+   "margin": 20.0,
+   "leverage": 5.0,
+   "hold_hours": 48,
+   "opened_at_pkt": "2026-12-31T21:01:08.569513+05:00",
+   "entry_price_basis": "live_ticker",
+   "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT",
+   "entry_price_at_pkt": "2026-12-31T21:01:19.298757+05:00",
+   "paper_only": true,
+   "exit": 0.7538026583243796,
+   "exit_reason": "stop",
+   "outcome": "lose",
+   "pnl": -1.529967,
+   "gross_pnl": -1.358432,
+   "costs": 0.171535,
+   "holding_minutes": 1513.68,
+   "max_hold_deadline_pkt": "2027-01-02T21:01:19.298757+05:00",
+   "exit_at": "2027-01-01T22:15:00+05:00",
+   "exit_bar_open_at": "2027-01-01T22:00:00+05:00",
+   "exit_bar_close_at": "2027-01-01T22:15:00+05:00",
+   "exit_bar_interval_minutes": 15,
+   "exit_detected_at": "2027-01-01T22:31:03.157411+05:00",
+   "evidence_bucket": "delayed_signal"
   }
  ],
  "last_scan": {
-  "at_pkt": "2027-01-01T21:31:27.814371+05:00",
-  "timeframe_minutes": 60,
+  "at_pkt": "2027-01-01T22:31:03.157411+05:00",
+  "timeframe_minutes": 15,
   "found": []
  }
 }

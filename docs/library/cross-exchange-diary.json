@@ -1,100 +1,85 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T21:50:57.457160+05:00",
- "current_hour_pkt": "2027-01-01T21:00:00+05:00",
+ "updated_at_pkt": "2027-01-01T22:53:37.450190+05:00",
+ "current_hour_pkt": "2027-01-01T22:00:00+05:00",
  "is_ghantay": {
-  "kul_signal": 25,
-  "pass": 21,
-  "fail": 4,
-  "pass_pct": 84.0,
-  "fail_pct": 16.0,
-  "spread_walay": 22,
-  "ausat_spread_pct": 3.2432,
-  "median_spread_pct": 0.0551,
-  "p95_spread_pct": 0.3323,
-  "sab_se_zyada_spread_pct": 69.9664,
+  "kul_signal": 37,
+  "pass": 32,
+  "fail": 5,
+  "pass_pct": 86.5,
+  "fail_pct": 13.5,
+  "spread_walay": 33,
+  "ausat_spread_pct": 2.2233,
+  "median_spread_pct": 0.0263,
+  "p95_spread_pct": 0.2652,
+  "sab_se_zyada_spread_pct": 71.2528,
   "hadd_ke_qareeb_80pct": 1,
   "wajah_wise": {
-   "confirmed": 21,
-   "not_listed_external": 3,
+   "confirmed": 32,
+   "not_listed_external": 4,
    "price_signal_disagreed": 1
   },
   "label": "tasdeeq_behtar_ishara"
  },
  "aaj": {
-  "kul_signal": 407,
-  "pass": 320,
-  "fail": 87,
-  "pass_pct": 78.6,
-  "fail_pct": 21.4,
-  "spread_walay": 324,
-  "ausat_spread_pct": 0.2854,
-  "median_spread_pct": 0.0363,
+  "kul_signal": 444,
+  "pass": 352,
+  "fail": 92,
+  "pass_pct": 79.3,
+  "fail_pct": 20.7,
+  "spread_walay": 357,
+  "ausat_spread_pct": 0.4645,
+  "median_spread_pct": 0.0357,
   "p95_spread_pct": 0.2691,
-  "sab_se_zyada_spread_pct": 69.9664,
-  "hadd_ke_qareeb_80pct": 5,
+  "sab_se_zyada_spread_pct": 71.2528,
+  "hadd_ke_qareeb_80pct": 6,
   "wajah_wise": {
-   "confirmed": 320,
-   "not_listed_external": 83,
-   "price_signal_disagreed": 4
+   "confirmed": 352,
+   "not_listed_external": 87,
+   "price_signal_disagreed": 5
   },
   "label": "tasdeeq_behtar_ishara"
  },
  "pichlay_24_ghantay": {
-  "kul_signal": 407,
-  "pass": 320,
-  "fail": 87,
-  "pass_pct": 78.6,
-  "fail_pct": 21.4,
-  "spread_walay": 324,
-  "ausat_spread_pct": 0.2854,
-  "median_spread_pct": 0.0363,
+  "kul_signal": 444,
+  "pass": 352,
+  "fail": 92,
+  "pass_pct": 79.3,
+  "fail_pct": 20.7,
+  "spread_walay": 357,
+  "ausat_spread_pct": 0.4645,
+  "median_spread_pct": 0.0357,
   "p95_spread_pct": 0.2691,
-  "sab_se_zyada_spread_pct": 69.9664,
-  "hadd_ke_qareeb_80pct": 5,
+  "sab_se_zyada_spread_pct": 71.2528,
+  "hadd_ke_qareeb_80pct": 6,
   "wajah_wise": {
-   "confirmed": 320,
-   "not_listed_external": 83,
-   "price_signal_disagreed": 4
+   "confirmed": 352,
+   "not_listed_external": 87,
+   "price_signal_disagreed": 5
   },
   "label": "tasdeeq_behtar_ishara"
  },
  "kul": {
-  "kul_signal": 407,
-  "pass": 320,
-  "fail": 87,
-  "pass_pct": 78.6,
-  "fail_pct": 21.4,
-  "spread_walay": 324,
-  "ausat_spread_pct": 0.2854,
-  "median_spread_pct": 0.0363,
+  "kul_signal": 444,
+  "pass": 352,
+  "fail": 92,
+  "pass_pct": 79.3,
+  "fail_pct": 20.7,
+  "spread_walay": 357,
+  "ausat_spread_pct": 0.4645,
+  "median_spread_pct": 0.0357,
   "p95_spread_pct": 0.2691,
-  "sab_se_zyada_spread_pct": 69.9664,
-  "hadd_ke_qareeb_80pct": 5,
+  "sab_se_zyada_spread_pct": 71.2528,
+  "hadd_ke_qareeb_80pct": 6,
   "wajah_wise": {
-   "confirmed": 320,
-   "not_listed_external": 83,
-   "price_signal_disagreed": 4
+   "confirmed": 352,
+   "not_listed_external": 87,
+   "price_signal_disagreed": 5
   },
   "label": "tasdeeq_behtar_ishara"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-30T22:00:00+05:00": {
-   "kul_signal": 0,
-   "pass": 0,
-   "fail": 0,
-   "pass_pct": null,
-   "fail_pct": null,
-   "spread_walay": 0,
-   "ausat_spread_pct": null,
-   "median_spread_pct": null,
-   "p95_spread_pct": null,
-   "sab_se_zyada_spread_pct": null,
-   "hadd_ke_qareeb_80pct": 0,
-   "wajah_wise": {},
-   "label": "data_nahi"
-  },
   "2026-12-30T23:00:00+05:00": {
    "kul_signal": 0,
    "pass": 0,
@@ -839,59 +824,78 @@
     "price_signal_disagreed": 1
    },
    "label": "tasdeeq_behtar_ishara"
+  },
+  "2027-01-01T22:00:00+05:00": {
+   "kul_signal": 37,
+   "pass": 32,
+   "fail": 5,
+   "pass_pct": 86.5,
+   "fail_pct": 13.5,
+   "spread_walay": 33,
+   "ausat_spread_pct": 2.2233,
+   "median_spread_pct": 0.0263,
+   "p95_spread_pct": 0.2652,
+   "sab_se_zyada_spread_pct": 71.2528,
+   "hadd_ke_qareeb_80pct": 1,
+   "wajah_wise": {
+    "confirmed": 32,
+    "not_listed_external": 4,
+    "price_signal_disagreed": 1
+   },
+   "label": "tasdeeq_behtar_ishara"
   }
  },
  "exchange_wise": {
   "mexc": {
-   "koshish": 407,
-   "pass": 407,
+   "koshish": 444,
+   "pass": 444,
    "fail": 0,
    "na_azmaya": 0,
    "pass_pct": 100.0,
    "role": "primary"
   },
   "binance": {
-   "koshish": 407,
-   "pass": 298,
-   "fail": 109,
+   "koshish": 444,
+   "pass": 329,
+   "fail": 115,
    "na_azmaya": 0,
-   "pass_pct": 73.2,
+   "pass_pct": 74.1,
    "role": "confirm",
    "wajah_wise": {
-    "confirmed": 298,
-    "not_listed_external": 94,
+    "confirmed": 329,
+    "not_listed_external": 99,
     "api_error": 11,
-    "price_signal_disagreed": 4
+    "price_signal_disagreed": 5
    }
   },
   "okx": {
-   "koshish": 105,
-   "pass": 22,
-   "fail": 83,
-   "na_azmaya": 302,
-   "pass_pct": 21.0,
+   "koshish": 110,
+   "pass": 23,
+   "fail": 87,
+   "na_azmaya": 334,
+   "pass_pct": 20.9,
    "role": "confirm",
    "wajah_wise": {
-    "not_listed_external": 83,
-    "confirmed": 22
+    "not_listed_external": 87,
+    "confirmed": 23
    }
   }
  },
  "coin_wise": {
   "ADAUSDT": {
-   "kul_signal": 11,
-   "pass": 11,
+   "kul_signal": 12,
+   "pass": 12,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 11,
-   "ausat_spread_pct": 0.1339,
-   "median_spread_pct": 0.0781,
+   "spread_walay": 12,
+   "ausat_spread_pct": 0.1291,
+   "median_spread_pct": 0.0769,
    "p95_spread_pct": 0.3072,
    "sab_se_zyada_spread_pct": 0.3103,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 11
+    "confirmed": 12
    },
    "label": "kam_sample"
   },
@@ -912,7 +916,41 @@
    },
    "label": "kam_sample"
   },
+  "AEROUSDT": {
+   "kul_signal": 1,
+   "pass": 1,
+   "fail": 0,
+   "pass_pct": 100.0,
+   "fail_pct": 0.0,
+   "spread_walay": 1,
+   "ausat_spread_pct": 0.0245,
+   "median_spread_pct": 0.0245,
+   "p95_spread_pct": 0.0245,
+   "sab_se_zyada_spread_pct": 0.0245,
+   "hadd_ke_qareeb_80pct": 0,
+   "wajah_wise": {
+    "confirmed": 1
+   },
+   "label": "kam_sample"
+  },
   "AGONUSDT": {
+   "kul_signal": 1,
+   "pass": 0,
+   "fail": 1,
+   "pass_pct": 0.0,
+   "fail_pct": 100.0,
+   "spread_walay": 0,
+   "ausat_spread_pct": null,
+   "median_spread_pct": null,
+   "p95_spread_pct": null,
+   "sab_se_zyada_spread_pct": null,
+   "hadd_ke_qareeb_80pct": 0,
+   "wajah_wise": {
+    "not_listed_external": 1
+   },
+   "label": "kam_sample"
+  },
+  "AGTUSDT": {
    "kul_signal": 1,
    "pass": 0,
    "fail": 1,
@@ -964,19 +1002,19 @@
    "label": "kam_sample"
   },
   "ASTERUSDT": {
-   "kul_signal": 5,
-   "pass": 5,
+   "kul_signal": 6,
+   "pass": 6,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 5,
-   "ausat_spread_pct": 0.0252,
-   "median_spread_pct": 0.0251,
+   "spread_walay": 6,
+   "ausat_spread_pct": 0.0293,
+   "median_spread_pct": 0.0252,
    "p95_spread_pct": 0.0502,
    "sab_se_zyada_spread_pct": 0.0502,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 5
+    "confirmed": 6
    },
    "label": "kam_sample"
   },
@@ -1050,19 +1088,19 @@
    "label": "kam_sample"
   },
   "BNBUSDT": {
-   "kul_signal": 6,
-   "pass": 6,
+   "kul_signal": 9,
+   "pass": 9,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 6,
-   "ausat_spread_pct": 0.027,
+   "spread_walay": 9,
+   "ausat_spread_pct": 0.022,
    "median_spread_pct": 0.013,
    "p95_spread_pct": 0.0947,
    "sab_se_zyada_spread_pct": 0.0947,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 6
+    "confirmed": 9
    },
    "label": "kam_sample"
   },
@@ -1118,19 +1156,19 @@
    "label": "kam_sample"
   },
   "BTCUSDT": {
-   "kul_signal": 7,
-   "pass": 7,
+   "kul_signal": 8,
+   "pass": 8,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 7,
-   "ausat_spread_pct": 0.0083,
+   "spread_walay": 8,
+   "ausat_spread_pct": 0.0082,
    "median_spread_pct": 0.0062,
    "p95_spread_pct": 0.0235,
    "sab_se_zyada_spread_pct": 0.0235,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 7
+    "confirmed": 8
    },
    "label": "kam_sample"
   },
@@ -1186,9 +1224,9 @@
    "label": "kam_sample"
   },
   "CASHCATUSDT": {
-   "kul_signal": 1,
+   "kul_signal": 2,
    "pass": 0,
-   "fail": 1,
+   "fail": 2,
    "pass_pct": 0.0,
    "fail_pct": 100.0,
    "spread_walay": 0,
@@ -1198,7 +1236,7 @@
    "sab_se_zyada_spread_pct": null,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "not_listed_external": 1
+    "not_listed_external": 2
    },
    "label": "kam_sample"
   },
@@ -1271,36 +1309,36 @@
    "label": "kam_sample"
   },
   "DOGEUSDT": {
-   "kul_signal": 14,
-   "pass": 14,
+   "kul_signal": 16,
+   "pass": 16,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 14,
-   "ausat_spread_pct": 0.0215,
+   "spread_walay": 16,
+   "ausat_spread_pct": 0.0309,
    "median_spread_pct": 0.0215,
-   "p95_spread_pct": 0.0431,
-   "sab_se_zyada_spread_pct": 0.0645,
+   "p95_spread_pct": 0.0645,
+   "sab_se_zyada_spread_pct": 0.1931,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 14
+    "confirmed": 16
    },
    "label": "kam_sample"
   },
   "DOSUSDT": {
-   "kul_signal": 2,
-   "pass": 2,
+   "kul_signal": 3,
+   "pass": 3,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 2,
-   "ausat_spread_pct": 0.2387,
+   "spread_walay": 3,
+   "ausat_spread_pct": 0.1887,
    "median_spread_pct": 0.0898,
    "p95_spread_pct": 0.3875,
    "sab_se_zyada_spread_pct": 0.3875,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 2
+    "confirmed": 3
    },
    "label": "kam_sample"
   },
@@ -1339,36 +1377,36 @@
    "label": "kam_sample"
   },
   "ETHFIUSDT": {
-   "kul_signal": 7,
-   "pass": 7,
+   "kul_signal": 8,
+   "pass": 8,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 7,
-   "ausat_spread_pct": 0.0604,
+   "spread_walay": 8,
+   "ausat_spread_pct": 0.0681,
    "median_spread_pct": 0.09,
-   "p95_spread_pct": 0.0913,
-   "sab_se_zyada_spread_pct": 0.0913,
+   "p95_spread_pct": 0.1217,
+   "sab_se_zyada_spread_pct": 0.1217,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 7
+    "confirmed": 8
    },
    "label": "kam_sample"
   },
   "ETHUSDT": {
-   "kul_signal": 14,
-   "pass": 14,
+   "kul_signal": 16,
+   "pass": 16,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 14,
-   "ausat_spread_pct": 0.0146,
+   "spread_walay": 16,
+   "ausat_spread_pct": 0.0158,
    "median_spread_pct": 0.0031,
    "p95_spread_pct": 0.0505,
    "sab_se_zyada_spread_pct": 0.0971,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 14
+    "confirmed": 16
    },
    "label": "kam_sample"
   },
@@ -1407,19 +1445,19 @@
    "label": "kam_sample"
   },
   "FETUSDT": {
-   "kul_signal": 4,
-   "pass": 4,
+   "kul_signal": 6,
+   "pass": 6,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 4,
-   "ausat_spread_pct": 0.1703,
-   "median_spread_pct": 0.1366,
+   "spread_walay": 6,
+   "ausat_spread_pct": 0.159,
+   "median_spread_pct": 0.1364,
    "p95_spread_pct": 0.2714,
    "sab_se_zyada_spread_pct": 0.2714,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 4
+    "confirmed": 6
    },
    "label": "kam_sample"
   },
@@ -1458,19 +1496,19 @@
    "label": "kam_sample"
   },
   "GRAMUSDT": {
-   "kul_signal": 4,
-   "pass": 4,
+   "kul_signal": 5,
+   "pass": 5,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 4,
-   "ausat_spread_pct": 0.1438,
+   "spread_walay": 5,
+   "ausat_spread_pct": 0.1151,
    "median_spread_pct": 0.0,
    "p95_spread_pct": 0.4317,
    "sab_se_zyada_spread_pct": 0.4317,
    "hadd_ke_qareeb_80pct": 1,
    "wajah_wise": {
-    "confirmed": 4
+    "confirmed": 5
    },
    "label": "kam_sample"
   },
@@ -1492,19 +1530,19 @@
    "label": "kam_sample"
   },
   "HBARUSDT": {
-   "kul_signal": 2,
-   "pass": 2,
+   "kul_signal": 4,
+   "pass": 4,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 2,
-   "ausat_spread_pct": 0.0,
+   "spread_walay": 4,
+   "ausat_spread_pct": 0.0056,
    "median_spread_pct": 0.0,
-   "p95_spread_pct": 0.0,
-   "sab_se_zyada_spread_pct": 0.0,
+   "p95_spread_pct": 0.0226,
+   "sab_se_zyada_spread_pct": 0.0226,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 2
+    "confirmed": 4
    },
    "label": "kam_sample"
   },
@@ -1628,53 +1666,53 @@
    "label": "kam_sample"
   },
   "LINKUSDT": {
-   "kul_signal": 15,
-   "pass": 15,
+   "kul_signal": 19,
+   "pass": 19,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 15,
-   "ausat_spread_pct": 0.0186,
+   "spread_walay": 19,
+   "ausat_spread_pct": 0.0188,
    "median_spread_pct": 0.0134,
    "p95_spread_pct": 0.0528,
    "sab_se_zyada_spread_pct": 0.0531,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 15
+    "confirmed": 19
    },
    "label": "kam_sample"
   },
   "LITUSDT": {
-   "kul_signal": 1,
+   "kul_signal": 2,
    "pass": 0,
-   "fail": 1,
+   "fail": 2,
    "pass_pct": 0.0,
    "fail_pct": 100.0,
-   "spread_walay": 1,
-   "ausat_spread_pct": 69.9664,
+   "spread_walay": 2,
+   "ausat_spread_pct": 70.6096,
    "median_spread_pct": 69.9664,
-   "p95_spread_pct": 69.9664,
-   "sab_se_zyada_spread_pct": 69.9664,
-   "hadd_ke_qareeb_80pct": 1,
+   "p95_spread_pct": 71.2528,
+   "sab_se_zyada_spread_pct": 71.2528,
+   "hadd_ke_qareeb_80pct": 2,
    "wajah_wise": {
-    "price_signal_disagreed": 1
+    "price_signal_disagreed": 2
    },
    "label": "kam_sample"
   },
   "LTCUSDT": {
-   "kul_signal": 1,
-   "pass": 1,
+   "kul_signal": 2,
+   "pass": 2,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 1,
+   "spread_walay": 2,
    "ausat_spread_pct": 0.0,
    "median_spread_pct": 0.0,
    "p95_spread_pct": 0.0,
    "sab_se_zyada_spread_pct": 0.0,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 1
+    "confirmed": 2
    },
    "label": "kam_sample"
   },
@@ -1797,6 +1835,23 @@
    },
    "label": "kam_sample"
   },
+  "PYTHUSDT": {
+   "kul_signal": 1,
+   "pass": 1,
+   "fail": 0,
+   "pass_pct": 100.0,
+   "fail_pct": 0.0,
+   "spread_walay": 1,
+   "ausat_spread_pct": 0.0247,
+   "median_spread_pct": 0.0247,
+   "p95_spread_pct": 0.0247,
+   "sab_se_zyada_spread_pct": 0.0247,
+   "hadd_ke_qareeb_80pct": 0,
+   "wajah_wise": {
+    "confirmed": 1
+   },
+   "label": "kam_sample"
+  },
   "QUBICUSDT": {
    "kul_signal": 3,
    "pass": 0,
@@ -1866,19 +1921,19 @@
    "label": "kam_sample"
   },
   "SOLUSDT": {
-   "kul_signal": 14,
-   "pass": 14,
+   "kul_signal": 15,
+   "pass": 15,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 14,
-   "ausat_spread_pct": 0.0177,
+   "spread_walay": 15,
+   "ausat_spread_pct": 0.0165,
    "median_spread_pct": 0.0164,
    "p95_spread_pct": 0.0494,
    "sab_se_zyada_spread_pct": 0.0497,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 14
+    "confirmed": 15
    },
    "label": "kam_sample"
   },
@@ -2070,6 +2125,23 @@
    },
    "label": "kam_sample"
   },
+  "USELESSUSDT": {
+   "kul_signal": 2,
+   "pass": 0,
+   "fail": 2,
+   "pass_pct": 0.0,
+   "fail_pct": 100.0,
+   "spread_walay": 0,
+   "ausat_spread_pct": null,
+   "median_spread_pct": null,
+   "p95_spread_pct": null,
+   "sab_se_zyada_spread_pct": null,
+   "hadd_ke_qareeb_80pct": 0,
+   "wajah_wise": {
+    "not_listed_external": 2
+   },
+   "label": "kam_sample"
+  },
   "VVVUSDT": {
    "kul_signal": 1,
    "pass": 1,
@@ -2173,19 +2245,19 @@
    "label": "kam_sample"
   },
   "XLMUSDT": {
-   "kul_signal": 7,
-   "pass": 7,
+   "kul_signal": 10,
+   "pass": 10,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 7,
-   "ausat_spread_pct": 0.0665,
-   "median_spread_pct": 0.0929,
+   "spread_walay": 10,
+   "ausat_spread_pct": 0.0742,
+   "median_spread_pct": 0.0924,
    "p95_spread_pct": 0.1854,
    "sab_se_zyada_spread_pct": 0.1854,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 7
+    "confirmed": 10
    },
    "label": "kam_sample"
   },
@@ -2207,74 +2279,74 @@
    "label": "kam_sample"
   },
   "XRPUSDT": {
-   "kul_signal": 12,
-   "pass": 12,
+   "kul_signal": 13,
+   "pass": 13,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 12,
-   "ausat_spread_pct": 0.0234,
+   "spread_walay": 13,
+   "ausat_spread_pct": 0.0236,
    "median_spread_pct": 0.0134,
    "p95_spread_pct": 0.0402,
    "sab_se_zyada_spread_pct": 0.0935,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 12
+    "confirmed": 13
    },
    "label": "kam_sample"
   },
   "ZECUSDT": {
-   "kul_signal": 2,
-   "pass": 2,
+   "kul_signal": 3,
+   "pass": 3,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 2,
-   "ausat_spread_pct": 0.1395,
-   "median_spread_pct": 0.1308,
-   "p95_spread_pct": 0.1481,
-   "sab_se_zyada_spread_pct": 0.1481,
+   "spread_walay": 3,
+   "ausat_spread_pct": 0.15,
+   "median_spread_pct": 0.1481,
+   "p95_spread_pct": 0.1712,
+   "sab_se_zyada_spread_pct": 0.1712,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 2
+    "confirmed": 3
    },
    "label": "kam_sample"
   },
   "ZROUSDT": {
-   "kul_signal": 1,
-   "pass": 1,
+   "kul_signal": 3,
+   "pass": 3,
    "fail": 0,
    "pass_pct": 100.0,
    "fail_pct": 0.0,
-   "spread_walay": 1,
-   "ausat_spread_pct": 0.0837,
-   "median_spread_pct": 0.0837,
-   "p95_spread_pct": 0.0837,
-   "sab_se_zyada_spread_pct": 0.0837,
+   "spread_walay": 3,
+   "ausat_spread_pct": 0.2269,
+   "median_spread_pct": 0.2652,
+   "p95_spread_pct": 0.3317,
+   "sab_se_zyada_spread_pct": 0.3317,
    "hadd_ke_qareeb_80pct": 0,
    "wajah_wise": {
-    "confirmed": 1
+    "confirmed": 3
    },
    "label": "kam_sample"
   }
  },
  "direction_wise": {
   "long": {
-   "kul_signal": 313,
-   "pass": 261,
-   "fail": 52,
-   "pass_pct": 83.4,
-   "fail_pct": 16.6,
-   "spread_walay": 263,
-   "ausat_spread_pct": 0.3353,
-   "median_spread_pct": 0.0402,
+   "kul_signal": 350,
+   "pass": 293,
+   "fail": 57,
+   "pass_pct": 83.7,
+   "fail_pct": 16.3,
+   "spread_walay": 296,
+   "ausat_spread_pct": 0.5458,
+   "median_spread_pct": 0.0395,
    "p95_spread_pct": 0.2691,
-   "sab_se_zyada_spread_pct": 69.9664,
-   "hadd_ke_qareeb_80pct": 2,
+   "sab_se_zyada_spread_pct": 71.2528,
+   "hadd_ke_qareeb_80pct": 3,
    "wajah_wise": {
-    "confirmed": 261,
-    "not_listed_external": 50,
-    "price_signal_disagreed": 2
+    "confirmed": 293,
+    "not_listed_external": 54,
+    "price_signal_disagreed": 3
    },
    "label": "tasdeeq_behtar_ishara"
   },
@@ -2300,21 +2372,21 @@
  },
  "timeframe_wise": {
   "5": {
-   "kul_signal": 407,
-   "pass": 320,
-   "fail": 87,
-   "pass_pct": 78.6,
-   "fail_pct": 21.4,
-   "spread_walay": 324,
-   "ausat_spread_pct": 0.2854,
-   "median_spread_pct": 0.0363,
+   "kul_signal": 444,
+   "pass": 352,
+   "fail": 92,
+   "pass_pct": 79.3,
+   "fail_pct": 20.7,
+   "spread_walay": 357,
+   "ausat_spread_pct": 0.4645,
+   "median_spread_pct": 0.0357,
    "p95_spread_pct": 0.2691,
-   "sab_se_zyada_spread_pct": 69.9664,
-   "hadd_ke_qareeb_80pct": 5,
+   "sab_se_zyada_spread_pct": 71.2528,
+   "hadd_ke_qareeb_80pct": 6,
    "wajah_wise": {
-    "confirmed": 320,
-    "not_listed_external": 83,
-    "price_signal_disagreed": 4
+    "confirmed": 352,
+    "not_listed_external": 87,
+    "price_signal_disagreed": 5
    },
    "label": "tasdeeq_behtar_ishara"
   }
@@ -2363,140 +2435,78 @@
  ],
  "aakhri_signal": [
   {
-   "dedupe_key": "8053cfbebdb5e8b9ca28467f",
-   "at_pkt": "2027-01-01T21:50:33.690079+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
+   "dedupe_key": "4cea2f14ca70f3fba8bd299b",
+   "at_pkt": "2027-01-01T22:35:43.526692+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
    "source": "scalp_5m",
-   "symbol": "LTCUSDT",
+   "symbol": "XLMUSDT",
    "direction": "long",
    "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798822140000,
+   "candle_open_time_ms": 1798824840000,
    "primary_exchange": "mexc",
-   "primary_price": 40.31,
+   "primary_price": 0.1085,
    "confirm_exchange": "binance",
-   "confirm_price": 40.31,
-   "spread_pct": 0.0,
+   "confirm_price": 0.1084,
+   "spread_pct": 0.0922,
    "max_spread_pct": 0.5,
    "passed": true,
    "halat": "pass",
    "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.000% hadd ke andar",
+   "reason": "cross-exchange farq 0.092% hadd ke andar",
    "attempts": [
     {
      "exchange": "binance",
      "halat": "pass",
-     "price": 40.31,
-     "spread_pct": 0.0,
+     "price": 0.1084,
+     "spread_pct": 0.0922,
      "reason_code": "confirmed",
-     "reason": "farq 0.000% hadd 0.5%"
+     "reason": "farq 0.092% hadd 0.5%"
     }
    ],
    "paper_only": true
   },
   {
-   "dedupe_key": "661e5842b8f965ce00fb6f01",
-   "at_pkt": "2027-01-01T21:45:38.116416+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
+   "dedupe_key": "de16500554b553e712806110",
+   "at_pkt": "2027-01-01T22:30:23.736880+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
    "source": "scalp_5m",
-   "symbol": "TRUMPUSDT",
-   "direction": "short",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798821840000,
-   "primary_exchange": "mexc",
-   "primary_price": 0.741,
-   "confirm_exchange": "binance",
-   "confirm_price": 0.741,
-   "spread_pct": 0.0,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.000% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 0.741,
-     "spread_pct": 0.0,
-     "reason_code": "confirmed",
-     "reason": "farq 0.000% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "38db602ed7320a09905babbe",
-   "at_pkt": "2027-01-01T21:40:35.281659+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "WLDUSDT",
-   "direction": "short",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798821540000,
-   "primary_exchange": "mexc",
-   "primary_price": 0.231,
-   "confirm_exchange": "binance",
-   "confirm_price": 0.2308,
-   "spread_pct": 0.0866,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.087% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 0.2308,
-     "spread_pct": 0.0866,
-     "reason_code": "confirmed",
-     "reason": "farq 0.087% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "0cad1b1778000395689f7392",
-   "at_pkt": "2027-01-01T21:35:41.445254+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "WLDUSDT",
-   "direction": "short",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798821240000,
-   "primary_exchange": "mexc",
-   "primary_price": 0.2312,
-   "confirm_exchange": "binance",
-   "confirm_price": 0.2311,
-   "spread_pct": 0.0433,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.043% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 0.2311,
-     "spread_pct": 0.0433,
-     "reason_code": "confirmed",
-     "reason": "farq 0.043% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "395393d833067f7e31fa2af6",
-   "at_pkt": "2027-01-01T21:30:42.655120+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "FOXSYUSDT",
+   "symbol": "LITUSDT",
    "direction": "long",
    "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
+   "candle_open_time_ms": 1798824540000,
    "primary_exchange": "mexc",
-   "primary_price": 0.0020261,
+   "primary_price": 2.5846,
+   "confirm_exchange": "binance",
+   "confirm_price": 0.743,
+   "spread_pct": 71.2528,
+   "max_spread_pct": 0.5,
+   "passed": false,
+   "halat": "fail",
+   "reason_code": "price_signal_disagreed",
+   "reason": "cross-exchange farq 71.253% hadd 0.5% se zyada — signal reject",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "fail",
+     "price": 0.743,
+     "spread_pct": 71.2528,
+     "reason_code": "price_signal_disagreed",
+     "reason": "farq 71.253% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "2484b4164ff332315d752248",
+   "at_pkt": "2027-01-01T22:25:15.107025+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "AGTUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798824240000,
+   "primary_exchange": "mexc",
+   "primary_price": 0.038554,
    "confirm_exchange": "binance",
    "confirm_price": null,
    "spread_pct": null,
@@ -2504,7 +2514,7 @@
    "passed": false,
    "halat": "fail",
    "reason_code": "not_listed_external",
-   "reason": "cross-exchange tasdeeq nahi mili: binance: binance HTTP 400 — qeemat nahi mili (https://data-api.binance.vision/api/v3/klines?symbol=FOXSYUSDT&interval=1m&limit=6) | okx: okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}",
+   "reason": "cross-exchange tasdeeq nahi mili: binance: binance HTTP 400 — qeemat nahi mili (https://data-api.binance.vision/api/v3/klines?symbol=AGTUSDT&interval=1m&limit=6) | okx: okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}",
    "attempts": [
     {
      "exchange": "binance",
@@ -2512,7 +2522,7 @@
      "price": null,
      "spread_pct": null,
      "reason_code": "not_listed_external",
-     "reason": "binance HTTP 400 — qeemat nahi mili (https://data-api.binance.vision/api/v3/klines?symbol=FOXSYUSDT&interval=1m&limit=6)"
+     "reason": "binance HTTP 400 — qeemat nahi mili (https://data-api.binance.vision/api/v3/klines?symbol=AGTUSDT&interval=1m&limit=6)"
     },
     {
      "exchange": "okx",
@@ -2526,143 +2536,120 @@
    "paper_only": true
   },
   {
-   "dedupe_key": "84ad3f0e796064e3f2b5ff8a",
-   "at_pkt": "2027-01-01T21:30:40.865246+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
+   "dedupe_key": "5206d61aeb9511815227ca3a",
+   "at_pkt": "2027-01-01T22:25:14.054390+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798824240000,
+   "primary_exchange": "mexc",
+   "primary_price": 7.609,
+   "confirm_exchange": "binance",
+   "confirm_price": 7.607,
+   "spread_pct": 0.0263,
+   "max_spread_pct": 0.5,
+   "passed": true,
+   "halat": "pass",
+   "reason_code": "confirmed",
+   "reason": "cross-exchange farq 0.026% hadd ke andar",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "pass",
+     "price": 7.607,
+     "spread_pct": 0.0263,
+     "reason_code": "confirmed",
+     "reason": "farq 0.026% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "eaf12a5bddea4fecdbaab6b1",
+   "at_pkt": "2027-01-01T22:20:22.646756+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798823940000,
+   "primary_exchange": "mexc",
+   "primary_price": 0.05632,
+   "confirm_exchange": "okx",
+   "confirm_price": 0.05637,
+   "spread_pct": 0.0888,
+   "max_spread_pct": 0.5,
+   "passed": true,
+   "halat": "pass",
+   "reason_code": "confirmed",
+   "reason": "cross-exchange farq 0.089% hadd ke andar",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "fail",
+     "price": null,
+     "spread_pct": null,
+     "reason_code": "not_listed_external",
+     "reason": "binance HTTP 400 — qeemat nahi mili (https://data-api.binance.vision/api/v3/klines?symbol=DOSUSDT&interval=1m&limit=6)"
+    },
+    {
+     "exchange": "okx",
+     "halat": "pass",
+     "price": 0.05637,
+     "spread_pct": 0.0888,
+     "reason_code": "confirmed",
+     "reason": "farq 0.089% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "8936afdaede541540ca1220c",
+   "at_pkt": "2027-01-01T22:20:21.249811+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
    "source": "scalp_5m",
    "symbol": "FETUSDT",
    "direction": "long",
    "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
+   "candle_open_time_ms": 1798823940000,
    "primary_exchange": "mexc",
-   "primary_price": 0.0732,
+   "primary_price": 0.0734,
    "confirm_exchange": "binance",
-   "confirm_price": 0.0731,
-   "spread_pct": 0.1366,
+   "confirm_price": 0.0733,
+   "spread_pct": 0.1362,
    "max_spread_pct": 0.5,
    "passed": true,
    "halat": "pass",
    "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.137% hadd ke andar",
+   "reason": "cross-exchange farq 0.136% hadd ke andar",
    "attempts": [
     {
      "exchange": "binance",
      "halat": "pass",
-     "price": 0.0731,
-     "spread_pct": 0.1366,
+     "price": 0.0733,
+     "spread_pct": 0.1362,
      "reason_code": "confirmed",
-     "reason": "farq 0.137% hadd 0.5%"
+     "reason": "farq 0.136% hadd 0.5%"
     }
    ],
    "paper_only": true
   },
   {
-   "dedupe_key": "6552536a206fd17152762ffe",
-   "at_pkt": "2027-01-01T21:30:39.267186+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
+   "dedupe_key": "9268d2911c37d88c0432c6eb",
+   "at_pkt": "2027-01-01T22:20:20.470590+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
    "source": "scalp_5m",
-   "symbol": "HBARUSDT",
+   "symbol": "ZROUSDT",
    "direction": "long",
    "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
+   "candle_open_time_ms": 1798823940000,
    "primary_exchange": "mexc",
-   "primary_price": 0.04433,
+   "primary_price": 0.603,
    "confirm_exchange": "binance",
-   "confirm_price": 0.04433,
-   "spread_pct": 0.0,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.000% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 0.04433,
-     "spread_pct": 0.0,
-     "reason_code": "confirmed",
-     "reason": "farq 0.000% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "5fd8e60de263ab32450464a6",
-   "at_pkt": "2027-01-01T21:30:37.965228+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "UNIUSDT",
-   "direction": "long",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
-   "primary_exchange": "mexc",
-   "primary_price": 4.922,
-   "confirm_exchange": "binance",
-   "confirm_price": 4.926,
-   "spread_pct": 0.0813,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.081% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 4.926,
-     "spread_pct": 0.0813,
-     "reason_code": "confirmed",
-     "reason": "farq 0.081% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "285d3b86cca4941f56ab6159",
-   "at_pkt": "2027-01-01T21:30:36.143095+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "DOTUSDT",
-   "direction": "long",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
-   "primary_exchange": "mexc",
-   "primary_price": 0.5437,
-   "confirm_exchange": "binance",
-   "confirm_price": 0.544,
-   "spread_pct": 0.0552,
-   "max_spread_pct": 0.5,
-   "passed": true,
-   "halat": "pass",
-   "reason_code": "confirmed",
-   "reason": "cross-exchange farq 0.055% hadd ke andar",
-   "attempts": [
-    {
-     "exchange": "binance",
-     "halat": "pass",
-     "price": 0.544,
-     "spread_pct": 0.0552,
-     "reason_code": "confirmed",
-     "reason": "farq 0.055% hadd 0.5%"
-    }
-   ],
-   "paper_only": true
-  },
-  {
-   "dedupe_key": "dd521a62154d5f12830a66ff",
-   "at_pkt": "2027-01-01T21:30:35.332311+05:00",
-   "hour_pkt": "2027-01-01T21:00:00+05:00",
-   "source": "scalp_5m",
-   "symbol": "INJUSDT",
-   "direction": "long",
-   "timeframe_minutes": 5,
-   "candle_open_time_ms": 1798820940000,
-   "primary_exchange": "mexc",
-   "primary_price": 5.116,
-   "confirm_exchange": "binance",
-   "confirm_price": 5.133,
-   "spread_pct": 0.3323,
+   "confirm_price": 0.605,
+   "spread_pct": 0.3317,
    "max_spread_pct": 0.5,
    "passed": true,
    "halat": "pass",
@@ -2672,10 +2659,103 @@
     {
      "exchange": "binance",
      "halat": "pass",
-     "price": 5.133,
-     "spread_pct": 0.3323,
+     "price": 0.605,
+     "spread_pct": 0.3317,
      "reason_code": "confirmed",
      "reason": "farq 0.332% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "bfcc121357d927794ba38dd6",
+   "at_pkt": "2027-01-01T22:20:19.400706+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "ADAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798823940000,
+   "primary_exchange": "mexc",
+   "primary_price": 0.1302,
+   "confirm_exchange": "binance",
+   "confirm_price": 0.1301,
+   "spread_pct": 0.0768,
+   "max_spread_pct": 0.5,
+   "passed": true,
+   "halat": "pass",
+   "reason_code": "confirmed",
+   "reason": "cross-exchange farq 0.077% hadd ke andar",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "pass",
+     "price": 0.1301,
+     "spread_pct": 0.0768,
+     "reason_code": "confirmed",
+     "reason": "farq 0.077% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "ad6730b24c900944baa40d88",
+   "at_pkt": "2027-01-01T22:20:18.659801+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "LINKUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798823940000,
+   "primary_exchange": "mexc",
+   "primary_price": 7.603,
+   "confirm_exchange": "binance",
+   "confirm_price": 7.6,
+   "spread_pct": 0.0395,
+   "max_spread_pct": 0.5,
+   "passed": true,
+   "halat": "pass",
+   "reason_code": "confirmed",
+   "reason": "cross-exchange farq 0.039% hadd ke andar",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "pass",
+     "price": 7.6,
+     "spread_pct": 0.0395,
+     "reason_code": "confirmed",
+     "reason": "farq 0.039% hadd 0.5%"
+    }
+   ],
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "7bf502e7a5ade2fd98aa0aa4",
+   "at_pkt": "2027-01-01T22:20:17.801637+05:00",
+   "hour_pkt": "2027-01-01T22:00:00+05:00",
+   "source": "scalp_5m",
+   "symbol": "BNBUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "candle_open_time_ms": 1798823940000,
+   "primary_exchange": "mexc",
+   "primary_price": 465.62,
+   "confirm_exchange": "binance",
+   "confirm_price": 465.6,
+   "spread_pct": 0.0043,
+   "max_spread_pct": 0.5,
+   "passed": true,
+   "halat": "pass",
+   "reason_code": "confirmed",
+   "reason": "cross-exchange farq 0.004% hadd ke andar",
+   "attempts": [
+    {
+     "exchange": "binance",
+     "halat": "pass",
+     "price": 465.6,
+     "spread_pct": 0.0043,
+     "reason_code": "confirmed",
+     "reason": "farq 0.004% hadd 0.5%"
     }
    ],
    "paper_only": true
@@ -2684,7 +2764,7 @@
  "saboot_halat": "tasdeeq_ishara",
  "saboot_note": "Tasdeeq pattern ka ishara kam az kam 20 signal par hai; coin/source farq parkhay baghair 0.5% hadd ya qaida nahi badalna. Diary lagne se pehle ki adhoori log satron se andaza nahi banaya gaya.",
  "data_quality": {
-  "unique_event": 407,
+  "unique_event": 444,
   "retention_din": 90
  }
 }

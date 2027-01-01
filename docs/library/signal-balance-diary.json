@@ -1,8 +1,8 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T21:50:57.363085+05:00",
- "current_hour_pkt": "2027-01-01T21:00:00+05:00",
+ "updated_at_pkt": "2027-01-01T22:53:36.833439+05:00",
+ "current_hour_pkt": "2027-01-01T22:00:00+05:00",
  "is_ghantay": {
   "kul_signal": 0,
   "long": 0,
@@ -52,18 +52,6 @@
   "balance_label": "mutawazan"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-30T22:00:00+05:00": {
-   "kul_signal": 0,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 0,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 0,
-   "balance_label": "data_nahi"
-  },
   "2026-12-30T23:00:00+05:00": {
    "kul_signal": 0,
    "long": 0,
@@ -617,6 +605,18 @@
    "balance_label": "kam_sample"
   },
   "2027-01-01T21:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-01T22:00:00+05:00": {
    "kul_signal": 0,
    "long": 0,
    "short": 0,
