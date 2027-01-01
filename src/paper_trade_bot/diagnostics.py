@@ -4143,3 +4143,418 @@ def deod_multi_gate_rejection_integrity_audit_v1(records, now=None):
             "verdict": ("REJECTION_INTEGRITY_PROVEN"
                         if counted and completeness >= 95.0
                         else "INSUFFICIENT_DATA")}
+
+
+def net_expectancy_and_cost_attribution_audit_v1(records, now=None):
+    """ChatGPT 2027-01-01 10:59: net expectancy + cost attribution.
+
+    Sirf diagnostic, execution NONE, execution gates mein tabdeeli NONE
+    (Chief ki manzoori se sirf objective/measurement badla: 80/20 jeet
+    sharah khatam, hadaf kharch ke baad musbat expectancy). Har ledger
+    alag: challenge/50x/100x/wallet/danger/portfolio kabhi jama nahi.
+    Sirf asal resolved paper fills expectancy mein aatay hain; NO_FILL,
+    counterfactual-only aur PENDING alag ginay jatay hain, net R None.
+    Gross aur net R alag; fees/slippage har ek ek baar minus, funding
+    sirf jab asal mein laagu ho. Ghayb cost par zero andaza nahi:
+    record net hisaab se bahar aur issue darj. Duplicate event aur
+    overlapping signal ek independent event. Chhota sample hamesha
+    INSUFFICIENT_DATA, musbat expectancy ka dawa kabhi nahi.
+    """
+    import copy
+    import hashlib
+    import json
+    import math
+    from datetime import datetime, timezone
+
+    def _num(value):
+        return value if isinstance(value, (int, float)) \
+            and not isinstance(value, bool) else None
+
+    records = list(records or [])
+    rows, seen_events, seen_overlap = [], set(), set()
+    duplicates = 0
+    for rec in records:
+        rec = copy.deepcopy(rec)
+        ledger = rec.get("ledger") or "unknown"
+        event_id = rec.get("event_id")
+        overlap = rec.get("overlap_group")
+        status = str(rec.get("status") or "").upper()
+        fill = str(rec.get("fill_status") or "").upper()
+        issues = []
+        dup_key = (ledger, event_id) if event_id else None
+        overlap_key = (ledger, rec.get("symbol"), overlap) if overlap else None
+        if (dup_key and dup_key in seen_events) or \
+                (overlap_key and overlap_key in seen_overlap):
+            duplicates += 1
+            rows.append({"ledger": ledger, "event_id": event_id,
+                         "symbol": rec.get("symbol"), "counted": False,
+                         "reason": "duplicate_or_overlapping_event",
+                         "net_r": None, "execution": "NONE"})
+            continue
+        if dup_key:
+            seen_events.add(dup_key)
+        if overlap_key:
+            seen_overlap.add(overlap_key)
+        resolved = status == "RESOLVED" and fill not in (
+            "NO_FILL", "COUNTERFACTUAL_ONLY", "PENDING")
+        excluded_reason = None
+        if not resolved:
+            excluded_reason = ("no_fill" if fill == "NO_FILL" or status == "NO_FILL"
+                               else "counterfactual_only"
+                               if fill == "COUNTERFACTUAL_ONLY"
+                               or status == "COUNTERFACTUAL_ONLY"
+                               else "pending_or_unresolved")
+        gross = _num(rec.get("gross_r"))
+        fees = _num(rec.get("fees_r"))
+        slippage = _num(rec.get("slippage_r"))
+        funding_applicable = rec.get("funding_applicable") is True
+        funding = _num(rec.get("funding_r"))
+        net_r = None
+        usable = False
+        if resolved:
+            if rec.get("candle_complete") is False:
+                issues.append("incomplete_candle")
+            if gross is None:
+                issues.append("gross_r_missing")
+            if fees is None:
+                issues.append("fees_r_missing")
+            if slippage is None:
+                issues.append("slippage_r_missing")
+            if fees is not None and fees < 0:
+                issues.append("fees_r_negative_sign")
+            if slippage is not None and slippage < 0:
+                issues.append("slippage_r_negative_sign")
+            if funding_applicable and funding is None:
+                issues.append("funding_r_missing")
+            if not funding_applicable and funding not in (None, 0, 0.0):
+                issues.append("funding_provided_but_not_applicable")
+            if not issues:
+                net_r = round(gross - fees - slippage
+                              - (funding if funding_applicable else 0.0), 10)
+                provided_net = _num(rec.get("net_r"))
+                if provided_net is not None and abs(provided_net - net_r) > 1e-6:
+                    issues.append("net_r_mismatch_double_count_suspect")
+                    net_r = None
+                else:
+                    usable = True
+        rows.append({
+            "ledger": ledger, "event_id": event_id,
+            "symbol": rec.get("symbol"), "regime": rec.get("regime"),
+            "score": _num(rec.get("score")),
+            "friction_r": _num(rec.get("friction_r")),
+            "volume_ratio": _num(rec.get("volume_ratio")),
+            "status": status or None, "fill_status": fill or None,
+            "resolved": resolved, "usable": usable,
+            "excluded_reason": excluded_reason,
+            "gross_r": gross, "fees_r": fees, "slippage_r": slippage,
+            "funding_r": funding if funding_applicable else None,
+            "funding_applicable": funding_applicable,
+            "net_r": net_r, "issues": sorted(set(issues)),
+            "counted": True, "execution": "NONE",
+        })
+
+    def _stats(items):
+        nets = [r["net_r"] for r in items]
+        n = len(nets)
+        wins = [x for x in nets if x > 0]
+        losses = [x for x in nets if x < 0]
+        cum = peak = max_dd = 0.0
+        streak = longest = 0
+        for x in nets:
+            cum += x
+            peak = max(peak, cum)
+            max_dd = max(max_dd, peak - cum)
+            streak = streak + 1 if x < 0 else 0
+            longest = max(longest, streak)
+        mean = sum(nets) / n if n else None
+        ci = None
+        if n >= 2:
+            var = sum((x - mean) ** 2 for x in nets) / (n - 1)
+            half = 1.96 * math.sqrt(var / n)
+            ci = [round(mean - half, 10), round(mean + half, 10)]
+        return {
+            "independent_resolved": n, "wins": len(wins),
+            "losses": len(losses),
+            "gross_expectancy_r": (round(
+                sum(r["gross_r"] for r in items) / n, 10) if n else None),
+            "net_expectancy_r": round(mean, 10) if mean is not None else None,
+            "net_expectancy_ci95_r": ci,
+            "avg_net_win_r": round(sum(wins) / len(wins), 10) if wins else None,
+            "avg_net_loss_r": (round(sum(losses) / len(losses), 10)
+                               if losses else None),
+            "profit_factor_net": (round(sum(wins) / abs(sum(losses)), 10)
+                                  if wins and losses else None),
+            "max_drawdown_r": round(max_dd, 10),
+            "longest_losing_streak": longest,
+            "total_fees_r": round(sum(r["fees_r"] for r in items), 10),
+            "total_slippage_r": round(sum(r["slippage_r"] for r in items), 10),
+            "total_funding_r": round(sum(
+                r["funding_r"] or 0.0 for r in items), 10),
+        }
+
+    def _bucket(row, kind):
+        if kind == "coin":
+            return row.get("symbol") or "unknown"
+        if kind == "regime":
+            return row.get("regime") or "unknown"
+        if kind == "score":
+            s = row.get("score")
+            return ("unknown" if s is None else "90+" if s >= 90 else
+                    "85-89" if s >= 85 else "80-84" if s >= 80 else "below_80")
+        if kind == "friction":
+            f = row.get("friction_r")
+            return ("unknown" if f is None else "<=0.20" if f <= 0.20 else
+                    "0.20-0.25" if f <= 0.25 else ">0.25")
+        v = row.get("volume_ratio")
+        return ("unknown" if v is None else "<1" if v < 1 else
+                "1-<2" if v < 2 else "2+")
+
+    ledgers = {}
+    counted = [r for r in rows if r.get("counted")]
+    for ledger in sorted({r["ledger"] for r in counted}):
+        items = [r for r in counted if r["ledger"] == ledger]
+        usable = [r for r in items if r["usable"]]
+        resolved_items = [r for r in items if r["resolved"]]
+        completeness = (100.0 * len(usable) / len(resolved_items)
+                        if resolved_items else 0.0)
+        stats = _stats(usable)
+        breakdowns = {}
+        for kind in ("coin", "regime", "score", "friction", "volume"):
+            groups = {}
+            for r in usable:
+                groups.setdefault(_bucket(r, kind), []).append(r)
+            breakdowns[kind] = {
+                name: {"independent_resolved": len(g),
+                       "net_expectancy_r": _stats(g)["net_expectancy_r"],
+                       "verdict": ("INSUFFICIENT_DATA" if len(g) < 20
+                                   else "EXPLORATORY_ONLY" if len(g) < 30
+                                   else "OBSERVED_NOT_PROVEN")}
+                for name, g in sorted(groups.items())}
+        n = stats["independent_resolved"]
+        if n < 20 or completeness < 95.0:
+            verdict = "INSUFFICIENT_DATA"
+        elif n < 30:
+            verdict = "EXPLORATORY_ONLY"
+        elif stats["net_expectancy_r"] and stats["net_expectancy_r"] > 0:
+            verdict = "POSITIVE_NET_EXPECTANCY_OBSERVED_NOT_PROVEN"
+        else:
+            verdict = "NET_EXPECTANCY_NOT_POSITIVE_OBSERVED"
+        ledgers[ledger] = {
+            **stats,
+            "resolved_attempts": len(resolved_items),
+            "excluded_no_fill": sum(r["excluded_reason"] == "no_fill"
+                                    for r in items),
+            "excluded_counterfactual_only": sum(
+                r["excluded_reason"] == "counterfactual_only" for r in items),
+            "excluded_pending": sum(
+                r["excluded_reason"] == "pending_or_unresolved"
+                for r in items),
+            "reconciliation_completeness_pct": completeness,
+            "breakdowns": breakdowns, "verdict": verdict,
+        }
+    digest = hashlib.sha256(json.dumps(
+        [{k: r.get(k) for k in ("ledger", "event_id", "symbol", "net_r",
+                                "usable")} for r in rows],
+        sort_keys=True, default=str).encode()).hexdigest()
+    return {"version": "v1", "execution": "NONE",
+            "rule_change": "NONE_EXECUTION_GATES",
+            "objective": "positive_net_expectancy_after_costs",
+            "records": rows, "total_records": len(records),
+            "counted_events": len(counted),
+            "duplicates_skipped": duplicates, "ledgers": ledgers,
+            "ledger_mutations": 0, "audit_hash": digest,
+            "verdict": ("INSUFFICIENT_DATA" if not ledgers or any(
+                v["verdict"] == "INSUFFICIENT_DATA"
+                for v in ledgers.values()) else "SEE_PER_LEDGER")}
+
+
+def forward_shadow_preregistration(code_hashes, started_at_pkt):
+    """Claude CFO 2027-01-01 11:06: aagay ka waqt-par shadow record,
+    freeze code par, pehle signal se pehle shartein likhi hui.
+    Sirf diagnostic/record hai, entry qaida nahi badalta."""
+    return {
+        "version": "v1", "started_at_pkt": started_at_pkt,
+        "code_hashes": dict(code_hashes), "frozen_code": True,
+        "counted_only": "signal_age_seconds<=120 and live fill",
+        "delayed": "delayed tag ke saath alag, ginti se bahar",
+        "per_trade": ["gross_r", "fee_r", "slippage_r", "funding_r", "net_r"],
+        "objective": "kharch ke baad ausat net R musbat (Chief 10:26 hadaf)",
+        "also_report": ["max_drawdown", "net_excluding_top5_detail_only"],
+        "review_at": 100,
+        "review_scope": "sirf data aur kharch ki sehat, edge ka faisla nahi",
+        "bilkul_nahi": ["coin/mahina/setting chunao bari jeeton par",
+                        "ginti ke liye gate dheela", "FAIL ko PASS parhna",
+                        "size barhana"],
+        "rule_change": "NONE", "paper_only": True,
+    }
+
+
+def forward_shadow_record(trade):
+    """Ek trade ka forward-shadow record; asal record nahi badalta.
+    Cost split sirf jab record mein alag ho, warna None (andaza nahi)."""
+    age = trade.get("signal_age_seconds")
+    counted = (age is not None and age <= 120
+               and trade.get("entry_price_basis") == "live_ticker"
+               and not trade.get("stale_signal_bug"))
+    entry, stop = trade.get("entry"), trade.get("stop")
+    margin, lev = trade.get("margin"), trade.get("leverage")
+    risk = None
+    if entry and stop and margin and lev:
+        risk = margin * lev * abs(entry - stop) / entry
+    def _r(value):
+        return round(value / risk, 10) if value is not None and risk else None
+    return {
+        "symbol": trade.get("symbol"), "skill": trade.get("skill"),
+        "signal_age_seconds": age, "counted": counted,
+        "excluded_reason": (None if counted else
+                            "age_unverified" if age is None else
+                            "delayed_over_120s" if age > 120 else
+                            "not_live_fill_or_stale"),
+        "gross_r": _r(trade.get("gross_pnl")),
+        "fee_r": _r(trade.get("fee")), "slippage_r": _r(trade.get("slippage")),
+        "funding_r": _r(trade.get("funding")),
+        "net_r": _r(trade.get("pnl")), "net_pnl": trade.get("pnl"),
+        "closed": trade.get("pnl") is not None, "paper_only": True,
+    }
+
+
+def forward_shadow_summary(records):
+    """Counted band trades par ausat net R, max drawdown, top5-baghair net.
+    100 se pehle verdict sirf INSUFFICIENT_DATA, edge ka dawa nahi."""
+    counted = [r for r in records if r.get("counted") and r.get("closed")
+               and r.get("net_r") is not None]
+    net_r = [r["net_r"] for r in counted]
+    equity = peak = max_dd = 0.0
+    for value in net_r:
+        equity += value
+        peak = max(peak, equity)
+        max_dd = min(max_dd, equity - peak)
+    pnls = sorted((r["net_pnl"] for r in counted
+                   if r.get("net_pnl") is not None), reverse=True)
+    return {
+        "counted_closed": len(counted),
+        "excluded": len(records) - len(counted),
+        "avg_net_r_after_costs": (round(sum(net_r) / len(net_r), 10)
+                                  if net_r else None),
+        "max_drawdown_r": round(max_dd, 10),
+        "net_excluding_top5_detail_only": round(sum(pnls[5:]), 10),
+        "review_at": 100,
+        "verdict": ("INSUFFICIENT_DATA" if len(counted) < 100
+                    else "REVIEW_DATA_AND_COST_HEALTH_ONLY"),
+        "rule_change": "NONE", "paper_only": True,
+    }
+
+
+def high_score_zero_pass_root_cause_audit_v1(candidates):
+    """ChatGPT CEO 2027-01-01 12:59 diagnostic: 80+ zero-pass root cause.
+
+    Sirf audit hai, koi gate nahi badalta, koi entry nahi. Raw score aur
+    shadow cap alag rehte hain, har failed gate mehfooz, missing data kabhi
+    pass nahi, duplicate/rescan ek independent event, ledger nahi chhoota.
+    """
+    import hashlib, json
+    rows, seen, duplicates = [], set(), 0
+    gate_counts = {}
+    for cand in candidates:
+        key = cand.get("event_id") or cand.get("signal_id") or (
+            cand.get("symbol"), cand.get("timestamp"),
+            cand.get("direction"))
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        failed = list(cand.get("failed_gates") or [])
+        friction, volume = cand.get("friction_r"), cand.get("volume_ratio")
+        missing = [name for name, value in (
+            ("raw_score", cand.get("raw_score")), ("timestamp",
+             cand.get("timestamp")), ("config_version",
+             cand.get("config_version")), ("friction_r", friction),
+            ("volume_ratio", volume)) if value is None]
+        gate_status = {
+            "friction": (None if friction is None else friction <= 0.20),
+            "scout_volume": (None if volume is None else volume >= 2.0),
+            "choppy": ("choppy" not in failed),
+            "macro": ("macro" not in failed),
+        }
+        for gate in failed:
+            gate_counts[gate] = gate_counts.get(gate, 0) + 1
+        rows.append({
+            "symbol": cand.get("symbol"), "direction": cand.get("direction"),
+            "timestamp": cand.get("timestamp"),
+            "config_version": cand.get("config_version"),
+            "raw_score": cand.get("raw_score"),
+            "shadow_cap": cand.get("shadow_cap"),
+            "effective_score": (cand.get("shadow_cap")
+                                if cand.get("shadow_cap") is not None
+                                else cand.get("raw_score")),
+            "score_components": dict(cand.get("score_components") or {}),
+            "friction_r": friction, "volume_ratio": volume,
+            "failed_gates": failed, "gate_status": gate_status,
+            "missing_fields": missing, "data_gap": bool(missing),
+            "passed_all_gates": (not failed and not missing
+                                 and all(v is True
+                                         for v in gate_status.values())),
+            "record_kind": "counterfactual_diagnostic",
+            "ledger_mutations": 0,
+        })
+    digest = hashlib.sha256(json.dumps(
+        rows, sort_keys=True, default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "records": rows, "unique_candidates": len(rows),
+        "duplicates_skipped": duplicates,
+        "gate_failure_counts_overlap": gate_counts,
+        "passed_all_gates": sum(r["passed_all_gates"] for r in rows),
+        "data_gap_count": sum(r["data_gap"] for r in rows),
+        "ledger_mutations": 0, "audit_hash": digest,
+        "verdict": ("ZERO_PASS_GATES_HELD" if rows and not any(
+            r["passed_all_gates"] for r in rows) else "SEE_RECORDS"),
+        "paper_only": True,
+    }
+
+
+def forward_shadow_health_ledger(scan_rows, started_at_pkt, expected_slots):
+    """Claude CFO 2027-01-01 13:06: forward shadow asal shuru karo.
+
+    Har expected 60m slot ka ek health record: scan hua ya missed_scan
+    (baad mein backfill ginti mein nahi), duplicate slot alag gina,
+    signal ho ya na ho record banta hai, signal_age_seconds mehfooz.
+    Ginti sirf started_at_pkt ke baad walay signals ki. Sirf diagnostic
+    hai, entry qaida/gate/size nahi badalta, ledger nahi chhoota."""
+    by_slot, duplicates = {}, 0
+    for row in scan_rows:
+        slot = row.get("slot_start_pkt") or row.get("slot")
+        if slot is None:
+            continue
+        if slot in by_slot:
+            duplicates += 1
+            continue
+        by_slot[slot] = row
+    records = []
+    for slot in expected_slots:
+        row = by_slot.get(slot)
+        if row is None:
+            records.append({"slot_start_pkt": slot, "status": "missed_scan",
+                            "backfilled_into_count": False,
+                            "signal": None, "paper_only": True})
+            continue
+        signal = row.get("signal")
+        counted = bool(signal and slot >= started_at_pkt)
+        records.append({
+            "slot_start_pkt": slot, "status": row.get("status", "completed"),
+            "scanned_at_pkt": row.get("scanned_at_pkt"),
+            "symbols_scanned": row.get("symbols_scanned"),
+            "signal": signal,
+            "signal_age_seconds": (signal or {}).get("signal_age_seconds")
+            if isinstance(signal, dict) else row.get("signal_age_seconds"),
+            "counted_signal": counted, "paper_only": True})
+    return {
+        "version": "v1", "started_at_pkt": started_at_pkt,
+        "records": records, "expected_slots": len(expected_slots),
+        "completed_slots": sum(r["status"] != "missed_scan" for r in records),
+        "missed_scans": sum(r["status"] == "missed_scan" for r in records),
+        "duplicate_slots_skipped": duplicates,
+        "counted_signals": sum(r.get("counted_signal", False) for r in records),
+        "no_signal_is_failure": False, "rule_change": "NONE",
+        "ledger_mutations": 0, "paper_only": True,
+    }
