@@ -1,13 +1,13 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T01:30:47.000623+05:00",
+ "updated_at_pkt": "2027-01-01T10:17:05.245654+05:00",
  "regime_tareef": "girti_market: 70%+ coins neechay aur median 4-candle harkat -0.30% ya zyada neechay; kamzor: 60%+ neechay ya median -0.15% neechay; barhti/mazboot is ka ulta; warna mili_juli. Sirf label hai, qaida nahi.",
- "kul_candidate_snapshot": 0,
+ "kul_candidate_snapshot": 1,
  "kul_entry_snapshot": 0,
  "candidate_regime_wise": {
   "girti_market": 0,
-  "kamzor": 0,
+  "kamzor": 1,
   "mili_juli": 0,
   "mazboot": 0,
   "barhti_market": 0,
@@ -21,7 +21,9 @@
   "barhti_market": 0,
   "data_nahi": 0
  },
- "candidate_skill_wise": {},
+ "candidate_skill_wise": {
+  "falling_market_short": 1
+ },
  "entry_skill_wise": {},
  "band_trade_outcome_regime_wise": {
   "girti_market": {
@@ -97,6 +99,50 @@
  },
  "saboot_halat": "abhi_sample_kam_saboot_nahi",
  "saboot_note": "Girti market mein skill kaam karti hai, ye dawa tab jab girti_market regime mein kam az kam 20 band trade hon; is se pehle sirf ishara hai, qaida nahi badalna.",
- "aakhri_snapshot": [],
- "kul_events": 0
+ "aakhri_snapshot": [
+  {
+   "dedupe_key": "534c528584051b8bdc8bb977",
+   "kind": "candidate",
+   "at_pkt": "2027-01-01T10:01:07.755320+05:00",
+   "symbol": "BNBUSDT",
+   "skill": "falling_market_short",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "entry": 463.1,
+   "opened_at_pkt": null,
+   "regime": "kamzor",
+   "girti_market": false,
+   "breadth": {
+    "at_pkt": "2027-01-01T10:01:07.755320+05:00",
+    "timeframe_minutes": 15,
+    "signal_candle_close_at_pkt": "2027-01-01T09:45:00+05:00",
+    "coins": 10,
+    "data_kam_coins": 0,
+    "lookback_candles": 4,
+    "neechay_coins": 7,
+    "oopar_coins": 2,
+    "barabar_coins": 1,
+    "neechay_pct": 70.0,
+    "oopar_pct": 20.0,
+    "advancers_decliners_ratio": 0.286,
+    "median_harkat_4candle_pct": -0.2836,
+    "ausat_harkat_4candle_pct": -0.1419,
+    "median_harkat_24candle_pct": -0.8591,
+    "dispersion_pct": 0.3208,
+    "btc_harkat_4candle_pct": -0.2687,
+    "btc_harkat_24candle_pct": -1.0273,
+    "sma50_se_neechay_pct": 60.0,
+    "nayi_low20_pct": 0.0,
+    "sab_se_kamzor_coin": "AEROUSDT",
+    "sab_se_kamzor_harkat_pct": -0.4822,
+    "sab_se_mazboot_coin": "NEARUSDT",
+    "sab_se_mazboot_harkat_pct": 0.6562,
+    "regime": "kamzor",
+    "girti_market": false,
+    "paper_only": true
+   },
+   "paper_only": true
+  }
+ ],
+ "kul_events": 1
 }

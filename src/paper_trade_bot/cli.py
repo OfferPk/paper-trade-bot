@@ -1731,8 +1731,10 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
     danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now,live_prices=live_by_symbol)
     for found in danger_found:
         candles = candles_by_symbol.get(found["symbol"]) or []
-        # Danger signal dusri aakhri band candle par banta hai.
-        signal_candle = candles[-2] if len(candles) >= 2 else None
+        # Danger signal aakhri band candle par banta hai (fetch
+        # incomplete gira deta hai); pehli candle par banana signal
+        # ek candle purana kar deta tha (Claude CFO 2027-01-01).
+        signal_candle = candles[-1] if candles else None
         if found.get("decision_price") and signal_candle:
             _diary_record(
                 f"danger_{found['skill']}", found["symbol"],
@@ -1972,6 +1974,17 @@ def cmd_open_trade_board(args) -> int:
     return 0
 
 
+def cmd_signal_balance_diary(args) -> int:
+    """Long/short signal balance diary: ghanta-war ginti, sirf report."""
+    from .signal_balance_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/signal-balance-diary.json "
+          "(dashboard par Signal Balance Diary hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2182,6 +2195,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="khuli farzi trade umar aur stop/target faasla ek satar "
              "(sirf report, qaida nahi badalta)")
     p_open.set_defaults(func=cmd_open_trade_board)
+
+    p_signal = sub.add_parser(
+        "signal-balance-diary",
+        help="har ghantay long/short signal alag ginti diary "
+             "(sirf report, qaida nahi badalta)")
+    p_signal.set_defaults(func=cmd_signal_balance_diary)
     return parser
 
 

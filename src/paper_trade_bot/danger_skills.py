@@ -20,8 +20,15 @@ SKILLS = [
  ("liquidity_sweep_divergence","Liquidity sweep + hidden divergence: prior low sweep karke close oopar, RSI pehle low se oopar"),
 ]
 def _sig(d,sd,rr,h): return {"direction":d,"stop_dist":sd,"rr":rr,"hold_hours":h}
-def signal_for(key,candles,ind,i,btc=None):
-    if i<210 or i+1>=len(candles): return None
+def signal_for(key,candles,ind,i,btc=None,live=False):
+    # Backtest mein agli candle ki open par entry hoti hai, is liye
+    # wahan i ke baad ek candle lazmi hai. Live scan mein candles
+    # sirf band hoti hain (fetch incomplete gira deta hai) aur entry
+    # live ticker par hai, is liye signal aakhri band candle (i) par
+    # banta hai — us se pehli candle par banana signal ko ek poori
+    # candle purana kar deta tha (Claude CFO 2027-01-01, XRP jaanch:
+    # 0.7513 asal mein 19:00 candle ka close tha, entry 21:01 par).
+    if i<210 or i>=len(candles) or (not live and i+1>=len(candles)): return None
     x,p=ind[i],ind[i-1]
     if x["atr"] is None or x["volume_ratio"] is None or x["rsi"] is None: return None
     c=float(candles[i]["close"]); pc=float(candles[i-1]["close"]); atr,vol=x["atr"],x["volume_ratio"]
@@ -118,10 +125,13 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
         if len(candles)<212: continue
         ind=_indicators(candles)
         for key,_ in SKILLS:
-            sig=signal_for(key,candles,ind,len(candles)-2,btc if symbol!="BTCUSDT" else None)
+            sig=signal_for(key,candles,ind,len(candles)-1,btc if symbol!="BTCUSDT" else None,live=True)
             if sig:
                 live=(live_prices or {}).get(symbol)
-                found.append({"symbol":symbol,"skill":key,**sig,"timeframe_minutes":tf,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None,"market_breadth":breadth})
+                bar=candles[-1]; bar_open_ms=bar.get("open_time_ms")
+                bar_open_at=(datetime.fromtimestamp(int(bar_open_ms)/1000,tz=PKT) if bar_open_ms else None)
+                bar_close_at=(bar_open_at+timedelta(minutes=int(tf)) if bar_open_at else None)
+                found.append({"symbol":symbol,"skill":key,**sig,"timeframe_minutes":tf,"signal_bar_open_at_pkt":bar_open_at.isoformat() if bar_open_at else None,"signal_bar_close_at_pkt":bar_close_at.isoformat() if bar_close_at else None,"signal_age_seconds":round((now-bar_close_at).total_seconds(),1) if bar_close_at else None,"decision_price":(float(live["price"]) if live else None),"entry_price_basis":"live_ticker" if live else "live_qeemat_nahi_entry_band","entry_price_source":live.get("source") if live else None,"entry_price_at_pkt":live.get("fetched_at_pkt") if live else None,"market_breadth":breadth})
     _open=ledger.get("open_trade")
     if _open and _open.get("symbol") in candles_by_symbol:
         check_open_trade(ledger,candles_by_symbol[_open["symbol"]],tf,now=now)
@@ -131,7 +141,7 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
     live_found=[f for f in found if f.get("decision_price")]
     if live_found and not ledger.get("open_trade"):
         f=live_found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
-        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"market_breadth":f.get("market_breadth"),"paper_only":True}
+        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"signal_bar_open_at_pkt":f.get("signal_bar_open_at_pkt"),"signal_bar_close_at_pkt":f.get("signal_bar_close_at_pkt"),"signal_age_seconds":f.get("signal_age_seconds"),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"market_breadth":f.get("market_breadth"),"paper_only":True}
         ledger["open_trade"]=opened
     return ledger,found,opened
 

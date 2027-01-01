@@ -230,6 +230,8 @@ class ContinuousScanner:
             _exit_snapshot()
             from .open_trade_board import write_snapshot as _open_snapshot
             _open_snapshot()
+            from .signal_balance_diary import write_snapshot as _signal_snapshot
+            _signal_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
