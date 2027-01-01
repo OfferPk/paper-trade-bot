@@ -2050,6 +2050,17 @@ def cmd_atr_bucket_diary(args) -> int:
     return 0
 
 
+def cmd_mae_mfe_diary(args) -> int:
+    """MAE/MFE diary: band trade khilaf/haq harkat, sirf report."""
+    from .mae_mfe_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/mae-mfe-diary.json "
+          "(dashboard par MAE/MFE Diary hissa)")
+    return 0
+
+
 def cmd_open_trade_diary(args) -> int:
     """Khuli trade diary: umar/faasa/kharch ghanta log, sirf report."""
     from .open_trade_diary import report_lines, write_snapshot
@@ -2313,6 +2324,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="band trade ATR bucket jeet sharah expectancy net "
              "(sirf report, qaida nahi badalta)")
     p_atr.set_defaults(func=cmd_atr_bucket_diary)
+
+    p_mae = sub.add_parser(
+        "mae-mfe-diary",
+        help="band farzi trade MAE/MFE khilaf/haq harkat net "
+             "saath (sirf report, qaida nahi badalta)")
+    p_mae.set_defaults(func=cmd_mae_mfe_diary)
     return parser
 
 

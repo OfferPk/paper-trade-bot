@@ -1,7 +1,7 @@
 {
  "paper_only": true,
- "scans": 121,
- "candidates": 12,
+ "scans": 127,
+ "candidates": 15,
  "open_trade": {
   "symbol": "XRPUSDT",
   "skill": "falling_market_short",
@@ -84,7 +84,7 @@
   }
  ],
  "last_scan": {
-  "at_pkt": "2027-01-01T18:01:09.808425+05:00",
+  "at_pkt": "2027-01-01T21:01:15.054562+05:00",
   "timeframe_minutes": 60,
   "found": []
  }

@@ -248,6 +248,9 @@ class ContinuousScanner:
             from .atr_bucket_diary import (
                 write_snapshot as _atr_snapshot)
             _atr_snapshot()
+            from .mae_mfe_diary import (
+                write_snapshot as _mae_snapshot)
+            _mae_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
