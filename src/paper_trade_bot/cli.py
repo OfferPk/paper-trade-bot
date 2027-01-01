@@ -2039,6 +2039,17 @@ def cmd_sample_confidence(args) -> int:
     return 0
 
 
+def cmd_open_trade_diary(args) -> int:
+    """Khuli trade diary: umar/faasa/kharch ghanta log, sirf report."""
+    from .open_trade_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/open-trade-diary.json "
+          "(dashboard par Open Trade Diary hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2279,6 +2290,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="har expectancy band ginti saath, band 30 se kam "
              "sample chhota warning (sirf report, qaida nahi)")
     p_sample.set_defaults(func=cmd_sample_confidence)
+
+    p_diary = sub.add_parser(
+        "open-trade-diary",
+        help="khuli farzi trade umar target/stop faasa kharch "
+             "andaza ghanta-war diary (sirf report, qaida nahi)")
+    p_diary.set_defaults(func=cmd_open_trade_diary)
     return parser
 
 

@@ -4658,3 +4658,79 @@ def direction_and_gate_precedence_integrity_audit_v1(candidates,
                     else "UNEXPLAINED_MISMATCH"),
         "paper_only": True,
     }
+
+
+def gate_pass_candidate_execution_reconciliation_v1(candidates,
+                                                    expected_gates_pass=None):
+    """ChatGPT CEO 2027-01-01 17:12 diagnostic: gates-pass reconciliation.
+
+    Sirf audit hai: har 80+ candidate scan se dry-run output tak trace,
+    gates-pass ginti barqarar, har candidate ka final status + wajah lazmi,
+    duplicate/missing silent nahi, hypothetical --execute asal paper
+    execution se alag, ledger bilkul nahi chhoota, qaida nahi badalta.
+    Gates-pass 3 ka matlab 3 executed trades kabhi nahi.
+    """
+    import copy, hashlib, json
+    rows, seen, duplicates = [], set(), 0
+    for cand in candidates:
+        cand = copy.deepcopy(cand)
+        key = cand.get("signal_id") or cand.get("event_id") or (
+            cand.get("symbol"), cand.get("timestamp"))
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        gates_pass = bool(cand.get("gates_pass"))
+        status = cand.get("final_status")
+        reason = cand.get("final_reason")
+        rows.append({
+            "signal_id": cand.get("signal_id"),
+            "event_id": cand.get("event_id"),
+            "symbol": cand.get("symbol"),
+            "timestamp": cand.get("timestamp"),
+            "raw_score": cand.get("raw_score"),
+            "shadow_cap": cand.get("shadow_cap"),
+            "gates_pass": gates_pass,
+            "gate_trace": list(cand.get("gate_trace") or []),
+            "final_status": status,
+            "final_reason": reason,
+            "dry_run_execute_note": bool(cand.get("dry_run_execute_note")),
+            "hypothetical_execute": bool(cand.get("dry_run_execute_note")),
+            "actual_execution": bool(cand.get("actual_execution")),
+            "status_missing": status is None,
+            "reason_missing": gates_pass and not reason,
+            "ledger_mutations": 0,
+            "record_kind": "counterfactual_diagnostic",
+        })
+    passed = [r for r in rows if r["gates_pass"]]
+    mismatches = []
+    if expected_gates_pass is not None and len(passed) != expected_gates_pass:
+        mismatches.append({"kind": "gates_pass_count_mismatch",
+                           "expected": expected_gates_pass,
+                           "actual": len(passed)})
+    for r in passed:
+        if r["status_missing"] or r["reason_missing"]:
+            mismatches.append({"kind": "missing_final_status_or_reason",
+                               "symbol": r["symbol"]})
+        if r["actual_execution"]:
+            mismatches.append({"kind": "hypothetical_marked_actual",
+                               "symbol": r["symbol"]})
+    digest = hashlib.sha256(json.dumps(
+        rows, sort_keys=True, default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "records": rows, "unique_candidates": len(rows),
+        "duplicates_skipped": duplicates,
+        "gates_pass_count": len(passed),
+        "dry_run_execute_note_count": sum(
+            r["dry_run_execute_note"] for r in rows),
+        "gates_pass_without_execute_note": [
+            r["symbol"] for r in passed if not r["dry_run_execute_note"]],
+        "actual_execution_count": sum(r["actual_execution"] for r in rows),
+        "mismatches": mismatches,
+        "unexplained_mismatch_count": len(mismatches),
+        "ledger_mutations": 0, "audit_hash": digest,
+        "verdict": ("RECONCILED" if not mismatches
+                    else "UNEXPLAINED_MISMATCH"),
+        "paper_only": True,
+    }
