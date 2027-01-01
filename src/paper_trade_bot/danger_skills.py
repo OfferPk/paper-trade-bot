@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from .reset import NOTIONAL, MARGIN, LEVERAGE, _costs, aggregate, backtest_gate, summarize_cohort, save_cohorts
+from .reset import NOTIONAL, MARGIN, LEVERAGE, LIVE_MARGIN, LIVE_NOTIONAL, _costs, aggregate, backtest_gate, summarize_cohort, save_cohorts
 from .trader_strategies import _indicators, fetch_all, _split
 PKT = timezone(timedelta(hours=5)); ROOT = Path(__file__).resolve().parents[2]
 SKILLS = [
@@ -141,7 +141,7 @@ def scan_shadow(candles_by_symbol,tf,ledger=None,now=None,live_prices=None):
     live_found=[f for f in found if f.get("decision_price")]
     if live_found and not ledger.get("open_trade"):
         f=live_found[0]; sign=1 if f["direction"]=="long" else -1; entry=f["decision_price"]
-        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":MARGIN,"leverage":LEVERAGE,"hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"signal_bar_open_at_pkt":f.get("signal_bar_open_at_pkt"),"signal_bar_close_at_pkt":f.get("signal_bar_close_at_pkt"),"signal_age_seconds":f.get("signal_age_seconds"),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"market_breadth":f.get("market_breadth"),"paper_only":True}
+        opened={"symbol":f["symbol"],"skill":f["skill"],"direction":f["direction"],"timeframe_minutes":tf,"entry":entry,"stop":entry-sign*f["stop_dist"],"target":entry+sign*f["stop_dist"]*f["rr"],"margin":LIVE_MARGIN,"notional":LIVE_NOTIONAL,"leverage":LEVERAGE,"size_basis":"chief_2027-01-01_margin_50_100","hold_hours":f.get("hold_hours"),"opened_at_pkt":now.isoformat(),"signal_bar_open_at_pkt":f.get("signal_bar_open_at_pkt"),"signal_bar_close_at_pkt":f.get("signal_bar_close_at_pkt"),"signal_age_seconds":f.get("signal_age_seconds"),"entry_price_basis":"live_ticker","entry_price_source":f.get("entry_price_source"),"entry_price_at_pkt":f.get("entry_price_at_pkt"),"market_breadth":f.get("market_breadth"),"paper_only":True}
         ledger["open_trade"]=opened
     return ledger,found,opened
 
@@ -180,8 +180,11 @@ def check_open_trade(ledger,candles,tf,now=None):
             trade["data_gap"]=True; trade["data_gap_reason"]="max-hold guzra, in-horizon band candle nahi"; return None
         exit_bar=in_horizon[-1]; exit_price,exit_reason=float(exit_bar["close"]),"time_stop"
     exit_close=datetime.fromtimestamp((exit_bar["open_time_ms"]+tf_ms)/1000,tz=PKT)
-    holding=max(0.0,(exit_close-opened).total_seconds()/60.0); costs=_costs(holding)
-    gross=sign*NOTIONAL*(exit_price/trade["entry"]-1.0); pnl=max(gross-costs,-MARGIN)
+    holding=max(0.0,(exit_close-opened).total_seconds()/60.0)
+    margin=float(trade.get("margin",MARGIN))
+    notional=float(trade.get("notional",margin*float(trade.get("leverage",LEVERAGE))))
+    costs=_costs(holding,notional)
+    gross=sign*notional*(exit_price/trade["entry"]-1.0); pnl=max(gross-costs,-margin)
     closed={**trade,"exit":exit_price,"exit_reason":exit_reason,"outcome":"win" if pnl>0 else "lose" if pnl<0 else "breakeven",
       "pnl":round(pnl,6),"gross_pnl":round(gross,6),"costs":round(costs,6),"holding_minutes":round(holding,2),
       "hold_hours":hold,"max_hold_deadline_pkt":deadline.isoformat(),"exit_at":exit_close.isoformat(),

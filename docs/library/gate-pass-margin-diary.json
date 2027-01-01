@@ -2,25 +2,25 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_hadaf": "Kharch ke baad musbat expectancy aur capital munafe mein; gate margin saboot se jaancha jaye ke tang pass natija kharab karta hai ya nahi.",
- "updated_at_pkt": "2027-01-01T21:27:44.059358+05:00",
+ "updated_at_pkt": "2027-01-01T21:51:28.341428+05:00",
  "kul": {
-  "band_trade": 65,
+  "band_trade": 66,
   "win": 23,
-  "lose": 42,
-  "win_pct": 35.38,
-  "lose_pct": 64.62,
-  "net_pnl": -38.416211,
-  "gross_pnl": -17.733737,
-  "costs": 20.682474,
-  "expectancy": -0.591019,
+  "lose": 43,
+  "win_pct": 34.85,
+  "lose_pct": 65.15,
+  "net_pnl": -39.440975,
+  "gross_pnl": -18.61665,
+  "costs": 20.824325,
+  "expectancy": -0.597591,
   "gate_fail_record": 23,
   "kamzor_margin_pct": {
-   "ginti": 63,
-   "ausat": 8.4694,
-   "median": 12.28,
+   "ginti": 64,
+   "ausat": 9.1714,
+   "median": 12.92,
    "sab_se_kam": -320.71
   },
-  "nishan": "band 65 · sample ibtidai",
+  "nishan": "band 66 · sample ibtidai",
   "warning": null
  },
  "win": {
@@ -44,23 +44,23 @@
   "warning": "sample chhota, natija pakka nahi"
  },
  "lose": {
-  "band_trade": 42,
+  "band_trade": 43,
   "win": 0,
-  "lose": 42,
+  "lose": 43,
   "win_pct": 0.0,
   "lose_pct": 100.0,
-  "net_pnl": -60.310456,
-  "gross_pnl": -45.290632,
-  "costs": 15.019824,
-  "expectancy": -1.435963,
+  "net_pnl": -61.33522,
+  "gross_pnl": -46.173545,
+  "costs": 15.161675,
+  "expectancy": -1.4264,
   "gate_fail_record": 16,
   "kamzor_margin_pct": {
-   "ginti": 42,
-   "ausat": 3.6757,
-   "median": 12.92,
+   "ginti": 43,
+   "ausat": 4.8321,
+   "median": 13.56,
    "sab_se_kam": -320.71
   },
-  "nishan": "band 42 · sample ibtidai",
+  "nishan": "band 43 · sample ibtidai",
   "warning": null
  },
  "margin_buckets": {
@@ -108,23 +108,23 @@
   },
   "mazboot_pass_50pct_plus": {
    "label": "Mazboot pass (>=50%)",
-   "band_trade": 2,
+   "band_trade": 3,
    "win": 1,
-   "lose": 1,
-   "win_pct": 50.0,
-   "lose_pct": 50.0,
-   "net_pnl": 0.74558,
-   "gross_pnl": 0.954839,
-   "costs": 0.209259,
-   "expectancy": 0.37279,
+   "lose": 2,
+   "win_pct": 33.33,
+   "lose_pct": 66.67,
+   "net_pnl": -0.279184,
+   "gross_pnl": 0.071926,
+   "costs": 0.35111,
+   "expectancy": -0.093061,
    "gate_fail_record": 0,
    "kamzor_margin_pct": {
-    "ginti": 2,
-    "ausat": 64.425,
-    "median": 64.425,
+    "ginti": 3,
+    "ausat": 60.75,
+    "median": 53.4,
     "sab_se_kam": 53.28
    },
-   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "nishan": "band 3 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
   },
   "margin_maloom_nahi": {
@@ -219,28 +219,28 @@
   },
   "cost_cap_3x_cohort": {
    "label": "Target >= 3x round-trip cost (cohort)",
-   "band_trade": 1,
+   "band_trade": 2,
    "win": 1,
-   "lose": 0,
-   "win_pct": 100.0,
-   "lose_pct": 0.0,
-   "net_pnl": 1.034327,
-   "gross_pnl": 1.17814,
-   "costs": 0.143813,
-   "expectancy": 1.034327,
+   "lose": 1,
+   "win_pct": 50.0,
+   "lose_pct": 50.0,
+   "net_pnl": 0.009563,
+   "gross_pnl": 0.295227,
+   "costs": 0.285664,
+   "expectancy": 0.004781,
    "gate_fail_record": 0,
    "kamzor_margin_pct": {
-    "ginti": 1,
-    "ausat": 75.57,
-    "median": 75.57,
-    "sab_se_kam": 75.57
+    "ginti": 2,
+    "ausat": 64.485,
+    "median": 64.485,
+    "sab_se_kam": 53.4
    },
-   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi",
    "margin_pct": {
-    "ginti": 1,
-    "ausat": 180.5,
-    "median": 180.5,
+    "ginti": 2,
+    "ausat": 250.465,
+    "median": 250.465,
     "sab_se_kam": 180.5
    },
    "tang_pass": {
@@ -264,23 +264,23 @@
     "warning": "sample chhota, natija pakka nahi"
    },
    "mazboot_pass": {
-    "band_trade": 1,
+    "band_trade": 2,
     "win": 1,
-    "lose": 0,
-    "win_pct": 100.0,
-    "lose_pct": 0.0,
-    "net_pnl": 1.034327,
-    "gross_pnl": 1.17814,
-    "costs": 0.143813,
-    "expectancy": 1.034327,
+    "lose": 1,
+    "win_pct": 50.0,
+    "lose_pct": 50.0,
+    "net_pnl": 0.009563,
+    "gross_pnl": 0.295227,
+    "costs": 0.285664,
+    "expectancy": 0.004781,
     "gate_fail_record": 0,
     "kamzor_margin_pct": {
-     "ginti": 1,
-     "ausat": 75.57,
-     "median": 75.57,
-     "sab_se_kam": 75.57
+     "ginti": 2,
+     "ausat": 64.485,
+     "median": 64.485,
+     "sab_se_kam": 53.4
     },
-    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "nishan": "band 2 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    }
   },
@@ -420,27 +420,27 @@
   },
   "rr>=1.5": {
    "label": "RR >= 1.5",
-   "band_trade": 65,
+   "band_trade": 66,
    "win": 23,
-   "lose": 42,
-   "win_pct": 35.38,
-   "lose_pct": 64.62,
-   "net_pnl": -38.416211,
-   "gross_pnl": -17.733737,
-   "costs": 20.682474,
-   "expectancy": -0.591019,
+   "lose": 43,
+   "win_pct": 34.85,
+   "lose_pct": 65.15,
+   "net_pnl": -39.440975,
+   "gross_pnl": -18.61665,
+   "costs": 20.824325,
+   "expectancy": -0.597591,
    "gate_fail_record": 23,
    "kamzor_margin_pct": {
-    "ginti": 63,
-    "ausat": 8.4694,
-    "median": 12.28,
+    "ginti": 64,
+    "ausat": 9.1714,
+    "median": 12.92,
     "sab_se_kam": -320.71
    },
-   "nishan": "band 65 · sample ibtidai",
+   "nishan": "band 66 · sample ibtidai",
    "warning": null,
    "margin_pct": {
-    "ginti": 65,
-    "ausat": 2.0512,
+    "ginti": 66,
+    "ausat": 2.5252,
     "median": 0.0,
     "sab_se_kam": 0.0
    },
@@ -487,29 +487,29 @@
   },
   "rsi_band_cohort": {
    "label": "RSI band 30-60 (cohort)",
-   "band_trade": 1,
+   "band_trade": 2,
    "win": 1,
-   "lose": 0,
-   "win_pct": 100.0,
-   "lose_pct": 0.0,
-   "net_pnl": 1.034327,
-   "gross_pnl": 1.17814,
-   "costs": 0.143813,
-   "expectancy": 1.034327,
+   "lose": 1,
+   "win_pct": 50.0,
+   "lose_pct": 50.0,
+   "net_pnl": 0.009563,
+   "gross_pnl": 0.295227,
+   "costs": 0.285664,
+   "expectancy": 0.004781,
    "gate_fail_record": 0,
    "kamzor_margin_pct": {
-    "ginti": 1,
-    "ausat": 75.57,
-    "median": 75.57,
-    "sab_se_kam": 75.57
+    "ginti": 2,
+    "ausat": 64.485,
+    "median": 64.485,
+    "sab_se_kam": 53.4
    },
-   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi",
    "margin_pct": {
-    "ginti": 1,
-    "ausat": 99.13,
-    "median": 99.13,
-    "sab_se_kam": 99.13
+    "ginti": 2,
+    "ausat": 87.33,
+    "median": 87.33,
+    "sab_se_kam": 75.53
    },
    "tang_pass": {
     "band_trade": 0,
@@ -532,23 +532,23 @@
     "warning": "sample chhota, natija pakka nahi"
    },
    "mazboot_pass": {
-    "band_trade": 1,
+    "band_trade": 2,
     "win": 1,
-    "lose": 0,
-    "win_pct": 100.0,
-    "lose_pct": 0.0,
-    "net_pnl": 1.034327,
-    "gross_pnl": 1.17814,
-    "costs": 0.143813,
-    "expectancy": 1.034327,
+    "lose": 1,
+    "win_pct": 50.0,
+    "lose_pct": 50.0,
+    "net_pnl": 0.009563,
+    "gross_pnl": 0.295227,
+    "costs": 0.285664,
+    "expectancy": 0.004781,
     "gate_fail_record": 0,
     "kamzor_margin_pct": {
-     "ginti": 1,
-     "ausat": 75.57,
-     "median": 75.57,
-     "sab_se_kam": 75.57
+     "ginti": 2,
+     "ausat": 64.485,
+     "median": 64.485,
+     "sab_se_kam": 53.4
     },
-    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "nishan": "band 2 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    }
   },
@@ -755,29 +755,29 @@
   },
   "volume>=3_cohort": {
    "label": "Volume >= 3x (cohort)",
-   "band_trade": 1,
+   "band_trade": 2,
    "win": 1,
-   "lose": 0,
-   "win_pct": 100.0,
-   "lose_pct": 0.0,
-   "net_pnl": 1.034327,
-   "gross_pnl": 1.17814,
-   "costs": 0.143813,
-   "expectancy": 1.034327,
+   "lose": 1,
+   "win_pct": 50.0,
+   "lose_pct": 50.0,
+   "net_pnl": 0.009563,
+   "gross_pnl": 0.295227,
+   "costs": 0.285664,
+   "expectancy": 0.004781,
    "gate_fail_record": 0,
    "kamzor_margin_pct": {
-    "ginti": 1,
-    "ausat": 75.57,
-    "median": 75.57,
-    "sab_se_kam": 75.57
+    "ginti": 2,
+    "ausat": 64.485,
+    "median": 64.485,
+    "sab_se_kam": 53.4
    },
-   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi",
    "margin_pct": {
-    "ginti": 1,
-    "ausat": 75.57,
-    "median": 75.57,
-    "sab_se_kam": 75.57
+    "ginti": 2,
+    "ausat": 64.485,
+    "median": 64.485,
+    "sab_se_kam": 53.4
    },
    "tang_pass": {
     "band_trade": 0,
@@ -800,23 +800,23 @@
     "warning": "sample chhota, natija pakka nahi"
    },
    "mazboot_pass": {
-    "band_trade": 1,
+    "band_trade": 2,
     "win": 1,
-    "lose": 0,
-    "win_pct": 100.0,
-    "lose_pct": 0.0,
-    "net_pnl": 1.034327,
-    "gross_pnl": 1.17814,
-    "costs": 0.143813,
-    "expectancy": 1.034327,
+    "lose": 1,
+    "win_pct": 50.0,
+    "lose_pct": 50.0,
+    "net_pnl": 0.009563,
+    "gross_pnl": 0.295227,
+    "costs": 0.285664,
+    "expectancy": 0.004781,
     "gate_fail_record": 0,
     "kamzor_margin_pct": {
-     "ginti": 1,
-     "ausat": 75.57,
-     "median": 75.57,
-     "sab_se_kam": 75.57
+     "ginti": 2,
+     "ausat": 64.485,
+     "median": 64.485,
+     "sab_se_kam": 53.4
     },
-    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "nishan": "band 2 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    }
   }
@@ -858,6 +858,26 @@
     "ausat": 75.57,
     "median": 75.57,
     "sab_se_kam": 75.57
+   },
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "cohort_30m": {
+   "band_trade": 1,
+   "win": 0,
+   "lose": 1,
+   "win_pct": 0.0,
+   "lose_pct": 100.0,
+   "net_pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "expectancy": -1.024764,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 1,
+    "ausat": 53.4,
+    "median": 53.4,
+    "sab_se_kam": 53.4
    },
    "nishan": "band 1 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
@@ -4863,6 +4883,64 @@
    "paper_only": true
   },
   {
+   "source": "cohort_30m",
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "timeframe_minutes": 30,
+   "outcome": "lose",
+   "pnl": -1.024764,
+   "gross_pnl": -0.882913,
+   "costs": 0.141851,
+   "gates": [
+    {
+     "gate": "volume>=3_cohort",
+     "label": "Volume >= 3x (cohort)",
+     "value": 4.602,
+     "hadd": 3.0,
+     "margin": 1.602,
+     "margin_pct_of_hadd": 53.4,
+     "pass": true
+    },
+    {
+     "gate": "rsi_band_cohort",
+     "label": "RSI band 30-60 (cohort)",
+     "value": 48.67,
+     "hadd": [
+      30.0,
+      60.0
+     ],
+     "margin": 11.33,
+     "margin_pct_of_hadd": 75.53,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_3x_cohort",
+     "label": "Target >= 3x round-trip cost (cohort)",
+     "value": 1.7658,
+     "hadd": 0.42000000000000004,
+     "margin": 1.3458,
+     "margin_pct_of_hadd": 320.43,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 2.0,
+     "hadd": 1.5,
+     "margin": 0.5,
+     "margin_pct_of_hadd": 33.33,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 4,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "volume>=3_cohort",
+   "sab_se_kamzor_margin_pct": 53.4,
+   "margin_bucket": "mazboot_pass_50pct_plus",
+   "paper_only": true
+  },
+  {
    "source": "danger_skills",
    "symbol": "AEROUSDT",
    "direction": "long",
@@ -4921,14 +4999,14 @@
  ],
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 2,
+  "mirror_duplicate_chhoray": 3,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
    "leverage_100x": 15,
    "wallet_20": 12,
    "cohort_15m": 1,
-   "cohort_30m": 0,
+   "cohort_30m": 1,
    "cohort_60m": 0,
    "danger_skills": 2,
    "sympathy": 0,

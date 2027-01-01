@@ -298,154 +298,164 @@
   },
   "30m": {
    "timeframe_minutes": 30,
-   "open_trade": {
-    "symbol": "LINKUSDT",
-    "direction": "short",
-    "strategy": "cohort_30m",
-    "timeframe_minutes": 30,
-    "timeframe_label": "30m",
-    "leverage": 5.0,
-    "entry": 7.514,
-    "stop": 7.580342092162013,
-    "target": 7.381315815675975,
-    "liquidation_price": 8.979230000000001,
-    "margin": 20.0,
-    "notional": 100.0,
-    "opened_at": "2027-01-01T20:01:09.860596+05:00",
-    "entry_candle_open_time_ms": 1798813800000,
-    "entry_price_basis": "live_ticker",
-    "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT",
-    "entry_price_at_pkt": "2027-01-01T20:01:15.369232+05:00",
-    "signal": {
-     "volume_ratio": 4.602,
-     "rsi": 48.67,
-     "stop_distance_pct": 0.8829,
-     "target_distance_pct": 1.7658
-    },
-    "trader_library": {
-     "rules": [
-      {
-       "rule": "trend_ke_saath",
-       "label": "Trend ke saath trade, trend ke against nahi",
-       "pass": true,
-       "detail": "EMA50 7.49872 EMA200 7.56171 short ke saath",
-       "hard": false,
-       "traders": [
-        "Ed Seykota",
-        "Richard Dennis",
-        "Paul Tudor Jones",
-        "Mark Minervini",
-        "Kristjan Kullamägi"
-       ]
-      },
-      {
-       "rule": "risk_chhota",
-       "label": "Har trade ka risk pehle se tay aur chhota",
-       "pass": true,
-       "detail": "risk 0.8829 USDT (hadd 6)",
-       "hard": false,
-       "traders": [
-        "Larry Hite",
-        "Marty Schwartz",
-        "Mark Minervini",
-        "Bruce Kovner"
-       ]
-      },
-      {
-       "rule": "stop_pehle_tay",
-       "label": "Stop entry se pehle tay, sahi simt par",
-       "pass": true,
-       "detail": "stop 7.580342092162013 entry 7.514 short",
-       "hard": false,
-       "traders": [
-        "Jesse Livermore",
-        "William O'Neil",
-        "Mark Minervini",
-        "Peter Brandt"
-       ]
-      },
-      {
-       "rule": "jeet_daudne_do",
-       "label": "Jeet ko daudne do — target risk se bara (RR>=1.5)",
-       "pass": true,
-       "detail": "RR 2.00",
-       "hard": false,
-       "traders": [
-        "George Soros",
-        "Stanley Druckenmiller",
-        "David Ryan",
-        "Dan Zanger"
-       ]
-      },
-      {
-       "rule": "haar_kaat_do",
-       "label": "Haar jald kaat do, averaging down kabhi nahi",
-       "pass": true,
-       "detail": "averaging down nahi",
-       "hard": false,
-       "traders": [
-        "Jesse Livermore",
-        "Paul Tudor Jones",
-        "Marty Schwartz"
-       ]
-      },
-      {
-       "rule": "overtrade_nahi",
-       "label": "Overtrade nahi — haar ke baad revenge/flip band",
-       "pass": true,
-       "detail": "taaza haar nahi",
-       "hard": false,
-       "traders": [
-        "Linda Raschke",
-        "Mark Minervini",
-        "Kristjan Kullamägi"
-       ]
-      },
-      {
-       "rule": "volume_tasdeeq",
-       "label": "Volume tasdeeq ke baghair entry nahi",
-       "pass": true,
-       "detail": "volume ratio 4.602 (hadd 3)",
-       "hard": false,
-       "traders": [
-        "William O'Neil",
-        "Dan Zanger",
-        "Kristjan Kullamägi"
-       ]
-      },
-      {
-       "rule": "cost_hisaab",
-       "label": "Fees/cost ka hisaab pehle — target cost se kaafi bara",
-       "pass": true,
-       "detail": "target 1.766% vs cost hadd 0.420%",
-       "hard": false,
-       "traders": [
-        "Jim Simons",
-        "Ken Griffin",
-        "Paul Rotter"
-       ]
-      },
-      {
-       "rule": "journal_lazmi",
-       "label": "Har trade journal mein — wajah, entry, stop, target",
-       "pass": true,
-       "detail": "symbol/simt/timeframe/entry/stop/target darj",
-       "hard": false,
-       "traders": [
-        "Marty Schwartz",
-        "Linda Raschke",
-        "Mark Minervini"
-       ]
-      }
-     ],
-     "passed": 9,
-     "total": 9,
-     "hard_fails": [],
-     "allowed": true
-    },
-    "shadow_only": true
-   },
-   "closed_trades": [],
+   "open_trade": null,
+   "closed_trades": [
+    {
+     "symbol": "LINKUSDT",
+     "direction": "short",
+     "strategy": "cohort_30m",
+     "timeframe_minutes": 30,
+     "timeframe_label": "30m",
+     "leverage": 5.0,
+     "entry": 7.514,
+     "stop": 7.580342092162013,
+     "target": 7.381315815675975,
+     "liquidation_price": 8.979230000000001,
+     "margin": 20.0,
+     "notional": 100.0,
+     "opened_at": "2027-01-01T20:01:09.860596+05:00",
+     "entry_candle_open_time_ms": 1798813800000,
+     "entry_price_basis": "live_ticker",
+     "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT",
+     "entry_price_at_pkt": "2027-01-01T20:01:15.369232+05:00",
+     "signal": {
+      "volume_ratio": 4.602,
+      "rsi": 48.67,
+      "stop_distance_pct": 0.8829,
+      "target_distance_pct": 1.7658
+     },
+     "trader_library": {
+      "rules": [
+       {
+        "rule": "trend_ke_saath",
+        "label": "Trend ke saath trade, trend ke against nahi",
+        "pass": true,
+        "detail": "EMA50 7.49872 EMA200 7.56171 short ke saath",
+        "hard": false,
+        "traders": [
+         "Ed Seykota",
+         "Richard Dennis",
+         "Paul Tudor Jones",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "risk_chhota",
+        "label": "Har trade ka risk pehle se tay aur chhota",
+        "pass": true,
+        "detail": "risk 0.8829 USDT (hadd 6)",
+        "hard": false,
+        "traders": [
+         "Larry Hite",
+         "Marty Schwartz",
+         "Mark Minervini",
+         "Bruce Kovner"
+        ]
+       },
+       {
+        "rule": "stop_pehle_tay",
+        "label": "Stop entry se pehle tay, sahi simt par",
+        "pass": true,
+        "detail": "stop 7.580342092162013 entry 7.514 short",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "William O'Neil",
+         "Mark Minervini",
+         "Peter Brandt"
+        ]
+       },
+       {
+        "rule": "jeet_daudne_do",
+        "label": "Jeet ko daudne do — target risk se bara (RR>=1.5)",
+        "pass": true,
+        "detail": "RR 2.00",
+        "hard": false,
+        "traders": [
+         "George Soros",
+         "Stanley Druckenmiller",
+         "David Ryan",
+         "Dan Zanger"
+        ]
+       },
+       {
+        "rule": "haar_kaat_do",
+        "label": "Haar jald kaat do, averaging down kabhi nahi",
+        "pass": true,
+        "detail": "averaging down nahi",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "Paul Tudor Jones",
+         "Marty Schwartz"
+        ]
+       },
+       {
+        "rule": "overtrade_nahi",
+        "label": "Overtrade nahi — haar ke baad revenge/flip band",
+        "pass": true,
+        "detail": "taaza haar nahi",
+        "hard": false,
+        "traders": [
+         "Linda Raschke",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "volume_tasdeeq",
+        "label": "Volume tasdeeq ke baghair entry nahi",
+        "pass": true,
+        "detail": "volume ratio 4.602 (hadd 3)",
+        "hard": false,
+        "traders": [
+         "William O'Neil",
+         "Dan Zanger",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "cost_hisaab",
+        "label": "Fees/cost ka hisaab pehle — target cost se kaafi bara",
+        "pass": true,
+        "detail": "target 1.766% vs cost hadd 0.420%",
+        "hard": false,
+        "traders": [
+         "Jim Simons",
+         "Ken Griffin",
+         "Paul Rotter"
+        ]
+       },
+       {
+        "rule": "journal_lazmi",
+        "label": "Har trade journal mein — wajah, entry, stop, target",
+        "pass": true,
+        "detail": "symbol/simt/timeframe/entry/stop/target darj",
+        "hard": false,
+        "traders": [
+         "Marty Schwartz",
+         "Linda Raschke",
+         "Mark Minervini"
+        ]
+       }
+      ],
+      "passed": 9,
+      "total": 9,
+      "hard_fails": [],
+      "allowed": true
+     },
+     "shadow_only": true,
+     "exit": 7.580342092162013,
+     "exit_reason": "stop",
+     "outcome": "lose",
+     "pnl": -1.024764,
+     "gross_pnl": -0.882913,
+     "costs": 0.141851,
+     "holding_minutes": 88.84,
+     "exit_at": "2027-01-01T21:30:00+05:00"
+    }
+   ],
    "signal_log": [
     {
      "at": "2027-01-01T20:01:09.860596+05:00",
