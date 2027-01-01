@@ -3518,3 +3518,628 @@ def save_seen_candles(coins, fetch, out, start_ms=1766880000000,
             "path": str(path), "execution": "NONE", "rule_change": "NONE",
         })
     return results
+
+
+def scout_volume_macro_intersection_reconciliation_v1(records, now=None):
+    """ChatGPT 2027-01-01 02:56: scout-volume/macro intersection.
+
+    Sirf diagnostic, execution NONE, QAIDA-TABDEELI NONE. 80+ score
+    signals chaar groups mein: scout_volume_only, macro_only, both_fail,
+    all_gates_pass_control. Har record ka signal_id/event_id/gate trace
+    mehfooz; duplicate event ek baar; incomplete candle aur future
+    timestamp reject (leakage 0). 1H/4H/24H counterfactual alag:
+    NO_FILL/PENDING/DATA_GAP par net_r None (zero guess nahi),
+    hypothetical fill asal ledger se alag. Group stats: independent
+    resolved events, net R after costs, expectancy, PF, drawdown,
+    coin/regime concentration. Har group 50 independent resolved
+    exploratory target; 30 se kam par INSUFFICIENT_DATA. Completeness
+    aur event clustering >=95% warna INSUFFICIENT_DATA.
+    """
+    from datetime import datetime, timezone
+
+    def _parse(ts):
+        if ts is None:
+            return None
+        if isinstance(ts, (int, float)):
+            return datetime.fromtimestamp(ts, tz=timezone.utc)
+        try:
+            dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+    now_dt = _parse(now) or datetime.now(timezone.utc)
+    groups = {name: [] for name in (
+        "scout_volume_only", "macro_only", "both_fail",
+        "all_gates_pass_control")}
+    seen_events, rows = set(), []
+    total = complete = clustered = 0
+    leakage = duplicates = rejected = 0
+    for rec in records or []:
+        total += 1
+        event_id = rec.get("event_id")
+        duplicate = bool(event_id and event_id in seen_events)
+        if event_id:
+            seen_events.add(event_id)
+        signal_dt = _parse(rec.get("signal_time") or rec.get("timestamp"))
+        future = bool(signal_dt and signal_dt > now_dt)
+        incomplete = rec.get("candle_complete") is False
+        score = rec.get("score")
+        is_80 = isinstance(score, (int, float)) and score >= 80
+        required = (rec.get("signal_id"), event_id, score,
+                    rec.get("scout_volume_pass"), rec.get("macro_pass"))
+        is_complete = all(v is not None for v in required)
+        if is_complete:
+            complete += 1
+        if event_id:
+            clustered += 1
+        counted = (is_80 and not duplicate and not future
+                   and not incomplete and is_complete)
+        if duplicate:
+            duplicates += 1
+        if not counted:
+            rejected += 1
+            rows.append({"signal_id": rec.get("signal_id"),
+                         "event_id": event_id, "counted": False,
+                         "reason": ("duplicate" if duplicate else
+                                    "future" if future else
+                                    "incomplete_candle" if incomplete else
+                                    "below_80" if not is_80 else
+                                    "incomplete_record")})
+            continue
+        scout_fail = rec.get("scout_volume_pass") is False
+        macro_fail = rec.get("macro_pass") is False
+        group = ("both_fail" if scout_fail and macro_fail else
+                 "scout_volume_only" if scout_fail else
+                 "macro_only" if macro_fail else
+                 "all_gates_pass_control")
+        horizons = {}
+        for h in ("1H", "4H", "24H"):
+            hv = (rec.get("horizons") or {}).get(h) or {}
+            status = str(hv.get("status") or "PENDING").upper()
+            fill = str(hv.get("fill_status") or status).upper()
+            net_r = hv.get("net_r")
+            if fill in ("NO_FILL", "PENDING", "DATA_GAP") or \
+                    status in ("PENDING", "DATA_GAP", "INCOMPLETE_DATA"):
+                net_r = None
+                status = fill if fill in ("NO_FILL", "DATA_GAP") else status
+            horizons[h] = {"status": status, "fill_status": fill,
+                           "net_r": net_r,
+                           "delayed": bool(hv.get("delayed"))}
+        row = {"signal_id": rec.get("signal_id"), "event_id": event_id,
+               "symbol": rec.get("symbol"), "regime": rec.get("regime"),
+               "score": score, "volume_ratio": rec.get("volume_ratio"),
+               "gate_trace": rec.get("gate_trace"),
+               "group": group, "counted": True, "horizons": horizons,
+               "execution": "NONE"}
+        rows.append(row)
+        groups[group].append(row)
+
+    def _stats(group_rows):
+        resolved = [r for r in group_rows
+                    if r["horizons"]["24H"]["net_r"] is not None
+                    and not r["horizons"]["24H"]["delayed"]]
+        net = [r["horizons"]["24H"]["net_r"] for r in resolved]
+        wins = sum(v for v in net if v > 0)
+        losses = -sum(v for v in net if v < 0)
+        equity = peak = max_dd = 0.0
+        for v in net:
+            equity += v
+            peak = max(peak, equity)
+            max_dd = max(max_dd, peak - equity)
+        coins, regimes = {}, {}
+        for r in resolved:
+            coins[r["symbol"]] = coins.get(r["symbol"], 0) + 1
+            regimes[r["regime"]] = regimes.get(r["regime"], 0) + 1
+        n = len(resolved)
+        return {
+            "events": len(group_rows), "independent_resolved": n,
+            "net_r_after_costs": sum(net) if net else None,
+            "expectancy_r": (sum(net) / n) if n else None,
+            "profit_factor": (wins / losses) if losses else None,
+            "max_drawdown_r": max_dd if net else None,
+            "coin_concentration": coins, "regime_concentration": regimes,
+            "exploratory_target_50_met": n >= 50,
+            "verdict": ("READY_FOR_REVIEW" if n >= 30
+                        else "INSUFFICIENT_DATA"),
+        }
+
+    completeness = (100.0 * complete / total) if total else 0.0
+    clustering = (100.0 * clustered / total) if total else 0.0
+    group_stats = {name: _stats(rs) for name, rs in groups.items()}
+    quality_ok = completeness >= 95.0 and clustering >= 95.0
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "records": rows, "groups": group_stats,
+        "total_records": total, "counted_events": sum(
+            len(rs) for rs in groups.values()),
+        "duplicates_skipped": duplicates, "rejected": rejected,
+        "future_data_leakage": leakage,
+        "completeness_pct": completeness,
+        "event_clustering_pct": clustering,
+        "verdict": ("READY_FOR_REVIEW" if quality_ok and any(
+            s["independent_resolved"] >= 30
+            for s in group_stats.values()) else "INSUFFICIENT_DATA"),
+    }
+
+
+# Claude CFO 2027-01-01 03:13 PKT (QAIDON KE ANDAR): danger scanner
+# ke stale-signal bug se pehle khulay trades (AERO/CRV/XRP) skill ka
+# saboot nahi ginay jayenge. Purana record badla nahi jata — tag sirf
+# alag diagnostic annotation hai jo record ki copy par lagta hai.
+STALE_SIGNAL_BUG_SYMBOLS = ("AEROUSDT", "CRVUSDT", "XRPUSDT")
+
+
+def stale_signal_bug_annotation(record):
+    """Record ki copy par stale_signal_bug tag; asal record mehfooz."""
+    out = dict(record)
+    out["stale_signal_bug"] = (
+        out.get("symbol") in STALE_SIGNAL_BUG_SYMBOLS)
+    out["skill_evidence"] = not out["stale_signal_bug"]
+    return out
+
+
+def scout_volume_friction_intersection_audit_v1(records, now=None):
+    """ChatGPT 2027-01-01 05:00: scout-volume/friction intersection.
+
+    Sirf diagnostic, execution NONE, QAIDA-TABDEELI NONE. 80+ signals
+    chaar groups mein: scout_volume_only, friction_only,
+    BOTH_GATES_REJECTED, all_gates_pass_control. Asal gate config
+    mutate nahi hoti; NO_FILL/PENDING/DATA_GAP par net R None (zero
+    nahi); costs ek baar gine jate hain, double-count flag hota hai.
+    Completeness ya clustering 95% se kam ho to INSUFFICIENT_DATA.
+    """
+    import copy
+    from datetime import datetime, timezone
+
+    def _parse(value):
+        if not value:
+            return None
+        try:
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    now_dt = _parse(now) or datetime.now(timezone.utc)
+    if now_dt.tzinfo is None:
+        now_dt = now_dt.replace(tzinfo=timezone.utc)
+    records = list(records or [])
+    total = len(records)
+    groups = {name: [] for name in (
+        "scout_volume_only", "friction_only", "BOTH_GATES_REJECTED",
+        "all_gates_pass_control")}
+    rows, seen_events = [], set()
+    duplicates = rejected = complete = clustered = 0
+    for rec in records:
+        rec = copy.deepcopy(rec)
+        event_id = rec.get("event_id")
+        duplicate = bool(event_id and event_id in seen_events)
+        if event_id:
+            seen_events.add(event_id)
+            clustered += 1
+        signal_dt = _parse(rec.get("signal_time") or rec.get("timestamp"))
+        if signal_dt is not None and signal_dt.tzinfo is None:
+            signal_dt = signal_dt.replace(tzinfo=timezone.utc)
+        future = bool(signal_dt and signal_dt > now_dt)
+        incomplete = rec.get("candle_complete") is False
+        score = rec.get("score")
+        is_80 = isinstance(score, (int, float)) and score >= 80
+        volume = rec.get("volume_ratio")
+        friction = rec.get("friction_r")
+        # Gate natija asal values se: 1.557x ko 2x pass nahi, 0.213R
+        # ko 0.20R pass nahi. Explicit pass fields hon to wohi, warna
+        # hadd se hisaab.
+        scout_pass = rec.get("scout_volume_pass")
+        if scout_pass is None and isinstance(volume, (int, float)):
+            scout_pass = volume >= 2.0
+        friction_pass = rec.get("friction_pass")
+        if friction_pass is None and isinstance(friction, (int, float)):
+            friction_pass = friction <= 0.20
+        required = (rec.get("signal_id"), event_id, score,
+                    scout_pass, friction_pass)
+        is_complete = all(v is not None for v in required)
+        if is_complete:
+            complete += 1
+        counted = (is_80 and not duplicate and not future
+                   and not incomplete and is_complete)
+        if duplicate:
+            duplicates += 1
+        if not counted:
+            rejected += 1
+            rows.append({"signal_id": rec.get("signal_id"),
+                         "event_id": event_id, "counted": False,
+                         "reason": ("duplicate" if duplicate else
+                                    "future" if future else
+                                    "incomplete_candle" if incomplete else
+                                    "below_80" if not is_80 else
+                                    "incomplete_record")})
+            continue
+        scout_fail = scout_pass is False
+        friction_fail = friction_pass is False
+        group = ("BOTH_GATES_REJECTED" if scout_fail and friction_fail else
+                 "scout_volume_only" if scout_fail else
+                 "friction_only" if friction_fail else
+                 "all_gates_pass_control")
+        horizons = {}
+        for h in ("1H", "4H", "24H"):
+            hv = (rec.get("horizons") or {}).get(h) or {}
+            status = str(hv.get("status") or "PENDING").upper()
+            fill = str(hv.get("fill_status") or status).upper()
+            net_r = hv.get("net_r")
+            gross_r = hv.get("gross_r")
+            cost_r = hv.get("cost_r")
+            double_count = False
+            if (isinstance(net_r, (int, float))
+                    and isinstance(gross_r, (int, float))
+                    and isinstance(cost_r, (int, float))):
+                # net = gross - cost ek baar; gross - 2*cost ho to flag.
+                if abs(net_r - (gross_r - 2 * cost_r)) < 1e-9 and cost_r:
+                    double_count = True
+                    net_r = gross_r - cost_r
+            if fill in ("NO_FILL", "PENDING", "DATA_GAP") or \
+                    status in ("PENDING", "DATA_GAP", "INCOMPLETE_DATA"):
+                net_r = None
+                status = fill if fill in ("NO_FILL", "DATA_GAP") else status
+            horizons[h] = {"status": status, "fill_status": fill,
+                           "net_r": net_r, "cost_double_count": double_count,
+                           "delayed": bool(hv.get("delayed"))}
+        row = {"signal_id": rec.get("signal_id"), "event_id": event_id,
+               "symbol": rec.get("symbol"), "regime": rec.get("regime"),
+               "score": score, "volume_ratio": volume,
+               "friction_r": friction,
+               "scout_volume_pass": scout_pass,
+               "friction_pass": friction_pass,
+               "gate_config": copy.deepcopy(rec.get("gate_config")),
+               "group": group, "counted": True, "horizons": horizons,
+               "execution": "NONE"}
+        rows.append(row)
+        groups[group].append(row)
+
+    def _stats(group_rows):
+        resolved = [r for r in group_rows
+                    if r["horizons"]["24H"]["net_r"] is not None
+                    and not r["horizons"]["24H"]["delayed"]]
+        net = [r["horizons"]["24H"]["net_r"] for r in resolved]
+        wins = sum(v for v in net if v > 0)
+        losses = -sum(v for v in net if v < 0)
+        equity = peak = max_dd = 0.0
+        for v in net:
+            equity += v
+            peak = max(peak, equity)
+            max_dd = max(max_dd, peak - equity)
+        coins, regimes = {}, {}
+        for r in resolved:
+            coins[r["symbol"]] = coins.get(r["symbol"], 0) + 1
+            regimes[r["regime"]] = regimes.get(r["regime"], 0) + 1
+        n = len(resolved)
+        return {"events": len(group_rows), "independent_resolved": n,
+                "net_r_after_costs": sum(net) if net else None,
+                "expectancy_r": (sum(net) / n) if n else None,
+                "profit_factor": (wins / losses) if losses else None,
+                "max_drawdown_r": max_dd if net else None,
+                "coin_concentration": coins,
+                "regime_concentration": regimes,
+                "verdict": ("READY_FOR_REVIEW" if n >= 30
+                            else "INSUFFICIENT_DATA")}
+
+    completeness = (100.0 * complete / total) if total else 0.0
+    clustering = (100.0 * clustered / total) if total else 0.0
+    group_stats = {name: _stats(rs) for name, rs in groups.items()}
+    quality_ok = completeness >= 95.0 and clustering >= 95.0
+    return {"version": "v1", "execution": "NONE", "rule_change": "NONE",
+            "records": rows, "groups": group_stats,
+            "total_records": total,
+            "counted_events": sum(len(rs) for rs in groups.values()),
+            "duplicates_skipped": duplicates, "rejected": rejected,
+            "completeness_pct": completeness,
+            "event_clustering_pct": clustering,
+            "verdict": ("READY_FOR_REVIEW" if quality_ok and any(
+                s["independent_resolved"] >= 30
+                for s in group_stats.values()) else "INSUFFICIENT_DATA")}
+
+
+def historical_sweep_aggregation_and_path_equivalence_audit_v1(
+        source_candles, old_trade_rows, new_trade_rows, *,
+        config_version, expected_dataset_hash=None,
+        expected_config_version=None, source_interval_ms=900000,
+        target_interval_ms=3600000):
+    """ChatGPT CEO 2027-01-01 06:56 PKT diagnostic (qaida tabdeeli nahi).
+
+    Seen-window 15m candles se 60m sirf mukammal chaar-candle UTC
+    ghantay par banta hai; adhoora ghanta khamoshi se bhara nahi
+    jata. Purana aur naya start_ms/end_ms raasta usi frozen data par
+    bilkul barabar trade rows dein to hi aagay ka ishara; ek bhi
+    unexplained mismatch ho to an-dekha saal band rehta hai.
+    Dataset hash ya config badal jaye to purani validation dobara
+    istemal nahi hoti. Execution hamesha NONE.
+    """
+    import hashlib, json as _json
+
+    def digest(obj):
+        return hashlib.sha256(_json.dumps(
+            obj, sort_keys=True, default=str).encode()).hexdigest()
+
+    candle_fields = ("symbol", "timestamp_ms", "open", "high", "low",
+                     "close", "volume", "complete")
+    candles = [{k: (c or {}).get(k) for k in candle_fields}
+               for c in (source_candles or [])]
+    candles.sort(key=lambda c: (str(c["symbol"]),
+                                c["timestamp_ms"] or 0))
+    dataset_hash = digest(candles)
+    issues = []
+    if target_interval_ms <= 0 or source_interval_ms <= 0 \
+            or target_interval_ms % source_interval_ms:
+        issues.append("INVALID_INTERVAL")
+    per_symbol = {}
+    by_key = {}
+    for c in candles:
+        sym = c["symbol"]
+        stats = per_symbol.setdefault(sym, {
+            "rows": 0, "duplicates": 0, "missing_intervals": 0,
+            "invalid_ohlcv": 0, "expected_slots": 0,
+            "present_slots": 0})
+        stats["rows"] += 1
+        key = (sym, c["timestamp_ms"])
+        if key in by_key:
+            stats["duplicates"] += 1
+        else:
+            by_key[key] = c
+        o, h, lo, cl, v = (c["open"], c["high"], c["low"],
+                           c["close"], c["volume"])
+        if c["timestamp_ms"] is None or None in (o, h, lo, cl, v) \
+                or h < max(o, cl) or lo > min(o, cl) or h < lo \
+                or v < 0 or c["timestamp_ms"] % source_interval_ms:
+            stats["invalid_ohlcv"] += 1
+    if any(s["duplicates"] for s in per_symbol.values()):
+        issues.append("DUPLICATE_CANDLE")
+    if any(s["invalid_ohlcv"] for s in per_symbol.values()):
+        issues.append("INVALID_OHLCV")
+    # Missing slots har symbol ke pehlay-aakhri slot ke darmiyan;
+    # ghayb candle kabhi khamoshi se bhari nahi jati.
+    for sym, stats in per_symbol.items():
+        stamps = sorted({ts for (s, ts) in by_key
+                         if s == sym and ts is not None})
+        if stamps:
+            expected = (stamps[-1] - stamps[0]) // source_interval_ms + 1
+            stats["expected_slots"] = int(expected)
+            stats["present_slots"] = len(stamps)
+            stats["missing_intervals"] = int(expected - len(stamps))
+    if any(s["missing_intervals"] for s in per_symbol.values()):
+        issues.append("MISSING_INTERVAL")
+    total_expected = sum(s["expected_slots"]
+                         for s in per_symbol.values())
+    total_present = sum(s["present_slots"] for s in per_symbol.values())
+    completeness = (total_present / total_expected * 100.0
+                    if total_expected else 0.0)
+    if completeness < 95.0:
+        issues.append("COMPLETENESS_BELOW_95")
+    # 60m aggregation: sirf mukammal, UTC-aligned ghanta.
+    per_hour = target_interval_ms // source_interval_ms \
+        if source_interval_ms else 0
+    aggregated, incomplete_hours = [], []
+    hour_starts = sorted({(sym, ts - ts % target_interval_ms)
+                          for (sym, ts) in by_key
+                          if ts is not None})
+    for sym, start in hour_starts:
+        slots = [by_key.get((sym, start + i * source_interval_ms))
+                 for i in range(per_hour)]
+        if any(s is None or s.get("complete") is False
+               for s in slots):
+            incomplete_hours.append(
+                {"symbol": sym, "hour_start_ms": start,
+                 "present": sum(1 for s in slots if s is not None)})
+            continue
+        aggregated.append({
+            "symbol": sym, "timestamp_ms": start,
+            "open": slots[0]["open"],
+            "high": max(s["high"] for s in slots),
+            "low": min(s["low"] for s in slots),
+            "close": slots[-1]["close"],
+            "volume": sum(s["volume"] for s in slots),
+            "complete": True})
+    if incomplete_hours:
+        issues.append("INCOMPLETE_HOUR_EXCLUDED")
+    # Trade rows: purana vs naya raasta exact keys par.
+    trade_fields = ("signal_id", "event_id", "entry_at", "exit_at",
+                    "entry_price", "exit_price", "stop", "target",
+                    "rejection_reason", "costs", "net_r")
+
+    def canon_trades(rows):
+        out = {}
+        dup = 0
+        for r in rows or []:
+            row = {k: (r or {}).get(k) for k in trade_fields}
+            key = row["signal_id"] or row["event_id"]
+            if key in out:
+                dup += 1
+            out[key] = row
+        return out, dup
+
+    old, old_dup = canon_trades(old_trade_rows)
+    new, new_dup = canon_trades(new_trade_rows)
+    if old_dup or new_dup:
+        issues.append("DUPLICATE_TRADE_ROW")
+    missing_rows = sorted(str(k) for k in old if k not in new)
+    extra_rows = sorted(str(k) for k in new if k not in old)
+    changed_rows = sorted(str(k) for k in old
+                          if k in new and old[k] != new[k])
+    mismatches = len(missing_rows) + len(extra_rows) + len(changed_rows)
+    if mismatches:
+        issues.append("TRADE_ROW_MISMATCH")
+    if expected_dataset_hash and expected_dataset_hash != dataset_hash:
+        issues.append("DATASET_HASH_CHANGED")
+    if expected_config_version \
+            and expected_config_version != config_version:
+        issues.append("CONFIG_VERSION_CHANGED")
+    # INCOMPLETE_HOUR_EXCLUDED akela verdict nahi rokta agar baqi
+    # sab saaf ho: adhoora ghanta bahar rakha gaya, bhara nahi gaya.
+    blocking = [i for i in sorted(set(issues))
+                if i != "INCOMPLETE_HOUR_EXCLUDED"]
+    result = {
+        "version":
+            "historical_sweep_aggregation_and_path_equivalence_audit_v1",
+        "verdict": "PASS" if not blocking else "BLOCKED",
+        "issues": sorted(set(issues)),
+        "per_symbol": {str(k): per_symbol[k]
+                       for k in sorted(per_symbol, key=str)},
+        "completeness_pct": round(completeness, 4),
+        "aggregated_60m": aggregated,
+        "incomplete_hours_excluded": incomplete_hours,
+        "missing_trade_rows": missing_rows,
+        "extra_trade_rows": extra_rows,
+        "changed_trade_rows": changed_rows,
+        "trade_row_mismatches": mismatches,
+        "dataset_hash": dataset_hash,
+        "config_version": config_version,
+        "unseen_year_open": False,
+        "execution": "NONE", "rule_change": "NONE",
+        "ledger_mutations": 0,
+    }
+    result["output_hash"] = digest(
+        {k: v for k, v in result.items() if k != "output_hash"})
+    return result
+
+
+def deod_multi_gate_rejection_integrity_audit_v1(records, now=None):
+    """ChatGPT 2027-01-01 08:59: multi-gate rejection integrity.
+
+    Sirf diagnostic, execution NONE, QAIDA-TABDEELI NONE. Har 80+
+    rejected record ke liye gate-by-gate trace: score/components
+    immutable, friction hisaab source inputs se dobara jaancha jata
+    hai, volume baseline point-in-time (signal se baad ka data
+    invalid), macro wajah + contemporaneous data lazmi, duplicate
+    event/counterfactual dobara ginna nahi. Maqsad: sabit karna ke
+    teeno gates asal mein rokay, data/implementation ghalti nahi.
+    Ghayb saboot par verdict INSUFFICIENT_DATA, andaza kabhi nahi.
+    """
+    import copy
+    import hashlib
+    import json
+    from datetime import datetime, timezone
+
+    def _parse(value):
+        if not value:
+            return None
+        try:
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+
+    now_dt = _parse(now) or datetime.now(timezone.utc)
+    records = list(records or [])
+    rows, seen_events, seen_counterfactuals = [], set(), set()
+    duplicates = 0
+    for rec in records:
+        rec = copy.deepcopy(rec)
+        event_id = rec.get("event_id")
+        cf_id = rec.get("counterfactual_id") or event_id
+        duplicate = bool((event_id and event_id in seen_events)
+                         or (cf_id and cf_id in seen_counterfactuals
+                             and event_id not in seen_events
+                             and cf_id != event_id))
+        if event_id:
+            seen_events.add(event_id)
+        if cf_id:
+            seen_counterfactuals.add(cf_id)
+        if duplicate:
+            duplicates += 1
+            rows.append({"signal_id": rec.get("signal_id"),
+                         "event_id": event_id, "counted": False,
+                         "reason": "duplicate_event_or_counterfactual",
+                         "execution": "NONE"})
+            continue
+        signal_dt = _parse(rec.get("signal_time") or rec.get("timestamp"))
+        issues = []
+        if signal_dt is None:
+            issues.append("signal_time_missing")
+        elif signal_dt > now_dt:
+            issues.append("future_signal")
+        if rec.get("candle_complete") is False:
+            issues.append("incomplete_candle")
+        score = rec.get("score")
+        components = rec.get("score_components")
+        if not isinstance(score, (int, float)):
+            issues.append("score_missing")
+        elif score < 80:
+            issues.append("below_80")
+        if not isinstance(components, dict) or not components:
+            issues.append("score_components_missing")
+        # Friction: fees+slippage dobara jama karke exact jaanch.
+        friction = rec.get("friction_r")
+        fees, slippage = rec.get("fees_r"), rec.get("slippage_r")
+        friction_recomputed = None
+        if isinstance(fees, (int, float)) and isinstance(slippage, (int, float)):
+            friction_recomputed = round(fees + slippage, 10)
+            if not isinstance(friction, (int, float)):
+                issues.append("friction_missing")
+            elif abs(friction_recomputed - friction) > 1e-6:
+                issues.append("friction_mismatch")
+        else:
+            issues.append("friction_inputs_missing")
+        friction_pass = (friction <= 0.20
+                         if isinstance(friction, (int, float)) else None)
+        # Volume: baseline sirf signal waqt tak ka, baad ka invalid.
+        volume = rec.get("volume_ratio")
+        baseline_dt = _parse(rec.get("volume_baseline_as_of"))
+        if not isinstance(volume, (int, float)):
+            issues.append("volume_ratio_missing")
+        if baseline_dt is None:
+            issues.append("volume_baseline_time_missing")
+        elif signal_dt is not None and baseline_dt > signal_dt:
+            issues.append("volume_baseline_after_signal")
+        scout_pass = volume >= 2.0 if isinstance(volume, (int, float)) else None
+        # Macro: wajah + usi waqt ka data lazmi.
+        macro_pass = rec.get("macro_pass")
+        if macro_pass is None:
+            issues.append("macro_result_missing")
+        if macro_pass is False:
+            if not rec.get("macro_reason"):
+                issues.append("macro_reason_missing")
+            macro_dt = _parse(rec.get("macro_data_as_of"))
+            if macro_dt is None:
+                issues.append("macro_data_time_missing")
+            elif signal_dt is not None and macro_dt > signal_dt:
+                issues.append("macro_data_after_signal")
+        gates = {
+            "score_80plus": (score >= 80
+                             if isinstance(score, (int, float)) else None),
+            "friction_max_0_20r": friction_pass,
+            "scout_volume_min_2x": scout_pass,
+            "macro": macro_pass,
+        }
+        failed = [name for name, ok in gates.items() if ok is False]
+        trace_hash = hashlib.sha256(json.dumps(
+            {"signal_id": rec.get("signal_id"), "event_id": event_id,
+             "score": score, "components": components,
+             "friction_r": friction, "volume_ratio": volume,
+             "gates": gates}, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        proven = not issues and bool(failed)
+        rows.append({
+            "signal_id": rec.get("signal_id"), "event_id": event_id,
+            "symbol": rec.get("symbol"), "score": score,
+            "score_components": copy.deepcopy(components),
+            "friction_r": friction,
+            "friction_recomputed_r": friction_recomputed,
+            "volume_ratio": volume, "gates": gates,
+            "failed_gates": failed,
+            "status": "REJECTED_COUNTERFACTUAL_ONLY" if failed else "NO_GATE_FAILED",
+            "fill_status": "NO_FILL" if failed else None,
+            "net_r": None, "issues": sorted(set(issues)),
+            "rejection_proven": proven, "trace_hash": trace_hash,
+            "counted": True, "execution": "NONE",
+        })
+    counted = [r for r in rows if r.get("counted")]
+    proven_rows = [r for r in counted if r.get("rejection_proven")]
+    completeness = (100.0 * len(proven_rows) / len(counted)) if counted else 0.0
+    return {"version": "v1", "execution": "NONE", "rule_change": "NONE",
+            "records": rows, "total_records": len(records),
+            "counted_events": len(counted),
+            "duplicates_skipped": duplicates,
+            "proven_rejections": len(proven_rows),
+            "completeness_pct": completeness,
+            "ledger_mutations": 0,
+            "verdict": ("REJECTION_INTEGRITY_PROVEN"
+                        if counted and completeness >= 95.0
+                        else "INSUFFICIENT_DATA")}

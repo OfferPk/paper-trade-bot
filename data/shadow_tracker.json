@@ -208,8 +208,16 @@
       "distance_above_support_pct": 4.41,
       "distance_in_atr": 0.686,
       "btc_regime": "mixed",
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 49385.18,
+        "exit_date": "2027-01-01",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 2.4839,
+        "hypothetical_r": 0.497,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "ETHUSDT",
@@ -235,8 +243,16 @@
       "distance_above_support_pct": 4.57,
       "distance_in_atr": 0.677,
       "btc_regime": "mixed",
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 1599.95,
+        "exit_date": "2027-01-01",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 2.3233,
+        "hypothetical_r": 0.465,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "SOLUSDT",
@@ -264,8 +280,16 @@
       "distance_above_support_pct": 3.8,
       "distance_in_atr": 0.559,
       "btc_regime": "mixed",
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 59.81,
+        "exit_date": "2027-01-01",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 0.3431,
+        "hypothetical_r": 0.069,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -292,8 +316,16 @@
       "distance_above_support_pct": 2.54,
       "distance_in_atr": 0.477,
       "btc_regime": "mixed",
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_win",
+        "exit_price": 463.47,
+        "exit_date": "2027-01-01",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": 1.1427,
+        "hypothetical_r": 0.229,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -320,8 +352,16 @@
       "distance_above_support_pct": 3.55,
       "distance_in_atr": 0.582,
       "btc_regime": "mixed",
-      "status": "tracking",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "result": "would_lose",
+        "exit_price": 0.7397,
+        "exit_date": "2027-01-01",
+        "exit_reason": "time-stop (7 din)",
+        "hypothetical_pnl": -2.7265,
+        "hypothetical_r": -0.545,
+        "note": "farzi natija hai, account par asar nahi; Hindsight bias warning: shadow data sirf 30 band trades ke baad review ke liye hai, qaida dheela karne ke liye nahi."
+      }
     },
     {
       "symbol": "BTCUSDT",
