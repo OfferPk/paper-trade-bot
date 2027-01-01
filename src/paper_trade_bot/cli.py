@@ -2039,6 +2039,17 @@ def cmd_sample_confidence(args) -> int:
     return 0
 
 
+def cmd_atr_bucket_diary(args) -> int:
+    """ATR bucket diary: tez harkat kharch edge, sirf report."""
+    from .atr_bucket_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/atr-bucket-diary.json "
+          "(dashboard par ATR Bucket Diary hissa)")
+    return 0
+
+
 def cmd_open_trade_diary(args) -> int:
     """Khuli trade diary: umar/faasa/kharch ghanta log, sirf report."""
     from .open_trade_diary import report_lines, write_snapshot
@@ -2296,6 +2307,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="khuli farzi trade umar target/stop faasa kharch "
              "andaza ghanta-war diary (sirf report, qaida nahi)")
     p_diary.set_defaults(func=cmd_open_trade_diary)
+
+    p_atr = sub.add_parser(
+        "atr-bucket-diary",
+        help="band trade ATR bucket jeet sharah expectancy net "
+             "(sirf report, qaida nahi badalta)")
+    p_atr.set_defaults(func=cmd_atr_bucket_diary)
     return parser
 
 
