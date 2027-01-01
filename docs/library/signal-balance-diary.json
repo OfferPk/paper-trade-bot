@@ -1,8 +1,8 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T10:53:12.867402+05:00",
- "current_hour_pkt": "2027-01-01T10:00:00+05:00",
+ "updated_at_pkt": "2027-01-01T14:17:19.355187+05:00",
+ "current_hour_pkt": "2027-01-01T14:00:00+05:00",
  "is_ghantay": {
   "kul_signal": 0,
   "long": 0,
@@ -28,15 +28,15 @@
   "balance_label": "data_nahi"
  },
  "pichlay_24_ghantay": {
-  "kul_signal": 53,
+  "kul_signal": 38,
   "long": 0,
   "short": 1,
-  "maloom_nahi": 52,
+  "maloom_nahi": 37,
   "long_pct": 0.0,
   "short_pct": 100.0,
   "farq_long_minus_short": -1,
   "khulay_signal": 1,
-  "rukay_signal": 52,
+  "rukay_signal": 37,
   "balance_label": "kam_sample"
  },
  "kul": {
@@ -52,54 +52,6 @@
   "balance_label": "mutawazan"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-30T11:00:00+05:00": {
-   "kul_signal": 0,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 0,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 0,
-   "balance_label": "data_nahi"
-  },
-  "2026-12-30T12:00:00+05:00": {
-   "kul_signal": 3,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 3,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 3,
-   "balance_label": "data_nahi"
-  },
-  "2026-12-30T13:00:00+05:00": {
-   "kul_signal": 0,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 0,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 0,
-   "balance_label": "data_nahi"
-  },
-  "2026-12-30T14:00:00+05:00": {
-   "kul_signal": 8,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 8,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 8,
-   "balance_label": "data_nahi"
-  },
   "2026-12-30T15:00:00+05:00": {
    "kul_signal": 6,
    "long": 0,
@@ -617,6 +569,54 @@
    "balance_label": "data_nahi"
   },
   "2027-01-01T10:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-01T11:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-01T12:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-01T13:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-01T14:00:00+05:00": {
    "kul_signal": 0,
    "long": 0,
    "short": 0,

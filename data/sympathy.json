@@ -3155,6 +3155,97 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-01T11:01:07.271897+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T11:31:26.866264+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 2.6165
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T12:01:29.255572+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 3.9691
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T12:31:28.334930+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 3.9691
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T13:01:30.104622+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T13:31:36.916940+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T14:01:15.884735+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
   }
  ]
 }

@@ -2017,6 +2017,17 @@ def cmd_portfolio_report(args) -> int:
     return 0
 
 
+def cmd_capital_drawdown_diary(args) -> int:
+    """Capital drawdown diary: sab bari girawat roz log, sirf report."""
+    from .capital_drawdown_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/capital-drawdown-diary.json "
+          "(dashboard par Capital Drawdown Diary hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2245,6 +2256,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="kul win/lose % expectancy net + 12h-30d muddat-war "
              "portfolio hisaab (sirf report, qaida nahi badalta)")
     p_report.set_defaults(func=cmd_portfolio_report)
+
+    p_dd = sub.add_parser(
+        "capital-drawdown-diary",
+        help="portfolio/cohort sab se bari capital girawat roz log "
+             "(sirf report, qaida nahi badalta)")
+    p_dd.set_defaults(func=cmd_capital_drawdown_diary)
     return parser
 
 

@@ -236,6 +236,9 @@ class ContinuousScanner:
             _cross_snapshot()
             from .portfolio_report import write_snapshot as _report_snapshot
             _report_snapshot()
+            from .capital_drawdown_diary import (
+                write_snapshot as _dd_snapshot)
+            _dd_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
