@@ -251,6 +251,9 @@ class ContinuousScanner:
             from .mae_mfe_diary import (
                 write_snapshot as _mae_snapshot)
             _mae_snapshot()
+            from .gate_pass_margin_diary import (
+                write_snapshot as _gate_snapshot)
+            _gate_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

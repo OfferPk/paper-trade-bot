@@ -2061,6 +2061,17 @@ def cmd_mae_mfe_diary(args) -> int:
     return 0
 
 
+def cmd_gate_pass_margin_diary(args) -> int:
+    """Gate-pass margin diary: entry gate se kitna oopar, sirf report."""
+    from .gate_pass_margin_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/gate-pass-margin-diary.json "
+          "(dashboard par Gate-Pass Margin Diary hissa)")
+    return 0
+
+
 def cmd_open_trade_diary(args) -> int:
     """Khuli trade diary: umar/faasa/kharch ghanta log, sirf report."""
     from .open_trade_diary import report_lines, write_snapshot
@@ -2330,6 +2341,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="band farzi trade MAE/MFE khilaf/haq harkat net "
              "saath (sirf report, qaida nahi badalta)")
     p_mae.set_defaults(func=cmd_mae_mfe_diary)
+
+    p_gate = sub.add_parser(
+        "gate-pass-margin-diary",
+        help="entry har gate se kitna oopar pass hui band natija "
+             "net saath (sirf report, qaida nahi badalta)")
+    p_gate.set_defaults(func=cmd_gate_pass_margin_diary)
     return parser
 
 
