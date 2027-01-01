@@ -2028,6 +2028,17 @@ def cmd_capital_drawdown_diary(args) -> int:
     return 0
 
 
+def cmd_sample_confidence(args) -> int:
+    """Sample-size confidence nishan: expectancy band ginti saath."""
+    from .sample_confidence import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report):
+        print(line)
+    print("Snapshot: docs/library/sample-confidence.json "
+          "(dashboard par Sample Confidence hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2262,6 +2273,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="portfolio/cohort sab se bari capital girawat roz log "
              "(sirf report, qaida nahi badalta)")
     p_dd.set_defaults(func=cmd_capital_drawdown_diary)
+
+    p_sample = sub.add_parser(
+        "sample-confidence",
+        help="har expectancy band ginti saath, band 30 se kam "
+             "sample chhota warning (sirf report, qaida nahi)")
+    p_sample.set_defaults(func=cmd_sample_confidence)
     return parser
 
 

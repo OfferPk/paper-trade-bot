@@ -231,6 +231,11 @@ def write_snapshot(now: datetime | None = None,
     return report
 
 
+def _nishan(band: int) -> str:
+    from .sample_confidence import confidence_label
+    return confidence_label(band)
+
+
 def _fmt(value, digits=4, sign=False):
     if value is None:
         return "—"
@@ -253,7 +258,8 @@ def report_lines(report: dict) -> list[str]:
          f"{_fmt(k['gross_pnl'], sign=True)} · kharch "
          f"{_fmt(k['costs'])}"),
         (f"Expectancy kharch ke baad {_fmt(k['expectancy'], sign=True)}"
-         f" har band trade · profit factor "
+         f" har band trade ({_nishan(k['band_trade'])})"
+         f" · profit factor "
          f"{_fmt(k['profit_factor'], 4)} · capital return "
          f"{_fmt(k['capital_return_pct'], sign=True)}%"),
         "Muddat-war majmooi faida/nuqsan:",
@@ -265,7 +271,8 @@ def report_lines(report: dict) -> list[str]:
             f"({_fmt(b['win_pct'], 2)}%) · lose {b['lose']} "
             f"({_fmt(b['lose_pct'], 2)}%) · net "
             f"{_fmt(b['net_pnl'], sign=True)} ({b['faida_ya_nuqsan']})"
-            f" · expectancy {_fmt(b['expectancy'], sign=True)} · "
+            f" · expectancy {_fmt(b['expectancy'], sign=True)}"
+            f" ({_nishan(b['band_trade'])}) · "
             f"return {_fmt(b['capital_return_pct'], sign=True)}% · "
             f"{b['coverage']}")
     if report["kharab_record"]:
