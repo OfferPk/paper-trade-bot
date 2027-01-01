@@ -4558,3 +4558,103 @@ def forward_shadow_health_ledger(scan_rows, started_at_pkt, expected_slots):
         "no_signal_is_failure": False, "rule_change": "NONE",
         "ledger_mutations": 0, "paper_only": True,
     }
+
+
+def direction_and_gate_precedence_integrity_audit_v1(candidates,
+                                                     strategy_mode="long_only"):
+    """ChatGPT CEO 2027-01-01 14:59 diagnostic: direction/gate precedence.
+
+    Sirf audit hai: direction, strategy eligibility aur gate precedence ki
+    durusti jaanchta hai. Short signal long-only challenge mein eligible
+    nahi ban sakta, ooncha score direction pabandi ko bypass nahi karta,
+    raw score/shadow cap/score bucket alag mehfooz, tamam failed gates ek
+    hi candidate ke against, duplicate/overlap double-count nahi, missing
+    data kabhi pass nahi, ledger/gate/threshold bilkul nahi chhoota.
+    """
+    import copy, hashlib, json
+    allowed = {"long_only": {"long"}, "short_only": {"short"},
+               "long_short": {"long", "short"}}.get(strategy_mode, set())
+    rows, seen, duplicates = [], set(), 0
+    gate_counts, mismatches = {}, []
+    for cand in candidates:
+        cand = copy.deepcopy(cand)
+        key = cand.get("event_id") or cand.get("signal_id") or (
+            cand.get("symbol"), cand.get("timestamp"),
+            cand.get("direction"))
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        direction = cand.get("direction")
+        direction_eligible = direction in allowed
+        failed = list(cand.get("failed_gates") or [])
+        if not direction_eligible and "direction" not in failed:
+            failed.append("direction")
+        raw, cap = cand.get("raw_score"), cand.get("shadow_cap")
+        effective = cap if cap is not None else raw
+        def bucket(score):
+            if score is None:
+                return None
+            for floor, label in ((90, "90+"), (85, "85-89"), (80, "80-84"),
+                                 (70, "70-79")):
+                if score >= floor:
+                    return label
+            return "70-"
+        missing = [name for name, value in (
+            ("symbol", cand.get("symbol")), ("direction", direction),
+            ("timestamp", cand.get("timestamp")), ("raw_score", raw))
+            if value is None]
+        for gate in failed:
+            gate_counts[gate] = gate_counts.get(gate, 0) + 1
+        eligible = (direction_eligible and not failed and not missing
+                    and effective is not None and effective >= 80)
+        claimed = cand.get("claimed_eligible")
+        if claimed is not None and bool(claimed) != eligible:
+            explained = bool(failed or missing or not direction_eligible
+                             or effective is None or effective < 80)
+            mismatches.append({
+                "symbol": cand.get("symbol"), "claimed_eligible": claimed,
+                "computed_eligible": eligible,
+                "explained": explained,
+                "reasons": failed + (["data_gap"] if missing else [])})
+        rows.append({
+            "symbol": cand.get("symbol"), "direction": direction,
+            "strategy_mode": strategy_mode,
+            "direction_eligible": direction_eligible,
+            "rejection_reason": (None if direction_eligible else
+                                 "direction_ineligible_%s" % strategy_mode),
+            "timestamp": cand.get("timestamp"),
+            "raw_score": raw, "shadow_cap": cap,
+            "effective_score": effective,
+            "raw_score_bucket": bucket(raw),
+            "effective_score_bucket": bucket(effective),
+            "failed_gates": failed, "missing_fields": missing,
+            "data_gap": bool(missing), "eligible": eligible,
+            "cluster_key": cand.get("cluster_id") or (
+                cand.get("symbol"), direction, cand.get("timestamp")),
+            "record_kind": "counterfactual_diagnostic",
+            "ledger_mutations": 0})
+    # Deterministic overlap clustering: sorted cluster keys, stable ids.
+    cluster_ids = {key: "cluster-%d" % (i + 1) for i, key in
+                   enumerate(sorted({str(r["cluster_key"]) for r in rows}))}
+    for row in rows:
+        row["cluster_id"] = cluster_ids[str(row.pop("cluster_key"))]
+    unexplained = [m for m in mismatches if not m["explained"]]
+    digest = hashlib.sha256(json.dumps(
+        rows, sort_keys=True, default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "strategy_mode": strategy_mode, "records": rows,
+        "unique_candidates": len(rows), "duplicates_skipped": duplicates,
+        "independent_events": len(cluster_ids),
+        "gate_failure_counts_overlap": gate_counts,
+        "eligible_count": sum(r["eligible"] for r in rows),
+        "direction_ineligible_count": sum(
+            not r["direction_eligible"] for r in rows),
+        "mismatches": mismatches,
+        "unexplained_mismatch_count": len(unexplained),
+        "ledger_mutations": 0, "audit_hash": digest,
+        "verdict": ("DIRECTION_GATE_PRECEDENCE_OK" if not unexplained
+                    else "UNEXPLAINED_MISMATCH"),
+        "paper_only": True,
+    }

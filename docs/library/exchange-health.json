@@ -1,79 +1,79 @@
 {
  "paper_only": true,
  "warning": "Sirf jaanch/report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-01T14:13:52.633846+05:00",
- "current_hour_pkt": "2027-01-01T14:00",
+ "updated_at_pkt": "2027-01-01T16:21:40.255342+05:00",
+ "current_hour_pkt": "2027-01-01T16:00",
  "is_ghantay": {
   "mexc": {
-   "koshish": 239,
-   "ok": 239,
+   "koshish": 404,
+   "ok": 404,
    "timeout": 0,
    "http_error": 0,
    "network": 0,
    "data_fail": 0,
    "fail": 0,
    "kamyabi_pct": 100.0,
-   "ausat_latency_ms": 694.6,
-   "p95_latency_ms": 955.7,
+   "ausat_latency_ms": 1067.4,
+   "p95_latency_ms": 1524.4,
    "health": "theek",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:13:24.741290+05:00",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:21:11.797114+05:00",
    "aakhri_ghalti": null
   },
   "binance": {
-   "koshish": 11,
-   "ok": 7,
+   "koshish": 48,
+   "ok": 41,
    "timeout": 0,
-   "http_error": 4,
-   "network": 0,
+   "http_error": 5,
+   "network": 2,
    "data_fail": 0,
-   "fail": 4,
-   "kamyabi_pct": 63.6,
-   "ausat_latency_ms": 809.7,
-   "p95_latency_ms": 935.2,
-   "health": "kharab",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:10:33.429441+05:00",
+   "fail": 7,
+   "kamyabi_pct": 85.4,
+   "ausat_latency_ms": 987.6,
+   "p95_latency_ms": 1315.4,
+   "health": "kamzor",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:20:38.519725+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2027-01-01T14:10:35.641507+05:00",
+    "at_pkt": "2027-01-01T16:20:37.086242+05:00",
     "outcome": "http_error",
     "operation": "klines",
-    "detail": "HTTP 400 AGONUSDT"
+    "detail": "HTTP 400 KAMIRAIUSDT"
    }
   },
   "okx": {
-   "koshish": 4,
-   "ok": 1,
+   "koshish": 7,
+   "ok": 3,
    "timeout": 0,
    "http_error": 0,
    "network": 0,
-   "data_fail": 3,
-   "fail": 3,
-   "kamyabi_pct": 25.0,
-   "ausat_latency_ms": 564.2,
-   "p95_latency_ms": 650.5,
+   "data_fail": 4,
+   "fail": 4,
+   "kamyabi_pct": 42.9,
+   "ausat_latency_ms": 502.0,
+   "p95_latency_ms": 776.5,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:05:30.115637+05:00",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:20:35.935681+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2027-01-01T14:10:36.292621+05:00",
+    "at_pkt": "2027-01-01T16:20:37.384473+05:00",
     "outcome": "data_fail",
     "operation": "klines",
-    "detail": "AGONUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+    "detail": "KAMIRAIUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
    }
   }
  },
  "pichlay_24_ghantay": {
   "mexc": {
-   "koshish": 22716,
-   "ok": 22713,
+   "koshish": 24822,
+   "ok": 24819,
    "timeout": 3,
    "http_error": 0,
    "network": 0,
    "data_fail": 0,
    "fail": 3,
    "kamyabi_pct": 100.0,
-   "ausat_latency_ms": 1130.6,
-   "p95_latency_ms": 1874.1,
+   "ausat_latency_ms": 1109.5,
+   "p95_latency_ms": 1843.1,
    "health": "theek",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:13:24.741290+05:00",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:21:11.797114+05:00",
    "aakhri_ghalti": {
     "at_pkt": "2027-01-01T04:51:09.305884+05:00",
     "outcome": "timeout",
@@ -82,43 +82,43 @@
    }
   },
   "binance": {
-   "koshish": 726,
-   "ok": 505,
+   "koshish": 848,
+   "ok": 597,
    "timeout": 1,
-   "http_error": 148,
-   "network": 72,
+   "http_error": 176,
+   "network": 74,
    "data_fail": 0,
-   "fail": 221,
-   "kamyabi_pct": 69.6,
-   "ausat_latency_ms": 1122.7,
-   "p95_latency_ms": 1502.6,
+   "fail": 251,
+   "kamyabi_pct": 70.4,
+   "ausat_latency_ms": 1101.5,
+   "p95_latency_ms": 1501.3,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:10:33.429441+05:00",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:20:38.519725+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2027-01-01T14:10:35.641507+05:00",
+    "at_pkt": "2027-01-01T16:20:37.086242+05:00",
     "outcome": "http_error",
     "operation": "klines",
-    "detail": "HTTP 400 AGONUSDT"
+    "detail": "HTTP 400 KAMIRAIUSDT"
    }
   },
   "okx": {
-   "koshish": 222,
-   "ok": 78,
+   "koshish": 251,
+   "ok": 83,
    "timeout": 0,
    "http_error": 28,
    "network": 8,
-   "data_fail": 108,
-   "fail": 144,
-   "kamyabi_pct": 35.1,
-   "ausat_latency_ms": 642.2,
+   "data_fail": 132,
+   "fail": 168,
+   "kamyabi_pct": 33.1,
+   "ausat_latency_ms": 630.8,
    "p95_latency_ms": 885.3,
    "health": "kharab",
-   "aakhri_kamyabi_pkt": "2027-01-01T14:05:30.115637+05:00",
+   "aakhri_kamyabi_pkt": "2027-01-01T16:20:35.935681+05:00",
    "aakhri_ghalti": {
-    "at_pkt": "2027-01-01T14:10:36.292621+05:00",
+    "at_pkt": "2027-01-01T16:20:37.384473+05:00",
     "outcome": "data_fail",
     "operation": "klines",
-    "detail": "AGONUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+    "detail": "KAMIRAIUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
    }
   }
  },
@@ -1457,62 +1457,182 @@
    "hour_pkt": "2027-01-01T14:00",
    "exchanges": {
     "mexc": {
-     "koshish": 239,
-     "ok": 239,
+     "koshish": 1218,
+     "ok": 1218,
      "timeout": 0,
      "http_error": 0,
      "network": 0,
      "data_fail": 0,
      "fail": 0,
      "kamyabi_pct": 100.0,
-     "ausat_latency_ms": 694.6,
-     "p95_latency_ms": 955.7,
+     "ausat_latency_ms": 838.1,
+     "p95_latency_ms": 1304.6,
      "health": "theek",
-     "aakhri_kamyabi_pkt": "2027-01-01T14:13:24.741290+05:00",
+     "aakhri_kamyabi_pkt": "2027-01-01T14:58:48.819082+05:00",
      "aakhri_ghalti": null
     },
     "binance": {
-     "koshish": 11,
-     "ok": 7,
+     "koshish": 54,
+     "ok": 42,
      "timeout": 0,
-     "http_error": 4,
+     "http_error": 12,
      "network": 0,
      "data_fail": 0,
-     "fail": 4,
-     "kamyabi_pct": 63.6,
-     "ausat_latency_ms": 809.7,
-     "p95_latency_ms": 935.2,
+     "fail": 12,
+     "kamyabi_pct": 77.8,
+     "ausat_latency_ms": 994.8,
+     "p95_latency_ms": 1333.6,
      "health": "kharab",
-     "aakhri_kamyabi_pkt": "2027-01-01T14:10:33.429441+05:00",
+     "aakhri_kamyabi_pkt": "2027-01-01T14:55:39.443782+05:00",
      "aakhri_ghalti": {
-      "at_pkt": "2027-01-01T14:10:35.641507+05:00",
+      "at_pkt": "2027-01-01T14:51:22.246846+05:00",
       "outcome": "http_error",
       "operation": "klines",
-      "detail": "HTTP 400 AGONUSDT"
+      "detail": "HTTP 400 BULLAUSDT"
      }
     },
     "okx": {
-     "koshish": 4,
-     "ok": 1,
+     "koshish": 12,
+     "ok": 2,
      "timeout": 0,
      "http_error": 0,
      "network": 0,
-     "data_fail": 3,
-     "fail": 3,
-     "kamyabi_pct": 25.0,
-     "ausat_latency_ms": 564.2,
-     "p95_latency_ms": 650.5,
+     "data_fail": 10,
+     "fail": 10,
+     "kamyabi_pct": 16.7,
+     "ausat_latency_ms": 560.7,
+     "p95_latency_ms": 710.1,
      "health": "kharab",
-     "aakhri_kamyabi_pkt": "2027-01-01T14:05:30.115637+05:00",
+     "aakhri_kamyabi_pkt": "2027-01-01T14:20:49.938608+05:00",
      "aakhri_ghalti": {
-      "at_pkt": "2027-01-01T14:10:36.292621+05:00",
+      "at_pkt": "2027-01-01T14:51:22.742268+05:00",
       "outcome": "data_fail",
       "operation": "klines",
-      "detail": "AGONUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+      "detail": "BULLAUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+     }
+    }
+   }
+  },
+  {
+   "hour_pkt": "2027-01-01T15:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 908,
+     "ok": 908,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 866.8,
+     "p95_latency_ms": 1321.0,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2027-01-01T15:59:12.538852+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 41,
+     "ok": 26,
+     "timeout": 0,
+     "http_error": 15,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 15,
+     "kamyabi_pct": 63.4,
+     "ausat_latency_ms": 958.9,
+     "p95_latency_ms": 1426.7,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2027-01-01T15:55:32.234094+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2027-01-01T15:55:33.332563+05:00",
+      "outcome": "http_error",
+      "operation": "klines",
+      "detail": "HTTP 400 BTWUSDT"
+     }
+    },
+    "okx": {
+     "koshish": 15,
+     "ok": 2,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 13,
+     "fail": 13,
+     "kamyabi_pct": 13.3,
+     "ausat_latency_ms": 572.5,
+     "p95_latency_ms": 893.1,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2027-01-01T15:35:24.239838+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2027-01-01T15:55:33.934326+05:00",
+      "outcome": "data_fail",
+      "operation": "klines",
+      "detail": "BTWUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
+     }
+    }
+   }
+  },
+  {
+   "hour_pkt": "2027-01-01T16:00",
+   "exchanges": {
+    "mexc": {
+     "koshish": 404,
+     "ok": 404,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 0,
+     "fail": 0,
+     "kamyabi_pct": 100.0,
+     "ausat_latency_ms": 1067.4,
+     "p95_latency_ms": 1524.4,
+     "health": "theek",
+     "aakhri_kamyabi_pkt": "2027-01-01T16:21:11.797114+05:00",
+     "aakhri_ghalti": null
+    },
+    "binance": {
+     "koshish": 48,
+     "ok": 41,
+     "timeout": 0,
+     "http_error": 5,
+     "network": 2,
+     "data_fail": 0,
+     "fail": 7,
+     "kamyabi_pct": 85.4,
+     "ausat_latency_ms": 987.6,
+     "p95_latency_ms": 1315.4,
+     "health": "kamzor",
+     "aakhri_kamyabi_pkt": "2027-01-01T16:20:38.519725+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2027-01-01T16:20:37.086242+05:00",
+      "outcome": "http_error",
+      "operation": "klines",
+      "detail": "HTTP 400 KAMIRAIUSDT"
+     }
+    },
+    "okx": {
+     "koshish": 7,
+     "ok": 3,
+     "timeout": 0,
+     "http_error": 0,
+     "network": 0,
+     "data_fail": 4,
+     "fail": 4,
+     "kamyabi_pct": 42.9,
+     "ausat_latency_ms": 502.0,
+     "p95_latency_ms": 776.5,
+     "health": "kharab",
+     "aakhri_kamyabi_pkt": "2027-01-01T16:20:35.935681+05:00",
+     "aakhri_ghalti": {
+      "at_pkt": "2027-01-01T16:20:37.384473+05:00",
+      "outcome": "data_fail",
+      "operation": "klines",
+      "detail": "KAMIRAIUSDT okx error jawab: {'code': '51001', 'data': [], 'msg': \"Instrument ID, Instrument ID code, or Spread ID doesn't exist.\"}"
      }
     }
    }
   }
  ],
- "kul_events": 23664
+ "kul_events": 26117
 }

@@ -239,6 +239,9 @@ class ContinuousScanner:
             from .capital_drawdown_diary import (
                 write_snapshot as _dd_snapshot)
             _dd_snapshot()
+            from .sample_confidence import (
+                write_snapshot as _sample_snapshot)
+            _sample_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
