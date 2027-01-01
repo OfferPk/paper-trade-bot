@@ -1,0 +1,4940 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
+ "chief_hadaf": "Kharch ke baad musbat expectancy aur capital munafe mein; gate margin saboot se jaancha jaye ke tang pass natija kharab karta hai ya nahi.",
+ "updated_at_pkt": "2027-01-01T21:27:44.059358+05:00",
+ "kul": {
+  "band_trade": 65,
+  "win": 23,
+  "lose": 42,
+  "win_pct": 35.38,
+  "lose_pct": 64.62,
+  "net_pnl": -38.416211,
+  "gross_pnl": -17.733737,
+  "costs": 20.682474,
+  "expectancy": -0.591019,
+  "gate_fail_record": 23,
+  "kamzor_margin_pct": {
+   "ginti": 63,
+   "ausat": 8.4694,
+   "median": 12.28,
+   "sab_se_kam": -320.71
+  },
+  "nishan": "band 65 · sample ibtidai",
+  "warning": null
+ },
+ "win": {
+  "band_trade": 23,
+  "win": 23,
+  "lose": 0,
+  "win_pct": 100.0,
+  "lose_pct": 0.0,
+  "net_pnl": 21.894245,
+  "gross_pnl": 27.556895,
+  "costs": 5.66265,
+  "expectancy": 0.951924,
+  "gate_fail_record": 7,
+  "kamzor_margin_pct": {
+   "ginti": 21,
+   "ausat": 18.0567,
+   "median": 11.44,
+   "sab_se_kam": 0.47
+  },
+  "nishan": "band 23 · sample chhota, natija pakka nahi",
+  "warning": "sample chhota, natija pakka nahi"
+ },
+ "lose": {
+  "band_trade": 42,
+  "win": 0,
+  "lose": 42,
+  "win_pct": 0.0,
+  "lose_pct": 100.0,
+  "net_pnl": -60.310456,
+  "gross_pnl": -45.290632,
+  "costs": 15.019824,
+  "expectancy": -1.435963,
+  "gate_fail_record": 16,
+  "kamzor_margin_pct": {
+   "ginti": 42,
+   "ausat": 3.6757,
+   "median": 12.92,
+   "sab_se_kam": -320.71
+  },
+  "nishan": "band 42 · sample ibtidai",
+  "warning": null
+ },
+ "margin_buckets": {
+  "tang_pass_10pct_se_kam": {
+   "label": "Tang pass (kamzor margin <10%)",
+   "band_trade": 27,
+   "win": 8,
+   "lose": 19,
+   "win_pct": 29.63,
+   "lose_pct": 70.37,
+   "net_pnl": -17.832805,
+   "gross_pnl": -9.172818,
+   "costs": 8.659987,
+   "expectancy": -0.660474,
+   "gate_fail_record": 14,
+   "kamzor_margin_pct": {
+    "ginti": 27,
+    "ausat": -11.5144,
+    "median": 3.44,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 27 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "darmiyan_pass_10_50pct": {
+   "label": "Darmiyan pass (10-50%)",
+   "band_trade": 34,
+   "win": 12,
+   "lose": 22,
+   "win_pct": 35.29,
+   "lose_pct": 64.71,
+   "net_pnl": -27.813441,
+   "gross_pnl": -16.310508,
+   "costs": 11.502933,
+   "expectancy": -0.818042,
+   "gate_fail_record": 9,
+   "kamzor_margin_pct": {
+    "ginti": 34,
+    "ausat": 21.0474,
+    "median": 16.705,
+    "sab_se_kam": 10.62
+   },
+   "nishan": "band 34 · sample ibtidai",
+   "warning": null
+  },
+  "mazboot_pass_50pct_plus": {
+   "label": "Mazboot pass (>=50%)",
+   "band_trade": 2,
+   "win": 1,
+   "lose": 1,
+   "win_pct": 50.0,
+   "lose_pct": 50.0,
+   "net_pnl": 0.74558,
+   "gross_pnl": 0.954839,
+   "costs": 0.209259,
+   "expectancy": 0.37279,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 2,
+    "ausat": 64.425,
+    "median": 64.425,
+    "sab_se_kam": 53.28
+   },
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "margin_maloom_nahi": {
+   "label": "Margin maloom nahi",
+   "band_trade": 2,
+   "win": 2,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 6.484455,
+   "gross_pnl": 6.79475,
+   "costs": 0.310295,
+   "expectancy": 3.242227,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_kam": null
+   },
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  }
+ },
+ "gate_wise": {
+  "anti_chase<=0.85_scalp": {
+   "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+   "band_trade": 56,
+   "win": 18,
+   "lose": 38,
+   "win_pct": 32.14,
+   "lose_pct": 67.86,
+   "net_pnl": -45.825426,
+   "gross_pnl": -25.631739,
+   "costs": 20.193687,
+   "expectancy": -0.818311,
+   "gate_fail_record": 22,
+   "kamzor_margin_pct": {
+    "ginti": 56,
+    "ausat": 7.0068,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 56 · sample ibtidai",
+   "warning": null,
+   "margin_pct": {
+    "ginti": 56,
+    "ausat": 32.9861,
+    "median": 44.75,
+    "sab_se_kam": -320.71
+   },
+   "tang_pass": {
+    "band_trade": 5,
+    "win": 0,
+    "lose": 5,
+    "win_pct": 0.0,
+    "lose_pct": 100.0,
+    "net_pnl": -1.334222,
+    "gross_pnl": -1.059255,
+    "costs": 0.274967,
+    "expectancy": -0.266844,
+    "gate_fail_record": 4,
+    "kamzor_margin_pct": {
+     "ginti": 5,
+     "ausat": -82.038,
+     "median": -2.18,
+     "sab_se_kam": -320.71
+    },
+    "nishan": "band 5 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 24,
+    "win": 5,
+    "lose": 19,
+    "win_pct": 20.83,
+    "lose_pct": 79.17,
+    "net_pnl": -27.547621,
+    "gross_pnl": -16.159243,
+    "costs": 11.388378,
+    "expectancy": -1.147818,
+    "gate_fail_record": 10,
+    "kamzor_margin_pct": {
+     "ginti": 24,
+     "ausat": 12.4108,
+     "median": 9.155,
+     "sab_se_kam": 0.47
+    },
+    "nishan": "band 24 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "cost_cap_3x_cohort": {
+   "label": "Target >= 3x round-trip cost (cohort)",
+   "band_trade": 1,
+   "win": 1,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 1.034327,
+   "gross_pnl": 1.17814,
+   "costs": 0.143813,
+   "expectancy": 1.034327,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 1,
+    "ausat": 75.57,
+    "median": 75.57,
+    "sab_se_kam": 75.57
+   },
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi",
+   "margin_pct": {
+    "ginti": 1,
+    "ausat": 180.5,
+    "median": 180.5,
+    "sab_se_kam": 180.5
+   },
+   "tang_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 1,
+    "win": 1,
+    "lose": 0,
+    "win_pct": 100.0,
+    "lose_pct": 0.0,
+    "net_pnl": 1.034327,
+    "gross_pnl": 1.17814,
+    "costs": 0.143813,
+    "expectancy": 1.034327,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 1,
+     "ausat": 75.57,
+     "median": 75.57,
+     "sab_se_kam": 75.57
+    },
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "cost_cap_scalp": {
+   "label": "Target >= cost-cap guna round-trip (scalp)",
+   "band_trade": 56,
+   "win": 18,
+   "lose": 38,
+   "win_pct": 32.14,
+   "lose_pct": 67.86,
+   "net_pnl": -45.825426,
+   "gross_pnl": -25.631739,
+   "costs": 20.193687,
+   "expectancy": -0.818311,
+   "gate_fail_record": 22,
+   "kamzor_margin_pct": {
+    "ginti": 56,
+    "ausat": 7.0068,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 56 · sample ibtidai",
+   "warning": null,
+   "margin_pct": {
+    "ginti": 56,
+    "ausat": 35.3629,
+    "median": 16.705,
+    "sab_se_kam": 0.91
+   },
+   "tang_pass": {
+    "band_trade": 16,
+    "win": 6,
+    "lose": 10,
+    "win_pct": 37.5,
+    "lose_pct": 62.5,
+    "net_pnl": -11.246261,
+    "gross_pnl": -4.506828,
+    "costs": 6.739433,
+    "expectancy": -0.702891,
+    "gate_fail_record": 6,
+    "kamzor_margin_pct": {
+     "ginti": 16,
+     "ausat": 4.6994,
+     "median": 5.95,
+     "sab_se_kam": 0.73
+    },
+    "nishan": "band 16 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 14,
+    "win": 5,
+    "lose": 9,
+    "win_pct": 35.71,
+    "lose_pct": 64.29,
+    "net_pnl": -19.543441,
+    "gross_pnl": -16.052459,
+    "costs": 3.490982,
+    "expectancy": -1.39596,
+    "gate_fail_record": 6,
+    "kamzor_margin_pct": {
+     "ginti": 14,
+     "ausat": 20.0243,
+     "median": 24.295,
+     "sab_se_kam": -87.92
+    },
+    "nishan": "band 14 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "momentum>=0.15_scalp": {
+   "label": "|Momentum| >= 0.15% (scalp)",
+   "band_trade": 56,
+   "win": 18,
+   "lose": 38,
+   "win_pct": 32.14,
+   "lose_pct": 67.86,
+   "net_pnl": -45.825426,
+   "gross_pnl": -25.631739,
+   "costs": 20.193687,
+   "expectancy": -0.818311,
+   "gate_fail_record": 22,
+   "kamzor_margin_pct": {
+    "ginti": 56,
+    "ausat": 7.0068,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 56 · sample ibtidai",
+   "warning": null,
+   "margin_pct": {
+    "ginti": 56,
+    "ausat": 279.7461,
+    "median": 213.07,
+    "sab_se_kam": 28.6
+   },
+   "tang_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 55,
+    "win": 18,
+    "lose": 37,
+    "win_pct": 32.73,
+    "lose_pct": 67.27,
+    "net_pnl": -40.651846,
+    "gross_pnl": -21.863143,
+    "costs": 18.788703,
+    "expectancy": -0.739124,
+    "gate_fail_record": 22,
+    "kamzor_margin_pct": {
+     "ginti": 55,
+     "ausat": 6.6142,
+     "median": 12.28,
+     "sab_se_kam": -320.71
+    },
+    "nishan": "band 55 · sample ibtidai",
+    "warning": null
+   }
+  },
+  "rr>=1.5": {
+   "label": "RR >= 1.5",
+   "band_trade": 65,
+   "win": 23,
+   "lose": 42,
+   "win_pct": 35.38,
+   "lose_pct": 64.62,
+   "net_pnl": -38.416211,
+   "gross_pnl": -17.733737,
+   "costs": 20.682474,
+   "expectancy": -0.591019,
+   "gate_fail_record": 23,
+   "kamzor_margin_pct": {
+    "ginti": 63,
+    "ausat": 8.4694,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 65 · sample ibtidai",
+   "warning": null,
+   "margin_pct": {
+    "ginti": 65,
+    "ausat": 2.0512,
+    "median": 0.0,
+    "sab_se_kam": 0.0
+   },
+   "tang_pass": {
+    "band_trade": 62,
+    "win": 20,
+    "lose": 42,
+    "win_pct": 32.26,
+    "lose_pct": 67.74,
+    "net_pnl": -45.934993,
+    "gross_pnl": -25.706627,
+    "costs": 20.228366,
+    "expectancy": -0.740887,
+    "gate_fail_record": 23,
+    "kamzor_margin_pct": {
+     "ginti": 62,
+     "ausat": 7.3871,
+     "median": 12.28,
+     "sab_se_kam": -320.71
+    },
+    "nishan": "band 62 · sample ibtidai",
+    "warning": null
+   },
+   "mazboot_pass": {
+    "band_trade": 1,
+    "win": 1,
+    "lose": 0,
+    "win_pct": 100.0,
+    "lose_pct": 0.0,
+    "net_pnl": 4.576311,
+    "gross_pnl": 4.743858,
+    "costs": 0.167547,
+    "expectancy": 4.576311,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "rsi_band_cohort": {
+   "label": "RSI band 30-60 (cohort)",
+   "band_trade": 1,
+   "win": 1,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 1.034327,
+   "gross_pnl": 1.17814,
+   "costs": 0.143813,
+   "expectancy": 1.034327,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 1,
+    "ausat": 75.57,
+    "median": 75.57,
+    "sab_se_kam": 75.57
+   },
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi",
+   "margin_pct": {
+    "ginti": 1,
+    "ausat": 99.13,
+    "median": 99.13,
+    "sab_se_kam": 99.13
+   },
+   "tang_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 1,
+    "win": 1,
+    "lose": 0,
+    "win_pct": 100.0,
+    "lose_pct": 0.0,
+    "net_pnl": 1.034327,
+    "gross_pnl": 1.17814,
+    "costs": 0.143813,
+    "expectancy": 1.034327,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 1,
+     "ausat": 75.57,
+     "median": 75.57,
+     "sab_se_kam": 75.57
+    },
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "score>=80": {
+   "label": "Score >= 80",
+   "band_trade": 6,
+   "win": 2,
+   "lose": 4,
+   "win_pct": 33.33,
+   "lose_pct": 66.67,
+   "net_pnl": -0.109567,
+   "gross_pnl": -0.074888,
+   "costs": 0.034679,
+   "expectancy": -0.018261,
+   "gate_fail_record": 1,
+   "kamzor_margin_pct": {
+    "ginti": 6,
+    "ausat": 10.9367,
+    "median": 12.09,
+    "sab_se_kam": 3.44
+   },
+   "nishan": "band 6 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi",
+   "margin_pct": {
+    "ginti": 6,
+    "ausat": 10.9367,
+    "median": 12.09,
+    "sab_se_kam": 3.44
+   },
+   "tang_pass": {
+    "band_trade": 2,
+    "win": 0,
+    "lose": 2,
+    "win_pct": 0.0,
+    "lose_pct": 100.0,
+    "net_pnl": -0.177664,
+    "gross_pnl": -0.162861,
+    "costs": 0.014803,
+    "expectancy": -0.088832,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 2,
+     "ausat": 4.785,
+     "median": 4.785,
+     "sab_se_kam": 3.44
+    },
+    "nishan": "band 2 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "stop<=3.5%": {
+   "label": "Stop faasla <= 3.5%",
+   "band_trade": 6,
+   "win": 2,
+   "lose": 4,
+   "win_pct": 33.33,
+   "lose_pct": 66.67,
+   "net_pnl": -0.109567,
+   "gross_pnl": -0.074888,
+   "costs": 0.034679,
+   "expectancy": -0.018261,
+   "gate_fail_record": 1,
+   "kamzor_margin_pct": {
+    "ginti": 6,
+    "ausat": 10.9367,
+    "median": 12.09,
+    "sab_se_kam": 3.44
+   },
+   "nishan": "band 6 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi",
+   "margin_pct": {
+    "ginti": 6,
+    "ausat": 42.075,
+    "median": 45.755,
+    "sab_se_kam": 27.94
+   },
+   "tang_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 2,
+    "win": 1,
+    "lose": 1,
+    "win_pct": 50.0,
+    "lose_pct": 50.0,
+    "net_pnl": 0.038993,
+    "gross_pnl": 0.048948,
+    "costs": 0.009955,
+    "expectancy": 0.019496,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 2,
+     "ausat": 12.185,
+     "median": 12.185,
+     "sab_se_kam": 10.62
+    },
+    "nishan": "band 2 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "volume>=1.5_scalp": {
+   "label": "Volume >= 1.5x (scalp)",
+   "band_trade": 56,
+   "win": 18,
+   "lose": 38,
+   "win_pct": 32.14,
+   "lose_pct": 67.86,
+   "net_pnl": -45.825426,
+   "gross_pnl": -25.631739,
+   "costs": 20.193687,
+   "expectancy": -0.818311,
+   "gate_fail_record": 22,
+   "kamzor_margin_pct": {
+    "ginti": 56,
+    "ausat": 7.0068,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 56 · sample ibtidai",
+   "warning": null,
+   "margin_pct": {
+    "ginti": 56,
+    "ausat": 144.5837,
+    "median": 96.93,
+    "sab_se_kam": 0.47
+   },
+   "tang_pass": {
+    "band_trade": 6,
+    "win": 3,
+    "lose": 3,
+    "win_pct": 50.0,
+    "lose_pct": 50.0,
+    "net_pnl": -9.275911,
+    "gross_pnl": -6.214645,
+    "costs": 3.061266,
+    "expectancy": -1.545985,
+    "gate_fail_record": 5,
+    "kamzor_margin_pct": {
+     "ginti": 6,
+     "ausat": 3.0233,
+     "median": 1.8,
+     "sab_se_kam": 0.47
+    },
+    "nishan": "band 6 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 37,
+    "win": 9,
+    "lose": 28,
+    "win_pct": 24.32,
+    "lose_pct": 75.68,
+    "net_pnl": -39.118941,
+    "gross_pnl": -26.825171,
+    "costs": 12.29377,
+    "expectancy": -1.057269,
+    "gate_fail_record": 13,
+    "kamzor_margin_pct": {
+     "ginti": 37,
+     "ausat": 4.3703,
+     "median": 12.28,
+     "sab_se_kam": -320.71
+    },
+    "nishan": "band 37 · sample ibtidai",
+    "warning": null
+   }
+  },
+  "volume>=3_cohort": {
+   "label": "Volume >= 3x (cohort)",
+   "band_trade": 1,
+   "win": 1,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 1.034327,
+   "gross_pnl": 1.17814,
+   "costs": 0.143813,
+   "expectancy": 1.034327,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 1,
+    "ausat": 75.57,
+    "median": 75.57,
+    "sab_se_kam": 75.57
+   },
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi",
+   "margin_pct": {
+    "ginti": 1,
+    "ausat": 75.57,
+    "median": 75.57,
+    "sab_se_kam": 75.57
+   },
+   "tang_pass": {
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "sab_se_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "mazboot_pass": {
+    "band_trade": 1,
+    "win": 1,
+    "lose": 0,
+    "win_pct": 100.0,
+    "lose_pct": 0.0,
+    "net_pnl": 1.034327,
+    "gross_pnl": 1.17814,
+    "costs": 0.143813,
+    "expectancy": 1.034327,
+    "gate_fail_record": 0,
+    "kamzor_margin_pct": {
+     "ginti": 1,
+     "ausat": 75.57,
+     "median": 75.57,
+     "sab_se_kam": 75.57
+    },
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  }
+ },
+ "source_wise": {
+  "challenge_10_to_100": {
+   "band_trade": 6,
+   "win": 2,
+   "lose": 4,
+   "win_pct": 33.33,
+   "lose_pct": 66.67,
+   "net_pnl": -0.109567,
+   "gross_pnl": -0.074888,
+   "costs": 0.034679,
+   "expectancy": -0.018261,
+   "gate_fail_record": 1,
+   "kamzor_margin_pct": {
+    "ginti": 6,
+    "ausat": 10.9367,
+    "median": 12.09,
+    "sab_se_kam": 3.44
+   },
+   "nishan": "band 6 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "cohort_15m": {
+   "band_trade": 1,
+   "win": 1,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 1.034327,
+   "gross_pnl": 1.17814,
+   "costs": 0.143813,
+   "expectancy": 1.034327,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 1,
+    "ausat": 75.57,
+    "median": 75.57,
+    "sab_se_kam": 75.57
+   },
+   "nishan": "band 1 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "danger_skills": {
+   "band_trade": 2,
+   "win": 2,
+   "lose": 0,
+   "win_pct": 100.0,
+   "lose_pct": 0.0,
+   "net_pnl": 6.484455,
+   "gross_pnl": 6.79475,
+   "costs": 0.310295,
+   "expectancy": 3.242227,
+   "gate_fail_record": 0,
+   "kamzor_margin_pct": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "sab_se_kam": null
+   },
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "leverage_100x": {
+   "band_trade": 15,
+   "win": 4,
+   "lose": 11,
+   "win_pct": 26.67,
+   "lose_pct": 73.33,
+   "net_pnl": -3.146992,
+   "gross_pnl": -1.365169,
+   "costs": 1.781823,
+   "expectancy": -0.209799,
+   "gate_fail_record": 4,
+   "kamzor_margin_pct": {
+    "ginti": 15,
+    "ausat": 10.41,
+    "median": 7.14,
+    "sab_se_kam": 0.47
+   },
+   "nishan": "band 15 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "leverage_50x": {
+   "band_trade": 29,
+   "win": 11,
+   "lose": 18,
+   "win_pct": 37.93,
+   "lose_pct": 62.07,
+   "net_pnl": -2.276882,
+   "gross_pnl": -0.6854,
+   "costs": 1.591482,
+   "expectancy": -0.078513,
+   "gate_fail_record": 13,
+   "kamzor_margin_pct": {
+    "ginti": 29,
+    "ausat": 0.9414,
+    "median": 12.28,
+    "sab_se_kam": -320.71
+   },
+   "nishan": "band 29 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "wallet_20": {
+   "band_trade": 12,
+   "win": 3,
+   "lose": 9,
+   "win_pct": 25.0,
+   "lose_pct": 75.0,
+   "net_pnl": -40.401552,
+   "gross_pnl": -23.58117,
+   "costs": 16.820382,
+   "expectancy": -3.366796,
+   "gate_fail_record": 5,
+   "kamzor_margin_pct": {
+    "ginti": 12,
+    "ausat": 17.4108,
+    "median": 16.305,
+    "sab_se_kam": 0.73
+   },
+   "nishan": "band 12 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  }
+ },
+ "trades": [
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "lose",
+   "pnl": -0.10978,
+   "gross_pnl": -0.09989,
+   "costs": 0.00989,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 82.75,
+     "hadd": 80.0,
+     "margin": 2.75,
+     "margin_pct_of_hadd": 3.44,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 1.9508,
+     "hadd": 3.5,
+     "margin": 1.5492,
+     "margin_pct_of_hadd": 44.26,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 3.44,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "win",
+   "pnl": 0.032552,
+   "gross_pnl": 0.03753,
+   "costs": 0.004978,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 94.5,
+     "hadd": 80.0,
+     "margin": 14.5,
+     "margin_pct_of_hadd": 18.12,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 2.5221,
+     "hadd": 3.5,
+     "margin": 0.9779,
+     "margin_pct_of_hadd": 27.94,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 18.12,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "lose",
+   "pnl": -0.012345,
+   "gross_pnl": -0.007396,
+   "costs": 0.004949,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 91.0,
+     "hadd": 80.0,
+     "margin": 11.0,
+     "margin_pct_of_hadd": 13.75,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 1.728,
+     "hadd": 3.5,
+     "margin": 1.772,
+     "margin_pct_of_hadd": 50.63,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 13.75,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "RUNEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "win",
+   "pnl": 0.051338,
+   "gross_pnl": 0.056344,
+   "costs": 0.005006,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 88.5,
+     "hadd": 80.0,
+     "margin": 8.5,
+     "margin_pct_of_hadd": 10.62,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 1.635,
+     "hadd": 3.5,
+     "margin": 1.865,
+     "margin_pct_of_hadd": 53.29,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 10.62,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "lose",
+   "pnl": -0.067884,
+   "gross_pnl": -0.062971,
+   "costs": 0.004913,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 84.9,
+     "hadd": 80.0,
+     "margin": 4.9,
+     "margin_pct_of_hadd": 6.13,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 2.4823,
+     "hadd": 3.5,
+     "margin": 1.0177,
+     "margin_pct_of_hadd": 29.08,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 6.13,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "challenge_10_to_100",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "lose",
+   "pnl": -0.003448,
+   "gross_pnl": 0.001495,
+   "costs": 0.004943,
+   "gates": [
+    {
+     "gate": "score>=80",
+     "label": "Score >= 80",
+     "value": 90.85,
+     "hadd": 80.0,
+     "margin": 10.85,
+     "margin_pct_of_hadd": 13.56,
+     "pass": true
+    },
+    {
+     "gate": "stop<=3.5%",
+     "label": "Stop faasla <= 3.5%",
+     "value": 1.8464,
+     "hadd": 3.5,
+     "margin": 1.6536,
+     "margin_pct_of_hadd": 47.25,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 3,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "score>=80",
+   "sab_se_kamzor_margin_pct": 13.56,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "BMTUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.298101,
+   "gross_pnl": -0.228044,
+   "costs": 0.070057,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.559,
+     "hadd": 1.5,
+     "margin": 0.059,
+     "margin_pct_of_hadd": 3.93,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2486,
+     "hadd": 0.15,
+     "margin": 0.0986,
+     "margin_pct_of_hadd": 65.73,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2486,
+     "hadd": 0.85,
+     "margin": 0.6014,
+     "margin_pct_of_hadd": 70.75,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.6841,
+     "hadd": 0.42000000000000004,
+     "margin": 0.2641,
+     "margin_pct_of_hadd": 62.89,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 3.93,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "RIVERUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.541448,
+   "gross_pnl": -0.473341,
+   "costs": 0.068107,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 8.339,
+     "hadd": 1.5,
+     "margin": 6.839,
+     "margin_pct_of_hadd": 455.93,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 1.5973,
+     "hadd": 0.15,
+     "margin": 1.4473,
+     "margin_pct_of_hadd": 964.87,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 1.5973,
+     "hadd": 0.85,
+     "margin": -0.7473,
+     "margin_pct_of_hadd": -87.92,
+     "pass": false
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.4637,
+     "hadd": 0.42000000000000004,
+     "margin": 1.0437,
+     "margin_pct_of_hadd": 248.49,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": -87.92,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "UCNUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.22866,
+   "gross_pnl": -0.164533,
+   "costs": 0.064127,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.829,
+     "hadd": 1.5,
+     "margin": 1.329,
+     "margin_pct_of_hadd": 88.6,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 3.576,
+     "hadd": 0.15,
+     "margin": 3.426,
+     "margin_pct_of_hadd": 2284.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 3.576,
+     "hadd": 0.85,
+     "margin": -2.726,
+     "margin_pct_of_hadd": -320.71,
+     "pass": false
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5388,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1188,
+     "margin_pct_of_hadd": 28.29,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": -320.71,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "BMTUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.349134,
+   "gross_pnl": 0.411663,
+   "costs": 0.062529,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.033,
+     "hadd": 1.5,
+     "margin": 1.533,
+     "margin_pct_of_hadd": 102.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4969,
+     "hadd": 0.15,
+     "margin": 0.3469,
+     "margin_pct_of_hadd": 231.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4969,
+     "hadd": 0.85,
+     "margin": 0.3531,
+     "margin_pct_of_hadd": 41.54,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.9218,
+     "hadd": 0.42000000000000004,
+     "margin": 0.5018,
+     "margin_pct_of_hadd": 119.47,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 41.54,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.141476,
+   "gross_pnl": 0.2065,
+   "costs": 0.065024,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 4.994,
+     "hadd": 1.5,
+     "margin": 3.494,
+     "margin_pct_of_hadd": 232.93,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3334,
+     "hadd": 0.15,
+     "margin": 0.1834,
+     "margin_pct_of_hadd": 122.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3334,
+     "hadd": 0.85,
+     "margin": 0.5166,
+     "margin_pct_of_hadd": 60.78,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.445,
+     "hadd": 0.42000000000000004,
+     "margin": 0.025,
+     "margin_pct_of_hadd": 5.95,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 5.95,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.207427,
+   "gross_pnl": -0.141338,
+   "costs": 0.066089,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 5.761,
+     "hadd": 1.5,
+     "margin": 4.261,
+     "margin_pct_of_hadd": 284.07,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4049,
+     "hadd": 0.15,
+     "margin": 0.2549,
+     "margin_pct_of_hadd": 169.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4049,
+     "hadd": 0.85,
+     "margin": 0.4451,
+     "margin_pct_of_hadd": 52.36,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.45,
+     "hadd": 0.42000000000000004,
+     "margin": 0.03,
+     "margin_pct_of_hadd": 7.14,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 7.14,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "SUIUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.215049,
+   "gross_pnl": -0.150506,
+   "costs": 0.064543,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.097,
+     "hadd": 1.5,
+     "margin": 1.597,
+     "margin_pct_of_hadd": 106.47,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6709,
+     "hadd": 0.15,
+     "margin": 0.5209,
+     "margin_pct_of_hadd": 347.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6709,
+     "hadd": 0.85,
+     "margin": 0.1791,
+     "margin_pct_of_hadd": 21.07,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.49,
+     "hadd": 0.42000000000000004,
+     "margin": 0.07,
+     "margin_pct_of_hadd": 16.66,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 16.66,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.450235,
+   "gross_pnl": 0.513729,
+   "costs": 0.063494,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 12.649,
+     "hadd": 1.5,
+     "margin": 11.149,
+     "margin_pct_of_hadd": 743.27,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4512,
+     "hadd": 0.15,
+     "margin": 0.3012,
+     "margin_pct_of_hadd": 200.8,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4512,
+     "hadd": 0.85,
+     "margin": 0.3988,
+     "margin_pct_of_hadd": 46.92,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.1416,
+     "hadd": 0.42000000000000004,
+     "margin": 0.7216,
+     "margin_pct_of_hadd": 171.82,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 46.92,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.21958,
+   "gross_pnl": -0.153209,
+   "costs": 0.066371,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.838,
+     "hadd": 1.5,
+     "margin": 0.338,
+     "margin_pct_of_hadd": 22.53,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3197,
+     "hadd": 0.15,
+     "margin": 0.1697,
+     "margin_pct_of_hadd": 113.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3197,
+     "hadd": 0.85,
+     "margin": 0.5303,
+     "margin_pct_of_hadd": 62.39,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4864,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0664,
+     "margin_pct_of_hadd": 15.8,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 15.8,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.388042,
+   "gross_pnl": 0.452704,
+   "costs": 0.064662,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.942,
+     "hadd": 1.5,
+     "margin": 1.442,
+     "margin_pct_of_hadd": 96.13,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.7224,
+     "hadd": 0.15,
+     "margin": 0.5724,
+     "margin_pct_of_hadd": 381.6,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.7224,
+     "hadd": 0.85,
+     "margin": 0.1276,
+     "margin_pct_of_hadd": 15.01,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.9809,
+     "hadd": 0.42000000000000004,
+     "margin": 0.5609,
+     "margin_pct_of_hadd": 133.54,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 15.01,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "ZROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.273859,
+   "gross_pnl": -0.206422,
+   "costs": 0.067437,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.726,
+     "hadd": 1.5,
+     "margin": 0.226,
+     "margin_pct_of_hadd": 15.07,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.7089,
+     "hadd": 0.15,
+     "margin": 0.5589,
+     "margin_pct_of_hadd": 372.6,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.7089,
+     "hadd": 0.85,
+     "margin": 0.1411,
+     "margin_pct_of_hadd": 16.6,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.6438,
+     "hadd": 0.42000000000000004,
+     "margin": 0.2238,
+     "margin_pct_of_hadd": 53.29,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 15.07,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.288747,
+   "gross_pnl": -0.223301,
+   "costs": 0.065446,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 4.137,
+     "hadd": 1.5,
+     "margin": 2.637,
+     "margin_pct_of_hadd": 175.8,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3971,
+     "hadd": 0.15,
+     "margin": 0.2471,
+     "margin_pct_of_hadd": 164.73,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3971,
+     "hadd": 0.85,
+     "margin": 0.4529,
+     "margin_pct_of_hadd": 53.28,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.7169,
+     "hadd": 0.42000000000000004,
+     "margin": 0.2969,
+     "margin_pct_of_hadd": 70.68,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 53.28,
+   "margin_bucket": "mazboot_pass_50pct_plus",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.205787,
+   "gross_pnl": -0.142351,
+   "costs": 0.063436,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.986,
+     "hadd": 1.5,
+     "margin": 1.486,
+     "margin_pct_of_hadd": 99.07,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4488,
+     "hadd": 0.15,
+     "margin": 0.2988,
+     "margin_pct_of_hadd": 199.2,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4488,
+     "hadd": 0.85,
+     "margin": 0.4012,
+     "margin_pct_of_hadd": 47.2,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4716,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0516,
+     "margin_pct_of_hadd": 12.28,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 12.28,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "CTUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.281754,
+   "gross_pnl": -0.219781,
+   "costs": 0.061973,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 5.072,
+     "hadd": 1.5,
+     "margin": 3.572,
+     "margin_pct_of_hadd": 238.13,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.7294,
+     "hadd": 0.15,
+     "margin": 0.5794,
+     "margin_pct_of_hadd": 386.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.7294,
+     "hadd": 0.85,
+     "margin": 0.1206,
+     "margin_pct_of_hadd": 14.19,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.745,
+     "hadd": 0.42000000000000004,
+     "margin": 0.325,
+     "margin_pct_of_hadd": 77.38,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 14.19,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.181308,
+   "gross_pnl": -0.121048,
+   "costs": 0.06026,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 9.073,
+     "hadd": 1.5,
+     "margin": 7.573,
+     "margin_pct_of_hadd": 504.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4184,
+     "hadd": 0.15,
+     "margin": 0.2684,
+     "margin_pct_of_hadd": 178.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4184,
+     "hadd": 0.85,
+     "margin": 0.4316,
+     "margin_pct_of_hadd": 50.78,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4238,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0038,
+     "margin_pct_of_hadd": 0.91,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 0.91,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "FETUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.206225,
+   "gross_pnl": -0.1475,
+   "costs": 0.058725,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 6.318,
+     "hadd": 1.5,
+     "margin": 4.818,
+     "margin_pct_of_hadd": 321.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.8685,
+     "hadd": 0.15,
+     "margin": 0.7185,
+     "margin_pct_of_hadd": 479.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.8685,
+     "hadd": 0.85,
+     "margin": -0.0185,
+     "margin_pct_of_hadd": -2.18,
+     "pass": false
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5276,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1076,
+     "margin_pct_of_hadd": 25.62,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": -2.18,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "FETUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.201435,
+   "gross_pnl": -0.144159,
+   "costs": 0.057276,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 6.318,
+     "hadd": 1.5,
+     "margin": 4.818,
+     "margin_pct_of_hadd": 321.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.8685,
+     "hadd": 0.15,
+     "margin": 0.7185,
+     "margin_pct_of_hadd": 479.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.8685,
+     "hadd": 0.85,
+     "margin": -0.0185,
+     "margin_pct_of_hadd": -2.18,
+     "pass": false
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5286,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1086,
+     "margin_pct_of_hadd": 25.87,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": -2.18,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.128995,
+   "gross_pnl": 0.18491,
+   "costs": 0.055915,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.507,
+     "hadd": 1.5,
+     "margin": 0.007,
+     "margin_pct_of_hadd": 0.47,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3662,
+     "hadd": 0.15,
+     "margin": 0.2162,
+     "margin_pct_of_hadd": 144.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3662,
+     "hadd": 0.85,
+     "margin": 0.4838,
+     "margin_pct_of_hadd": 56.92,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4635,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0435,
+     "margin_pct_of_hadd": 10.35,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 0.47,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.154263,
+   "gross_pnl": 0.211053,
+   "costs": 0.05679,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.073,
+     "hadd": 1.5,
+     "margin": 0.573,
+     "margin_pct_of_hadd": 38.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6512,
+     "hadd": 0.15,
+     "margin": 0.5012,
+     "margin_pct_of_hadd": 334.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6512,
+     "hadd": 0.85,
+     "margin": 0.1988,
+     "margin_pct_of_hadd": 23.39,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5206,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1006,
+     "margin_pct_of_hadd": 23.95,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 23.39,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.127367,
+   "gross_pnl": 0.185239,
+   "costs": 0.057872,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.966,
+     "hadd": 1.5,
+     "margin": 1.466,
+     "margin_pct_of_hadd": 97.73,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5742,
+     "hadd": 0.15,
+     "margin": 0.4242,
+     "margin_pct_of_hadd": 282.8,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5742,
+     "hadd": 0.85,
+     "margin": 0.2758,
+     "margin_pct_of_hadd": 32.45,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4484,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0284,
+     "margin_pct_of_hadd": 6.75,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 6.75,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.194911,
+   "gross_pnl": -0.136093,
+   "costs": 0.058818,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.503,
+     "hadd": 1.5,
+     "margin": 1.003,
+     "margin_pct_of_hadd": 66.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2414,
+     "hadd": 0.15,
+     "margin": 0.0914,
+     "margin_pct_of_hadd": 60.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2414,
+     "hadd": 0.85,
+     "margin": 0.6086,
+     "margin_pct_of_hadd": 71.6,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4866,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0666,
+     "margin_pct_of_hadd": 15.86,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 15.86,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.362057,
+   "gross_pnl": -0.304609,
+   "costs": 0.057448,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.924,
+     "hadd": 1.5,
+     "margin": 2.424,
+     "margin_pct_of_hadd": 161.6,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4696,
+     "hadd": 0.15,
+     "margin": 0.3196,
+     "margin_pct_of_hadd": 213.07,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4696,
+     "hadd": 0.85,
+     "margin": 0.3804,
+     "margin_pct_of_hadd": 44.75,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.1151,
+     "hadd": 0.7000000000000001,
+     "margin": 0.4151,
+     "margin_pct_of_hadd": 59.3,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 44.75,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "STRNUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.386238,
+   "gross_pnl": -0.331394,
+   "costs": 0.054844,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 4.698,
+     "hadd": 1.5,
+     "margin": 3.198,
+     "margin_pct_of_hadd": 213.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6053,
+     "hadd": 0.15,
+     "margin": 0.4553,
+     "margin_pct_of_hadd": 303.53,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6053,
+     "hadd": 0.85,
+     "margin": 0.2447,
+     "margin_pct_of_hadd": 28.79,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.2692,
+     "hadd": 0.7000000000000001,
+     "margin": 0.5692,
+     "margin_pct_of_hadd": 81.31,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 28.79,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "MEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.17277,
+   "gross_pnl": 0.19888,
+   "costs": 0.02611,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.797,
+     "hadd": 1.5,
+     "margin": 0.297,
+     "margin_pct_of_hadd": 19.8,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5915,
+     "hadd": 0.15,
+     "margin": 0.4415,
+     "margin_pct_of_hadd": 294.33,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5915,
+     "hadd": 0.85,
+     "margin": 0.2585,
+     "margin_pct_of_hadd": 30.41,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.0683,
+     "hadd": 0.7000000000000001,
+     "margin": 0.3683,
+     "margin_pct_of_hadd": 52.61,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 19.8,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "MEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.156454,
+   "gross_pnl": -0.129722,
+   "costs": 0.026732,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.8,
+     "hadd": 1.5,
+     "margin": 0.3,
+     "margin_pct_of_hadd": 20.0,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.8262,
+     "hadd": 0.15,
+     "margin": 0.6762,
+     "margin_pct_of_hadd": 450.8,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.8262,
+     "hadd": 0.85,
+     "margin": 0.0238,
+     "margin_pct_of_hadd": 2.8,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.0215,
+     "hadd": 0.7000000000000001,
+     "margin": 0.3215,
+     "margin_pct_of_hadd": 45.92,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 2.8,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "ORCAUSDT",
+   "direction": "short",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.118972,
+   "gross_pnl": 0.145191,
+   "costs": 0.026219,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.012,
+     "hadd": 1.5,
+     "margin": 0.512,
+     "margin_pct_of_hadd": 34.13,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5333,
+     "hadd": 0.15,
+     "margin": 0.3833,
+     "margin_pct_of_hadd": 255.53,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5333,
+     "hadd": 0.85,
+     "margin": 0.3167,
+     "margin_pct_of_hadd": 37.26,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.7782,
+     "hadd": 0.7000000000000001,
+     "margin": 0.0782,
+     "margin_pct_of_hadd": 11.17,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 11.17,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "STRNUSDT",
+   "direction": "short",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.225989,
+   "gross_pnl": 0.252574,
+   "costs": 0.026585,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.592,
+     "hadd": 1.5,
+     "margin": 1.092,
+     "margin_pct_of_hadd": 72.8,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.7528,
+     "hadd": 0.15,
+     "margin": 0.6028,
+     "margin_pct_of_hadd": 401.87,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.7528,
+     "hadd": 0.85,
+     "margin": 0.0972,
+     "margin_pct_of_hadd": 11.44,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.3325,
+     "hadd": 0.7000000000000001,
+     "margin": 0.6325,
+     "margin_pct_of_hadd": 90.35,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 11.44,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "DOSUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.140034,
+   "gross_pnl": -0.112519,
+   "costs": 0.027515,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.044,
+     "hadd": 1.5,
+     "margin": 0.544,
+     "margin_pct_of_hadd": 36.27,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.547,
+     "hadd": 0.15,
+     "margin": 0.397,
+     "margin_pct_of_hadd": 264.67,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.547,
+     "hadd": 0.85,
+     "margin": 0.303,
+     "margin_pct_of_hadd": 35.65,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.8646,
+     "hadd": 0.7000000000000001,
+     "margin": 0.1646,
+     "margin_pct_of_hadd": 23.52,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 23.52,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_50x",
+   "symbol": "DOSUSDT",
+   "direction": "short",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.054949,
+   "gross_pnl": 0.082027,
+   "costs": 0.027078,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.64,
+     "hadd": 1.5,
+     "margin": 0.14,
+     "margin_pct_of_hadd": 9.33,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.7574,
+     "hadd": 0.15,
+     "margin": 0.6074,
+     "margin_pct_of_hadd": 404.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.7574,
+     "hadd": 0.85,
+     "margin": 0.0926,
+     "margin_pct_of_hadd": 10.89,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.7201,
+     "hadd": 0.7000000000000001,
+     "margin": 0.0201,
+     "margin_pct_of_hadd": 2.87,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 2.87,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.304874,
+   "gross_pnl": 0.444998,
+   "costs": 0.140124,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 4.994,
+     "hadd": 1.5,
+     "margin": 3.494,
+     "margin_pct_of_hadd": 232.93,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3334,
+     "hadd": 0.15,
+     "margin": 0.1834,
+     "margin_pct_of_hadd": 122.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3334,
+     "hadd": 0.85,
+     "margin": 0.5166,
+     "margin_pct_of_hadd": 60.78,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.445,
+     "hadd": 0.42000000000000004,
+     "margin": 0.025,
+     "margin_pct_of_hadd": 5.95,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 5.95,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.453707,
+   "gross_pnl": -0.30915,
+   "costs": 0.144557,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 5.761,
+     "hadd": 1.5,
+     "margin": 4.261,
+     "margin_pct_of_hadd": 284.07,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4049,
+     "hadd": 0.15,
+     "margin": 0.2549,
+     "margin_pct_of_hadd": 169.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4049,
+     "hadd": 0.85,
+     "margin": 0.4451,
+     "margin_pct_of_hadd": 52.36,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.45,
+     "hadd": 0.42000000000000004,
+     "margin": 0.03,
+     "margin_pct_of_hadd": 7.14,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 7.14,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "SUIUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.459791,
+   "gross_pnl": -0.321794,
+   "costs": 0.137997,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.097,
+     "hadd": 1.5,
+     "margin": 1.597,
+     "margin_pct_of_hadd": 106.47,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6709,
+     "hadd": 0.15,
+     "margin": 0.5209,
+     "margin_pct_of_hadd": 347.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6709,
+     "hadd": 0.85,
+     "margin": 0.1791,
+     "margin_pct_of_hadd": 21.07,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.49,
+     "hadd": 0.42000000000000004,
+     "margin": 0.07,
+     "margin_pct_of_hadd": 16.66,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 16.66,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "KASUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.404412,
+   "gross_pnl": -0.272276,
+   "costs": 0.132136,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.31,
+     "hadd": 1.5,
+     "margin": 0.81,
+     "margin_pct_of_hadd": 54.0,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5131,
+     "hadd": 0.15,
+     "margin": 0.3631,
+     "margin_pct_of_hadd": 242.07,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5131,
+     "hadd": 0.85,
+     "margin": 0.3369,
+     "margin_pct_of_hadd": 39.64,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4349,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0149,
+     "margin_pct_of_hadd": 3.54,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 3.54,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.417634,
+   "gross_pnl": -0.291399,
+   "costs": 0.126235,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.838,
+     "hadd": 1.5,
+     "margin": 0.338,
+     "margin_pct_of_hadd": 22.53,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3197,
+     "hadd": 0.15,
+     "margin": 0.1697,
+     "margin_pct_of_hadd": 113.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3197,
+     "hadd": 0.85,
+     "margin": 0.5303,
+     "margin_pct_of_hadd": 62.39,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4864,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0664,
+     "margin_pct_of_hadd": 15.8,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 15.8,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.412411,
+   "gross_pnl": -0.291826,
+   "costs": 0.120585,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.457,
+     "hadd": 1.5,
+     "margin": 0.957,
+     "margin_pct_of_hadd": 63.8,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2805,
+     "hadd": 0.15,
+     "margin": 0.1305,
+     "margin_pct_of_hadd": 87.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2805,
+     "hadd": 0.85,
+     "margin": 0.5695,
+     "margin_pct_of_hadd": 67.0,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5108,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0908,
+     "margin_pct_of_hadd": 21.62,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 21.62,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.370714,
+   "gross_pnl": -0.256437,
+   "costs": 0.114277,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.986,
+     "hadd": 1.5,
+     "margin": 1.486,
+     "margin_pct_of_hadd": 99.07,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4488,
+     "hadd": 0.15,
+     "margin": 0.2988,
+     "margin_pct_of_hadd": 199.2,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4488,
+     "hadd": 0.85,
+     "margin": 0.4012,
+     "margin_pct_of_hadd": 47.2,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4716,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0516,
+     "margin_pct_of_hadd": 12.28,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 12.28,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "PENDLEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.329511,
+   "gross_pnl": -0.219994,
+   "costs": 0.109517,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 9.073,
+     "hadd": 1.5,
+     "margin": 7.573,
+     "margin_pct_of_hadd": 504.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4184,
+     "hadd": 0.15,
+     "margin": 0.2684,
+     "margin_pct_of_hadd": 178.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4184,
+     "hadd": 0.85,
+     "margin": 0.4316,
+     "margin_pct_of_hadd": 50.78,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4238,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0038,
+     "margin_pct_of_hadd": 0.91,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 0.91,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.241087,
+   "gross_pnl": 0.34559,
+   "costs": 0.104503,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.507,
+     "hadd": 1.5,
+     "margin": 0.007,
+     "margin_pct_of_hadd": 0.47,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3662,
+     "hadd": 0.15,
+     "margin": 0.2162,
+     "margin_pct_of_hadd": 144.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3662,
+     "hadd": 0.85,
+     "margin": 0.4838,
+     "margin_pct_of_hadd": 56.92,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4635,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0435,
+     "margin_pct_of_hadd": 10.35,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 0.47,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.292899,
+   "gross_pnl": 0.400725,
+   "costs": 0.107826,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.073,
+     "hadd": 1.5,
+     "margin": 0.573,
+     "margin_pct_of_hadd": 38.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6512,
+     "hadd": 0.15,
+     "margin": 0.5012,
+     "margin_pct_of_hadd": 334.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6512,
+     "hadd": 0.85,
+     "margin": 0.1988,
+     "margin_pct_of_hadd": 23.39,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5206,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1006,
+     "margin_pct_of_hadd": 23.95,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 7,
+   "checks_kul": 7,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 23.39,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 0.246346,
+   "gross_pnl": 0.358279,
+   "costs": 0.111933,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.966,
+     "hadd": 1.5,
+     "margin": 1.466,
+     "margin_pct_of_hadd": 97.73,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5742,
+     "hadd": 0.15,
+     "margin": 0.4242,
+     "margin_pct_of_hadd": 282.8,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5742,
+     "hadd": 0.85,
+     "margin": 0.2758,
+     "margin_pct_of_hadd": 32.45,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4484,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0284,
+     "margin_pct_of_hadd": 6.75,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 6.75,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.382708,
+   "gross_pnl": -0.267219,
+   "costs": 0.115489,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.503,
+     "hadd": 1.5,
+     "margin": 1.003,
+     "margin_pct_of_hadd": 66.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2414,
+     "hadd": 0.15,
+     "margin": 0.0914,
+     "margin_pct_of_hadd": 60.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2414,
+     "hadd": 0.85,
+     "margin": 0.6086,
+     "margin_pct_of_hadd": 71.6,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4866,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0666,
+     "margin_pct_of_hadd": 15.86,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 15.86,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.334873,
+   "gross_pnl": -0.224595,
+   "costs": 0.110278,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.591,
+     "hadd": 1.5,
+     "margin": 2.091,
+     "margin_pct_of_hadd": 139.4,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5788,
+     "hadd": 0.15,
+     "margin": 0.4288,
+     "margin_pct_of_hadd": 285.87,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5788,
+     "hadd": 0.85,
+     "margin": 0.2712,
+     "margin_pct_of_hadd": 31.91,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4289,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0089,
+     "margin_pct_of_hadd": 2.13,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 2.13,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "LTCUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.330746,
+   "gross_pnl": -0.225075,
+   "costs": 0.105671,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.654,
+     "hadd": 1.5,
+     "margin": 0.154,
+     "margin_pct_of_hadd": 10.27,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4024,
+     "hadd": 0.15,
+     "margin": 0.2524,
+     "margin_pct_of_hadd": 168.27,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4024,
+     "hadd": 0.85,
+     "margin": 0.4476,
+     "margin_pct_of_hadd": 52.66,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.449,
+     "hadd": 0.42000000000000004,
+     "margin": 0.029,
+     "margin_pct_of_hadd": 6.9,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 6.9,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "leverage_100x",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -0.335691,
+   "gross_pnl": -0.234996,
+   "costs": 0.100695,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 8.479,
+     "hadd": 1.5,
+     "margin": 6.979,
+     "margin_pct_of_hadd": 465.27,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4095,
+     "hadd": 0.15,
+     "margin": 0.2595,
+     "margin_pct_of_hadd": 173.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4095,
+     "hadd": 0.85,
+     "margin": 0.4405,
+     "margin_pct_of_hadd": 51.82,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4903,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0703,
+     "margin_pct_of_hadd": 16.75,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 16.75,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "TIAUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 3.788078,
+   "gross_pnl": 5.188304,
+   "costs": 1.400226,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.073,
+     "hadd": 1.5,
+     "margin": 0.573,
+     "margin_pct_of_hadd": 38.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6512,
+     "hadd": 0.15,
+     "margin": 0.5012,
+     "margin_pct_of_hadd": 334.13,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6512,
+     "hadd": 0.85,
+     "margin": 0.1988,
+     "margin_pct_of_hadd": 23.39,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5188,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0988,
+     "margin_pct_of_hadd": 23.53,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 23.39,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 3.082911,
+   "gross_pnl": 4.483706,
+   "costs": 1.400795,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.966,
+     "hadd": 1.5,
+     "margin": 1.466,
+     "margin_pct_of_hadd": 97.73,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5742,
+     "hadd": 0.15,
+     "margin": 0.4242,
+     "margin_pct_of_hadd": 282.8,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5742,
+     "hadd": 0.85,
+     "margin": 0.2758,
+     "margin_pct_of_hadd": 32.45,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4484,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0284,
+     "margin_pct_of_hadd": 6.75,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 6.75,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -4.646193,
+   "gross_pnl": -3.244124,
+   "costs": 1.402069,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.503,
+     "hadd": 1.5,
+     "margin": 1.003,
+     "margin_pct_of_hadd": 66.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2414,
+     "hadd": 0.15,
+     "margin": 0.0914,
+     "margin_pct_of_hadd": 60.93,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2414,
+     "hadd": 0.85,
+     "margin": 0.6086,
+     "margin_pct_of_hadd": 71.6,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4866,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0666,
+     "margin_pct_of_hadd": 15.86,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 15.86,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "win",
+   "pnl": 4.023186,
+   "gross_pnl": 5.424059,
+   "costs": 1.400873,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.843,
+     "hadd": 1.5,
+     "margin": 0.343,
+     "margin_pct_of_hadd": 22.87,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3806,
+     "hadd": 0.15,
+     "margin": 0.2306,
+     "margin_pct_of_hadd": 153.73,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3806,
+     "hadd": 0.85,
+     "margin": 0.4694,
+     "margin_pct_of_hadd": 55.22,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5424,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1224,
+     "margin_pct_of_hadd": 29.14,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 22.87,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "PUMPUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -5.146639,
+   "gross_pnl": -3.74633,
+   "costs": 1.400309,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.645,
+     "hadd": 1.5,
+     "margin": 0.145,
+     "margin_pct_of_hadd": 9.67,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.2843,
+     "hadd": 0.15,
+     "margin": 0.1343,
+     "margin_pct_of_hadd": 89.53,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.2843,
+     "hadd": 0.85,
+     "margin": 0.5657,
+     "margin_pct_of_hadd": 66.55,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5619,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1419,
+     "margin_pct_of_hadd": 33.8,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 9.67,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "BTCUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -4.263563,
+   "gross_pnl": -2.859514,
+   "costs": 1.404049,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.591,
+     "hadd": 1.5,
+     "margin": 2.091,
+     "margin_pct_of_hadd": 139.4,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.5788,
+     "hadd": 0.15,
+     "margin": 0.4288,
+     "margin_pct_of_hadd": 285.87,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.5788,
+     "hadd": 0.85,
+     "margin": 0.2712,
+     "margin_pct_of_hadd": 31.91,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4289,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0089,
+     "margin_pct_of_hadd": 2.13,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 2.13,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "ZBCNUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -5.17358,
+   "gross_pnl": -3.768596,
+   "costs": 1.404984,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 2.928,
+     "hadd": 1.5,
+     "margin": 1.428,
+     "margin_pct_of_hadd": 95.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.1929,
+     "hadd": 0.15,
+     "margin": 0.0429,
+     "margin_pct_of_hadd": 28.6,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.1929,
+     "hadd": 0.85,
+     "margin": 0.6571,
+     "margin_pct_of_hadd": 77.31,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.5653,
+     "hadd": 0.42000000000000004,
+     "margin": 0.1453,
+     "margin_pct_of_hadd": 34.59,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "momentum>=0.15_scalp",
+   "sab_se_kamzor_margin_pct": 28.6,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -4.669708,
+   "gross_pnl": -3.268971,
+   "costs": 1.400737,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 8.479,
+     "hadd": 1.5,
+     "margin": 6.979,
+     "margin_pct_of_hadd": 465.27,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4095,
+     "hadd": 0.15,
+     "margin": 0.2595,
+     "margin_pct_of_hadd": 173.0,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4095,
+     "hadd": 0.85,
+     "margin": 0.4405,
+     "margin_pct_of_hadd": 51.82,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4903,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0703,
+     "margin_pct_of_hadd": 16.75,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 16.75,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "NEARUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -4.256202,
+   "gross_pnl": -2.852798,
+   "costs": 1.403404,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.511,
+     "hadd": 1.5,
+     "margin": 0.011,
+     "margin_pct_of_hadd": 0.73,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3592,
+     "hadd": 0.15,
+     "margin": 0.2092,
+     "margin_pct_of_hadd": 139.47,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3592,
+     "hadd": 0.85,
+     "margin": 0.4908,
+     "margin_pct_of_hadd": 57.74,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4279,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0079,
+     "margin_pct_of_hadd": 1.89,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "volume>=1.5_scalp",
+   "sab_se_kamzor_margin_pct": 0.73,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -4.442435,
+   "gross_pnl": -3.041789,
+   "costs": 1.400646,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 1.773,
+     "hadd": 1.5,
+     "margin": 0.273,
+     "margin_pct_of_hadd": 18.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.3613,
+     "hadd": 0.15,
+     "margin": 0.2113,
+     "margin_pct_of_hadd": 140.87,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.3613,
+     "hadd": 0.85,
+     "margin": 0.4887,
+     "margin_pct_of_hadd": 57.49,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 0.4563,
+     "hadd": 0.42000000000000004,
+     "margin": 0.0363,
+     "margin_pct_of_hadd": 8.64,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "cost_cap_scalp",
+   "sab_se_kamzor_margin_pct": 8.64,
+   "margin_bucket": "tang_pass_10pct_se_kam",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "TAOUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -8.835804,
+   "gross_pnl": -7.433822,
+   "costs": 1.401982,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 3.924,
+     "hadd": 1.5,
+     "margin": 2.424,
+     "margin_pct_of_hadd": 161.6,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.4696,
+     "hadd": 0.15,
+     "margin": 0.3196,
+     "margin_pct_of_hadd": 213.07,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.4696,
+     "hadd": 0.85,
+     "margin": 0.3804,
+     "margin_pct_of_hadd": 44.75,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.1151,
+     "hadd": 0.7000000000000001,
+     "margin": 0.4151,
+     "margin_pct_of_hadd": 59.3,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": -0.0,
+     "margin_pct_of_hadd": -0.0,
+     "pass": false
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 44.75,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "wallet_20",
+   "symbol": "STRNUSDT",
+   "direction": "long",
+   "timeframe_minutes": 5,
+   "outcome": "lose",
+   "pnl": -9.861603,
+   "gross_pnl": -8.461295,
+   "costs": 1.400308,
+   "gates": [
+    {
+     "gate": "volume>=1.5_scalp",
+     "label": "Volume >= 1.5x (scalp)",
+     "value": 4.698,
+     "hadd": 1.5,
+     "margin": 3.198,
+     "margin_pct_of_hadd": 213.2,
+     "pass": true
+    },
+    {
+     "gate": "momentum>=0.15_scalp",
+     "label": "|Momentum| >= 0.15% (scalp)",
+     "value": 0.6053,
+     "hadd": 0.15,
+     "margin": 0.4553,
+     "margin_pct_of_hadd": 303.53,
+     "pass": true
+    },
+    {
+     "gate": "anti_chase<=0.85_scalp",
+     "label": "|Momentum| <= 0.85% anti-chase (scalp)",
+     "value": 0.6053,
+     "hadd": 0.85,
+     "margin": 0.2447,
+     "margin_pct_of_hadd": 28.79,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_scalp",
+     "label": "Target >= cost-cap guna round-trip (scalp)",
+     "value": 1.2692,
+     "hadd": 0.7000000000000001,
+     "margin": 0.5692,
+     "margin_pct_of_hadd": 81.31,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 1.5,
+     "hadd": 1.5,
+     "margin": 0.0,
+     "margin_pct_of_hadd": 0.0,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 5,
+   "checks_pass": 9,
+   "checks_kul": 9,
+   "sab_se_kamzor_gate": "anti_chase<=0.85_scalp",
+   "sab_se_kamzor_margin_pct": 28.79,
+   "margin_bucket": "darmiyan_pass_10_50pct",
+   "paper_only": true
+  },
+  {
+   "source": "cohort_15m",
+   "symbol": "ETHUSDT",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "outcome": "win",
+   "pnl": 1.034327,
+   "gross_pnl": 1.17814,
+   "costs": 0.143813,
+   "gates": [
+    {
+     "gate": "volume>=3_cohort",
+     "label": "Volume >= 3x (cohort)",
+     "value": 5.267,
+     "hadd": 3.0,
+     "margin": 2.267,
+     "margin_pct_of_hadd": 75.57,
+     "pass": true
+    },
+    {
+     "gate": "rsi_band_cohort",
+     "label": "RSI band 30-60 (cohort)",
+     "value": 45.13,
+     "hadd": [
+      30.0,
+      60.0
+     ],
+     "margin": 14.87,
+     "margin_pct_of_hadd": 99.13,
+     "pass": true
+    },
+    {
+     "gate": "cost_cap_3x_cohort",
+     "label": "Target >= 3x round-trip cost (cohort)",
+     "value": 1.1781,
+     "hadd": 0.42000000000000004,
+     "margin": 0.7581,
+     "margin_pct_of_hadd": 180.5,
+     "pass": true
+    },
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 2.0,
+     "hadd": 1.5,
+     "margin": 0.5,
+     "margin_pct_of_hadd": 33.33,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 4,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": "volume>=3_cohort",
+   "sab_se_kamzor_margin_pct": 75.57,
+   "margin_bucket": "mazboot_pass_50pct_plus",
+   "paper_only": true
+  },
+  {
+   "source": "danger_skills",
+   "symbol": "AEROUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "outcome": "win",
+   "pnl": 4.576311,
+   "gross_pnl": 4.743858,
+   "costs": 0.167547,
+   "gates": [
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 2.5,
+     "hadd": 1.5,
+     "margin": 1.0,
+     "margin_pct_of_hadd": 66.67,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 1,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": null,
+   "sab_se_kamzor_margin_pct": null,
+   "margin_bucket": "margin_maloom_nahi",
+   "paper_only": true
+  },
+  {
+   "source": "danger_skills",
+   "symbol": "CRVUSDT",
+   "direction": "long",
+   "timeframe_minutes": 15,
+   "outcome": "win",
+   "pnl": 1.908144,
+   "gross_pnl": 2.050892,
+   "costs": 0.142748,
+   "gates": [
+    {
+     "gate": "rr>=1.5",
+     "label": "RR >= 1.5",
+     "value": 2.0,
+     "hadd": 1.5,
+     "margin": 0.5,
+     "margin_pct_of_hadd": 33.33,
+     "pass": true
+    }
+   ],
+   "gate_ginti": 1,
+   "checks_pass": 0,
+   "checks_kul": 0,
+   "sab_se_kamzor_gate": null,
+   "sab_se_kamzor_margin_pct": null,
+   "margin_bucket": "margin_maloom_nahi",
+   "paper_only": true
+  }
+ ],
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 2,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 0,
+   "cohort_60m": 0,
+   "danger_skills": 2,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  }
+ },
+ "note": "Margin sirf record shuda gate values par hai; jo value record mein nahi woh maloom_nahi, andaza nahi. Kamzor bucket signal gates par hai; RR design se aksar bilkul 1.5 hota hai is liye gate-wise alag hai. Scalp cost-cap hadd 2026-12-27 se pehle 3x, baad 5x. Band 30 se kam group par natija pakka nahi; qaida is diary se nahi badalta."
+}
