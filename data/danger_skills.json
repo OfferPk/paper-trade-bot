@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "scans": 105,
+ "scans": 106,
  "candidates": 12,
  "open_trade": {
   "symbol": "XRPUSDT",
@@ -84,54 +84,8 @@
   }
  ],
  "last_scan": {
-  "at_pkt": "2027-01-01T10:01:07.755320+05:00",
+  "at_pkt": "2027-01-01T10:31:33.442791+05:00",
   "timeframe_minutes": 15,
-  "found": [
-   {
-    "symbol": "BNBUSDT",
-    "skill": "falling_market_short",
-    "direction": "short",
-    "stop_dist": 1.6943948670724218,
-    "rr": 2.5,
-    "hold_hours": 48,
-    "timeframe_minutes": 15,
-    "signal_bar_open_at_pkt": "2027-01-01T09:45:00+05:00",
-    "signal_bar_close_at_pkt": "2027-01-01T10:00:00+05:00",
-    "signal_age_seconds": 67.8,
-    "decision_price": 463.1,
-    "entry_price_basis": "live_ticker",
-    "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BNBUSDT",
-    "entry_price_at_pkt": "2027-01-01T10:01:19.422615+05:00",
-    "market_breadth": {
-     "at_pkt": "2027-01-01T10:01:07.755320+05:00",
-     "timeframe_minutes": 15,
-     "signal_candle_close_at_pkt": "2027-01-01T09:45:00+05:00",
-     "coins": 10,
-     "data_kam_coins": 0,
-     "lookback_candles": 4,
-     "neechay_coins": 7,
-     "oopar_coins": 2,
-     "barabar_coins": 1,
-     "neechay_pct": 70.0,
-     "oopar_pct": 20.0,
-     "advancers_decliners_ratio": 0.286,
-     "median_harkat_4candle_pct": -0.2836,
-     "ausat_harkat_4candle_pct": -0.1419,
-     "median_harkat_24candle_pct": -0.8591,
-     "dispersion_pct": 0.3208,
-     "btc_harkat_4candle_pct": -0.2687,
-     "btc_harkat_24candle_pct": -1.0273,
-     "sma50_se_neechay_pct": 60.0,
-     "nayi_low20_pct": 0.0,
-     "sab_se_kamzor_coin": "AEROUSDT",
-     "sab_se_kamzor_harkat_pct": -0.4822,
-     "sab_se_mazboot_coin": "NEARUSDT",
-     "sab_se_mazboot_harkat_pct": 0.6562,
-     "regime": "kamzor",
-     "girti_market": false,
-     "paper_only": true
-    }
-   }
-  ]
+  "found": []
  }
 }

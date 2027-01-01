@@ -779,7 +779,8 @@ def cross_exchange_check(symbol: str, primary_price: float,
     result = {"symbol": symbol.upper(), "confirm_source": source,
               "primary_price": primary_price, "confirm_price": None,
               "spread_pct": None, "max_spread_pct": max_spread,
-              "passed": False, "reason": "", "reason_code": "api_timeout"}
+              "passed": False, "reason": "", "reason_code": "api_timeout",
+              "attempts": []}
     fetch = fetcher or fetch_exchange_klines
     chain = [source] + [s for s in ("binance", "okx") if s != source]
     errors = []
@@ -790,9 +791,33 @@ def cross_exchange_check(symbol: str, primary_price: float,
                        interval="1m", limit=5)
             confirm_price = ds.candles[-1].close
             result["confirm_source"] = name
+            spread_try = cross_exchange_spread_pct(
+                primary_price, confirm_price)
+            result["attempts"].append({
+                "exchange": name,
+                "passed": spread_try <= max_spread,
+                "price": confirm_price,
+                "spread_pct": round(spread_try, 4),
+                "reason_code": ("confirmed" if spread_try <= max_spread
+                                else "price_signal_disagreed"),
+                "reason": (f"farq {spread_try:.3f}% hadd "
+                           f"{max_spread}%")})
             break
         except Exception as exc:
             errors.append(f"{name}: {exc}")
+            low_exc = str(exc).lower()
+            if any(k in low_exc for k in (
+                    "400", "404", "not exist", "instrument",
+                    "invalid symbol", "unknown symbol")):
+                code = "not_listed_external"
+            elif "timeout" in low_exc or "timed out" in low_exc:
+                code = "api_timeout"
+            else:
+                code = "api_error"
+            result["attempts"].append({
+                "exchange": name, "passed": False, "price": None,
+                "spread_pct": None, "reason_code": code,
+                "reason": str(exc)[:240]})
     if confirm_price is None:
         joined = " | ".join(errors)
         low = joined.lower()

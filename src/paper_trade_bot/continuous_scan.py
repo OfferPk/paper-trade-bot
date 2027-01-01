@@ -232,6 +232,10 @@ class ContinuousScanner:
             _open_snapshot()
             from .signal_balance_diary import write_snapshot as _signal_snapshot
             _signal_snapshot()
+            from .cross_exchange_diary import write_snapshot as _cross_snapshot
+            _cross_snapshot()
+            from .portfolio_report import write_snapshot as _report_snapshot
+            _report_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

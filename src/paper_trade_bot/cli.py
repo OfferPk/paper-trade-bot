@@ -1283,6 +1283,16 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
             check = cross_exchange_check(sig["symbol"], sig["price"],
                                          config)
             sig["cross_exchange"] = check
+            if args.execute:
+                try:
+                    from .cross_exchange_diary import record as _cross_record
+                    _cross_record(
+                        check, direction=sig.get("direction"),
+                        timeframe_minutes=5, source="scalp_5m",
+                        candle_open_time_ms=sig.get(
+                            "candle_open_time_ms"))
+                except Exception:
+                    pass
             print(f"Cross-exchange {sig['symbol']}: {check['reason']} "
                   f"(confirm {check['confirm_source']} "
                   f"{check['confirm_price']})")
@@ -1985,6 +1995,28 @@ def cmd_signal_balance_diary(args) -> int:
     return 0
 
 
+def cmd_cross_exchange_diary(args) -> int:
+    """Cross-exchange tasdeeq fail diary: sirf report."""
+    from .cross_exchange_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/cross-exchange-diary.json "
+          "(dashboard par Cross-Exchange Diary hissa)")
+    return 0
+
+
+def cmd_portfolio_report(args) -> int:
+    """Chief format: kul win/lose % expectancy + muddat-war net."""
+    from .portfolio_report import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report):
+        print(line)
+    print("Snapshot: docs/library/portfolio-report.json "
+          "(dashboard par Portfolio Report hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2201,6 +2233,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="har ghantay long/short signal alag ginti diary "
              "(sirf report, qaida nahi badalta)")
     p_signal.set_defaults(func=cmd_signal_balance_diary)
+
+    p_cross = sub.add_parser(
+        "cross-exchange-diary",
+        help="mexc/binance/okx tasdeeq pass/fail aur qeemat farq diary "
+             "(sirf report, qaida nahi badalta)")
+    p_cross.set_defaults(func=cmd_cross_exchange_diary)
+
+    p_report = sub.add_parser(
+        "portfolio-report",
+        help="kul win/lose % expectancy net + 12h-30d muddat-war "
+             "portfolio hisaab (sirf report, qaida nahi badalta)")
+    p_report.set_defaults(func=cmd_portfolio_report)
     return parser
 
 
