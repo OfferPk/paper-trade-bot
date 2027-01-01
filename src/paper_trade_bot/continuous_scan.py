@@ -245,6 +245,9 @@ class ContinuousScanner:
             from .open_trade_diary import (
                 write_snapshot as _diary2_snapshot)
             _diary2_snapshot()
+            from .atr_bucket_diary import (
+                write_snapshot as _atr_snapshot)
+            _atr_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

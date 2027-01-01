@@ -3467,6 +3467,69 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2027-01-01T18:01:09.808425+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 3.9852
+    },
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": 3.9767
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "NEARUSDT"
+   ],
+   "candidates": 5,
+   "approved": 0,
+   "rejected": 5,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "BNBUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "SOLUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "XRPUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
   }
  ]
 }
