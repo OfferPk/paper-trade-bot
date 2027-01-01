@@ -2069,6 +2069,17 @@ def cmd_mae_mfe_diary(args) -> int:
     return 0
 
 
+def cmd_rsi_bucket_diary(args) -> int:
+    """RSI bucket diary: entry RSI range jeet/expectancy, sirf report."""
+    from .rsi_bucket_diary import report_lines, write_snapshot
+    diary = write_snapshot()
+    for line in report_lines(diary):
+        print(line)
+    print("Snapshot: docs/library/rsi-bucket-diary.json "
+          "(dashboard par RSI Bucket Diary hissa)")
+    return 0
+
+
 def cmd_gate_pass_margin_diary(args) -> int:
     """Gate-pass margin diary: entry gate se kitna oopar, sirf report."""
     from .gate_pass_margin_diary import report_lines, write_snapshot
@@ -2355,6 +2366,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="entry har gate se kitna oopar pass hui band natija "
              "net saath (sirf report, qaida nahi badalta)")
     p_gate.set_defaults(func=cmd_gate_pass_margin_diary)
+
+    p_rsi = sub.add_parser(
+        "rsi-bucket-diary",
+        help="band trade entry RSI bucket jeet sharah expectancy net "
+             "(sirf report, qaida nahi badalta)")
+    p_rsi.set_defaults(func=cmd_rsi_bucket_diary)
     return parser
 
 

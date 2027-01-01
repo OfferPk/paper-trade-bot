@@ -254,6 +254,9 @@ class ContinuousScanner:
             from .gate_pass_margin_diary import (
                 write_snapshot as _gate_snapshot)
             _gate_snapshot()
+            from .rsi_bucket_diary import (
+                write_snapshot as _rsi_snapshot)
+            _rsi_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
