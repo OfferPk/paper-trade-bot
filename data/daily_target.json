@@ -346,7 +346,7 @@
    "start_balance": 10.0,
    "balance": 7.950472,
    "target": 100.0,
-   "status": "active",
+   "status": "expired",
    "open_trade": null,
    "closed_trades": [
     {
@@ -638,6 +638,16 @@
      }
     }
    ]
+  },
+  "2027-01-02": {
+   "date": "2027-01-02",
+   "start_balance": 10.0,
+   "balance": 10.0,
+   "target": 100.0,
+   "status": "active",
+   "open_trade": null,
+   "closed_trades": [],
+   "signal_log": []
   }
  }
 }

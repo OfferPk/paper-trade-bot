@@ -1,0 +1,42 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:28:15.053552+05:00",
+ "near_miss": {
+  "kul": {
+   "near_miss": 0,
+   "band": 0,
+   "pending": 0,
+   "win": 0,
+   "lose": 0,
+   "win_pct": null,
+   "net_pnl": 0,
+   "expectancy": null,
+   "nishan": "band 0 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "gate_wise": {},
+  "timeframe_wise": {},
+  "aakhri_near_miss": [],
+  "note": "Sirf ek gate se rukay candidate; shadow natija baad walay scan ki live qeemat se hai (sparse), candle high/low ka dawa nahi. Band 30 se kam natija pakka nahi; qaida is diary se nahi badalta."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
+  "event_kharab_satar": 0,
+  "event_check": 0
+ }
+}

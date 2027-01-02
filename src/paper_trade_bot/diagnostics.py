@@ -7,6 +7,10 @@ block nahi karta — live qawaid pehli 30 band trades tak band hain.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
+import json
+
 from . import indicators
 from .data import DataSet
 
@@ -4907,4 +4911,453 @@ def two_pass_candidate_counterfactual_lifecycle_audit_v1(
         "mismatches": mismatches, "audit_hash": digest,
         "verdict": "RECONCILED" if not mismatches else "UNEXPLAINED_MISMATCH",
         "paper_only": True,
+    }
+
+
+def falling_market_short_outcome_attribution_v1(trades, min_sample=30):
+    """ChatGPT CEO 2027-01-01 22:59 diagnostic: falling short audit.
+
+    Sirf read-only: falling_market_short band trades ka event-level
+    attribution — entry/stop/target/exit reconcile, stop-exit par exit
+    qeemat stop ke barabar jaanch, gross/costs/net alag (costs
+    double-count nahi, ghayb par net None zero guess nahi), duplicate
+    event ek baar, win/lose alag, sample kam ho to INSUFFICIENT_DATA,
+    input tabdeel nahi, deterministic hash, qaida nahi badalta.
+    """
+    import copy, hashlib, json
+    rows, seen, duplicates, mismatches = [], set(), 0, []
+    for t in trades:
+        t = copy.deepcopy(t)
+        if t.get("skill") != "falling_market_short":
+            continue
+        key = (t.get("symbol"), t.get("opened_at_pkt") or t.get("entry_price_at_pkt"))
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        gross, costs, pnl = t.get("gross_pnl"), t.get("costs"), t.get("pnl")
+        net = (gross - costs if None not in (gross, costs) else None)
+        if net is not None and pnl is not None and abs(net - pnl) > 1e-6:
+            mismatches.append({"kind": "net_reconcile", "symbol": t.get("symbol")})
+        if t.get("exit_reason") == "stop":
+            if t.get("exit") is None or t.get("stop") is None or abs(t["exit"] - t["stop"]) > 1e-9:
+                mismatches.append({"kind": "stop_exit_price", "symbol": t.get("symbol")})
+        entry, stop = t.get("entry"), t.get("stop")
+        stop_dist_pct = (abs(stop - entry) / entry * 100
+                         if entry and stop is not None else None)
+        rows.append({
+            "symbol": t.get("symbol"), "direction": t.get("direction"),
+            "entry": entry, "stop": stop, "target": t.get("target"),
+            "exit": t.get("exit"), "exit_reason": t.get("exit_reason"),
+            "stop_distance_pct": stop_dist_pct,
+            "gross_pnl": gross, "costs": costs,
+            "net_pnl": net, "reported_pnl": pnl,
+            "outcome": (None if net is None else
+                        "win" if net > 0 else "lose" if net < 0 else "flat"),
+            "margin": t.get("margin"), "leverage": t.get("leverage"),
+            "opened_at_pkt": t.get("opened_at_pkt"),
+            "exit_at": t.get("exit_at"),
+        })
+    wins = [r for r in rows if r["outcome"] == "win"]
+    loses = [r for r in rows if r["outcome"] == "lose"]
+    resolved = [r for r in rows if r["net_pnl"] is not None]
+    digest = hashlib.sha256(json.dumps(
+        rows, sort_keys=True, default=str).encode()).hexdigest()
+    return {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "records": rows, "event_count": len(rows),
+        "duplicates_skipped": duplicates,
+        "win_count": len(wins), "lose_count": len(loses),
+        "net_expectancy": (sum(r["net_pnl"] for r in resolved) / len(resolved)
+                           if resolved else None),
+        "mismatches": mismatches, "audit_hash": digest,
+        "ledger_mutations": 0,
+        "verdict": ("INSUFFICIENT_DATA" if len(resolved) < min_sample
+                    else "RECONCILED" if not mismatches
+                    else "UNEXPLAINED_MISMATCH"),
+        "paper_only": True,
+    }
+
+
+def paper_trade_max_loss_invariant_audit_v1(entry_plan, approved_risk_budget=None):
+    """ChatGPT CEO 2027-01-01 22:59 diagnostic: max-loss invariant.
+
+    Sirf read-only jaanch: simulated entry se pehle stop maujood/valid
+    ho, stop distance / estimated gross loss / estimated net loss alag
+    fields; approved budget diya gaya ho aur estimated net loss us se
+    zyada ho to REJECT; budget na ho to koi naya number nahi banta,
+    sirf REPORT_ONLY; khuli position ka size kabhi mutate nahi;
+    input tabdeel nahi, deterministic hash, qaida nahi badalta.
+    """
+    import copy, hashlib, json
+    plan = copy.deepcopy(entry_plan)
+    entry, stop = plan.get("entry"), plan.get("stop")
+    margin, lev = plan.get("margin"), plan.get("leverage")
+    costs = plan.get("estimated_costs")
+    reasons = []
+    if not entry or entry <= 0:
+        reasons.append("entry_missing_or_invalid")
+    if not stop or stop <= 0:
+        reasons.append("stop_missing_or_invalid")
+    if plan.get("stop_stale"):
+        reasons.append("stop_stale")
+    if not margin or margin <= 0 or not lev or lev <= 0:
+        reasons.append("size_missing_or_invalid")
+    stop_dist_pct = gross_loss = net_loss = None
+    if not reasons:
+        stop_dist_pct = abs(stop - entry) / entry * 100
+        gross_loss = margin * lev * stop_dist_pct / 100
+        net_loss = gross_loss + costs if costs is not None else None
+        if (approved_risk_budget is not None and net_loss is not None
+                and net_loss > approved_risk_budget):
+            reasons.append("estimated_net_loss_over_approved_budget")
+    verdict = ("REJECT" if reasons else
+               "REPORT_ONLY_NO_BUDGET" if approved_risk_budget is None
+               else "WITHIN_APPROVED_BUDGET")
+    result = {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "symbol": plan.get("symbol"), "direction": plan.get("direction"),
+        "entry": entry, "stop": stop, "margin": margin, "leverage": lev,
+        "stop_distance_pct": stop_dist_pct,
+        "estimated_gross_loss": gross_loss,
+        "estimated_costs": costs,
+        "estimated_net_loss": net_loss,
+        "approved_risk_budget": approved_risk_budget,
+        "reasons": reasons, "verdict": verdict,
+        "open_position_mutated": False, "ledger_mutations": 0,
+        "paper_only": True,
+    }
+    result["audit_hash"] = hashlib.sha256(json.dumps(
+        result, sort_keys=True, default=str).encode()).hexdigest()
+    return result
+
+
+def volume_rejection_cohort_reconciliation_v1(records, now=None):
+    """ChatGPT CEO 2027-01-02: scout-volume rejected cohort reconciliation.
+
+    Sirf diagnostic/research classification hai — volume>=3 ya koi gate
+    tabdeel nahi hota, execution NONE. Har record: signal_id, event_id,
+    volume_ratio (exact unrounded), gates (dict/list), status
+    RESOLVED/NO_FILL/PENDING/DATA_GAP, net_r sirf RESOLVED par.
+    Duplicate signal_id ek baar, same event_id independent ek baar.
+    NO_FILL/PENDING/DATA_GAP win/lose nahi gintay. Completeness <95%
+    ya band mein 50 se kam independent resolved par INSUFFICIENT_DATA;
+    100+ par stronger label, phir bhi gate tabdeeli ka saboot nahi.
+    """
+    rows = copy.deepcopy(list(records or []))
+    bands = ("<0.5", "0.5-0.99", "1.0-1.49", "1.5-<2.0", "2.0-<3.0",
+             "3.0+")
+
+    def band_of(ratio):
+        if ratio is None:
+            return None
+        if ratio < 0.5:
+            return "<0.5"
+        if ratio < 1.0:
+            return "0.5-0.99"
+        if ratio < 1.5:
+            return "1.0-1.49"
+        if ratio < 2.0:
+            return "1.5-<2.0"
+        if ratio < 3.0:
+            return "2.0-<3.0"
+        return "3.0+"
+
+    seen_signals, seen_events, counted, duplicates = set(), set(), [], 0
+    complete = 0
+    for row in rows:
+        sid, eid = row.get("signal_id"), row.get("event_id")
+        ratio = row.get("volume_ratio")
+        if sid is not None and eid is not None and ratio is not None:
+            complete += 1
+        if sid is not None and sid in seen_signals:
+            duplicates += 1
+            continue
+        if sid is not None:
+            seen_signals.add(sid)
+        independent = eid is not None and eid not in seen_events
+        if eid is not None:
+            seen_events.add(eid)
+        counted.append((row, independent))
+    completeness = (complete / len(rows) * 100) if rows else 0.0
+
+    def stats(items):
+        resolved = [r for r, ind in items if ind
+                    and r.get("status") == "RESOLVED"
+                    and r.get("net_r") is not None]
+        net = [float(r["net_r"]) for r in resolved]
+        wins = [x for x in net if x > 0]
+        losses = [x for x in net if x < 0]
+        return {
+            "candidates": len(items),
+            "independent_events": sum(1 for _, ind in items if ind),
+            "resolved_independent": len(resolved),
+            "no_fill": sum(1 for r, _ in items
+                           if r.get("status") == "NO_FILL"),
+            "pending": sum(1 for r, _ in items
+                           if r.get("status") == "PENDING"),
+            "data_gap": sum(1 for r, _ in items
+                            if r.get("status") == "DATA_GAP"),
+            "net_expectancy_r": (sum(net) / len(net)) if net else None,
+            "avg_win_r": (sum(wins) / len(wins)) if wins else None,
+            "avg_loss_r": (sum(losses) / len(losses)) if losses else None,
+            "verdict": ("INSUFFICIENT_DATA"
+                        if len(resolved) < 50 or completeness < 95
+                        else "INITIAL_ASSESSMENT" if len(resolved) < 100
+                        else "STRONGER_SAMPLE"),
+        }
+
+    by_band = {b: stats([(r, ind) for r, ind in counted
+                         if band_of(r.get("volume_ratio")) == b])
+               for b in bands}
+    def other_gates(row):
+        gates = row.get("other_failed_gates") or []
+        return list(gates) if isinstance(gates, (list, tuple)) else [gates]
+    overlap = {
+        "volume_only": stats([(r, ind) for r, ind in counted
+                              if not other_gates(r)]),
+        "multi_gate": stats([(r, ind) for r, ind in counted
+                             if other_gates(r)]),
+    }
+    result = {
+        "version": "v1", "execution": "NONE", "rule_change": "NONE",
+        "generated_at": now, "records": len(rows),
+        "counted": len(counted), "duplicate_signals": duplicates,
+        "completeness_pct": completeness,
+        "by_volume_band": by_band, "overlap": overlap,
+        "gate_relaxation_evidence": False,
+        "verdict": ("INSUFFICIENT_DATA" if completeness < 95 or not rows
+                    else "RESEARCH_ONLY"),
+        "paper_only": True,
+    }
+    result["audit_hash"] = hashlib.sha256(json.dumps(
+        result, sort_keys=True, default=str).encode()).hexdigest()
+    return result
+
+
+def scout_volume_rejection_quality_reconciliation_v2(records, now=None):
+    """ChatGPT CEO 2027-01-02 03:04 PKT: volume rejection quality v2.
+
+    Sirf diagnostic/research hai — execution NONE, rule_change NONE,
+    volume>=3 ya koi gate tabdeel nahi hota. Har record: signal_id,
+    event_id, config_version, volume_ratio (exact unrounded), status
+    RESOLVED/NO_FILL/PENDING/DATA_GAP/INVALID, net_r sirf RESOLVED par,
+    horizons dict (1H/4H/24H) ek hi event ke outcomes hain, teen
+    independent events nahi. Duplicate signal_id ek baar; same event_id
+    independent ek baar. NO_FILL P&L mein nahi; incomplete horizon
+    PENDING. Completeness <95% par DATA_INSUFFICIENT; band sample
+    alag alag (bands jor kar target poora nahi): 20-29 exploratory,
+    30-49 preliminary, 50+ initial, 100+ stronger, 200+ mature.
+    POSITIVE_EVIDENCE_CANDIDATE bhi gate tabdeeli nahi karta — Chief
+    ki explicit manzoori lazmi hai.
+    """
+    rows = copy.deepcopy(list(records or []))
+    bands = ("<0.5", "0.5-0.99", "1.0-1.49", "1.5-<2.0", "2.0-<3.0",
+             "3.0+")
+
+    def band_of(ratio):
+        if ratio is None:
+            return None
+        if ratio < 0.5:
+            return "<0.5"
+        if ratio < 1.0:
+            return "0.5-0.99"
+        if ratio < 1.5:
+            return "1.0-1.49"
+        if ratio < 2.0:
+            return "1.5-<2.0"
+        if ratio < 3.0:
+            return "2.0-<3.0"
+        return "3.0+"
+
+    seen_signals, seen_events, counted, duplicates = set(), set(), [], 0
+    complete = 0
+    for row in rows:
+        sid, eid = row.get("signal_id"), row.get("event_id")
+        if (sid is not None and eid is not None
+                and row.get("volume_ratio") is not None
+                and row.get("config_version") is not None):
+            complete += 1
+        if sid is not None and sid in seen_signals:
+            duplicates += 1
+            continue
+        if sid is not None:
+            seen_signals.add(sid)
+        independent = eid is not None and eid not in seen_events
+        if eid is not None:
+            seen_events.add(eid)
+        counted.append((row, independent))
+    completeness = (complete / len(rows) * 100) if rows else 0.0
+
+    def band_verdict(resolved_n, expectancy):
+        if completeness < 95:
+            return "DATA_INSUFFICIENT"
+        if resolved_n < 20:
+            return "INSUFFICIENT_DATA"
+        if resolved_n < 50:
+            return "EXPLORATORY_ONLY"
+        if expectancy is None or expectancy <= 0:
+            return "NO_EDGE_EVIDENCE"
+        return "POSITIVE_EVIDENCE_CANDIDATE"
+
+    def stats(items):
+        resolved = [r for r, ind in items if ind
+                    and r.get("status") == "RESOLVED"
+                    and r.get("net_r") is not None]
+        net = [float(r["net_r"]) for r in resolved]
+        expectancy = (sum(net) / len(net)) if net else None
+        n = len(resolved)
+        tier = ("below_20" if n < 20 else "exploratory_20_29" if n < 30
+                else "preliminary_30_49" if n < 50
+                else "initial_50_plus" if n < 100
+                else "stronger_100_plus" if n < 200 else "mature_200_plus")
+        return {
+            "candidates": len(items),
+            "independent_events": sum(1 for _, ind in items if ind),
+            "resolved_independent": n,
+            "no_fill": sum(1 for r, _ in items
+                           if r.get("status") == "NO_FILL"),
+            "pending": sum(1 for r, _ in items
+                           if r.get("status") == "PENDING"),
+            "data_gap": sum(1 for r, _ in items
+                            if r.get("status") == "DATA_GAP"),
+            "invalid": sum(1 for r, _ in items
+                           if r.get("status") == "INVALID"),
+            "net_expectancy_r": expectancy,
+            "sample_tier": tier,
+            "verdict": band_verdict(n, expectancy),
+        }
+
+    by_band = {b: stats([(r, ind) for r, ind in counted
+                         if band_of(r.get("volume_ratio")) == b])
+               for b in bands}
+
+    def other_gates(row):
+        gates = row.get("other_failed_gates") or []
+        return list(gates) if isinstance(gates, (list, tuple)) else [gates]
+
+    overlap = {
+        "volume_only": stats([(r, ind) for r, ind in counted
+                              if not other_gates(r)]),
+        "multi_gate": stats([(r, ind) for r, ind in counted
+                             if other_gates(r)]),
+    }
+    result = {
+        "version": "v2", "execution": "NONE", "rule_change": "NONE",
+        "generated_at": now, "records": len(rows),
+        "counted": len(counted), "duplicate_signals": duplicates,
+        "completeness_pct": completeness,
+        "by_volume_band": by_band, "overlap": overlap,
+        "gate_relaxation_evidence": False,
+        "chief_approval_required_for_rule_change": True,
+        "verdict": ("DATA_INSUFFICIENT" if completeness < 95 or not rows
+                    else "RESEARCH_ONLY"),
+        "paper_only": True,
+    }
+    result["audit_hash"] = hashlib.sha256(json.dumps(
+        result, sort_keys=True, default=str).encode()).hexdigest()
+    return result
+
+
+def size_version_record(*, margin_usdt, leverage, net_pnl=None, risk_usdt=None):
+    """Claude CFO 2027-01-02 05:05: har trade par size_version + net_r.
+
+    Diagnostic sirf: entry qaida/size nahi badalta. Chief hukm
+    2027-01-01 21:44 PKT se margin 100/5x (v2), us se pehle 20 (v1);
+    puranay aur naye USDT nateejay seedhe na milayein, net_r se milayein.
+    """
+    margin = float(margin_usdt)
+    version = "margin100_5x_v2" if margin >= 100 else "margin20_v1"
+    net_r = None
+    if net_pnl is not None and risk_usdt:
+        net_r = round(float(net_pnl) / float(risk_usdt), 6)
+    return {"size_version": version, "margin_usdt": margin,
+            "leverage": float(leverage), "notional_usdt": margin * float(leverage),
+            "net_r": net_r, "paper_only": True, "rule_change": "NONE"}
+
+
+def gate_counts_by_side(rows):
+    """Claude CFO 2027-01-02 07:05: gate ginti long/short alag.
+
+    Diagnostic sirf: 20 direction checks mile huay thay, girtay bazaar
+    mein long trend-fail aam hai — short rukawat alag dikhayi de.
+    rows: dicts with side ('long'/'short') and failed_gates (list).
+    """
+    out = {}
+    for side in ("long", "short"):
+        side_rows = [r for r in rows if r.get("side") == side]
+        counts = {}
+        for r in side_rows:
+            for g in r.get("failed_gates") or []:
+                counts[g] = counts.get(g, 0) + 1
+        out[side] = {"checked": len(side_rows),
+                     "passed": sum(1 for r in side_rows
+                                   if not (r.get("failed_gates") or [])),
+                     "blocked_by_gate": counts}
+    out["paper_only"] = True
+    out["rule_change"] = "NONE"
+    return out
+
+
+def near_miss_short_record(*, symbol, failed_gates, btc_24h_pct,
+                           entry_price=None):
+    """Claude CFO 2027-01-02 07:05: near-miss short virtual record.
+
+    Near-miss = short sirf ek gate par ruka. Virtual nateeja account se
+    bahar, wahi stop/target/max-hold/kharch par resolve hoga. Girta
+    bazaar pehle se tay: BTC 24h <= -3%; normal din bhi record (muqabla).
+    Faisla: >=100 alag resolved episodes, 4 hafte, kai alag girawat
+    din — ek din ke 10 coin ek hi BTC move ho sakte hain. Entry qaida
+    nahi badalta; gate dheela karna QAIDA-TABDEELI, Chief faisla.
+    """
+    gates = list(failed_gates or [])
+    return {
+        "record_type": "near_miss_short_virtual",
+        "symbol": symbol, "side": "short",
+        "is_near_miss": len(gates) == 1,
+        "blocking_gate": gates[0] if len(gates) == 1 else None,
+        "failed_gates": gates,
+        "market_regime": ("falling" if float(btc_24h_pct) <= -3.0
+                          else "normal"),
+        "btc_24h_pct": float(btc_24h_pct),
+        "entry_price_live": entry_price,
+        "counts_toward_account": False,
+        "decision_min_resolved_episodes": 100,
+        "decision_min_weeks": 4,
+        "paper_only": True, "rule_change": "NONE",
+    }
+
+
+def volume_ratio_base_rate(candles_by_symbol, threshold=3.0):
+    """Claude CFO 2027-01-02 09:05: volume>=3 base-rate jaanch.
+
+    Wahi formula jo live cohort (reset.py) istemal karta hai: band
+    candle volume / pichli 20 band candles ki ausat. Offline mehfooz
+    candles par: kitne feesad candles >= threshold, aur kitne feesad
+    scans (ek hi candle-waqt, tamam symbols) mein sab symbols threshold
+    se neechay. 20 direction checks asal mein 10 coins do dafa hain.
+    Diagnostic sirf: gate badalnay ka jawaz nahi, sirf ye batata hai ke
+    signal na aana normal hai ya data masla. QAIDA-TABDEELI: NONE.
+    """
+    ratios = {}  # (symbol, ts) -> ratio
+    for symbol, candles in (candles_by_symbol or {}).items():
+        vols = [float(c["volume"]) for c in candles]
+        for i, c in enumerate(candles):
+            if i >= 20 and sum(vols[i-20:i]) > 0:
+                ratios[(symbol, c.get("ts", i))] = vols[i] / (sum(vols[i-20:i]) / 20.0)
+    total = len(ratios)
+    above = sum(1 for r in ratios.values() if r >= threshold)
+    by_ts = {}
+    for (symbol, ts), r in ratios.items():
+        by_ts.setdefault(ts, []).append(r)
+    full = [v for v in by_ts.values() if len(v) >= 2]
+    all_below = sum(1 for v in full if all(r < threshold for r in v))
+    return {
+        "candles_checked": total,
+        "pct_at_or_above_threshold": round(100.0 * above / total, 2) if total else None,
+        "scans_checked": len(full),
+        "pct_scans_all_below_threshold": round(100.0 * all_below / len(full), 2) if full else None,
+        "threshold": threshold,
+        "gate_relaxation_evidence": False,
+        "paper_only": True, "rule_change": "NONE",
     }

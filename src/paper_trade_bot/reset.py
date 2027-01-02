@@ -460,6 +460,88 @@ def gate_rejection_counts(candles: list[dict],
     return counts
 
 
+def candidate_diagnostics(candles, indicators, i,
+                          timeframe_minutes, config=None,
+                          entry_override=None) -> list[dict]:
+    """Sirf tashkhees: har simt ke TAMAM fail gate alag alag.
+
+    Near-miss / nearest-candidate diary ke liye hai (Chief
+    2027-01-02). Signal wala asal raasta (_signal_and_gate_counts)
+    bilkul nahi badalta; ye wohi shartein dohra kar sirf ye batata
+    hai ke candidate kin kin gate se ruka aur kitna door tha.
+    Volume gate simt se pehle lagta hai, is liye volume fail ho to
+    baqi gate bhi parkhay jatay hain taake "sirf ek gate se ruka"
+    sach mein ek hi ho.
+    """
+    cfg = rcfg(config or {})
+    out = []
+    if i < 210 or (entry_override is None and i + 1 >= len(candles)):
+        return [{"direction": d, "failed_gates": ["data_not_ready"],
+                 "volume_ratio": None, "rsi": None}
+                for d in ("long", "short")]
+    ind, prev = indicators[i], indicators[i - 1]
+    if ind["atr"] is None or ind["rsi"] is None \
+            or ind["volume_ratio"] is None:
+        return [{"direction": d, "failed_gates": ["data_not_ready"],
+                 "volume_ratio": ind.get("volume_ratio"),
+                 "rsi": ind.get("rsi")} for d in ("long", "short")]
+    close = float(candles[i]["close"])
+    prev_close = float(candles[i - 1]["close"])
+    entry = float(entry_override if entry_override is not None
+                  else candles[i + 1]["open"])
+    vol_min = float(cfg.get("min_volume_ratio", 3.0))
+    stop_dist = float(cfg.get("stop_atr_multiplier", 1.5)) * ind["atr"]
+    target_pct = stop_dist / entry * 100.0 * float(
+        cfg.get("target_rr", 2.0))
+    cost_need = ROUND_TRIP_COST_PCT * float(
+        cfg.get("cost_cap_multiple", 3.0))
+    for direction, sign in (("long", 1.0), ("short", -1.0)):
+        failed = []
+        if ind["volume_ratio"] < vol_min:
+            failed.append("volume")
+        if sign * (ind["ema50"] - ind["ema200"]) <= 0:
+            failed.append("trend")
+        if sign * (close - ind["ema200"]) <= 0:
+            failed.append("price_vs_ema200")
+        touched = False
+        for j in range(max(0, i - 8), i):
+            e20 = indicators[j]["ema20"]
+            if sign > 0 and float(candles[j]["low"]) <= e20 * 1.001:
+                touched = True
+            if sign < 0 and float(candles[j]["high"]) >= e20 * 0.999:
+                touched = True
+        if not touched:
+            failed.append("pullback_touch")
+        if sign * (prev_close - prev["ema20"]) > 0 or \
+                sign * (close - ind["ema20"]) <= 0:
+            failed.append("reclaim")
+        if abs(close - ind["ema20"]) > ind["atr"]:
+            failed.append("anti_chase")
+        rsi = ind["rsi"]
+        if direction == "long" and not (40.0 <= rsi <= 70.0):
+            failed.append("rsi")
+        if direction == "short" and not (30.0 <= rsi <= 60.0):
+            failed.append("rsi")
+        if target_pct < cost_need:
+            failed.append("cost_cap")
+        out.append({
+            "direction": direction,
+            "failed_gates": failed,
+            "failed_labels": [GATE_LABELS[g] for g in failed],
+            "volume_ratio": round(ind["volume_ratio"], 3),
+            "volume_hadd": vol_min,
+            "volume_faasa": round(vol_min - ind["volume_ratio"], 3),
+            "rsi": round(rsi, 2),
+            "entry": entry,
+            "stop": entry - sign * stop_dist,
+            "target": entry + sign * stop_dist * float(
+                cfg.get("target_rr", 2.0)),
+            "stop_distance_pct": round(stop_dist / entry * 100.0, 4),
+            "timeframe_minutes": timeframe_minutes,
+        })
+    return out
+
+
 def merge_gate_counts(total: dict, counts: dict) -> dict:
     for name in GATE_NAMES:
         total[name] = total.get(name, 0) + counts.get(name, 0)

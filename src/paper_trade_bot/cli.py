@@ -63,7 +63,8 @@ from .wallet import (check_wallet_exit, load_wallet, open_wallet_trade,
                      save_wallet, wallet_hourly_line, wallet_stats, wcfg)
 from .reset import (ROTATION, _indicators, check_cohort_exit,
                     check_daily_exit, cohort_line, daily_line,
-                    entry_checklist, gate_rejection_counts,
+                    candidate_diagnostics, entry_checklist,
+                    gate_rejection_counts,
                     gate_rejection_line, load_cohorts, load_daily_target,
                     merge_gate_counts, open_cohort_trade,
                     open_daily_trade, profit_gate,
@@ -1659,6 +1660,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
     # Per-gate rejection counter (Chief haan): sirf read-only
     # tashkhees, entry/exit/sizing/gate hadd nahi badalti.
     gate_counts: dict = {}
+    six_events = []
     candles_by_symbol = {}
     live_by_symbol = {}
     gate_coins = 0
@@ -1687,6 +1689,42 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
         merge_gate_counts(gate_counts, gate_rejection_counts(
             candles, indicators, i, tf, config,
             entry_override=float(live["price"])))
+        # 6 diary pack (Chief 2027-01-02): sirf record, qaida
+        # nahi badalta. Execute par hi log, dedupe slot par.
+        try:
+            cands = candidate_diagnostics(
+                candles, indicators, i, tf, config,
+                entry_override=float(live["price"]))
+            open_ms = candles[-1].get("open_time_ms")
+            close_at = datetime.fromtimestamp(
+                (int(open_ms) + tf * 60_000) / 1000, tz=PKT) \
+                if open_ms else None
+            live_at = None
+            if live.get("fetched_at_pkt"):
+                live_at = datetime.fromisoformat(
+                    str(live["fetched_at_pkt"]))
+                if live_at.tzinfo is None:
+                    live_at = live_at.replace(tzinfo=PKT)
+            six_events.append({
+                "kind": "cohort_check", "paper_only": True,
+                "slot_pkt": now.replace(minute=0, second=0,
+                                        microsecond=0).isoformat(),
+                "at_pkt": now.isoformat(), "symbol": symbol,
+                "timeframe_minutes": tf,
+                "volume_ratio": cands[0].get("volume_ratio")
+                if cands else None,
+                "live_price": float(live["price"]),
+                "live_source": live.get("source"),
+                "candle_age_seconds": round(
+                    (now - close_at).total_seconds(), 1)
+                if close_at else None,
+                "live_minus_candle_close_seconds": round(
+                    (live_at - close_at).total_seconds(), 1)
+                if live_at and close_at else None,
+                "candidates": cands, "entry_hui": False,
+            })
+        except Exception:
+            pass
         sig = signal_at(candles, indicators, i, tf, config,
                         entry_override=float(live["price"]))
         if sig:
@@ -1708,6 +1746,15 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                   f"RSI {sig['rsi']} live-qeemat {sig['entry_price_source']} {sig['entry_price_at_pkt']}")
     print(gate_rejection_line(tf, gate_coins, gate_data_fail,
                               gate_counts))
+    if args.execute:
+        try:
+            from .six_diary_pack import record_scan_event
+            signal_symbols = {s.get("symbol") for s in signals}
+            for ev in six_events:
+                ev["entry_hui"] = ev["symbol"] in signal_symbols
+                record_scan_event(ev)
+        except Exception:
+            pass
     # Sympathy tareeqa (Chief 2026-12-28): finder alag, verifier
     # alag. Entry sirf maujooda gates + checklist pass par.
     sym_found = sympathy_find(candles_by_symbol, tf, config)
@@ -2102,6 +2149,32 @@ def cmd_open_trade_diary(args) -> int:
     return 0
 
 
+def _six_diary_cmd(only, snapshot):
+    def run(args) -> int:
+        from .six_diary_pack import report_lines, write_snapshot
+        pack = write_snapshot()
+        for line in report_lines(pack, only=only):
+            print(line)
+        print(f"Snapshot: docs/library/{snapshot} "
+              "(dashboard par 6 Diary Pack hissa)")
+        return 0
+    return run
+
+
+cmd_near_miss_diary = _six_diary_cmd("near_miss",
+                                     "near-miss-diary.json")
+cmd_cost_killer_report = _six_diary_cmd("cost_killer",
+                                        "cost-killer-report.json")
+cmd_stop_faasa_bucket = _six_diary_cmd("stop_faasa",
+                                       "stop-faasa-bucket.json")
+cmd_volume_histogram = _six_diary_cmd("volume_histogram",
+                                      "volume-histogram.json")
+cmd_data_freshness_diary = _six_diary_cmd(
+    "data_freshness", "data-freshness-diary.json")
+cmd_zero_entry_board = _six_diary_cmd("zero_entry",
+                                      "zero-entry-board.json")
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2372,6 +2445,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="band trade entry RSI bucket jeet sharah expectancy net "
              "(sirf report, qaida nahi badalta)")
     p_rsi.set_defaults(func=cmd_rsi_bucket_diary)
+
+    for name, func, help_text in (
+            ("near-miss-diary", cmd_near_miss_diary,
+             "sirf ek gate se rukay candidate shadow natija "
+             "gate-wise (sirf report, qaida nahi badalta)"),
+            ("cost-killer-report", cmd_cost_killer_report,
+             "band trade fee/slippage/funding hissa alag, cost "
+             "edge kha rahi hai ya nahi (sirf report)"),
+            ("stop-faasa-bucket", cmd_stop_faasa_bucket,
+             "band trade stop faasla bucket win/lose/net "
+             "expectancy (sirf report, qaida nahi badalta)"),
+            ("volume-histogram", cmd_volume_histogram,
+             "cohort check volume ratio bucket taqseem "
+             "(sirf report, volume>=3 gate nahi badalta)"),
+            ("data-freshness-diary", cmd_data_freshness_diary,
+             "candle umar aur live ticker waqt farq log "
+             "(sirf report, qaida nahi badalta)"),
+            ("zero-entry-board", cmd_zero_entry_board,
+             "zero-entry streak aur nearest candidate ek satar "
+             "(sirf report, qaida nahi badalta)")):
+        p_six = sub.add_parser(name, help=help_text)
+        p_six.set_defaults(func=func)
     return parser
 
 

@@ -1,0 +1,33 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:28:15.053552+05:00",
+ "zero_entry": {
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
+  "streak_ghantay": 14.45,
+  "record_shuda_scan": 0,
+  "entry_walay_check": 0,
+  "nearest_candidate": null,
+  "ek_satar": "Zero-entry streak: 14.45 ghantay se nayi entry nahi (aakhri entry 2027-01-01T20:01:09.860596+05:00)",
+  "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
+  "event_kharab_satar": 0,
+  "event_check": 0
+ }
+}
