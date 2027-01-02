@@ -1,11 +1,11 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T15:13:01.076891+05:00",
+ "updated_at_pkt": "2027-01-02T16:13:58.372194+05:00",
  "near_miss": {
   "kul": {
-   "near_miss": 1,
+   "near_miss": 3,
    "band": 1,
-   "pending": 0,
+   "pending": 2,
    "win": 0,
    "lose": 1,
    "win_pct": 0.0,
@@ -16,9 +16,9 @@
   },
   "gate_wise": {
    "volume": {
-    "near_miss": 1,
+    "near_miss": 3,
     "band": 1,
-    "pending": 0,
+    "pending": 2,
     "win": 0,
     "lose": 1,
     "win_pct": 0.0,
@@ -30,9 +30,9 @@
   },
   "timeframe_wise": {
    "15": {
-    "near_miss": 1,
+    "near_miss": 3,
     "band": 1,
-    "pending": 0,
+    "pending": 2,
     "win": 0,
     "lose": 1,
     "win_pct": 0.0,
@@ -51,6 +51,24 @@
     "at_pkt": "2027-01-02T10:31:13.082014+05:00",
     "shadow_halat": "band",
     "shadow_net": -5.274199
+   },
+   {
+    "symbol": "LINKUSDT",
+    "direction": "short",
+    "gate": "volume",
+    "timeframe_minutes": 15,
+    "at_pkt": "2027-01-02T16:01:26.629315+05:00",
+    "shadow_halat": "pending",
+    "shadow_net": null
+   },
+   {
+    "symbol": "AEROUSDT",
+    "direction": "short",
+    "gate": "volume",
+    "timeframe_minutes": 15,
+    "at_pkt": "2027-01-02T16:01:26.629315+05:00",
+    "shadow_halat": "pending",
+    "shadow_net": null
    }
   ],
   "note": "Sirf ek gate se rukay candidate; shadow natija baad walay scan ki live qeemat se hai (sparse), candle high/low ka dawa nahi. Band 30 se kam natija pakka nahi; qaida is diary se nahi badalta."
@@ -73,6 +91,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 60
+  "event_check": 70
  }
 }

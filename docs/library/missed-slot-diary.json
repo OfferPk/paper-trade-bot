@@ -1,51 +1,51 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T15:13:01.090775+05:00",
+ "updated_at_pkt": "2027-01-02T16:13:58.380702+05:00",
  "missed_slot": {
-  "kul_slot": 665,
+  "kul_slot": 679,
   "command_wise": {
    "cohort-scan": {
-    "slot": 94,
-    "completed": 94,
+    "slot": 96,
+    "completed": 96,
     "failed": 0,
     "claimed_adhoora": 0,
     "breach_120s": 0,
     "lag_seconds": {
-     "ginti": 94,
-     "ausat": 79.4787,
-     "median": 77.95,
+     "ginti": 96,
+     "ausat": 79.6396,
+     "median": 79.7,
      "p95": 98.6,
      "sab_zyada": 116.6,
      "sab_kam": 60.6
     },
     "duration_seconds": {
-     "ginti": 94,
-     "ausat": 19.2649,
-     "median": 18.05,
+     "ginti": 96,
+     "ausat": 19.0938,
+     "median": 17.7,
      "p95": 31.8,
      "sab_zyada": 36.1,
-     "sab_kam": 8.9
+     "sab_kam": 8.7
     }
    },
    "scalp-scan": {
-    "slot": 571,
-    "completed": 570,
+    "slot": 583,
+    "completed": 582,
     "failed": 1,
     "claimed_adhoora": 0,
     "breach_120s": 0,
     "lag_seconds": {
-     "ginti": 571,
-     "ausat": 22.0722,
-     "median": 22.9,
-     "p95": 35.8,
+     "ginti": 583,
+     "ausat": 22.183,
+     "median": 23.0,
+     "p95": 35.7,
      "sab_zyada": 69.8,
      "sab_kam": 5.2
     },
     "duration_seconds": {
-     "ginti": 571,
-     "ausat": 19.9881,
-     "median": 18.1,
-     "p95": 37.4,
+     "ginti": 583,
+     "ausat": 19.8575,
+     "median": 18.0,
+     "p95": 37.2,
      "sab_zyada": 143.9,
      "sab_kam": 0.3
     }
@@ -63,93 +63,93 @@
   "cohort_gap_kul": 1,
   "aakhri_slot": [
    {
-    "slot": "scalp-scan:2027-01-02T14:30:00+05:00",
+    "slot": "scalp-scan:2027-01-02T15:30:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:30:00+05:00",
-    "lag_seconds": 22.9,
-    "duration_seconds": 11.0,
+    "slot_start_pkt": "2027-01-02T15:30:00+05:00",
+    "lag_seconds": 27.8,
+    "duration_seconds": 15.0,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T14:35:00+05:00",
+    "slot": "scalp-scan:2027-01-02T15:35:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:35:00+05:00",
-    "lag_seconds": 22.9,
+    "slot_start_pkt": "2027-01-02T15:35:00+05:00",
+    "lag_seconds": 32.5,
+    "duration_seconds": 12.7,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T15:40:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T15:40:00+05:00",
+    "lag_seconds": 26.6,
+    "duration_seconds": 8.8,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T15:45:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T15:45:00+05:00",
+    "lag_seconds": 27.6,
     "duration_seconds": 10.0,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T14:40:00+05:00",
+    "slot": "scalp-scan:2027-01-02T15:50:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:40:00+05:00",
-    "lag_seconds": 22.9,
-    "duration_seconds": 6.6,
+    "slot_start_pkt": "2027-01-02T15:50:00+05:00",
+    "lag_seconds": 27.5,
+    "duration_seconds": 8.7,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T14:45:00+05:00",
+    "slot": "scalp-scan:2027-01-02T15:55:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:45:00+05:00",
-    "lag_seconds": 23.0,
-    "duration_seconds": 13.7,
+    "slot_start_pkt": "2027-01-02T15:55:00+05:00",
+    "lag_seconds": 27.6,
+    "duration_seconds": 15.2,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T14:50:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:50:00+05:00",
-    "lag_seconds": 22.9,
-    "duration_seconds": 8.9,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T14:55:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T14:55:00+05:00",
-    "lag_seconds": 23.1,
-    "duration_seconds": 13.3,
-    "breach_120s": false
-   },
-   {
-    "slot": "cohort-scan:2027-01-02T15:00:00+05:00",
+    "slot": "cohort-scan:2027-01-02T16:00:00+05:00",
     "command": "cohort-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T15:00:00+05:00",
-    "lag_seconds": 83.0,
-    "duration_seconds": 10.8,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T15:00:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T15:00:00+05:00",
-    "lag_seconds": 22.9,
-    "duration_seconds": 11.7,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T15:05:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T15:05:00+05:00",
-    "lag_seconds": 22.9,
-    "duration_seconds": 12.3,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T15:10:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T15:10:00+05:00",
-    "lag_seconds": 23.0,
+    "slot_start_pkt": "2027-01-02T16:00:00+05:00",
+    "lag_seconds": 86.6,
     "duration_seconds": 8.7,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T16:00:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T16:00:00+05:00",
+    "lag_seconds": 26.6,
+    "duration_seconds": 12.5,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T16:05:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T16:05:00+05:00",
+    "lag_seconds": 27.0,
+    "duration_seconds": 14.0,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T16:10:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T16:10:00+05:00",
+    "lag_seconds": 26.6,
+    "duration_seconds": 11.1,
     "breach_120s": false
    }
   ],
