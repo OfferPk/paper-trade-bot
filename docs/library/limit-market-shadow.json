@@ -2,126 +2,191 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_faisla": "2027-01-02 13:01 PKT Gemini HAAN: limit-vs-market entry shadow capture, sirf shadow, qaida tabdeeli nahi.",
- "updated_at_pkt": "2027-01-02T13:38:59.463625+05:00",
+ "updated_at_pkt": "2027-01-02T14:14:03.394197+05:00",
  "assumption": "Long limit=best_bid, short limit=best_ask; fill sirf trade-through par (touch=unfilled); fee dono 0.05% wohi, bachat = qeemat farq + entry slippage 0.02% notional. Maker fee bachat ka dawa nahi.",
  "capture": {
-  "kul": 5,
+  "kul": 16,
   "kharab_satar": 0,
   "source_wise": {
-   "scalp_5m": 5
+   "scalp_5m": 16
   },
   "status_wise": {
-   "filled_through": 1,
-   "touch_only_unfilled": 0,
-   "unfilled_missed": 0,
+   "filled_through": 3,
+   "touch_only_unfilled": 1,
+   "unfilled_missed": 2,
    "unfilled_no_trades": 0,
    "book_unavailable": 0,
-   "data_gap": 4,
+   "data_gap": 10,
    "pending": 0
   },
-  "resolved": 1,
-  "fill_rate_pct": 100.0,
+  "resolved": 6,
+  "fill_rate_pct": 50.0,
   "spread_bps": {
-   "ginti": 5,
-   "ausat": 46.992,
-   "median": 36.3901,
-   "kul": 234.9601
+   "ginti": 16,
+   "ausat": 37.9165,
+   "median": 25.2096,
+   "kul": 606.6634
   },
   "price_saving_usdt_filled": {
-   "ginti": 1,
-   "ausat": 3.9582,
-   "median": 3.9582,
-   "kul": 3.9582
+   "ginti": 3,
+   "ausat": 1.2243,
+   "median": 0.8467,
+   "kul": 3.673
   },
   "saving_usdt_filled": {
-   "ginti": 1,
-   "ausat": 4.1582,
-   "median": 4.1582,
-   "kul": 4.1582
+   "ginti": 3,
+   "ausat": 1.4243,
+   "median": 1.0467,
+   "kul": 4.273
   },
   "first_through_offset_s": {
-   "ginti": 1,
-   "ausat": 3.182,
+   "ginti": 3,
+   "ausat": 13.6313,
    "median": 3.182,
-   "kul": 3.182
+   "kul": 40.894
   },
   "window_end_move_bps_filled": {
-   "ginti": 1,
-   "ausat": -22.62,
-   "median": -22.62,
-   "kul": -22.62
+   "ginti": 3,
+   "ausat": -9.2033,
+   "median": -8.47,
+   "kul": -27.61
   },
   "window_end_move_bps_missed": {
-   "ginti": 0,
-   "ausat": null,
-   "median": null,
-   "kul": null
+   "ginti": 3,
+   "ausat": 6.8633,
+   "median": 6.97,
+   "kul": 20.59
   },
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T13:25:57.674792+05:00",
+    "at_pkt": "2027-01-02T13:45:36.986867+05:00",
     "source": "scalp_5m",
-    "symbol": "XEFUSDT",
-    "direction": "long",
-    "status": "data_gap",
-    "market_entry": 0.0041757,
-    "best_bid": 0.0041755,
-    "best_ask": 0.0042001,
-    "mid_price": 0.0041878,
-    "limit_price": 0.0041755,
+    "symbol": "LINKUSDT",
+    "direction": "short",
+    "status": "unfilled_missed",
+    "market_entry": 7.055,
+    "best_bid": 7.053,
+    "best_ask": 7.054,
+    "mid_price": 7.0535,
+    "limit_price": 7.054,
     "saving_usdt": 0.0
    },
    {
-    "at_pkt": "2027-01-02T13:25:59.584788+05:00",
+    "at_pkt": "2027-01-02T13:45:39.063520+05:00",
     "source": "scalp_5m",
-    "symbol": "POPCATUSDT",
+    "symbol": "OIL(USOON)USDT",
     "direction": "long",
     "status": "data_gap",
-    "market_entry": 0.029,
-    "best_bid": 0.02879,
-    "best_ask": 0.02885,
-    "mid_price": 0.02882,
-    "limit_price": 0.02879,
+    "market_entry": 146.52,
+    "best_bid": 145.77,
+    "best_ask": 146.79,
+    "mid_price": 146.28,
+    "limit_price": 145.77,
     "saving_usdt": 0.0
    },
    {
-    "at_pkt": "2027-01-02T13:26:01.297320+05:00",
+    "at_pkt": "2027-01-02T13:45:40.463776+05:00",
     "source": "scalp_5m",
-    "symbol": "MEYUSDT",
+    "symbol": "GRVTUSDT",
+    "direction": "long",
+    "status": "data_gap",
+    "market_entry": 0.1335,
+    "best_bid": 0.133,
+    "best_ask": 0.1336,
+    "mid_price": 0.1333,
+    "limit_price": 0.133,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:45:41.963652+05:00",
+    "source": "scalp_5m",
+    "symbol": "QNTUSDT",
+    "direction": "short",
+    "status": "unfilled_missed",
+    "market_entry": 114.78,
+    "best_bid": 114.78,
+    "best_ask": 114.87,
+    "mid_price": 114.825,
+    "limit_price": 114.87,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:50:34.908742+05:00",
+    "source": "scalp_5m",
+    "symbol": "ARTXUSDT",
     "direction": "short",
     "status": "data_gap",
-    "market_entry": 0.02748,
-    "best_bid": 0.02743,
-    "best_ask": 0.02753,
-    "mid_price": 0.02748,
-    "limit_price": 0.02753,
+    "market_entry": 0.12339,
+    "best_bid": 0.12349,
+    "best_ask": 0.12502,
+    "mid_price": 0.124255,
+    "limit_price": 0.12502,
     "saving_usdt": 0.0
    },
    {
-    "at_pkt": "2027-01-02T13:26:03.288042+05:00",
+    "at_pkt": "2027-01-02T13:50:36.963685+05:00",
+    "source": "scalp_5m",
+    "symbol": "VVVUSDT",
+    "direction": "short",
+    "status": "data_gap",
+    "market_entry": 34.9412,
+    "best_bid": 34.9235,
+    "best_ask": 34.9903,
+    "mid_price": 34.9569,
+    "limit_price": 34.9903,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:55:41.197479+05:00",
+    "source": "scalp_5m",
+    "symbol": "GRVTUSDT",
+    "direction": "long",
+    "status": "data_gap",
+    "market_entry": 0.1342,
+    "best_bid": 0.1332,
+    "best_ask": 0.134,
+    "mid_price": 0.1336,
+    "limit_price": 0.1332,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T14:00:29.342309+05:00",
     "source": "scalp_5m",
     "symbol": "PUMPUSDT",
     "direction": "long",
     "status": "filled_through",
-    "market_entry": 0.003537,
-    "best_bid": 0.003523,
-    "best_ask": 0.003526,
-    "mid_price": 0.0035245,
-    "limit_price": 0.003523,
-    "saving_usdt": 4.158157
+    "market_entry": 0.003543,
+    "best_bid": 0.00354,
+    "best_ask": 0.003543,
+    "mid_price": 0.0035415,
+    "limit_price": 0.00354,
+    "saving_usdt": 1.04674
    },
    {
-    "at_pkt": "2027-01-02T13:35:34.588113+05:00",
+    "at_pkt": "2027-01-02T14:05:30.555786+05:00",
     "source": "scalp_5m",
-    "symbol": "KAMIRAIUSDT",
-    "direction": "short",
-    "status": "data_gap",
-    "market_entry": 9.02e-06,
-    "best_bid": 9e-06,
-    "best_ask": 9.1e-06,
-    "mid_price": 9.05e-06,
-    "limit_price": 9.1e-06,
+    "symbol": "DOGEUSDT",
+    "direction": "long",
+    "status": "touch_only_unfilled",
+    "market_entry": 0.04384,
+    "best_bid": 0.04384,
+    "best_ask": 0.04385,
+    "mid_price": 0.043845,
+    "limit_price": 0.04384,
     "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T14:05:32.093011+05:00",
+    "source": "scalp_5m",
+    "symbol": "QNTUSDT",
+    "direction": "short",
+    "status": "filled_through",
+    "market_entry": 114.85,
+    "best_bid": 114.66,
+    "best_ask": 114.72,
+    "mid_price": 114.69,
+    "limit_price": 114.72,
+    "saving_usdt": -0.931911
    }
   ]
  },
@@ -134,14 +199,14 @@
   "hypothetical_limit_expectancy_har_signal": null,
   "farq_har_signal": null,
   "halat": "sample_chhota_saboot_nahi",
-  "nishan": "band 1 · sample chhota, natija pakka nahi",
+  "nishan": "band 6 · sample chhota, natija pakka nahi",
   "warning": "sample chhota, natija pakka nahi"
  },
  "khuli_trade": 0,
  "note": "Signal par extra API call nahi (depth call reuse), 60s faisla baad mein asal aggTrades se hota hai is liye entry dair nahi hoti. Missed signal hypothetical limit mein 0 gina jata hai. Resolved 30 se kam koi dawa nahi; qaida is shadow se nahi badalta.",
  "dashboard_lines": [
-  "Limit-vs-market shadow: kul signal 5 · resolved 1 · filled-through 1 · touch-unfilled 0 · missed 0 · pending 0 · book nahi 0 · data-gap 4 · fill rate 100.00%",
-  "Bachat filled par: kul +4.1582 · ausat +4.1582 · pehla through ausat 3.2s · window-end harkat filled -22.6bps · missed —bps",
-  "Band natija join 0 (band 1 · sample chhota, natija pakka nahi) · market expectancy/signal — · hypothetical limit expectancy/signal — · farq — · sample_chhota_saboot_nahi · ⚠ sample chhota, natija pakka nahi"
+  "Limit-vs-market shadow: kul signal 16 · resolved 6 · filled-through 3 · touch-unfilled 1 · missed 2 · pending 0 · book nahi 0 · data-gap 10 · fill rate 50.00%",
+  "Bachat filled par: kul +4.2730 · ausat +1.4243 · pehla through ausat 13.6s · window-end harkat filled -9.2bps · missed +6.9bps",
+  "Band natija join 0 (band 6 · sample chhota, natija pakka nahi) · market expectancy/signal — · hypothetical limit expectancy/signal — · farq — · sample_chhota_saboot_nahi · ⚠ sample chhota, natija pakka nahi"
  ]
 }

@@ -889,6 +889,7 @@ def open_cohort_trade(cohorts: dict, signal: dict,
              "entry_price_source": signal.get("entry_price_source"),
              "entry_price_at_pkt": signal.get("entry_price_at_pkt"),
              "order_book_depth": signal.get("order_book_depth"),
+             "latency_capture": signal.get("latency_capture"),
              "signal": {k: signal.get(k) for k in (
                  "volume_ratio", "rsi", "stop_distance_pct",
                  "target_distance_pct")},
