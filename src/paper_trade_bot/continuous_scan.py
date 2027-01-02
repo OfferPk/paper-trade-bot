@@ -271,6 +271,9 @@ class ContinuousScanner:
             # 60s fill faisla yahin deferred hota hai, entry
             # raastay par nahi — 120s hadd par asar sifar.
             _limit_snapshot(resolve=True)
+            from .latency_capture import (
+                write_snapshot as _latency_snapshot)
+            _latency_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

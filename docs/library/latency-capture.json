@@ -1,0 +1,255 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
+ "chief_faisla": "2027-01-02 14:01 PKT Gemini HAAN: candle-close se faislay tak latency capture, sirf report, qaida tabdeeli nahi.",
+ "updated_at_pkt": "2027-01-02T14:14:03.440932+05:00",
+ "capture": {
+  "kul_check": 0,
+  "signal_check": 0,
+  "kharab_satar": 0,
+  "timeframe_wise": {},
+  "decision_age_seconds": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "signal_decision_age_seconds": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "hard_limit_seconds": 120.0,
+  "hard_limit_breach": 0,
+  "stage_seconds": {
+   "candle_close_se_scan_shuru": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   },
+   "candle_fetch": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   },
+   "fetch_se_live": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   },
+   "live_fetch": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   },
+   "live_se_gate_faisla": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   },
+   "scan_shuru_se_faisla": {
+    "ginti": 0,
+    "ausat": null,
+    "median": null,
+    "p95": null,
+    "sab_zyada": null,
+    "sab_kam": null
+   }
+  },
+  "qeemat_harkat_bps": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "signal_adverse_bps": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "aakhri_check": []
+ },
+ "band_natija": {
+  "kul_band": 67,
+  "latency_juri_band": 0,
+  "join_quality": {
+   "embedded": 0,
+   "waqt_entry_match": 0,
+   "maloom_nahi": 67
+  },
+  "buckets": {
+   "tez_60s": {
+    "label": "Faisla 60s ke andar",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "decision_age_seconds": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "adverse_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "darmiyan_60_120s": {
+    "label": "Faisla 60-120s",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "decision_age_seconds": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "adverse_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "der_120s_plus": {
+    "label": "Faisla 120s se der (hadd paar)",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "decision_age_seconds": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "adverse_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "maloom_nahi": {
+    "label": "Latency maloom nahi",
+    "band_trade": 67,
+    "win": 23,
+    "lose": 44,
+    "breakeven": 0,
+    "win_pct": 34.33,
+    "lose_pct": 65.67,
+    "net_pnl": -40.970942,
+    "gross_pnl": -20.009761,
+    "costs": 20.961181,
+    "expectancy": -0.611507,
+    "gross_expectancy": -0.298653,
+    "kharch_edge_hissa_pct": 104.75,
+    "nishan": "band 67 · sample ibtidai",
+    "warning": null,
+    "decision_age_seconds": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "adverse_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   }
+  },
+  "halat": "sample_chhota_saboot_nahi",
+  "nishan": "band 0 · sample chhota, natija pakka nahi",
+  "warning": "sample chhota, natija pakka nahi"
+ },
+ "khuli_trade": 0,
+ "note": "Latency sirf cohort loop ke local timestamps se naapi jati hai, extra API call nahi. 120s hard line barqarar hai, ye capture qaida nahi badalta. Tez banam der expectancy muqabla latency-juri band 30+ ke baad hi pakka; purani trade par latency andaza nahi.",
+ "dashboard_lines": [
+  "Latency capture: kul check 0 · signal 0 · faisla umar ausat —s median —s p95 —s · 120s breach 0",
+  "Stage ausat: candle fetch —s · live fetch —s · live se gate —s · scan shuru se faisla —s · signal adverse ausat —bps",
+  "Band natija latency ke saath: kul band 67 · latency juri 0 (band 0 · sample chhota, natija pakka nahi) · sample_chhota_saboot_nahi",
+  "  Faisla 60s ke andar: band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Faisla 60-120s: band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Faisla 120s se der (hadd paar): band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Latency maloom nahi: band 67 · win 34.33% · lose 65.67% · net -40.9709 · expectancy -0.6115 (band 67 · sample ibtidai)",
+  "⚠ sample chhota, natija pakka nahi"
+ ]
+}

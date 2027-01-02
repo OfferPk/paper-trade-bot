@@ -148,6 +148,18 @@ def _depth_capture(symbol, config, *, source, direction=None,
     except Exception:
         return None
 
+def _latency_record(event, execute=False):
+    """Latency capture log: sirf execute, best-effort, API nahi."""
+    if not execute or not event:
+        return None
+    try:
+        from .latency_capture import record_event
+        record_event(event)
+    except Exception:
+        pass
+    return event
+
+
 def _load_config(path: str | None) -> dict:
     cfg_path = Path(path) if path else REPO_ROOT / "config.json"
     with cfg_path.open(encoding="utf-8") as fh:
@@ -1715,24 +1727,28 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
     gate_data_fail = 0
     for symbol in cfg.get("coins", []):
         gate_coins += 1
+        _fetch_started = datetime.now(PKT)
         try:
             candles = fetch_tf(symbol, tf)
         except DataError as exc:
             gate_data_fail += 1
             print(f"{symbol} {tf}m DATA FAIL — {exc}")
             continue
+        _fetch_finished = datetime.now(PKT)
         candles_by_symbol[symbol] = candles
         indicators = _indicators(candles)
         i = len(candles) - 1
         # Chief faisla 2026-12-29 10:26 PKT: signal band candles
         # se, entry LIVE ticker qeemat par. Live na mile to is
         # coin ki entry band, purani close kabhi nahi.
+        _live_started = datetime.now(PKT)
         try:
             live = (live_fetcher or fetch_live_price)(symbol, config)
         except Exception as exc:
             gate_data_fail += 1
             print(f"{symbol} {tf}m LIVE QEEMAT FAIL — entry band: {exc}")
             continue
+        _live_finished = datetime.now(PKT)
         live_by_symbol[symbol] = live
         merge_gate_counts(gate_counts, gate_rejection_counts(
             candles, indicators, i, tf, config,
@@ -1775,7 +1791,34 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
             pass
         sig = signal_at(candles, indicators, i, tf, config,
                         entry_override=float(live["price"]))
+        _gate_decided = datetime.now(PKT)
+        # Latency capture (Gemini HAAN 2027-01-02 14:01): sirf
+        # local timestamps reuse, extra API call nahi, 120s hadd
+        # barqarar. Har check log, signal par trade se juray ga.
+        _latency_event = None
+        try:
+            from .latency_capture import build_event as _lat_build
+            _latency_event = _lat_build(
+                symbol=symbol, timeframe_minutes=tf,
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                candle_close_price=candles[-1].get("close"),
+                scan_started_at=now,
+                fetch_started_at=_fetch_started,
+                fetch_finished_at=_fetch_finished,
+                live_started_at=_live_started,
+                live_finished_at=_live_finished,
+                live_price=live.get("price"),
+                live_source=live.get("source"),
+                gate_decided_at=_gate_decided,
+                direction=(sig or {}).get("direction"),
+                signal_hui=bool(sig),
+                entry=(sig or {}).get("entry"))
+            _latency_record(_latency_event,
+                            execute=bool(args.execute))
+        except Exception:
+            _latency_event = None
         if sig:
+            sig["latency_capture"] = _latency_event
             sig["symbol"] = symbol
             sig["entry_price_basis"] = "live_ticker"
             sig["entry_price_source"] = live.get("source")
@@ -2310,6 +2353,17 @@ def cmd_limit_market_shadow(args) -> int:
     return 0
 
 
+def cmd_latency_capture(args) -> int:
+    """Candle-close latency capture report, sirf report."""
+    from .latency_capture import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report):
+        print(line)
+    print("Snapshot: docs/library/latency-capture.json "
+          "(dashboard par Latency Capture hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2639,6 +2693,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="limit-vs-market entry shadow 60s fill/missed "
              "(sirf shadow, qaida nahi badalta)")
     p_limit.set_defaults(func=cmd_limit_market_shadow)
+    p_latency = sub.add_parser(
+        "latency-capture",
+        help="candle-close se gate faislay tak stage latency aur "
+             "qeemat harkat band net saath (sirf report, 120s "
+             "hadd/qaida nahi badalta)")
+    p_latency.set_defaults(func=cmd_latency_capture)
     return parser
 
 
