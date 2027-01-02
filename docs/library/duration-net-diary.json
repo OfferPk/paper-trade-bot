@@ -1,8 +1,8 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:53.541515+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.988863+05:00",
  "duration_net": {
-  "kul_band": 67,
+  "kul_band": 68,
   "buckets": {
    "15m_se_kam": {
     "label": "Muddat <15m",
@@ -44,21 +44,21 @@
    },
    "1_4h": {
     "label": "Muddat 1-4h",
-    "band_trade": 5,
-    "win": 3,
+    "band_trade": 6,
+    "win": 4,
     "lose": 2,
-    "win_pct": 60.0,
-    "net_pnl": 1.862876,
-    "expectancy": 0.372575,
+    "win_pct": 66.67,
+    "net_pnl": 6.58814,
+    "expectancy": 1.098023,
     "duration_minutes": {
-     "ginti": 5,
-     "ausat": 131.146,
-     "median": 131.9,
+     "ginti": 6,
+     "ausat": 124.06,
+     "median": 110.37,
      "p95": 191.97,
      "sab_zyada": 191.97,
      "sab_kam": 60.0
     },
-    "nishan": "band 5 · sample chhota, natija pakka nahi",
+    "nishan": "band 6 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "4h_plus": {
@@ -101,8 +101,8 @@
    }
   },
   "win_duration_minutes": {
-   "ginti": 23,
-   "ausat": 92.5883,
+   "ginti": 24,
+   "ausat": 92.4233,
    "median": 7.02,
    "p95": 240.74,
    "sab_zyada": 1322.25,
@@ -116,12 +116,12 @@
    "sab_zyada": 1513.68,
    "sab_kam": 0.38
   },
-  "raw_muddat_record": 67,
+  "raw_muddat_record": 68,
   "note": "Raw muddat record se lazmi; bucket natija baray sample (band 30+) ke baad hi pakka. No.23 holding-duration is mein jama, alag nahi."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -130,11 +130,11 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00"
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00"
  }
 }

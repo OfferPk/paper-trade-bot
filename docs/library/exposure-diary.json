@@ -1,18 +1,18 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:19.680801+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.988863+05:00",
  "exposure": {
-  "khuli_trade": 1,
+  "khuli_trade": 2,
   "side_wise": {
    "long": {
+    "khuli": 2,
+    "margin_kul": 200.0,
+    "notional_kul": 1000.0
+   },
+   "short": {
     "khuli": 0,
     "margin_kul": 0,
     "notional_kul": 0
-   },
-   "short": {
-    "khuli": 1,
-    "margin_kul": 100.0,
-    "notional_kul": 500.0
    },
    "maloom_nahi": {
     "khuli": 0,
@@ -20,26 +20,36 @@
     "notional_kul": 0
    }
   },
-  "margin_exposure_kul": 100.0,
-  "notional_exposure_kul": 500.0,
+  "margin_exposure_kul": 200.0,
+  "notional_exposure_kul": 1000.0,
   "ek_coin_dohrana": {},
   "khuli_tafseel": [
    {
-    "symbol": "XRPUSDT",
-    "source": "danger_skills",
-    "direction": "short",
-    "timeframe_minutes": 15,
+    "symbol": "HYPEUSDT",
+    "source": "cohort_60m",
+    "direction": "long",
+    "timeframe_minutes": 60,
     "margin": 100.0,
     "leverage": 5.0,
     "notional": 500.0,
-    "opened_at": "2027-01-02T19:01:17.105471+05:00"
+    "opened_at": "2027-01-02T21:01:17.201802+05:00"
+   },
+   {
+    "symbol": "BTCUSDT",
+    "source": "danger_skills",
+    "direction": "long",
+    "timeframe_minutes": 60,
+    "margin": 100.0,
+    "leverage": 5.0,
+    "notional": 500.0,
+    "opened_at": "2027-01-02T21:01:17.201802+05:00"
    }
   ],
   "note": "Ek waqt concurrent khuli, side aur kul margin/notional exposure; sirf log, size/risk qaida nahi badalta."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -48,11 +58,11 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00"
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00"
  }
 }

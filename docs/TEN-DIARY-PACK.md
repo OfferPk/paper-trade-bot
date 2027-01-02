@@ -24,3 +24,6 @@ Sachai: jo record mein nahi woh maloom_nahi; funding running
 cost sirf estimate flag ke saath andaza; bid/ask record nahi is
 liye spread cross-exchange log se; bucket natija band 30 se kam
 pakka nahi.
+
+## Funding accrual (21:01 HAAN, 2027-01-02)
+Khuli farzi trade ka funding accrual har cohort scan par mojooda funding diary mein hi log hota hai (`data/funding_accrual_events.jsonl`), alag pipeline nahi, extra API call nahi. Discrete settlement events (8h boundary 05/13/21 PKT) aur interim estimates hamesha alag ginti mein hain; jama shuda cost sirf settlement kul + har khuli trade ka aakhri interim hai, purane interim snapshot kabhi jama nahi hote (double-count hifazat). Rate scan/record se na mile to 0.01%/8h assumption estimate flag ke saath — asal exchange funding ka dawa nahi. Long positive rate par cost deta hai, short leta hai (cost manfi). Sirf report, qaida nahi badalta, paper farzi hi.

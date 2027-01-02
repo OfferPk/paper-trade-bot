@@ -40,6 +40,11 @@ SNAPSHOTS = {
     "duration_net": "duration-net-diary.json",
 }
 FUNDING_ESTIMATE_RATE_8H = 0.0001  # 0.01%/8h, sirf andaza label
+# 21:01 HAAN funding accrual: mojooda funding diary mein hi
+# merge, alag pipeline nahi. Settlement (8h boundary 05/13/21
+# PKT) aur interim estimate hamesha alag — double-count nahi.
+FUNDING_ACCRUAL_EVENTS = "funding_accrual_events.jsonl"
+SETTLEMENT_HOURS_PKT = (5, 13, 21)
 
 
 def _agg(vals):
@@ -290,7 +295,232 @@ def entry_slippage_report(root, now):
 
 
 # ------------------------------------------------ B/20 funding log
-def funding_report(closed, opened, now):
+
+def _trade_key(t):
+    return "|".join(str(x) for x in (
+        t.get("_source"), t.get("symbol"), t.get("direction"),
+        t.get("opened_at") or t.get("opened_at_pkt")))
+
+
+def _settlement_boundaries(start, now):
+    out, day = [], start.date() - timedelta(days=1)
+    while day <= now.date():
+        for h in SETTLEMENT_HOURS_PKT:
+            b = datetime(day.year, day.month, day.day, h,
+                         tzinfo=PKT)
+            if start < b <= now:
+                out.append(b)
+        day += timedelta(days=1)
+    return out
+
+
+def _read_accrual_events(root):
+    base = Path(root) if root else REPO_ROOT
+    rows, kharab = [], 0
+    try:
+        lines = (base / "data" / FUNDING_ACCRUAL_EVENTS) \
+            .read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            kharab += 1
+    return rows, kharab
+
+
+def capture_open_funding(root=None, now=None, rates=None):
+    """Har cohort scan par khuli trade funding accrual log.
+
+    rates: scan mein pehle se aaya funding jawab {symbol: rate}
+    ho to wohi reuse, extra API call kabhi nahi. Rate na mile
+    to 0.01%/8h assumption estimate flag ke saath, asal dawa
+    nahi. Settlement event boundary par ek dafa (dedupe),
+    interim snapshot har scan slot alag — summary mein dono
+    kabhi jama nahi hote siwaye settlement+aakhri interim ke.
+    Fail ho to scan nahi rukta (caller best-effort)."""
+    now = (now or datetime.now(PKT)).astimezone(PKT)
+    base = Path(root) if root else REPO_ROOT
+    _, opened = _raw_ledgers(base)
+    existing, _ = _read_accrual_events(base)
+    seen = {e.get("dedupe_key") for e in existing}
+    slot = now.replace(minute=0 if now.minute < 30 else 30,
+                       second=0, microsecond=0)
+    new = []
+    for t in opened:
+        start = _parse_time(t.get("opened_at")
+                            or t.get("opened_at_pkt"))
+        notional = _num(t.get("notional"))
+        if not start or not notional or start > now:
+            continue
+        rate = _num((rates or {}).get(t.get("symbol")))
+        basis = "scan_funding_jawab" if rate is not None \
+            else "0.01%/8h_assumption"
+        if rate is None:
+            rate = _funding_rate(t)
+            basis = "record_rate" if rate is not None \
+                else "0.01%/8h_assumption"
+        if rate is None:
+            rate = FUNDING_ESTIMATE_RATE_8H
+        sign = 1.0 if t.get("direction") == "long" else -1.0
+        # long positive rate par deta hai (cost +), short leta
+        # hai (cost -); ulta rate par nishan ulta.
+        full = sign * rate * notional
+        key = _trade_key(t)
+        bounds = _settlement_boundaries(start, now)
+        for b in bounds:
+            dk = f"settlement|{key}|{b.isoformat()}"
+            if dk in seen:
+                continue
+            seen.add(dk)
+            new.append({
+                "kind": "settlement", "dedupe_key": dk,
+                "trade_key": key, "symbol": t.get("symbol"),
+                "source": t.get("_source"),
+                "direction": t.get("direction"),
+                "settlement_at_pkt": b.isoformat(),
+                "captured_at_pkt": now.isoformat(),
+                "funding_rate": rate, "notional": notional,
+                "amount_cost": _r(full, 6),
+                "estimate": basis == "0.01%/8h_assumption",
+                "basis": basis, "paper_only": True})
+        last_b = bounds[-1] if bounds else start
+        interim_h = max(0.0, (now - last_b).total_seconds()
+                        / 3600.0)
+        dk = f"interim|{key}|{slot.isoformat()}"
+        if dk not in seen:
+            seen.add(dk)
+            new.append({
+                "kind": "interim_estimate", "dedupe_key": dk,
+                "trade_key": key, "symbol": t.get("symbol"),
+                "source": t.get("_source"),
+                "direction": t.get("direction"),
+                "captured_at_pkt": now.isoformat(),
+                "since_pkt": last_b.isoformat(),
+                "umar_ghantay_kul": _r(
+                    (now - start).total_seconds() / 3600.0, 2),
+                "interim_ghantay": _r(interim_h, 2),
+                "funding_rate": rate, "notional": notional,
+                "amount_cost": _r(full * interim_h / 8.0, 6),
+                "estimate": True, "basis": basis,
+                "paper_only": True})
+    if new:
+        path = base / "data" / FUNDING_ACCRUAL_EVENTS
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            for e in new:
+                fh.write(json.dumps(e, ensure_ascii=False)
+                         + "\n")
+    return {"naye_event": len(new),
+            "settlement": sum(e["kind"] == "settlement"
+                              for e in new),
+            "interim": sum(e["kind"] == "interim_estimate"
+                           for e in new)}
+
+
+def funding_accrual_summary(root, opened, now):
+    events, kharab = _read_accrual_events(root)
+    settle = [e for e in events if e.get("kind") == "settlement"]
+    interim = [e for e in events
+               if e.get("kind") == "interim_estimate"]
+    open_keys = {_trade_key(t) for t in opened}
+    aakhri = {}
+    for e in interim:
+        aakhri[e.get("trade_key")] = e
+    khuli_rows = []
+    for t in opened:
+        key = _trade_key(t)
+        s_sub = [e for e in settle if e.get("trade_key") == key]
+        i_last = aakhri.get(key)
+        s_kul = sum(_num(e.get("amount_cost")) or 0 for e in s_sub)
+        i_kul = (_num(i_last.get("amount_cost")) or 0) \
+            if i_last else 0.0
+        khuli_rows.append({
+            "symbol": t.get("symbol"), "source": t.get("_source"),
+            "direction": t.get("direction"),
+            "settlement_ginti": len(s_sub),
+            "settlement_cost_kul": _r(s_kul, 6),
+            "interim_estimate_aakhri": _r(i_kul, 6),
+            "jama_shuda_cost": _r(s_kul + i_kul, 6),
+            "funding_rate": (i_last or {}).get("funding_rate"),
+            "basis": (i_last or {}).get("basis"),
+            "estimate": True})
+    return {
+        "settlement_event": len(settle),
+        "settlement_cost_kul": _r(sum(
+            _num(e.get("amount_cost")) or 0 for e in settle), 6),
+        "interim_snapshot": len(interim),
+        "khuli_jama_shuda_cost": _r(sum(
+            r["jama_shuda_cost"] for r in khuli_rows), 6),
+        "khuli_tafseel": khuli_rows,
+        "band_trade_settlement_event": len(
+            [e for e in settle
+             if e.get("trade_key") not in open_keys]),
+        "kharab_satar": kharab,
+        "double_count_hifazat": (
+            "Settlement aur interim alag ginti; jama sirf "
+            "settlement kul + har khuli trade ka aakhri interim, "
+            "purane interim snapshot kabhi jama nahi."),
+        "note": ("Rate scan/record se na mile to 0.01%/8h "
+                 "assumption estimate flag ke saath; asal "
+                 "exchange funding dawa nahi, qaida nahi badalta."),
+    }
+
+
+def _cost_split(t):
+    notional = _num(t.get("notional")) or 500.0
+    costs = _num(t.get("costs"))
+    fee = notional * 0.001
+    slip = notional * 0.0004
+    return {"fee": _r(fee, 6), "slippage": _r(slip, 6),
+            "funding": _r(costs - fee - slip, 6)
+            if costs is not None else None,
+            "kul_costs": costs,
+            "basis": "fee 0.05%x2 + slippage 0.02%x2 + "
+                     "funding baqi (reset._costs formula)"}
+
+
+def audit_alert(root):
+    """21:01 audit: XRP exit + BTC entry exact record jaanch."""
+    base = Path(root) if root else REPO_ROOT
+    danger = _read_json(base / "data" / "danger_skills.json")
+    closed = danger.get("closed_trades") or []
+    xrp = next((t for t in reversed(closed)
+                if t.get("symbol") == "XRPUSDT"), None)
+    btc = danger.get("open_trade")
+    if not (isinstance(btc, dict)
+            and btc.get("symbol") == "BTCUSDT"):
+        btc = None
+    return {
+        "xrp_exit": None if not xrp else {
+            "symbol": "XRPUSDT", "direction": xrp.get("direction"),
+            "entry": xrp.get("entry"), "exit": xrp.get("exit"),
+            "exit_reason": xrp.get("exit_reason"),
+            "exit_at_pkt": xrp.get("exit_at"),
+            "exit_bar": [xrp.get("exit_bar_open_at"),
+                         xrp.get("exit_bar_close_at")],
+            "exit_detected_at_pkt": xrp.get("exit_detected_at"),
+            "gross_pnl": xrp.get("gross_pnl"),
+            "net_pnl": xrp.get("pnl"),
+            "cost_split": _cost_split(xrp),
+            "wazahat": ("Exit lamha candle ke andar maloom "
+                        "nahi; exit_at bar close boundary hai, "
+                        "detected scan waqt alag darj hai.")},
+        "btc_entry": None if not btc else {
+            "symbol": "BTCUSDT", "direction": btc.get("direction"),
+            "entry": btc.get("entry"), "stop": btc.get("stop"),
+            "target": btc.get("target"),
+            "entry_ts_pkt": btc.get("opened_at_pkt"),
+            "entry_price_at_pkt": btc.get("entry_price_at_pkt"),
+            "margin": btc.get("margin"),
+            "notional": btc.get("notional"),
+            "leverage": btc.get("leverage")},
+    }
+
+def funding_report(closed, opened, now, root=None):
     rates = [_funding_rate(t) for t in closed + opened]
     known = [r for r in rates if r is not None]
     buckets_def = (("manfi", "Funding <0"), ("sifar_qareeb", "0-0.01%"),
@@ -352,6 +582,8 @@ def funding_report(closed, opened, now):
         "funding_record_wali": len(known),
         "entry_funding_rate": _agg(known),
         "buckets": buckets, "khuli_running_cost": khuli,
+        "accrual": funding_accrual_summary(root, opened, now),
+        "audit_alert": audit_alert(root),
         "halat": ("sample_chhota_saboot_nahi"
                   if len(known) < 30 else "parkha_ja_sakta"),
         "note": ("Entry funding rate record se hi; na ho to "
@@ -543,7 +775,7 @@ def build_pack(root=None, now=None) -> dict:
         "cost_share": cost_share_report(rows, now),
         "missed_slot": missed_slot_report(root, now),
         "entry_slippage": entry_slippage_report(root, now),
-        "funding": funding_report(closed, opened, now),
+        "funding": funding_report(closed, opened, now, root),
         "exposure": exposure_report(opened, now),
         "signal_spread": signal_spread_report(root, now),
         "duration_net": duration_net_report(closed, now),
@@ -649,6 +881,41 @@ def report_lines(pack, only=None) -> list[str]:
             f"Funding log: band {f['band_trade']} · khuli "
             f"{f['khuli_trade']} · funding record wali "
             f"{f['funding_record_wali']} · {f['halat']}")
+        a = f.get("accrual") or {}
+        lines.append(
+            f"  Funding accrual: settlement event "
+            f"{a.get('settlement_event')} cost kul "
+            f"{_fmt(a.get('settlement_cost_kul'), 6)} · interim "
+            f"snapshot {a.get('interim_snapshot')} · khuli jama "
+            f"shuda cost {_fmt(a.get('khuli_jama_shuda_cost'), 6)}"
+            f" (settlement+aakhri interim, double-count nahi)")
+        for r in a.get("khuli_tafseel") or []:
+            lines.append(
+                f"  accrual {r['symbol']} {r['direction']} "
+                f"({r['source']}): settlement "
+                f"{r['settlement_ginti']} cost "
+                f"{_fmt(r['settlement_cost_kul'], 6)} · interim "
+                f"{_fmt(r['interim_estimate_aakhri'], 6)} · jama "
+                f"{_fmt(r['jama_shuda_cost'], 6)} · rate "
+                f"{r['funding_rate']} ({r['basis']}, estimate)")
+        au = f.get("audit_alert") or {}
+        if au.get("xrp_exit"):
+            x = au["xrp_exit"]; cs = x["cost_split"]
+            lines.append(
+                f"  Audit XRP exit: {x['exit_reason']} exit "
+                f"{x['exit']} bar-close {x['exit_at_pkt']} "
+                f"detected {x['exit_detected_at_pkt']} · gross "
+                f"{_fmt(x['gross_pnl'], sign=True)} fee "
+                f"{_fmt(cs['fee'], 6)} slippage "
+                f"{_fmt(cs['slippage'], 6)} funding "
+                f"{_fmt(cs['funding'], 6)} net "
+                f"{_fmt(x['net_pnl'], sign=True)}")
+        if au.get("btc_entry"):
+            b = au["btc_entry"]
+            lines.append(
+                f"  Audit BTC entry: {b['direction']} entry "
+                f"{b['entry']} stop {b['stop']} target "
+                f"{b['target']} entry_ts {b['entry_ts_pkt']}")
         for b in f["buckets"].values():
             lines.append(
                 f"  {b['label']}: band {b['band_trade']} · win "

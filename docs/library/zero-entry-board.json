@@ -1,31 +1,27 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:19.671048+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
  "zero_entry": {
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
-  "streak_ghantay": 1.37,
-  "record_shuda_scan": 11,
-  "entry_walay_check": 0,
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
+  "streak_ghantay": 0.38,
+  "record_shuda_scan": 12,
+  "entry_walay_check": 1,
   "nearest_candidate": {
-   "symbol": "CRVUSDT",
-   "direction": "short",
-   "timeframe_minutes": 15,
-   "failed_gates": [
-    "reclaim"
-   ],
-   "failed_labels": [
-    "ema20_reclaim"
-   ],
-   "volume_ratio": 3.696,
-   "volume_faasa": -0.696,
-   "at_pkt": "2027-01-02T19:31:17.945767+05:00"
+   "symbol": "HYPEUSDT",
+   "direction": "long",
+   "timeframe_minutes": 60,
+   "failed_gates": [],
+   "failed_labels": [],
+   "volume_ratio": 3.39,
+   "volume_faasa": -0.39,
+   "at_pkt": "2027-01-02T21:01:17.201802+05:00"
   },
-  "ek_satar": "Zero-entry streak: 1.37 ghantay se nayi entry nahi (aakhri entry 2027-01-02T19:01:17.105471+05:00) · sab se qareeb CRVUSDT short 15m gate ['ema20_reclaim'] se ruka, volume 3.696x (hadd se -0.696 door)",
+  "ek_satar": "Zero-entry streak: 0.38 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -34,13 +30,13 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 130
+  "event_check": 150
  }
 }

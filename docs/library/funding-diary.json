@@ -1,9 +1,9 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:19.680801+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.988863+05:00",
  "funding": {
-  "band_trade": 67,
-  "khuli_trade": 1,
+  "band_trade": 68,
+  "khuli_trade": 2,
   "funding_record_wali": 0,
   "entry_funding_rate": {
    "ginti": 0,
@@ -60,35 +60,119 @@
    },
    "maloom_nahi": {
     "label": "Funding maloom nahi",
-    "band_trade": 67,
-    "win": 23,
+    "band_trade": 68,
+    "win": 24,
     "lose": 44,
-    "win_pct": 34.33,
-    "net_pnl": -40.970942,
-    "expectancy": -0.611507,
-    "nishan": "band 67 · sample ibtidai",
+    "win_pct": 35.29,
+    "net_pnl": -36.245678,
+    "expectancy": -0.533025,
+    "nishan": "band 68 · sample ibtidai",
     "warning": null
    }
   },
   "khuli_running_cost": [
    {
-    "symbol": "XRPUSDT",
-    "source": "danger_skills",
-    "direction": "short",
+    "symbol": "HYPEUSDT",
+    "source": "cohort_60m",
+    "direction": "long",
     "entry_funding_rate": null,
-    "umar_ghantay": 1.37,
+    "umar_ghantay": 0.38,
     "notional": 500.0,
-    "running_cost_andaza": 0.008546,
+    "running_cost_andaza": 0.00235,
+    "estimate": true,
+    "basis": "0.01%/8h_assumption"
+   },
+   {
+    "symbol": "BTCUSDT",
+    "source": "danger_skills",
+    "direction": "long",
+    "entry_funding_rate": null,
+    "umar_ghantay": 0.38,
+    "notional": 500.0,
+    "running_cost_andaza": 0.00235,
     "estimate": true,
     "basis": "0.01%/8h_assumption"
    }
   ],
+  "accrual": {
+   "settlement_event": 0,
+   "settlement_cost_kul": 0,
+   "interim_snapshot": 2,
+   "khuli_jama_shuda_cost": 0.00205,
+   "khuli_tafseel": [
+    {
+     "symbol": "HYPEUSDT",
+     "source": "cohort_60m",
+     "direction": "long",
+     "settlement_ginti": 0,
+     "settlement_cost_kul": 0,
+     "interim_estimate_aakhri": 0.001025,
+     "jama_shuda_cost": 0.001025,
+     "funding_rate": 0.0001,
+     "basis": "0.01%/8h_assumption",
+     "estimate": true
+    },
+    {
+     "symbol": "BTCUSDT",
+     "source": "danger_skills",
+     "direction": "long",
+     "settlement_ginti": 0,
+     "settlement_cost_kul": 0,
+     "interim_estimate_aakhri": 0.001025,
+     "jama_shuda_cost": 0.001025,
+     "funding_rate": 0.0001,
+     "basis": "0.01%/8h_assumption",
+     "estimate": true
+    }
+   ],
+   "band_trade_settlement_event": 0,
+   "kharab_satar": 0,
+   "double_count_hifazat": "Settlement aur interim alag ginti; jama sirf settlement kul + har khuli trade ka aakhri interim, purane interim snapshot kabhi jama nahi.",
+   "note": "Rate scan/record se na mile to 0.01%/8h assumption estimate flag ke saath; asal exchange funding dawa nahi, qaida nahi badalta."
+  },
+  "audit_alert": {
+   "xrp_exit": {
+    "symbol": "XRPUSDT",
+    "direction": "short",
+    "entry": 0.7202,
+    "exit": 0.7123721510351263,
+    "exit_reason": "target",
+    "exit_at_pkt": "2027-01-02T20:30:00+05:00",
+    "exit_bar": [
+     "2027-01-02T20:00:00+05:00",
+     "2027-01-02T20:30:00+05:00"
+    ],
+    "exit_detected_at_pkt": "2027-01-02T20:31:17.266500+05:00",
+    "gross_pnl": 5.434497,
+    "net_pnl": 4.725264,
+    "cost_split": {
+     "fee": 0.5,
+     "slippage": 0.2,
+     "funding": 0.009232,
+     "kul_costs": 0.709232,
+     "basis": "fee 0.05%x2 + slippage 0.02%x2 + funding baqi (reset._costs formula)"
+    },
+    "wazahat": "Exit lamha candle ke andar maloom nahi; exit_at bar close boundary hai, detected scan waqt alag darj hai."
+   },
+   "btc_entry": {
+    "symbol": "BTCUSDT",
+    "direction": "long",
+    "entry": 46959.41,
+    "stop": 46358.178790212165,
+    "target": 48462.4880244696,
+    "entry_ts_pkt": "2027-01-02T21:01:17.201802+05:00",
+    "entry_price_at_pkt": "2027-01-02T21:01:18.535087+05:00",
+    "margin": 100.0,
+    "notional": 500.0,
+    "leverage": 5.0
+   }
+  },
   "halat": "sample_chhota_saboot_nahi",
   "note": "Entry funding rate record se hi; na ho to maloom_nahi. Khuli trade running cost sirf estimate flag ke saath andaza hai, asal fee dawa nahi. Bucket natija baray sample baad."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -97,11 +181,11 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00"
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00"
  }
 }

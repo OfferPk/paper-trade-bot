@@ -590,9 +590,364 @@
   },
   "60m": {
    "timeframe_minutes": 60,
-   "open_trade": null,
+   "open_trade": {
+    "symbol": "HYPEUSDT",
+    "direction": "long",
+    "strategy": "cohort_60m",
+    "timeframe_minutes": 60,
+    "timeframe_label": "60m",
+    "leverage": 5.0,
+    "entry": 69.38,
+    "stop": 68.05267922808125,
+    "target": 72.0346415438375,
+    "liquidation_price": 55.85089999999999,
+    "margin": 100.0,
+    "notional": 500.0,
+    "size_basis": "chief_2027-01-01_margin_50_100",
+    "opened_at": "2027-01-02T21:01:17.201802+05:00",
+    "entry_candle_open_time_ms": 1798902000000,
+    "entry_price_basis": "live_ticker",
+    "entry_price_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT",
+    "entry_price_at_pkt": "2027-01-02T21:01:28.652837+05:00",
+    "order_book_depth": {
+     "kind": "order_book_depth_capture",
+     "paper_only": true,
+     "dedupe_key": "cohort_60m|HYPEUSDT|long|60|1798902000000",
+     "at_pkt": "2027-01-02T21:01:28.659427+05:00",
+     "source": "cohort_60m",
+     "symbol": "HYPEUSDT",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "entry": 69.38,
+     "candle_open_time_ms": 1798902000000,
+     "trade_notional_usdt": 500.0,
+     "levels": 20,
+     "status": "ok",
+     "metrics": {
+      "symbol": "HYPEUSDT",
+      "exchange": "mexc",
+      "levels_requested": 20,
+      "bid_levels": 20,
+      "ask_levels": 20,
+      "best_bid": 69.33,
+      "best_ask": 69.38,
+      "mid_price": 69.355,
+      "bid_ask_spread_pct": 0.072093,
+      "bid_ask_spread_bps": 7.2093,
+      "bid_depth_qty": 38.63,
+      "ask_depth_qty": 59.79,
+      "bid_depth_notional_usdt": 2668.184,
+      "ask_depth_notional_usdt": 4154.7195,
+      "total_depth_notional_usdt": 6822.9035,
+      "min_side_depth_notional_usdt": 2668.184,
+      "depth_imbalance": -0.217874,
+      "source": "mexc:https://api.mexc.com/api/v3/depth?symbol=HYPEUSDT&limit=20",
+      "fetched_at_pkt": "2027-01-02T21:01:29.078704+05:00",
+      "latency_ms": 419.2,
+      "timeout_seconds": 2.0
+     },
+     "depth_coverage_x": 5.336368,
+     "bucket": "darmiyan",
+     "error": null
+    },
+    "latency_capture": {
+     "kind": "latency_capture",
+     "paper_only": true,
+     "dedupe_key": "HYPEUSDT|60|1798902000000",
+     "symbol": "HYPEUSDT",
+     "timeframe_minutes": 60,
+     "direction": "long",
+     "signal_hui": true,
+     "entry": 69.38,
+     "candle_open_time_ms": 1798902000000,
+     "candle_close_at_pkt": "2027-01-02T21:00:00+05:00",
+     "candle_close_price": 69.38,
+     "scan_started_at_pkt": "2027-01-02T21:01:17.201802+05:00",
+     "fetch_started_at_pkt": "2027-01-02T21:01:27.850044+05:00",
+     "fetch_finished_at_pkt": "2027-01-02T21:01:28.130001+05:00",
+     "live_started_at_pkt": "2027-01-02T21:01:28.132376+05:00",
+     "live_finished_at_pkt": "2027-01-02T21:01:28.652852+05:00",
+     "live_price": 69.38,
+     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT",
+     "gate_decided_at_pkt": "2027-01-02T21:01:28.653013+05:00",
+     "stage_seconds": {
+      "candle_close_se_scan_shuru": 77.202,
+      "candle_fetch": 0.28,
+      "live_fetch": 0.52,
+      "fetch_se_live": 0.002,
+      "live_se_gate_faisla": 0.0,
+      "scan_shuru_se_faisla": 11.451
+     },
+     "decision_age_seconds": 88.653,
+     "hard_limit_seconds": 120.0,
+     "hard_limit_breach": false,
+     "hard_limit_bacha_seconds": 31.347,
+     "qeemat_harkat_pct": 0.0,
+     "qeemat_harkat_bps": 0.0,
+     "adverse_bps": 0.0,
+     "bucket": "darmiyan_60_120s"
+    },
+    "signal": {
+     "volume_ratio": 3.39,
+     "rsi": 51.32,
+     "stop_distance_pct": 1.9131,
+     "target_distance_pct": 3.8262
+    },
+    "trader_library": {
+     "rules": [
+      {
+       "rule": "trend_ke_saath",
+       "label": "Trend ke saath trade, trend ke against nahi",
+       "pass": true,
+       "detail": "EMA50 69.4338 EMA200 68.7017 long ke saath",
+       "hard": false,
+       "traders": [
+        "Ed Seykota",
+        "Richard Dennis",
+        "Paul Tudor Jones",
+        "Mark Minervini",
+        "Kristjan Kullamägi"
+       ]
+      },
+      {
+       "rule": "risk_chhota",
+       "label": "Har trade ka risk pehle se tay aur chhota",
+       "pass": true,
+       "detail": "risk 1.9131 USDT (hadd 6)",
+       "hard": false,
+       "traders": [
+        "Larry Hite",
+        "Marty Schwartz",
+        "Mark Minervini",
+        "Bruce Kovner"
+       ]
+      },
+      {
+       "rule": "stop_pehle_tay",
+       "label": "Stop entry se pehle tay, sahi simt par",
+       "pass": true,
+       "detail": "stop 68.05267922808125 entry 69.38 long",
+       "hard": false,
+       "traders": [
+        "Jesse Livermore",
+        "William O'Neil",
+        "Mark Minervini",
+        "Peter Brandt"
+       ]
+      },
+      {
+       "rule": "jeet_daudne_do",
+       "label": "Jeet ko daudne do — target risk se bara (RR>=1.5)",
+       "pass": true,
+       "detail": "RR 2.00",
+       "hard": false,
+       "traders": [
+        "George Soros",
+        "Stanley Druckenmiller",
+        "David Ryan",
+        "Dan Zanger"
+       ]
+      },
+      {
+       "rule": "haar_kaat_do",
+       "label": "Haar jald kaat do, averaging down kabhi nahi",
+       "pass": true,
+       "detail": "averaging down nahi",
+       "hard": false,
+       "traders": [
+        "Jesse Livermore",
+        "Paul Tudor Jones",
+        "Marty Schwartz"
+       ]
+      },
+      {
+       "rule": "overtrade_nahi",
+       "label": "Overtrade nahi — haar ke baad revenge/flip band",
+       "pass": true,
+       "detail": "taaza haar nahi",
+       "hard": false,
+       "traders": [
+        "Linda Raschke",
+        "Mark Minervini",
+        "Kristjan Kullamägi"
+       ]
+      },
+      {
+       "rule": "volume_tasdeeq",
+       "label": "Volume tasdeeq ke baghair entry nahi",
+       "pass": true,
+       "detail": "volume ratio 3.39 (hadd 3)",
+       "hard": false,
+       "traders": [
+        "William O'Neil",
+        "Dan Zanger",
+        "Kristjan Kullamägi"
+       ]
+      },
+      {
+       "rule": "cost_hisaab",
+       "label": "Fees/cost ka hisaab pehle — target cost se kaafi bara",
+       "pass": true,
+       "detail": "target 3.826% vs cost hadd 0.420%",
+       "hard": false,
+       "traders": [
+        "Jim Simons",
+        "Ken Griffin",
+        "Paul Rotter"
+       ]
+      },
+      {
+       "rule": "journal_lazmi",
+       "label": "Har trade journal mein — wajah, entry, stop, target",
+       "pass": true,
+       "detail": "symbol/simt/timeframe/entry/stop/target darj",
+       "hard": false,
+       "traders": [
+        "Marty Schwartz",
+        "Linda Raschke",
+        "Mark Minervini"
+       ]
+      }
+     ],
+     "passed": 9,
+     "total": 9,
+     "hard_fails": [],
+     "allowed": true
+    },
+    "shadow_only": true
+   },
    "closed_trades": [],
-   "signal_log": []
+   "signal_log": [
+    {
+     "at": "2027-01-02T21:01:17.201802+05:00",
+     "symbol": "HYPEUSDT",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "opened": true,
+     "reasons": [],
+     "trader_library": {
+      "rules": [
+       {
+        "rule": "trend_ke_saath",
+        "label": "Trend ke saath trade, trend ke against nahi",
+        "pass": true,
+        "detail": "EMA50 69.4338 EMA200 68.7017 long ke saath",
+        "hard": false,
+        "traders": [
+         "Ed Seykota",
+         "Richard Dennis",
+         "Paul Tudor Jones",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "risk_chhota",
+        "label": "Har trade ka risk pehle se tay aur chhota",
+        "pass": true,
+        "detail": "risk 1.9131 USDT (hadd 6)",
+        "hard": false,
+        "traders": [
+         "Larry Hite",
+         "Marty Schwartz",
+         "Mark Minervini",
+         "Bruce Kovner"
+        ]
+       },
+       {
+        "rule": "stop_pehle_tay",
+        "label": "Stop entry se pehle tay, sahi simt par",
+        "pass": true,
+        "detail": "stop 68.05267922808125 entry 69.38 long",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "William O'Neil",
+         "Mark Minervini",
+         "Peter Brandt"
+        ]
+       },
+       {
+        "rule": "jeet_daudne_do",
+        "label": "Jeet ko daudne do — target risk se bara (RR>=1.5)",
+        "pass": true,
+        "detail": "RR 2.00",
+        "hard": false,
+        "traders": [
+         "George Soros",
+         "Stanley Druckenmiller",
+         "David Ryan",
+         "Dan Zanger"
+        ]
+       },
+       {
+        "rule": "haar_kaat_do",
+        "label": "Haar jald kaat do, averaging down kabhi nahi",
+        "pass": true,
+        "detail": "averaging down nahi",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "Paul Tudor Jones",
+         "Marty Schwartz"
+        ]
+       },
+       {
+        "rule": "overtrade_nahi",
+        "label": "Overtrade nahi — haar ke baad revenge/flip band",
+        "pass": true,
+        "detail": "taaza haar nahi",
+        "hard": false,
+        "traders": [
+         "Linda Raschke",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "volume_tasdeeq",
+        "label": "Volume tasdeeq ke baghair entry nahi",
+        "pass": true,
+        "detail": "volume ratio 3.39 (hadd 3)",
+        "hard": false,
+        "traders": [
+         "William O'Neil",
+         "Dan Zanger",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "cost_hisaab",
+        "label": "Fees/cost ka hisaab pehle — target cost se kaafi bara",
+        "pass": true,
+        "detail": "target 3.826% vs cost hadd 0.420%",
+        "hard": false,
+        "traders": [
+         "Jim Simons",
+         "Ken Griffin",
+         "Paul Rotter"
+        ]
+       },
+       {
+        "rule": "journal_lazmi",
+        "label": "Har trade journal mein — wajah, entry, stop, target",
+        "pass": true,
+        "detail": "symbol/simt/timeframe/entry/stop/target darj",
+        "hard": false,
+        "traders": [
+         "Marty Schwartz",
+         "Linda Raschke",
+         "Mark Minervini"
+        ]
+       }
+      ],
+      "passed": 9,
+      "total": 9,
+      "hard_fails": [],
+      "allowed": true
+     }
+    }
+   ]
   }
  }
 }
