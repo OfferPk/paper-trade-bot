@@ -2,31 +2,31 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_faisla": "2027-01-02 10:02 PKT Gemini HAAN walay 6 Bot ideas; baqi skip, repeat nahi.",
- "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.586908+05:00",
  "near_miss": {
   "kul": {
    "near_miss": 12,
-   "band": 6,
-   "pending": 6,
+   "band": 7,
+   "pending": 5,
    "win": 5,
-   "lose": 1,
-   "win_pct": 83.33,
-   "net_pnl": 19.732151,
-   "expectancy": 3.288692,
-   "nishan": "band 6 · sample chhota, natija pakka nahi",
+   "lose": 2,
+   "win_pct": 71.43,
+   "net_pnl": 14.851661,
+   "expectancy": 2.121666,
+   "nishan": "band 7 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
   },
   "gate_wise": {
    "reclaim": {
     "near_miss": 2,
-    "band": 0,
-    "pending": 2,
+    "band": 1,
+    "pending": 1,
     "win": 0,
-    "lose": 0,
-    "win_pct": null,
-    "net_pnl": 0,
-    "expectancy": null,
-    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "lose": 1,
+    "win_pct": 0.0,
+    "net_pnl": -4.88049,
+    "expectancy": -4.88049,
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "volume": {
@@ -45,14 +45,14 @@
   "timeframe_wise": {
    "15": {
     "near_miss": 9,
-    "band": 6,
-    "pending": 3,
+    "band": 7,
+    "pending": 2,
     "win": 5,
-    "lose": 1,
-    "win_pct": 83.33,
-    "net_pnl": 19.732151,
-    "expectancy": 3.288692,
-    "nishan": "band 6 · sample chhota, natija pakka nahi",
+    "lose": 2,
+    "win_pct": 71.43,
+    "net_pnl": 14.851661,
+    "expectancy": 2.121666,
+    "nishan": "band 7 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "30": {
@@ -150,8 +150,8 @@
     "gate": "reclaim",
     "timeframe_minutes": 15,
     "at_pkt": "2027-01-02T19:31:17.945767+05:00",
-    "shadow_halat": "pending",
-    "shadow_net": null
+    "shadow_halat": "band",
+    "shadow_net": -4.88049
    },
    {
     "symbol": "CRVUSDT",
@@ -825,33 +825,33 @@
   "note": "Stop faasla record stop_distance_pct ya entry/stop se; na ho to maloom_nahi. Band 30 se kam bucket natija pakka nahi; qaida nahi badalta."
  },
  "volume_histogram": {
-  "kul_check": 150,
+  "kul_check": 180,
   "buckets": {
    "vol_1_se_kam": {
     "label": "Volume <1x",
-    "check": 93,
-    "hissa_pct": 62.0,
-    "ausat": 0.636,
-    "median": 0.645
+    "check": 115,
+    "hissa_pct": 63.89,
+    "ausat": 0.615,
+    "median": 0.624
    },
    "vol_1_2": {
     "label": "Volume 1-2x",
-    "check": 37,
-    "hissa_pct": 24.67,
-    "ausat": 1.424,
+    "check": 45,
+    "hissa_pct": 25.0,
+    "ausat": 1.422,
     "median": 1.422
    },
    "vol_2_3": {
     "label": "Volume 2-3x",
     "check": 11,
-    "hissa_pct": 7.33,
+    "hissa_pct": 6.11,
     "ausat": 2.351,
     "median": 2.26
    },
    "vol_3_plus": {
     "label": "Volume >=3x",
     "check": 9,
-    "hissa_pct": 6.0,
+    "hissa_pct": 5.0,
     "ausat": 3.971,
     "median": 3.674
    },
@@ -865,15 +865,15 @@
   },
   "timeframe_wise": {
    "15": {
-    "vol_1_se_kam": 26,
+    "vol_1_se_kam": 46,
     "vol_1_2": 17,
     "vol_2_3": 2,
     "vol_3_plus": 5,
     "maloom_nahi": 0
    },
    "30": {
-    "vol_1_se_kam": 42,
-    "vol_1_2": 12,
+    "vol_1_se_kam": 44,
+    "vol_1_2": 20,
     "vol_2_3": 4,
     "vol_3_plus": 2,
     "maloom_nahi": 0
@@ -886,7 +886,7 @@
     "maloom_nahi": 0
    }
   },
-  "gate_pass_hissa_pct": 6.0,
+  "gate_pass_hissa_pct": 5.0,
   "hadd_ke_sab_qareeb": [
    {
     "symbol": "CRVUSDT",
@@ -927,117 +927,117 @@
   "aakhri_scan_check": [
    {
     "symbol": "BTCUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 2.181,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.955,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "ETHUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 3.433,
-    "bucket": "vol_3_plus",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.461,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "SOLUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 1.868,
-    "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.98,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "BNBUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 2.24,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.362,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "XRPUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 2.26,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.166,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "LINKUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 1.696,
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.505,
     "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "AEROUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 2.518,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.804,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "NEARUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 1.324,
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.505,
     "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "CRVUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 2.036,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.195,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "HYPEUSDT",
-    "timeframe_minutes": 60,
-    "volume_ratio": 3.39,
-    "bucket": "vol_3_plus",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 1.131,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    }
   ],
   "halat": "taqseem_saboot_maujood",
   "note": "Har cohort check ka asal volume ratio; volume>=3 gate bilkul nahi badla, sirf taqseem ka saboot hai."
  },
  "data_freshness": {
-  "kul_check": 150,
+  "kul_check": 180,
   "candle_umar_seconds": {
-   "ginti": 150,
-   "ausat": 81.4,
-   "median": 77.6,
+   "ginti": 180,
+   "ausat": 80.3,
+   "median": 77.4,
    "p95": 117.1,
    "sab_zyada": 117.1
   },
   "live_farq_seconds": {
-   "ginti": 150,
-   "ausat": 88.5,
-   "median": 86.1,
-   "p95": 125.3,
+   "ginti": 180,
+   "ausat": 87.7,
+   "median": 85.6,
+   "p95": 124.0,
    "sab_zyada": 136.2
   },
   "umar_buckets": {
-   "120s_andar": 150,
+   "120s_andar": 180,
    "121_300s": 0,
    "300s_se_zyada": 0,
    "maloom_nahi": 0
   },
   "timeframe_wise": {
    "15": {
-    "check": 50,
+    "check": 70,
     "candle_umar": {
-     "ginti": 50,
-     "ausat": 77.7,
-     "median": 77.1,
+     "ginti": 70,
+     "ausat": 77.6,
+     "median": 77.2,
      "p95": 86.6,
      "sab_zyada": 86.6
     }
    },
    "30": {
-    "check": 60,
+    "check": 70,
     "candle_umar": {
-     "ginti": 60,
-     "ausat": 86.2,
-     "median": 81.0,
+     "ginti": 70,
+     "ausat": 83.9,
+     "median": 78.9,
      "p95": 117.1,
      "sab_zyada": 117.1
     }
@@ -1055,101 +1055,101 @@
   },
   "source_wise": {
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=AEROUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 90.2,
-     "median": 86.2,
+     "ginti": 18,
+     "ausat": 89.5,
+     "median": 86.1,
      "p95": 131.5,
      "sab_zyada": 131.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BNBUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 86.7,
-     "median": 82.5,
+     "ginti": 18,
+     "ausat": 85.9,
+     "median": 82.8,
      "p95": 127.1,
      "sab_zyada": 127.1
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 83.4,
-     "median": 79.3,
+     "ginti": 18,
+     "ausat": 82.4,
+     "median": 79.6,
      "p95": 122.5,
      "sab_zyada": 122.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=CRVUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 92.6,
-     "median": 88.6,
+     "ginti": 18,
+     "ausat": 92.0,
+     "median": 88.5,
      "p95": 134.5,
      "sab_zyada": 134.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=ETHUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 84.5,
-     "median": 80.1,
+     "ginti": 18,
+     "ausat": 83.6,
+     "median": 80.5,
      "p95": 124.0,
      "sab_zyada": 124.0
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 93.7,
-     "median": 89.9,
+     "ginti": 18,
+     "ausat": 93.2,
+     "median": 89.8,
      "p95": 136.2,
      "sab_zyada": 136.2
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 89.1,
-     "median": 84.9,
+     "ginti": 18,
+     "ausat": 88.3,
+     "median": 85.0,
      "p95": 129.8,
      "sab_zyada": 129.8
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=NEARUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 91.4,
-     "median": 87.4,
+     "ginti": 18,
+     "ausat": 90.7,
+     "median": 87.3,
      "p95": 132.9,
      "sab_zyada": 132.9
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=SOLUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 85.6,
-     "median": 81.3,
+     "ginti": 18,
+     "ausat": 84.7,
+     "median": 81.7,
      "p95": 125.3,
      "sab_zyada": 125.3
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT": {
-    "check": 15,
+    "check": 18,
     "live_farq": {
-     "ginti": 15,
-     "ausat": 87.9,
-     "median": 83.6,
+     "ginti": 18,
+     "ausat": 87.1,
+     "median": 83.8,
      "p95": 128.5,
      "sab_zyada": 128.5
     }
@@ -1158,83 +1158,83 @@
   "aakhri_check": [
    {
     "symbol": "BTCUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 78.5,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 72.7,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "ETHUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 79.8,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 74.7,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=ETHUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "SOLUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 80.9,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 76.7,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=SOLUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "BNBUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 82.1,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 78.8,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BNBUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "XRPUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 83.1,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 80.9,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "LINKUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 84.9,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 83.0,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "AEROUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 86.2,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 85.1,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=AEROUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "NEARUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 86.8,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 87.4,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=NEARUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "CRVUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 87.8,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 89.7,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=CRVUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    },
    {
     "symbol": "HYPEUSDT",
-    "timeframe_minutes": 60,
-    "candle_age_seconds": 77.2,
-    "live_farq_seconds": 88.7,
+    "timeframe_minutes": 30,
+    "candle_age_seconds": 70.3,
+    "live_farq_seconds": 91.5,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT",
-    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
+    "at_pkt": "2027-01-02T23:01:10.282973+05:00"
    }
   ],
   "halat": "taazgi_saboot_maujood",
@@ -1242,8 +1242,8 @@
  },
  "zero_entry": {
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
-  "streak_ghantay": 0.38,
-  "record_shuda_scan": 12,
+  "streak_ghantay": 2.21,
+  "record_shuda_scan": 14,
   "entry_walay_check": 1,
   "nearest_candidate": {
    "symbol": "HYPEUSDT",
@@ -1255,7 +1255,7 @@
    "volume_faasa": -0.39,
    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
   },
-  "ek_satar": "Zero-entry streak: 0.38 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)",
+  "ek_satar": "Zero-entry streak: 2.21 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
@@ -1276,11 +1276,11 @@
   },
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 150
+  "event_check": 180
  },
  "dashboard_lines": [
-  "Near-miss diary: near-miss 12 · band 6 · pending 6 · win 5 (83.33%) · shadow net +19.7322 · expectancy +3.2887 (band 6 · sample chhota, natija pakka nahi)",
-  "  gate reclaim: near-miss 2 · band 0 · win —% · net +0.0000 · expectancy —",
+  "Near-miss diary: near-miss 12 · band 7 · pending 5 · win 5 (71.43%) · shadow net +14.8517 · expectancy +2.1217 (band 7 · sample chhota, natija pakka nahi)",
+  "  gate reclaim: near-miss 2 · band 1 · win 0.00% · net -4.8805 · expectancy -4.8805",
   "  gate volume: near-miss 10 · band 6 · win 83.33% · net +19.7322 · expectancy +3.2887",
   "  Sirf ek gate se rukay candidate; shadow natija baad walay scan ki live qeemat se hai (sparse), candle high/low ka dawa nahi. Band 30 se kam natija pakka nahi; qaida is diary se nahi badalta.",
   "Cost-killer kul: band 68 · win 24 (35.29%) · lose 44 (64.71%) · net -36.2457 · expectancy -0.5330 (band 68 · sample ibtidai) · gross expectancy -0.2138 · kharch 21.7051 (edge ka 149.27%)",
@@ -1294,8 +1294,8 @@
   "  Stop >=2%: band 2 · win 1 (50.00%) · lose 1 (50.00%) · net -0.0353 · expectancy -0.0177 (band 2 · sample chhota, natija pakka nahi) · gross expectancy -0.0127 · kharch 0.0099 (edge ka 38.88%)",
   "  Stop maloom nahi: band 0 · win 0 (—%) · lose 0 (—%) · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi) · gross expectancy — · kharch 0.0000 (edge ka —%)",
   "  win stop ausat 0.6768% · lose stop ausat 0.5943% · sample_chhota_saboot_nahi",
-  "Volume histogram: kul check 150 · Volume <1x 93 (62.00%) · Volume 1-2x 37 (24.67%) · Volume 2-3x 11 (7.33%) · Volume >=3x 9 (6.00%) · Volume maloom nahi 0 (0.00%) · gate pass hissa 6.00%",
-  "Data freshness: kul check 150 · candle umar ausat 81.4s median 77.6s p95 117.1s · live farq ausat 88.5s · buckets {'120s_andar': 150, '121_300s': 0, '300s_se_zyada': 0, 'maloom_nahi': 0}",
-  "Zero-entry streak: 0.38 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)"
+  "Volume histogram: kul check 180 · Volume <1x 115 (63.89%) · Volume 1-2x 45 (25.00%) · Volume 2-3x 11 (6.11%) · Volume >=3x 9 (5.00%) · Volume maloom nahi 0 (0.00%) · gate pass hissa 5.00%",
+  "Data freshness: kul check 180 · candle umar ausat 80.3s median 77.4s p95 117.1s · live farq ausat 87.7s · buckets {'120s_andar': 180, '121_300s': 0, '300s_se_zyada': 0, 'maloom_nahi': 0}",
+  "Zero-entry streak: 2.21 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)"
  ]
 }

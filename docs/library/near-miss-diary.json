@@ -1,30 +1,30 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.586908+05:00",
  "near_miss": {
   "kul": {
    "near_miss": 12,
-   "band": 6,
-   "pending": 6,
+   "band": 7,
+   "pending": 5,
    "win": 5,
-   "lose": 1,
-   "win_pct": 83.33,
-   "net_pnl": 19.732151,
-   "expectancy": 3.288692,
-   "nishan": "band 6 · sample chhota, natija pakka nahi",
+   "lose": 2,
+   "win_pct": 71.43,
+   "net_pnl": 14.851661,
+   "expectancy": 2.121666,
+   "nishan": "band 7 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
   },
   "gate_wise": {
    "reclaim": {
     "near_miss": 2,
-    "band": 0,
-    "pending": 2,
+    "band": 1,
+    "pending": 1,
     "win": 0,
-    "lose": 0,
-    "win_pct": null,
-    "net_pnl": 0,
-    "expectancy": null,
-    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "lose": 1,
+    "win_pct": 0.0,
+    "net_pnl": -4.88049,
+    "expectancy": -4.88049,
+    "nishan": "band 1 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "volume": {
@@ -43,14 +43,14 @@
   "timeframe_wise": {
    "15": {
     "near_miss": 9,
-    "band": 6,
-    "pending": 3,
+    "band": 7,
+    "pending": 2,
     "win": 5,
-    "lose": 1,
-    "win_pct": 83.33,
-    "net_pnl": 19.732151,
-    "expectancy": 3.288692,
-    "nishan": "band 6 · sample chhota, natija pakka nahi",
+    "lose": 2,
+    "win_pct": 71.43,
+    "net_pnl": 14.851661,
+    "expectancy": 2.121666,
+    "nishan": "band 7 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "30": {
@@ -148,8 +148,8 @@
     "gate": "reclaim",
     "timeframe_minutes": 15,
     "at_pkt": "2027-01-02T19:31:17.945767+05:00",
-    "shadow_halat": "pending",
-    "shadow_net": null
+    "shadow_halat": "band",
+    "shadow_net": -4.88049
    },
    {
     "symbol": "CRVUSDT",
@@ -190,6 +190,6 @@
   },
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 150
+  "event_check": 180
  }
 }

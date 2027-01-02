@@ -2086,8 +2086,12 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
             # 21:01 funding accrual: mojooda funding diary mein
             # merge, extra API call nahi, fail ho to scan nahi
             # rukta. Rate scan mein na ho to estimate flag.
-            from .ten_diary_pack import capture_open_funding
+            from .ten_diary_pack import (
+                capture_exposure_risk, capture_open_funding)
             capture_open_funding(now=now)
+            # 23:01 ek-simt exposure risk: open-set badlay par
+            # snapshot event, extra API call zero.
+            capture_exposure_risk(now=now)
         except Exception:
             pass
     print(cohort_line(cohorts))

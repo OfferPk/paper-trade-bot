@@ -946,6 +946,137 @@
       "hard_fails": [],
       "allowed": true
      }
+    },
+    {
+     "at": "2027-01-02T21:31:17.268622+05:00",
+     "symbol": "HYPEUSDT",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "opened": false,
+     "reasons": [
+      "60m cohort mein pehle se khuli trade hai"
+     ],
+     "trader_library": {
+      "rules": [
+       {
+        "rule": "trend_ke_saath",
+        "label": "Trend ke saath trade, trend ke against nahi",
+        "pass": true,
+        "detail": "EMA50 69.4338 EMA200 68.7017 long ke saath",
+        "hard": false,
+        "traders": [
+         "Ed Seykota",
+         "Richard Dennis",
+         "Paul Tudor Jones",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "risk_chhota",
+        "label": "Har trade ka risk pehle se tay aur chhota",
+        "pass": true,
+        "detail": "risk 1.9192 USDT (hadd 6)",
+        "hard": false,
+        "traders": [
+         "Larry Hite",
+         "Marty Schwartz",
+         "Mark Minervini",
+         "Bruce Kovner"
+        ]
+       },
+       {
+        "rule": "stop_pehle_tay",
+        "label": "Stop entry se pehle tay, sahi simt par",
+        "pass": true,
+        "detail": "stop 67.83267922808125 entry 69.16 long",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "William O'Neil",
+         "Mark Minervini",
+         "Peter Brandt"
+        ]
+       },
+       {
+        "rule": "jeet_daudne_do",
+        "label": "Jeet ko daudne do — target risk se bara (RR>=1.5)",
+        "pass": true,
+        "detail": "RR 2.00",
+        "hard": false,
+        "traders": [
+         "George Soros",
+         "Stanley Druckenmiller",
+         "David Ryan",
+         "Dan Zanger"
+        ]
+       },
+       {
+        "rule": "haar_kaat_do",
+        "label": "Haar jald kaat do, averaging down kabhi nahi",
+        "pass": true,
+        "detail": "averaging down nahi",
+        "hard": false,
+        "traders": [
+         "Jesse Livermore",
+         "Paul Tudor Jones",
+         "Marty Schwartz"
+        ]
+       },
+       {
+        "rule": "overtrade_nahi",
+        "label": "Overtrade nahi — haar ke baad revenge/flip band",
+        "pass": true,
+        "detail": "taaza haar nahi",
+        "hard": false,
+        "traders": [
+         "Linda Raschke",
+         "Mark Minervini",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "volume_tasdeeq",
+        "label": "Volume tasdeeq ke baghair entry nahi",
+        "pass": true,
+        "detail": "volume ratio 3.39 (hadd 3)",
+        "hard": false,
+        "traders": [
+         "William O'Neil",
+         "Dan Zanger",
+         "Kristjan Kullamägi"
+        ]
+       },
+       {
+        "rule": "cost_hisaab",
+        "label": "Fees/cost ka hisaab pehle — target cost se kaafi bara",
+        "pass": true,
+        "detail": "target 3.838% vs cost hadd 0.420%",
+        "hard": false,
+        "traders": [
+         "Jim Simons",
+         "Ken Griffin",
+         "Paul Rotter"
+        ]
+       },
+       {
+        "rule": "journal_lazmi",
+        "label": "Har trade journal mein — wajah, entry, stop, target",
+        "pass": true,
+        "detail": "symbol/simt/timeframe/entry/stop/target darj",
+        "hard": false,
+        "traders": [
+         "Marty Schwartz",
+         "Linda Raschke",
+         "Mark Minervini"
+        ]
+       }
+      ],
+      "passed": 9,
+      "total": 9,
+      "hard_fails": [],
+      "allowed": true
+     }
     }
    ]
   }

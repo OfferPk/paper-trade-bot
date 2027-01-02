@@ -1,51 +1,584 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T21:23:50.988863+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.598750+05:00",
  "exposure": {
   "khuli_trade": 2,
+  "khuli_per_ledger_kul": 3,
   "side_wise": {
    "long": {
     "khuli": 2,
     "margin_kul": 200.0,
-    "notional_kul": 1000.0
+    "notional_kul": 1000.0,
+    "margin_hissa_pct": 100.0,
+    "notional_hissa_pct": 100.0,
+    "sab_stop_net_nuqsan_andaza": -17.392167
    },
    "short": {
     "khuli": 0,
     "margin_kul": 0,
-    "notional_kul": 0
+    "notional_kul": 0,
+    "margin_hissa_pct": 0.0,
+    "notional_hissa_pct": 0.0,
+    "sab_stop_net_nuqsan_andaza": null
    },
    "maloom_nahi": {
     "khuli": 0,
     "margin_kul": 0,
-    "notional_kul": 0
+    "notional_kul": 0,
+    "margin_hissa_pct": 0.0,
+    "notional_hissa_pct": 0.0,
+    "sab_stop_net_nuqsan_andaza": null
    }
   },
   "margin_exposure_kul": 200.0,
   "notional_exposure_kul": 1000.0,
+  "ek_simt": true,
+  "ghalib_simt": "long",
+  "ghalib_margin_hissa_pct": 100.0,
+  "sab_stop_net_nuqsan_andaza": -17.392167,
+  "cross_ledger_unique": {
+   "khuli": 2,
+   "margin_kul": 200.0,
+   "notional_kul": 1000.0,
+   "side_wise": {
+    "long": {
+     "khuli": 2,
+     "margin_kul": 200.0,
+     "notional_kul": 1000.0,
+     "margin_hissa_pct": 100.0,
+     "notional_hissa_pct": 100.0,
+     "sab_stop_net_nuqsan_andaza": -17.392167
+    },
+    "short": {
+     "khuli": 0,
+     "margin_kul": 0,
+     "notional_kul": 0,
+     "margin_hissa_pct": 0.0,
+     "notional_hissa_pct": 0.0,
+     "sab_stop_net_nuqsan_andaza": null
+    },
+    "maloom_nahi": {
+     "khuli": 0,
+     "margin_kul": 0,
+     "notional_kul": 0,
+     "margin_hissa_pct": 0.0,
+     "notional_hissa_pct": 0.0,
+     "sab_stop_net_nuqsan_andaza": null
+    }
+   },
+   "ghalib_simt": "long",
+   "ghalib_margin_hissa_pct": 100.0,
+   "ek_simt": true,
+   "sab_stop_gross_nuqsan_andaza": 15.967191,
+   "sab_stop_kharch_andaza": 1.424976,
+   "sab_stop_net_nuqsan_andaza": -17.392167,
+   "stop_data_maloom_nahi": 0
+  },
+  "per_ledger": {
+   "cohort_60m": {
+    "khuli": 1,
+    "margin_kul": 100.0,
+    "notional_kul": 500.0,
+    "side_wise": {
+     "long": {
+      "khuli": 1,
+      "margin_kul": 100.0,
+      "notional_kul": 500.0,
+      "margin_hissa_pct": 100.0,
+      "notional_hissa_pct": 100.0,
+      "sab_stop_net_nuqsan_andaza": -10.278074
+     },
+     "short": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     },
+     "maloom_nahi": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     }
+    },
+    "ghalib_simt": "long",
+    "ghalib_margin_hissa_pct": 100.0,
+    "ek_simt": false,
+    "sab_stop_gross_nuqsan_andaza": 9.565586,
+    "sab_stop_kharch_andaza": 0.712488,
+    "sab_stop_net_nuqsan_andaza": -10.278074,
+    "stop_data_maloom_nahi": 0
+   },
+   "daily_10_to_100": {
+    "khuli": 1,
+    "margin_kul": 10.0,
+    "notional_kul": 200.0,
+    "side_wise": {
+     "long": {
+      "khuli": 1,
+      "margin_kul": 10.0,
+      "notional_kul": 200.0,
+      "margin_hissa_pct": 100.0,
+      "notional_hissa_pct": 100.0,
+      "sab_stop_net_nuqsan_andaza": -4.111754
+     },
+     "short": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     },
+     "maloom_nahi": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     }
+    },
+    "ghalib_simt": "long",
+    "ghalib_margin_hissa_pct": 100.0,
+    "ek_simt": false,
+    "sab_stop_gross_nuqsan_andaza": 3.826235,
+    "sab_stop_kharch_andaza": 0.285519,
+    "sab_stop_net_nuqsan_andaza": -4.111754,
+    "stop_data_maloom_nahi": 0
+   },
+   "danger_skills": {
+    "khuli": 1,
+    "margin_kul": 100.0,
+    "notional_kul": 500.0,
+    "side_wise": {
+     "long": {
+      "khuli": 1,
+      "margin_kul": 100.0,
+      "notional_kul": 500.0,
+      "margin_hissa_pct": 100.0,
+      "notional_hissa_pct": 100.0,
+      "sab_stop_net_nuqsan_andaza": -7.114093
+     },
+     "short": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     },
+     "maloom_nahi": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     }
+    },
+    "ghalib_simt": "long",
+    "ghalib_margin_hissa_pct": 100.0,
+    "ek_simt": false,
+    "sab_stop_gross_nuqsan_andaza": 6.401605,
+    "sab_stop_kharch_andaza": 0.712488,
+    "sab_stop_net_nuqsan_andaza": -7.114093,
+    "stop_data_maloom_nahi": 0
+   }
+  },
+  "daily_mirror": [
+   {
+    "symbol": "HYPEUSDT",
+    "source": "daily_10_to_100",
+    "ledger": "daily_10_to_100",
+    "direction": "long",
+    "timeframe_minutes": 60,
+    "entry": 69.38,
+    "stop": 68.05267922808125,
+    "target": 72.0346415438375,
+    "margin": 10.0,
+    "leverage": 20.0,
+    "notional": 200.0,
+    "opened_at": "2027-01-02T21:01:17.201802+05:00",
+    "mirror": true,
+    "mirror_of": "cohort_60m",
+    "daily_day": "2027-01-02",
+    "stop_faasla_pct": 1.9131,
+    "stop_gross_nuqsan_andaza": 3.826235,
+    "fee_andaza": 0.2,
+    "slippage_andaza": 0.08,
+    "funding_accrual_andaza": 0.005519,
+    "funding_basis": "0.01%/8h_assumption",
+    "kharch_andaza": 0.285519,
+    "sab_stop_net_nuqsan_andaza": -4.111754,
+    "mark_price_snapshot": null,
+    "mark_at_pkt": null,
+    "unrealized_gross_snapshot": null,
+    "unrealized_r_snapshot": null,
+    "estimate": true
+   }
+  ],
   "ek_coin_dohrana": {},
   "khuli_tafseel": [
    {
     "symbol": "HYPEUSDT",
     "source": "cohort_60m",
+    "ledger": "cohort_60m",
     "direction": "long",
     "timeframe_minutes": 60,
+    "entry": 69.38,
+    "stop": 68.05267922808125,
+    "target": 72.0346415438375,
     "margin": 100.0,
     "leverage": 5.0,
     "notional": 500.0,
-    "opened_at": "2027-01-02T21:01:17.201802+05:00"
+    "opened_at": "2027-01-02T21:01:17.201802+05:00",
+    "mirror": false,
+    "mirror_of": null,
+    "daily_day": null,
+    "stop_faasla_pct": 1.9131,
+    "stop_gross_nuqsan_andaza": 9.565586,
+    "fee_andaza": 0.5,
+    "slippage_andaza": 0.2,
+    "funding_accrual_andaza": 0.012488,
+    "funding_basis": "0.01%/8h_assumption",
+    "kharch_andaza": 0.712488,
+    "sab_stop_net_nuqsan_andaza": -10.278074,
+    "mark_price_snapshot": 70.06,
+    "mark_at_pkt": "2027-01-02T23:13:42.299358+05:00",
+    "unrealized_gross_snapshot": 4.900548,
+    "unrealized_r_snapshot": 0.5123,
+    "estimate": true
    },
    {
     "symbol": "BTCUSDT",
     "source": "danger_skills",
+    "ledger": "danger_skills",
     "direction": "long",
     "timeframe_minutes": 60,
+    "entry": 46959.41,
+    "stop": 46358.178790212165,
+    "target": 48462.4880244696,
     "margin": 100.0,
     "leverage": 5.0,
     "notional": 500.0,
-    "opened_at": "2027-01-02T21:01:17.201802+05:00"
+    "opened_at": "2027-01-02T21:01:17.201802+05:00",
+    "mirror": false,
+    "mirror_of": null,
+    "daily_day": null,
+    "stop_faasla_pct": 1.2803,
+    "stop_gross_nuqsan_andaza": 6.401605,
+    "fee_andaza": 0.5,
+    "slippage_andaza": 0.2,
+    "funding_accrual_andaza": 0.012488,
+    "funding_basis": "0.01%/8h_assumption",
+    "kharch_andaza": 0.712488,
+    "sab_stop_net_nuqsan_andaza": -7.114093,
+    "mark_price_snapshot": 47431.21,
+    "mark_at_pkt": "2027-01-02T23:13:42.796267+05:00",
+    "unrealized_gross_snapshot": 5.023487,
+    "unrealized_r_snapshot": 0.7847,
+    "estimate": true
+   },
+   {
+    "symbol": "HYPEUSDT",
+    "source": "daily_10_to_100",
+    "ledger": "daily_10_to_100",
+    "direction": "long",
+    "timeframe_minutes": 60,
+    "entry": 69.38,
+    "stop": 68.05267922808125,
+    "target": 72.0346415438375,
+    "margin": 10.0,
+    "leverage": 20.0,
+    "notional": 200.0,
+    "opened_at": "2027-01-02T21:01:17.201802+05:00",
+    "mirror": true,
+    "mirror_of": "cohort_60m",
+    "daily_day": "2027-01-02",
+    "stop_faasla_pct": 1.9131,
+    "stop_gross_nuqsan_andaza": 3.826235,
+    "fee_andaza": 0.2,
+    "slippage_andaza": 0.08,
+    "funding_accrual_andaza": 0.005519,
+    "funding_basis": "0.01%/8h_assumption",
+    "kharch_andaza": 0.285519,
+    "sab_stop_net_nuqsan_andaza": -4.111754,
+    "mark_price_snapshot": null,
+    "mark_at_pkt": null,
+    "unrealized_gross_snapshot": null,
+    "unrealized_r_snapshot": null,
+    "estimate": true
    }
   ],
-  "note": "Ek waqt concurrent khuli, side aur kul margin/notional exposure; sirf log, size/risk qaida nahi badalta."
+  "capture_event_kul": 1,
+  "capture_kharab_satar": 0,
+  "aakhri_capture": {
+   "kind": "exposure_risk_snapshot",
+   "captured_at_pkt": "2027-01-02T23:08:06.154771+05:00",
+   "signature": "cohort_60m:HYPEUSDT:long:2027-01-02T21:01:17.201802+05:00:100.0:500.0|daily_10_to_100:HYPEUSDT:long:2027-01-02T21:01:17.201802+05:00:10.0:200.0|danger_skills:BTCUSDT:long:2027-01-02T21:01:17.201802+05:00:100.0:500.0",
+   "khuli_trade": 2,
+   "margin_exposure_kul": 200.0,
+   "notional_exposure_kul": 1000.0,
+   "ek_simt": true,
+   "ghalib_simt": "long",
+   "ghalib_margin_hissa_pct": 100.0,
+   "sab_stop_net_nuqsan_andaza": -17.392167,
+   "cross_ledger_unique": {
+    "khuli": 2,
+    "margin_kul": 200.0,
+    "notional_kul": 1000.0,
+    "side_wise": {
+     "long": {
+      "khuli": 2,
+      "margin_kul": 200.0,
+      "notional_kul": 1000.0,
+      "margin_hissa_pct": 100.0,
+      "notional_hissa_pct": 100.0,
+      "sab_stop_net_nuqsan_andaza": -17.392167
+     },
+     "short": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     },
+     "maloom_nahi": {
+      "khuli": 0,
+      "margin_kul": 0,
+      "notional_kul": 0,
+      "margin_hissa_pct": 0.0,
+      "notional_hissa_pct": 0.0,
+      "sab_stop_net_nuqsan_andaza": null
+     }
+    },
+    "ghalib_simt": "long",
+    "ghalib_margin_hissa_pct": 100.0,
+    "ek_simt": true,
+    "sab_stop_gross_nuqsan_andaza": 15.967191,
+    "sab_stop_kharch_andaza": 1.424976,
+    "sab_stop_net_nuqsan_andaza": -17.392167,
+    "stop_data_maloom_nahi": 0
+   },
+   "per_ledger": {
+    "cohort_60m": {
+     "khuli": 1,
+     "margin_kul": 100.0,
+     "notional_kul": 500.0,
+     "side_wise": {
+      "long": {
+       "khuli": 1,
+       "margin_kul": 100.0,
+       "notional_kul": 500.0,
+       "margin_hissa_pct": 100.0,
+       "notional_hissa_pct": 100.0,
+       "sab_stop_net_nuqsan_andaza": -10.278074
+      },
+      "short": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      },
+      "maloom_nahi": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      }
+     },
+     "ghalib_simt": "long",
+     "ghalib_margin_hissa_pct": 100.0,
+     "ek_simt": false,
+     "sab_stop_gross_nuqsan_andaza": 9.565586,
+     "sab_stop_kharch_andaza": 0.712488,
+     "sab_stop_net_nuqsan_andaza": -10.278074,
+     "stop_data_maloom_nahi": 0
+    },
+    "daily_10_to_100": {
+     "khuli": 1,
+     "margin_kul": 10.0,
+     "notional_kul": 200.0,
+     "side_wise": {
+      "long": {
+       "khuli": 1,
+       "margin_kul": 10.0,
+       "notional_kul": 200.0,
+       "margin_hissa_pct": 100.0,
+       "notional_hissa_pct": 100.0,
+       "sab_stop_net_nuqsan_andaza": -4.111519
+      },
+      "short": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      },
+      "maloom_nahi": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      }
+     },
+     "ghalib_simt": "long",
+     "ghalib_margin_hissa_pct": 100.0,
+     "ek_simt": false,
+     "sab_stop_gross_nuqsan_andaza": 3.826235,
+     "sab_stop_kharch_andaza": 0.285284,
+     "sab_stop_net_nuqsan_andaza": -4.111519,
+     "stop_data_maloom_nahi": 0
+    },
+    "danger_skills": {
+     "khuli": 1,
+     "margin_kul": 100.0,
+     "notional_kul": 500.0,
+     "side_wise": {
+      "long": {
+       "khuli": 1,
+       "margin_kul": 100.0,
+       "notional_kul": 500.0,
+       "margin_hissa_pct": 100.0,
+       "notional_hissa_pct": 100.0,
+       "sab_stop_net_nuqsan_andaza": -7.114093
+      },
+      "short": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      },
+      "maloom_nahi": {
+       "khuli": 0,
+       "margin_kul": 0,
+       "notional_kul": 0,
+       "margin_hissa_pct": 0.0,
+       "notional_hissa_pct": 0.0,
+       "sab_stop_net_nuqsan_andaza": null
+      }
+     },
+     "ghalib_simt": "long",
+     "ghalib_margin_hissa_pct": 100.0,
+     "ek_simt": false,
+     "sab_stop_gross_nuqsan_andaza": 6.401605,
+     "sab_stop_kharch_andaza": 0.712488,
+     "sab_stop_net_nuqsan_andaza": -7.114093,
+     "stop_data_maloom_nahi": 0
+    }
+   },
+   "khuli_tafseel": [
+    {
+     "symbol": "HYPEUSDT",
+     "source": "cohort_60m",
+     "ledger": "cohort_60m",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "entry": 69.38,
+     "stop": 68.05267922808125,
+     "target": 72.0346415438375,
+     "margin": 100.0,
+     "leverage": 5.0,
+     "notional": 500.0,
+     "opened_at": "2027-01-02T21:01:17.201802+05:00",
+     "mirror": false,
+     "mirror_of": null,
+     "daily_day": null,
+     "stop_faasla_pct": 1.9131,
+     "stop_gross_nuqsan_andaza": 9.565586,
+     "fee_andaza": 0.5,
+     "slippage_andaza": 0.2,
+     "funding_accrual_andaza": 0.012488,
+     "funding_basis": "0.01%/8h_assumption",
+     "kharch_andaza": 0.712488,
+     "sab_stop_net_nuqsan_andaza": -10.278074,
+     "mark_price_snapshot": 69.97,
+     "mark_at_pkt": "2027-01-02T23:07:42.219761+05:00",
+     "unrealized_gross_snapshot": 4.251946,
+     "unrealized_r_snapshot": 0.4445,
+     "estimate": true
+    },
+    {
+     "symbol": "BTCUSDT",
+     "source": "danger_skills",
+     "ledger": "danger_skills",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "entry": 46959.41,
+     "stop": 46358.178790212165,
+     "target": 48462.4880244696,
+     "margin": 100.0,
+     "leverage": 5.0,
+     "notional": 500.0,
+     "opened_at": "2027-01-02T21:01:17.201802+05:00",
+     "mirror": false,
+     "mirror_of": null,
+     "daily_day": null,
+     "stop_faasla_pct": 1.2803,
+     "stop_gross_nuqsan_andaza": 6.401605,
+     "fee_andaza": 0.5,
+     "slippage_andaza": 0.2,
+     "funding_accrual_andaza": 0.012488,
+     "funding_basis": "0.01%/8h_assumption",
+     "kharch_andaza": 0.712488,
+     "sab_stop_net_nuqsan_andaza": -7.114093,
+     "mark_price_snapshot": 47400.0,
+     "mark_at_pkt": "2027-01-02T23:07:43.323060+05:00",
+     "unrealized_gross_snapshot": 4.691179,
+     "unrealized_r_snapshot": 0.7328,
+     "estimate": true
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "source": "daily_10_to_100",
+     "ledger": "daily_10_to_100",
+     "direction": "long",
+     "timeframe_minutes": 60,
+     "entry": 69.38,
+     "stop": 68.05267922808125,
+     "target": 72.0346415438375,
+     "margin": 10.0,
+     "leverage": 20.0,
+     "notional": 200.0,
+     "opened_at": "2027-01-02T21:01:17.201802+05:00",
+     "mirror": true,
+     "mirror_of": "cohort_60m",
+     "daily_day": "2027-01-02",
+     "stop_faasla_pct": 1.9131,
+     "stop_gross_nuqsan_andaza": 3.826235,
+     "fee_andaza": 0.2,
+     "slippage_andaza": 0.08,
+     "funding_accrual_andaza": 0.005284,
+     "funding_basis": "0.01%/8h_assumption",
+     "kharch_andaza": 0.285284,
+     "sab_stop_net_nuqsan_andaza": -4.111519,
+     "mark_price_snapshot": null,
+     "mark_at_pkt": null,
+     "unrealized_gross_snapshot": null,
+     "unrealized_r_snapshot": null,
+     "estimate": true
+    }
+   ],
+   "paper_only": true,
+   "rule_change": "NONE"
+  },
+  "mark_snapshot_at_pkt": "2027-01-02T23:13:41.676169+05:00",
+  "note": "Ek-simt exposure risk: per-ledger aur cross-ledger unique alag; Daily mirror cross mein dobara nahi gina. Sab stop ek saath hit hon to net nuqsan fee+slippage+funding accrual estimate samet hai, asal fill dawa nahi. Extra API call zero; sirf log, size/risk/gate qaida nahi badalta."
  },
  "data_quality": {
   "kharab_record": 0,

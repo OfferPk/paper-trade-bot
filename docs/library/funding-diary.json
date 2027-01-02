@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T21:23:50.988863+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.598750+05:00",
  "funding": {
   "band_trade": 68,
   "khuli_trade": 2,
@@ -76,9 +76,9 @@
     "source": "cohort_60m",
     "direction": "long",
     "entry_funding_rate": null,
-    "umar_ghantay": 0.38,
+    "umar_ghantay": 2.21,
     "notional": 500.0,
-    "running_cost_andaza": 0.00235,
+    "running_cost_andaza": 0.013798,
     "estimate": true,
     "basis": "0.01%/8h_assumption"
    },
@@ -87,9 +87,9 @@
     "source": "danger_skills",
     "direction": "long",
     "entry_funding_rate": null,
-    "umar_ghantay": 0.38,
+    "umar_ghantay": 2.21,
     "notional": 500.0,
-    "running_cost_andaza": 0.00235,
+    "running_cost_andaza": 0.013798,
     "estimate": true,
     "basis": "0.01%/8h_assumption"
    }
@@ -97,8 +97,8 @@
   "accrual": {
    "settlement_event": 0,
    "settlement_cost_kul": 0,
-   "interim_snapshot": 2,
-   "khuli_jama_shuda_cost": 0.00205,
+   "interim_snapshot": 10,
+   "khuli_jama_shuda_cost": 0.024976,
    "khuli_tafseel": [
     {
      "symbol": "HYPEUSDT",
@@ -106,8 +106,8 @@
      "direction": "long",
      "settlement_ginti": 0,
      "settlement_cost_kul": 0,
-     "interim_estimate_aakhri": 0.001025,
-     "jama_shuda_cost": 0.001025,
+     "interim_estimate_aakhri": 0.012488,
+     "jama_shuda_cost": 0.012488,
      "funding_rate": 0.0001,
      "basis": "0.01%/8h_assumption",
      "estimate": true
@@ -118,8 +118,8 @@
      "direction": "long",
      "settlement_ginti": 0,
      "settlement_cost_kul": 0,
-     "interim_estimate_aakhri": 0.001025,
-     "jama_shuda_cost": 0.001025,
+     "interim_estimate_aakhri": 0.012488,
+     "jama_shuda_cost": 0.012488,
      "funding_rate": 0.0001,
      "basis": "0.01%/8h_assumption",
      "estimate": true

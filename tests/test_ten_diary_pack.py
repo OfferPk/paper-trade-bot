@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from paper_trade_bot.ten_diary_pack import (
-    audit_alert, capture_open_funding,
+    audit_alert, capture_exposure_risk, capture_open_funding,
     build_pack, duration_net_report, exposure_report,
     funding_report, missed_slot_report, report_lines,
     write_snapshot)
@@ -109,6 +109,53 @@ class TenDiaryPackTests(unittest.TestCase):
         rep = exposure_report(opened, NOW)
         self.assertEqual(rep["margin_exposure_kul"], 200.0)
         self.assertEqual(rep["side_wise"]["short"]["khuli"], 1)
+
+    def test_exposure_risk_per_cross_ledger_mirror(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.root(tmp)
+            # Daily mirror: cohort HYPE jaisi hi entry, alag ledger.
+            (root / "data" / "daily_target.json").write_text(
+                json.dumps({"days": {"2027-01-02": {
+                    "open_trade": {
+                        **trade(0), "symbol": "HYPEUSDT",
+                        "direction": "long", "entry": 69.38,
+                        "stop": 68.05267922808125,
+                        "target": 72.0346415438375,
+                        "margin": 10.0, "notional": 200.0,
+                        "leverage": 20,
+                        "timeframe_minutes": 60}}}}))
+            opened = [
+                {**trade(0), "_source": "cohort_60m", "_tf": 60,
+                 "symbol": "HYPEUSDT", "direction": "long",
+                 "entry": 69.38, "stop": 68.05267922808125,
+                 "target": 72.0346415438375},
+                {**trade(0), "_source": "danger_skills", "_tf": 60,
+                 "symbol": "BTCUSDT", "direction": "long",
+                 "entry": 46959.41,
+                 "stop": 46358.178790212165,
+                 "target": 48462.4880244696,
+                 "opened_at": None,
+                 "opened_at_pkt": "2027-01-02T09:00:00+05:00"}]
+            rep = exposure_report(opened, NOW, root=root)
+            self.assertEqual(rep["khuli_trade"], 2)
+            self.assertEqual(rep["khuli_per_ledger_kul"], 3)
+            self.assertEqual(rep["margin_exposure_kul"], 200.0)
+            self.assertEqual(rep["notional_exposure_kul"], 1000.0)
+            self.assertTrue(rep["ek_simt"])
+            self.assertEqual(rep["ghalib_margin_hissa_pct"], 100.0)
+            self.assertIn("daily_10_to_100", rep["per_ledger"])
+            self.assertEqual(
+                rep["per_ledger"]["daily_10_to_100"]["margin_kul"],
+                10.0)
+            self.assertTrue(rep["daily_mirror"][0]["mirror"])
+            # Sab stop: gross risk + fee/slippage/funding estimate.
+            self.assertLess(rep["sab_stop_net_nuqsan_andaza"], -17.3)
+            self.assertGreater(
+                rep["sab_stop_net_nuqsan_andaza"], -17.6)
+            r1 = capture_exposure_risk(root, now=NOW)
+            r2 = capture_exposure_risk(root, now=NOW)
+            self.assertEqual(r1["naya_event"], 1)
+            self.assertEqual(r2["naya_event"], 0)  # dedupe
 
     def test_duration_raw_and_unknown(self):
         closed = [{**trade(1), "_source": "x"},

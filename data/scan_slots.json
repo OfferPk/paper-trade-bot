@@ -955,6 +955,42 @@
    "slot_start_pkt": "2027-01-02T21:00:00+05:00",
    "status": "completed"
   },
+  "cohort-scan:2027-01-02T21:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:31:17.185246+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-02T21:31:28.739517+05:00",
+   "paper_only": true,
+   "pid": 226408,
+   "slot_start_pkt": "2027-01-02T21:30:00+05:00",
+   "status": "completed"
+  },
+  "cohort-scan:2027-01-02T22:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:01:17.462508+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-02T22:01:30.022944+05:00",
+   "paper_only": true,
+   "pid": 237888,
+   "slot_start_pkt": "2027-01-02T22:00:00+05:00",
+   "status": "completed"
+  },
+  "cohort-scan:2027-01-02T22:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:31:17.145219+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-02T22:31:30.032985+05:00",
+   "paper_only": true,
+   "pid": 242829,
+   "slot_start_pkt": "2027-01-02T22:30:00+05:00",
+   "status": "completed"
+  },
+  "cohort-scan:2027-01-02T23:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T23:01:10.249800+05:00",
+   "command": "cohort-scan",
+   "finished_at_pkt": "2027-01-02T23:01:31.770883+05:00",
+   "paper_only": true,
+   "pid": 2062,
+   "slot_start_pkt": "2027-01-02T23:00:00+05:00",
+   "status": "completed"
+  },
   "scalp-scan:2026-12-31T15:40:00+05:00": {
    "claimed_at_pkt": "2026-12-31T15:40:57.462502+05:00",
    "command": "scalp-scan",
@@ -6759,7 +6795,205 @@
    "pid": 217655,
    "slot_start_pkt": "2027-01-02T21:20:00+05:00",
    "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:25:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:25:17.153582+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:25:23.372010+05:00",
+   "paper_only": true,
+   "pid": 223780,
+   "slot_start_pkt": "2027-01-02T21:25:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:30:17.988733+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:30:27.159023+05:00",
+   "paper_only": true,
+   "pid": 226219,
+   "slot_start_pkt": "2027-01-02T21:30:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:35:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:35:17.133415+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:35:25.700997+05:00",
+   "paper_only": true,
+   "pid": 227162,
+   "slot_start_pkt": "2027-01-02T21:35:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:40:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:40:18.531894+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:40:27.233319+05:00",
+   "paper_only": true,
+   "pid": 229212,
+   "slot_start_pkt": "2027-01-02T21:40:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:45:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:45:17.157392+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:45:23.959252+05:00",
+   "paper_only": true,
+   "pid": 234520,
+   "slot_start_pkt": "2027-01-02T21:45:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:50:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:50:17.239631+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:50:31.881785+05:00",
+   "paper_only": true,
+   "pid": 235784,
+   "slot_start_pkt": "2027-01-02T21:50:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T21:55:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T21:55:17.177128+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T21:55:27.162167+05:00",
+   "paper_only": true,
+   "pid": 236607,
+   "slot_start_pkt": "2027-01-02T21:55:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:00:17.241335+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:00:24.980735+05:00",
+   "paper_only": true,
+   "pid": 237611,
+   "slot_start_pkt": "2027-01-02T22:00:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:05:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:05:17.128180+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:05:27.339146+05:00",
+   "paper_only": true,
+   "pid": 238769,
+   "slot_start_pkt": "2027-01-02T22:05:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:10:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:10:17.171342+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:10:24.732366+05:00",
+   "paper_only": true,
+   "pid": 239681,
+   "slot_start_pkt": "2027-01-02T22:10:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:15:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:15:17.183746+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:15:29.714334+05:00",
+   "paper_only": true,
+   "pid": 240504,
+   "slot_start_pkt": "2027-01-02T22:15:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:20:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:20:17.107941+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:20:23.607112+05:00",
+   "paper_only": true,
+   "pid": 241205,
+   "slot_start_pkt": "2027-01-02T22:20:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:25:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:25:17.089600+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:25:24.037732+05:00",
+   "paper_only": true,
+   "pid": 241949,
+   "slot_start_pkt": "2027-01-02T22:25:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:30:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:30:17.471172+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:30:24.461063+05:00",
+   "paper_only": true,
+   "pid": 242681,
+   "slot_start_pkt": "2027-01-02T22:30:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:35:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:35:17.156086+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:35:26.604825+05:00",
+   "paper_only": true,
+   "pid": 243623,
+   "slot_start_pkt": "2027-01-02T22:35:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:40:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:40:17.122223+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:40:38.426456+05:00",
+   "paper_only": true,
+   "pid": 245165,
+   "slot_start_pkt": "2027-01-02T22:40:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:45:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:45:18.384205+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:45:31.590507+05:00",
+   "paper_only": true,
+   "pid": 247788,
+   "slot_start_pkt": "2027-01-02T22:45:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:50:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:50:18.240564+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:50:30.042232+05:00",
+   "paper_only": true,
+   "pid": 251294,
+   "slot_start_pkt": "2027-01-02T22:50:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T22:55:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T22:55:17.101149+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T22:55:57.142844+05:00",
+   "paper_only": true,
+   "pid": 253761,
+   "slot_start_pkt": "2027-01-02T22:55:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T23:00:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T23:00:10.184059+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T23:00:43.711271+05:00",
+   "paper_only": true,
+   "pid": 1794,
+   "slot_start_pkt": "2027-01-02T23:00:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T23:05:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T23:05:10.205354+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T23:05:29.759012+05:00",
+   "paper_only": true,
+   "pid": 3668,
+   "slot_start_pkt": "2027-01-02T23:05:00+05:00",
+   "status": "completed"
+  },
+  "scalp-scan:2027-01-02T23:10:00+05:00": {
+   "claimed_at_pkt": "2027-01-02T23:10:10.280675+05:00",
+   "command": "scalp-scan",
+   "finished_at_pkt": "2027-01-02T23:10:22.324646+05:00",
+   "paper_only": true,
+   "pid": 5128,
+   "slot_start_pkt": "2027-01-02T23:10:00+05:00",
+   "status": "completed"
   }
  },
- "updated_at_pkt": "2027-01-02T21:20:30.354287+05:00"
+ "updated_at_pkt": "2027-01-02T23:10:22.324646+05:00"
 }
