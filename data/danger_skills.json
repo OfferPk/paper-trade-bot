@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "scans": 163,
+ "scans": 165,
  "candidates": 15,
  "open_trade": null,
  "closed_trades": [
@@ -99,8 +99,8 @@
   }
  ],
  "last_scan": {
-  "at_pkt": "2027-01-02T15:01:23.023583+05:00",
-  "timeframe_minutes": 60,
+  "at_pkt": "2027-01-02T16:01:26.629315+05:00",
+  "timeframe_minutes": 15,
   "found": []
  }
 }

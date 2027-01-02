@@ -168,6 +168,14 @@ def _volume_baseline_record(event, execute=False):
     except Exception: pass
     return event
 
+def _gate_vector_record(event, execute=False):
+    if not execute or not event: return None
+    try:
+        from .gate_vector_capture import record_event
+        record_event(event)
+    except Exception: pass
+    return event
+
 
 def _load_config(path: str | None) -> dict:
     cfg_path = Path(path) if path else REPO_ROOT / "config.json"
@@ -1764,6 +1772,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
             entry_override=float(live["price"])))
         # 6 diary pack (Chief 2027-01-02): sirf record, qaida
         # nahi badalta. Execute par hi log, dedupe slot par.
+        cands = None
         try:
             cands = candidate_diagnostics(
                 candles, indicators, i, tf, config,
@@ -1832,6 +1841,18 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
                 symbol=symbol, timeframe_minutes=tf,
                 candle_open_time_ms=candles[-1].get("open_time_ms"),
                 indicator=indicators[i], signal_hui=bool(sig)),
+                execute=bool(args.execute))
+        except Exception: pass
+        # Tamam-gates vector (Gemini HAAN 2027-01-02 16:01):
+        # candidate_diagnostics reuse, extra API call nahi,
+        # missing/NaN alag, live short-circuit qaida wohi.
+        try:
+            from .gate_vector_capture import build_event as _gv_build
+            _gate_vector_record(_gv_build(
+                symbol=symbol, timeframe_minutes=tf,
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                candidates=cands, indicator=indicators[i],
+                signal_hui=bool(sig)),
                 execute=bool(args.execute))
         except Exception: pass
         if sig:
@@ -2389,6 +2410,14 @@ def cmd_volume_baseline_audit(args) -> int:
     return 0
 
 
+def cmd_gate_vector_capture(args) -> int:
+    from .gate_vector_capture import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report): print(line)
+    print("Snapshot: docs/library/gate-vector-capture.json")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2727,6 +2756,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_vb = sub.add_parser("volume-baseline-audit",
         help="rvol denominator baseline/window aggregated audit (sirf log, gate nahi badalta)")
     p_vb.set_defaults(func=cmd_volume_baseline_audit)
+    p_gv = sub.add_parser("gate-vector-capture",
+        help="tamam gates pass/fail/missing vector aggregated (sirf saboot, qaida nahi badalta)")
+    p_gv.set_defaults(func=cmd_gate_vector_capture)
     return parser
 
 
