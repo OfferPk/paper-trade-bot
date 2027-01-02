@@ -1,8 +1,8 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-02T14:12:57.595388+05:00",
- "current_hour_pkt": "2027-01-02T14:00:00+05:00",
+ "updated_at_pkt": "2027-01-02T15:11:54.205177+05:00",
+ "current_hour_pkt": "2027-01-02T15:00:00+05:00",
  "is_ghantay": {
   "kul_signal": 0,
   "long": 0,
@@ -28,15 +28,15 @@
   "balance_label": "data_nahi"
  },
  "pichlay_24_ghantay": {
-  "kul_signal": 43,
+  "kul_signal": 41,
   "long": 0,
   "short": 1,
-  "maloom_nahi": 42,
+  "maloom_nahi": 40,
   "long_pct": 0.0,
   "short_pct": 100.0,
   "farq_long_minus_short": -1,
   "khulay_signal": 1,
-  "rukay_signal": 42,
+  "rukay_signal": 40,
   "balance_label": "kam_sample"
  },
  "kul": {
@@ -52,18 +52,6 @@
   "balance_label": "mutawazan"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-31T15:00:00+05:00": {
-   "kul_signal": 0,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 0,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 0,
-   "balance_label": "data_nahi"
-  },
   "2026-12-31T16:00:00+05:00": {
    "kul_signal": 14,
    "long": 0,
@@ -617,6 +605,18 @@
    "balance_label": "data_nahi"
   },
   "2027-01-02T14:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-02T15:00:00+05:00": {
    "kul_signal": 0,
    "long": 0,
    "short": 0,

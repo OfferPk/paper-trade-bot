@@ -4474,6 +4474,26 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-02T14:31:23.318886+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T15:01:23.023583+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
   }
  ]
 }

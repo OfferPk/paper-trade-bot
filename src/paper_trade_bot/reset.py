@@ -307,12 +307,28 @@ def _indicators(candles: list[dict]):
             rsi = 100.0 if avg_loss == 0 else \
                 100.0 - 100.0 / (1.0 + avg_gain / avg_loss)
         vol_ratio = None
+        baseline = list(volumes)
+        baseline_mean = (sum(baseline) / len(baseline)
+                         if baseline else None)
         if len(volumes) == 20 and sum(volumes) > 0:
             vol_ratio = float(c["volume"]) / (sum(volumes) / 20.0)
         volumes.append(float(c["volume"]))
+        _sorted = sorted(baseline)
+        _median = ((_sorted[9] + _sorted[10]) / 2.0
+                   if len(_sorted) == 20 else None)
         out.append({"ema20": ema[20], "ema50": ema[50],
                     "ema200": ema[200], "atr": atr, "rsi": rsi,
-                    "volume_ratio": vol_ratio})
+                    "volume_ratio": vol_ratio,
+                    # Rvol denominator audit (2027-01-02): sirf
+                    # record, gate hisaab bilkul wohi purana.
+                    "volume_current": float(c["volume"]),
+                    "volume_baseline": baseline_mean,
+                    "volume_baseline_window": len(baseline),
+                    "volume_baseline_median": _median,
+                    "volume_baseline_max": (max(baseline)
+                                            if baseline else None),
+                    "volume_baseline_zero": sum(
+                        1 for v in baseline if v <= 0)})
         prev_close = close
     return out
 
@@ -529,6 +545,12 @@ def candidate_diagnostics(candles, indicators, i,
             "failed_gates": failed,
             "failed_labels": [GATE_LABELS[g] for g in failed],
             "volume_ratio": round(ind["volume_ratio"], 3),
+            "volume_current": ind.get("volume_current"),
+            "volume_baseline": ind.get("volume_baseline"),
+            "volume_baseline_window": ind.get(
+                "volume_baseline_window"),
+            "volume_baseline_median": ind.get(
+                "volume_baseline_median"),
             "volume_hadd": vol_min,
             "volume_faasa": round(vol_min - ind["volume_ratio"], 3),
             "rsi": round(rsi, 2),

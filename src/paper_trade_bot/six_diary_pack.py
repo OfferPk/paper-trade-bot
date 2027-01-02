@@ -92,13 +92,47 @@ def events_path(root=None) -> Path:
     return base / "data" / "six_diary_events.jsonl"
 
 
+def _enrich_diary_event(event: dict) -> dict:
+    """Claude CFO 2027-01-02 15:05: har candidate par ek diary_key
+    (coin|timeframe|side|signal_bar_close_at) + failed_gate_count,
+    taake tamam diaries ek hi signal ko ek hi key se ginain.
+    Sirf logging hai; signal/entry qaida nahi badalta."""
+    ev = dict(event)
+    bar_close = ev.get("signal_bar_close_at") or ev.get("slot_pkt")
+    tf = ev.get("timeframe_minutes")
+    cands = []
+    for cand in ev.get("candidates") or []:
+        if not isinstance(cand, dict):
+            cands.append(cand)
+            continue
+        c = dict(cand)
+        gates = list(c.get("failed_gates") or [])
+        c["diary_key"] = "|".join([
+            str(ev.get("symbol") or "").upper(),
+            f"{tf}m" if tf is not None else "",
+            str(c.get("direction") or "").lower(),
+            str(bar_close or "")])
+        c["failed_gate_count"] = len(gates)
+        c["is_near_miss"] = len(gates) == 1
+        c["blocking_gate"] = gates[0] if len(gates) == 1 else None
+        cands.append(c)
+    if cands:
+        ev["candidates"] = cands
+    return ev
+
+
 def record_scan_event(event: dict, root=None) -> bool:
-    """Best-effort append; fail ho to scan nahi rukta."""
+    """Best-effort append; fail ho to scan nahi rukta.
+
+    Wohi slot+coin+timeframe dobara likha jaye to read_events
+    dedupe karke ek hi record deta hai (ek bar_close, coin,
+    timeframe, side = ek record ginti mein)."""
     try:
         path = events_path(root)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+            fh.write(json.dumps(_enrich_diary_event(event),
+                                ensure_ascii=False) + "\n")
         return True
     except OSError:
         return False
