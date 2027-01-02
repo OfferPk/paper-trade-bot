@@ -1,16 +1,16 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-02T18:23:23.158534+05:00",
+ "updated_at_pkt": "2027-01-02T19:18:52.753406+05:00",
  "regime_tareef": "girti_market: 70%+ coins neechay aur median 4-candle harkat -0.30% ya zyada neechay; kamzor: 60%+ neechay ya median -0.15% neechay; barhti/mazboot is ka ulta; warna mili_juli. Sirf label hai, qaida nahi.",
- "kul_candidate_snapshot": 4,
- "kul_entry_snapshot": 0,
+ "kul_candidate_snapshot": 5,
+ "kul_entry_snapshot": 1,
  "candidate_regime_wise": {
   "girti_market": 0,
   "kamzor": 4,
   "mili_juli": 0,
   "mazboot": 0,
-  "barhti_market": 0,
+  "barhti_market": 1,
   "data_nahi": 0
  },
  "entry_regime_wise": {
@@ -18,13 +18,15 @@
   "kamzor": 0,
   "mili_juli": 0,
   "mazboot": 0,
-  "barhti_market": 0,
+  "barhti_market": 1,
   "data_nahi": 0
  },
  "candidate_skill_wise": {
-  "falling_market_short": 4
+  "falling_market_short": 5
  },
- "entry_skill_wise": {},
+ "entry_skill_wise": {
+  "falling_market_short": 1
+ },
  "band_trade_outcome_regime_wise": {
   "girti_market": {
    "band": 0,
@@ -88,12 +90,156 @@
   }
  },
  "band_trade_outcome_skill_wise": {},
+ "candidate_alignment_wise": {
+  "breadth_ke_saath": 4,
+  "counter_breadth": 1
+ },
+ "entry_alignment_wise": {
+  "counter_breadth": 1
+ },
+ "band_trade_outcome_alignment_wise": {
+  "counter_breadth": {
+   "band": 0,
+   "win": 0,
+   "lose": 0,
+   "win_ratio_pct": null,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "sample_halat": "data_nahi"
+  },
+  "breadth_ke_saath": {
+   "band": 0,
+   "win": 0,
+   "lose": 0,
+   "win_ratio_pct": null,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "sample_halat": "data_nahi"
+  },
+  "mili_juli_breadth": {
+   "band": 0,
+   "win": 0,
+   "lose": 0,
+   "win_ratio_pct": null,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "sample_halat": "data_nahi"
+  },
+  "breadth_data_nahi": {
+   "band": 0,
+   "win": 0,
+   "lose": 0,
+   "win_ratio_pct": null,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "sample_halat": "data_nahi"
+  }
+ },
  "snapshot_walay_band_trade": 0,
  "bina_snapshot_band_trade": 3,
- "khuli_trade": null,
+ "khuli_trade": {
+  "symbol": "XRPUSDT",
+  "skill": "falling_market_short",
+  "direction": "short",
+  "opened_at_pkt": "2027-01-02T19:01:17.105471+05:00",
+  "entry_snapshot_hai": true,
+  "breadth_alignment": "counter_breadth",
+  "counter_breadth": true,
+  "counter_breadth_wajah": "short entry, breadth oopar 100.0% neechay 0.0% regime barhti_market"
+ },
  "saboot_halat": "abhi_sample_kam_saboot_nahi",
  "saboot_note": "Girti market mein skill kaam karti hai, ye dawa tab jab girti_market regime mein kam az kam 20 band trade hon; is se pehle sirf ishara hai, qaida nahi badalna.",
  "aakhri_snapshot": [
+  {
+   "dedupe_key": "8419daeee9330f3367220086",
+   "kind": "entry",
+   "at_pkt": "2027-01-02T19:01:17.105471+05:00",
+   "symbol": "XRPUSDT",
+   "skill": "falling_market_short",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "entry": 0.7202,
+   "opened_at_pkt": "2027-01-02T19:01:17.105471+05:00",
+   "regime": "barhti_market",
+   "girti_market": false,
+   "breadth": {
+    "at_pkt": "2027-01-02T19:01:17.105471+05:00",
+    "timeframe_minutes": 15,
+    "signal_candle_close_at_pkt": "2027-01-02T18:45:00+05:00",
+    "coins": 10,
+    "data_kam_coins": 0,
+    "lookback_candles": 4,
+    "neechay_coins": 0,
+    "oopar_coins": 10,
+    "barabar_coins": 0,
+    "neechay_pct": 0.0,
+    "oopar_pct": 100.0,
+    "advancers_decliners_ratio": null,
+    "median_harkat_4candle_pct": 0.3256,
+    "ausat_harkat_4candle_pct": 0.377,
+    "median_harkat_24candle_pct": 0.5011,
+    "dispersion_pct": 0.2905,
+    "btc_harkat_4candle_pct": 0.2069,
+    "btc_harkat_24candle_pct": 0.5146,
+    "sma50_se_neechay_pct": 50.0,
+    "nayi_low20_pct": 0.0,
+    "sab_se_kamzor_coin": "NEARUSDT",
+    "sab_se_kamzor_harkat_pct": 0.0244,
+    "sab_se_mazboot_coin": "CRVUSDT",
+    "sab_se_mazboot_harkat_pct": 1.1475,
+    "regime": "barhti_market",
+    "girti_market": false,
+    "paper_only": true
+   },
+   "paper_only": true
+  },
+  {
+   "dedupe_key": "3c3d6db7f846848952aeb004",
+   "kind": "candidate",
+   "at_pkt": "2027-01-02T19:01:17.105471+05:00",
+   "symbol": "XRPUSDT",
+   "skill": "falling_market_short",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "entry": 0.7202,
+   "opened_at_pkt": null,
+   "regime": "barhti_market",
+   "girti_market": false,
+   "breadth": {
+    "at_pkt": "2027-01-02T19:01:17.105471+05:00",
+    "timeframe_minutes": 15,
+    "signal_candle_close_at_pkt": "2027-01-02T18:45:00+05:00",
+    "coins": 10,
+    "data_kam_coins": 0,
+    "lookback_candles": 4,
+    "neechay_coins": 0,
+    "oopar_coins": 10,
+    "barabar_coins": 0,
+    "neechay_pct": 0.0,
+    "oopar_pct": 100.0,
+    "advancers_decliners_ratio": null,
+    "median_harkat_4candle_pct": 0.3256,
+    "ausat_harkat_4candle_pct": 0.377,
+    "median_harkat_24candle_pct": 0.5011,
+    "dispersion_pct": 0.2905,
+    "btc_harkat_4candle_pct": 0.2069,
+    "btc_harkat_24candle_pct": 0.5146,
+    "sma50_se_neechay_pct": 50.0,
+    "nayi_low20_pct": 0.0,
+    "sab_se_kamzor_coin": "NEARUSDT",
+    "sab_se_kamzor_harkat_pct": 0.0244,
+    "sab_se_mazboot_coin": "CRVUSDT",
+    "sab_se_mazboot_harkat_pct": 1.1475,
+    "regime": "barhti_market",
+    "girti_market": false,
+    "paper_only": true
+   },
+   "paper_only": true
+  },
   {
    "dedupe_key": "7da105bead6ee97850476e7d",
    "kind": "candidate",
@@ -267,5 +413,5 @@
    "paper_only": true
   }
  ],
- "kul_events": 4
+ "kul_events": 6
 }

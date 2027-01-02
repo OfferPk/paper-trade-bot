@@ -94,6 +94,72 @@ class SlippageDiaryTests(unittest.TestCase):
         self.assertIn("Slippage diary", lines[0])
         self.assertIn("signal 1", lines[1])
 
+    def test_exit_stop_target_time_overshoot_alag(self):
+        base = {"symbol": "XRPUSDT", "direction": "short",
+                "timeframe_minutes": 15, "entry": 100.0,
+                "stop": 101.0, "target": 98.0, "margin": 100.0,
+                "leverage": 5.0, "notional": 500.0,
+                "opened_at_pkt": NOW.isoformat(),
+                "exit_at": NOW.isoformat(), "gross_pnl": -5.0,
+                "costs": 0.7, "pnl": -5.7, "outcome": "lose"}
+        stop = sd.build_exit_event(
+            "danger_falling_market_short",
+            {**base, "exit": 101.0, "exit_reason": "stop"},
+            live={"price": 101.101,
+                  "fetched_at_pkt": NOW.isoformat(),
+                  "source": "mexc"}, now=NOW)
+        self.assertEqual(stop["adverse_bps"], 10.0)
+        self.assertEqual(stop["stop_overshoot_bps"], 10.0)
+        self.assertIsNone(stop["target_overshoot_bps"])
+        self.assertLess(stop["hypothetical_net_if_live_usdt"],
+                        stop["net_pnl"])
+        target = sd.build_exit_event(
+            "danger_falling_market_short",
+            {**base, "exit": 98.0, "exit_reason": "target",
+             "pnl": 9.3, "outcome": "win"},
+            live={"price": 97.902,
+                  "fetched_at_pkt": NOW.isoformat()}, now=NOW)
+        self.assertEqual(target["target_overshoot_bps"], 10.0)
+        self.assertFalse(target["target_overshoot_counted_as_profit"])
+        self.assertEqual(target["net_pnl"], 9.3)  # asal net wohi
+        time_exit = sd.build_exit_event(
+            "cohort_15m",
+            {**base, "direction": "long", "exit": 100.0,
+             "exit_reason": "time_stop"},
+            live={"price": 99.9,
+                  "fetched_at_pkt": NOW.isoformat()}, now=NOW)
+        self.assertEqual(time_exit["exit_reason_group"], "time_exit")
+        self.assertEqual(time_exit["adverse_bps"], 10.0)
+        missing = sd.build_exit_event(
+            "scalp_50x", {**base, "exit": 101.0,
+                          "exit_reason": "stop"},
+            live=None, now=NOW)
+        self.assertEqual(missing["live_status"],
+                         "missing_no_extra_api_call")
+        self.assertIsNone(missing["adverse_bps"])
+
+    def test_exit_record_entry_ginti_mein_nahi(self):
+        closed = {"symbol": "BTCUSDT", "direction": "long",
+                  "timeframe_minutes": 15, "entry": 100.0,
+                  "exit": 99.0, "exit_reason": "stop",
+                  "opened_at_pkt": NOW.isoformat(),
+                  "exit_at": NOW.isoformat(), "pnl": -5.7,
+                  "notional": 500.0, "outcome": "lose"}
+        live = {"price": 98.901,
+                "fetched_at_pkt": NOW.isoformat()}
+        self.assertIsNotNone(sd.record_exit(
+            "cohort_15m", closed, live=live, now=NOW))
+        self.assertIsNone(sd.record_exit(
+            "cohort_15m", closed, live=live, now=NOW))
+        diary = sd.build_diary(now=NOW)
+        self.assertEqual(diary["kul"]["signal"], 0)
+        self.assertEqual(diary["exit_phislan"]["kul"]["exit"], 1)
+        self.assertEqual(
+            diary["exit_phislan"]["reason_wise"]["stop"]
+            ["ausat_stop_overshoot_bps"], 10.0)
+        self.assertIn("exit phislan",
+                      "\n".join(sd.report_lines(diary)))
+
     def test_kharab_satar_skip(self):
         self.events.write_text(
             "yeh json nahi\n"

@@ -1,9 +1,9 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T18:25:54.127222+05:00",
+ "updated_at_pkt": "2027-01-02T19:20:49.997597+05:00",
  "funding": {
   "band_trade": 67,
-  "khuli_trade": 0,
+  "khuli_trade": 1,
   "funding_record_wali": 0,
   "entry_funding_rate": {
    "ginti": 0,
@@ -70,7 +70,19 @@
     "warning": null
    }
   },
-  "khuli_running_cost": [],
+  "khuli_running_cost": [
+   {
+    "symbol": "XRPUSDT",
+    "source": "danger_skills",
+    "direction": "short",
+    "entry_funding_rate": null,
+    "umar_ghantay": 0.33,
+    "notional": 500.0,
+    "running_cost_andaza": 0.002036,
+    "estimate": true,
+    "basis": "0.01%/8h_assumption"
+   }
+  ],
   "halat": "sample_chhota_saboot_nahi",
   "note": "Entry funding rate record se hi; na ho to maloom_nahi. Khuli trade running cost sirf estimate flag ke saath andaza hai, asal fee dawa nahi. Bucket natija baray sample baad."
  },
@@ -90,6 +102,6 @@
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00"
  }
 }

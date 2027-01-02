@@ -34,3 +34,21 @@ Ye sirf jaanch/report hai. Koi gate, volume>=3, 120-second hadd,
 entry, exit ya sizing nahi badalta. Recording fail ho jaye to
 scan kabhi nahi rukta. Sirf farzi paisa; asal paisa, login ya
 order kabhi nahi.
+
+## Exit trigger-vs-live phislan (2027-01-02 19:01, Gemini HAAN)
+
+Entry diary ke saath hi merge hai, alag diary nahi. Cohort, daily,
+sympathy, danger, scalp leverage aur wallet exit par trigger qeemat
+(stop/target/time-exit/liquidation), usi scan mein pehle se aayi
+live ticker qeemat, farq bps, adverse/favourable, asal gross/costs/
+net (kharch ke baad) aur shadow live delta log hota hai. Extra API
+call nahi: live qeemat scan mein pehle se na aayi ho to
+`missing_no_extra_api_call` alag gina jata hai, andaza nahi.
+
+Stop overshoot aur target overshoot hamesha alag hain. Target ke
+oopar favourable harkat asal munafa nahi gini jati
+(`target_overshoot_counted_as_profit=false`); hypothetical live net
+sirf shadow saboot hai, band pnl kabhi nahi badalta. Aggregated
+summary reason/source/timeframe/direction wise dashboard aur
+`slippage-diary` command mein hai. Live-ok exit 30 se kam hon to
+`sample_chhota_saboot_nahi`.

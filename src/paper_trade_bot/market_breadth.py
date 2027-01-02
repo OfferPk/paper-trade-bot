@@ -18,7 +18,10 @@ Enhancements:
 3. SMA50 se neechay coins ka % aur 20-candle nayi low walay coins.
 4. Band trade outcome join: regime/skill wise band/win/lose/net/
    expectancy/profit factor, sample label ke saath.
-5. Dedupe key, atomic dashboard snapshot, kharab satar skip,
+5. Counter-breadth tag (2027-01-02 19:01 XRP short, breadth
+   10/10 oopar): direction mazboot breadth ke khilaf ho to sirf
+   tag/log, entry qaida nahi badalta.
+6. Dedupe key, atomic dashboard snapshot, kharab satar skip,
    purani trade (snapshot se pehle ki) alag ginti, recording fail
    ho to scan kabhi nahi rukta.
 
@@ -95,9 +98,11 @@ def compute_breadth(candles_by_symbol: dict, timeframe_minutes,
                     now: datetime | None = None) -> dict:
     """Band candles se breadth snapshot; andaza kabhi nahi.
 
-    Har coin ki signal candle dusri aakhri band candle hai (danger
-    signal bhi wahi par banta hai), is liye snapshot mein entry ke
-    baad ki harkat shamil nahi hoti.
+    Har coin ki signal candle aakhri band candle hai (danger signal
+    live mein wahi par banta hai; Claude CFO 2027-01-02 19:05 jaanch:
+    pehle dusri aakhri candle li jati thi, is liye breadth ek candle
+    peechay tha — sirf logging theek hui, entry qaida nahi badla),
+    is liye snapshot mein entry ke baad ki harkat shamil nahi hoti.
     """
     at = (now or datetime.now(PKT)).astimezone(PKT)
     rows = []
@@ -106,7 +111,7 @@ def compute_breadth(candles_by_symbol: dict, timeframe_minutes,
         if not candles or len(candles) < 52:
             data_kam += 1
             continue
-        idx = len(candles) - 2
+        idx = len(candles) - 1
         try:
             closes = [float(c["close"]) for c in candles[:idx + 1]]
             close = closes[-1]
@@ -197,6 +202,44 @@ def compute_breadth(candles_by_symbol: dict, timeframe_minutes,
     }
 
 
+def breadth_alignment(direction, breadth: dict | None) -> dict:
+    """Direction breadth ke saath hai ya khilaf — sirf tag.
+
+    Mazboot hadd 70% hai: short ke khilaf 70%+ coins oopar,
+    long ke khilaf 70%+ coins neechay. Darmiyan haalat ko
+    counter nahi kaha jata, andaza nahi.
+    """
+    breadth = breadth or {}
+    direction = str(direction or "").lower()
+    up = breadth.get("oopar_pct")
+    down = breadth.get("neechay_pct")
+    try:
+        up = float(up) if up is not None else None
+        down = float(down) if down is not None else None
+    except (TypeError, ValueError):
+        up = down = None
+    counter = False
+    aligned = False
+    if direction == "short" and up is not None:
+        counter = up >= 70.0
+        aligned = down is not None and down >= 70.0
+    elif direction == "long" and down is not None:
+        counter = down >= 70.0
+        aligned = up is not None and up >= 70.0
+    alignment = ("counter_breadth" if counter else
+                 "breadth_ke_saath" if aligned else
+                 "mili_juli_breadth" if up is not None
+                 and down is not None else "breadth_data_nahi")
+    return {
+        "breadth_alignment": alignment,
+        "counter_breadth": counter,
+        "counter_breadth_wajah": (
+            f"{direction} entry, breadth oopar {up}% neechay "
+            f"{down}% regime {breadth.get('regime')}"
+            if counter else None),
+    }
+
+
 def _dedupe_key(kind, symbol, skill, opened_at, signal_close_at,
                 entry) -> str:
     raw = "|".join(str(x) for x in (
@@ -231,6 +274,8 @@ def build_event(kind: str, trade_or_found: dict, breadth: dict,
         "opened_at_pkt": opened_at,
         "regime": breadth.get("regime"),
         "girti_market": bool(breadth.get("girti_market")),
+        **breadth_alignment(
+            trade_or_found.get("direction"), breadth),
         "breadth": breadth,
         "paper_only": True,
     }
@@ -382,6 +427,24 @@ def build_diary(events: list[dict] | None = None,
     for skill in sorted({str(t.get("skill")) for t in joined}):
         outcome_by_skill[skill] = _outcome_stats(
             [t for t in joined if str(t.get("skill")) == skill])
+    for trade in joined:
+        trade["_alignment"] = breadth_alignment(
+            trade.get("direction"),
+            trade.get("market_breadth") or {})["breadth_alignment"]
+    outcome_by_alignment = {
+        name: _outcome_stats(
+            [t for t in joined if t["_alignment"] == name])
+        for name in ("counter_breadth", "breadth_ke_saath",
+                     "mili_juli_breadth", "breadth_data_nahi")}
+
+    def alignment_counts(items):
+        out = {}
+        for r in items:
+            name = (r.get("breadth_alignment") or breadth_alignment(
+                r.get("direction"), r.get("breadth") or {})
+                ["breadth_alignment"])
+            out[name] = out.get(name, 0) + 1
+        return dict(sorted(out.items()))
     open_trade = ledger.get("open_trade") or None
     girti = outcome_by_regime["girti_market"]
     return {
@@ -402,6 +465,9 @@ def build_diary(events: list[dict] | None = None,
         "entry_skill_wise": skill_counts(entries),
         "band_trade_outcome_regime_wise": outcome_by_regime,
         "band_trade_outcome_skill_wise": outcome_by_skill,
+        "candidate_alignment_wise": alignment_counts(candidates),
+        "entry_alignment_wise": alignment_counts(entries),
+        "band_trade_outcome_alignment_wise": outcome_by_alignment,
         "snapshot_walay_band_trade": len(joined),
         "bina_snapshot_band_trade": bina_snapshot_band,
         "khuli_trade": (
@@ -410,7 +476,10 @@ def build_diary(events: list[dict] | None = None,
              "direction": open_trade.get("direction"),
              "opened_at_pkt": open_trade.get("opened_at_pkt"),
              "entry_snapshot_hai": bool(
-                 open_trade.get("market_breadth"))}
+                 open_trade.get("market_breadth")),
+             **breadth_alignment(
+                 open_trade.get("direction"),
+                 open_trade.get("market_breadth") or {})}
             if open_trade else None),
         "saboot_halat": (
             "girti_market_saboot_ke_qareeb"
@@ -486,11 +555,18 @@ def report_lines(diary: dict | None = None) -> list[str]:
                 f"{outcome['expectancy']} PF "
                 f"{outcome['profit_factor']} "
                 f"({outcome['sample_halat']})")
+    lines.append(
+        f"  alignment candidate "
+        f"{diary.get('candidate_alignment_wise')} entry "
+        f"{diary.get('entry_alignment_wise')} band outcome "
+        f"{ {k: (v['band'], v['net_pnl']) for k, v in diary.get('band_trade_outcome_alignment_wise', {}).items()} }")
     khuli = diary.get("khuli_trade")
     if khuli:
         lines.append(
             f"  khuli {khuli['symbol']} {khuli['direction']} "
             f"{khuli['skill']} entry snapshot "
-            f"{'hai' if khuli['entry_snapshot_hai'] else 'nahi'}")
+            f"{'hai' if khuli['entry_snapshot_hai'] else 'nahi'} "
+            f"alignment {khuli.get('breadth_alignment')} "
+            f"counter_breadth={khuli.get('counter_breadth')}")
     lines.append(f"  {diary['saboot_halat']}: {diary['saboot_note']}")
     return lines

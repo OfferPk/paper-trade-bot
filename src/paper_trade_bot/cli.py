@@ -116,6 +116,15 @@ def _diary_record(source, symbol, direction, timeframe_minutes,
         return None
 
 
+def _exit_diary_record(source, closed, live=None):
+    """Exit phislan: usi scan ki live qeemat, extra API call nahi."""
+    try:
+        from .slippage_diary import record_exit as _record_exit
+        return _record_exit(source, closed, live=live)
+    except Exception:
+        return None
+
+
 
 def _depth_capture(symbol, config, *, source, direction=None,
                    timeframe_minutes=None, entry=None,
@@ -1250,6 +1259,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
           f"{dropped} (lookahead mana hai) | scan coins {len(datasets)}")
     for err in errors:
         print(f"DATA FAIL — {err}")
+    _exit_closed = []
     # Khuli shadow trades ka exit pehle (band 1m candles par)
     for key, sleeve in experiment["sleeves"].items():
         trade = sleeve.get("open_trade")
@@ -1263,6 +1273,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
             closed = check_shadow_exit(experiment, key, ds.candles,
                                        config, now=now)
             if closed:
+                _exit_closed.append((f"scalp_{key}", closed))
                 print(f"{key} band: {closed['symbol']} "
                       f"{closed['outcome']} {closed['pnl']:+.4f} USDT "
                       f"({closed['exit_reason']}, costs "
@@ -1286,6 +1297,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
         elif args.execute:
             wclosed = check_wallet_exit(wallet, ds.candles, config, now=now)
             if wclosed:
+                _exit_closed.append(("wallet_20", wclosed))
                 print(f"20$ wallet band: {wclosed['symbol']} "
                       f"{wclosed['direction']} {wclosed['outcome']} "
                       f"{wclosed['pnl']:+.4f} USDT ({wclosed['exit_reason']})")
@@ -1321,6 +1333,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
           f"short {sum(1 for s in passed if s.get('direction') == 'short')})")
     # Slippage diary (Chief 2026-12-31): passed shadow signal par
     # candle-close vs live farq sirf log; entry qeemat nahi badalti.
+    _live_by_symbol = {}
     if passed and (fetcher is None or live_fetcher is not None):
         for sig in passed:
             try:
@@ -1328,6 +1341,7 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
                     sig["symbol"], config)
             except Exception:
                 continue
+            _live_by_symbol[sig["symbol"]] = live
             ds = datasets.get(sig["symbol"])
             last = ds.last if ds is not None else None
             _diary_record(
@@ -1341,6 +1355,11 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
                 live_at=live.get("fetched_at_pkt"),
                 live_source=live.get("source"), stop=sig.get("stop"),
                 entry=sig["price"], detail="scalp passed shadow signal")
+    if args.execute:
+        for _source, _closed in _exit_closed:
+            _exit_diary_record(
+                _source, _closed,
+                live=_live_by_symbol.get(_closed.get("symbol")))
     # Chief hukm 2026-12-25: tries double (do exchanges), signal par
     # cross-exchange tasdeeq gate — farq zyada ho to reject.
     sources = config.get("exchange", {}).get("sources", ["mexc"])
@@ -1651,6 +1670,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
                    limit=320)
         return _candle_dicts(ds, symbol)
 
+    _exit_closed = []
     # Khuli trades ka exit pehle, har cohort apnay timeframe par
     for minutes in ROTATION:
         cohort = cohorts["cohorts"][f"{minutes}m"]
@@ -1665,6 +1685,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
         if args.execute:
             closed = check_cohort_exit(cohorts, minutes, candles, now=now)
             if closed:
+                _exit_closed.append((f"cohort_{minutes}m", closed))
                 print(f"EXIT {minutes}m {closed['symbol']} "
                       f"{closed['direction']} entry {closed['entry']:.6f} "
                       f"exit {closed['exit']:.6f} {closed['outcome']} "
@@ -1689,6 +1710,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
         if args.execute:
             closed = check_daily_exit(daily, candles, now=now)
             if closed:
+                _exit_closed.append(("daily_target", closed))
                 print(f"EXIT daily {minutes}m {closed['symbol']} "
                       f"{closed['direction']} {closed['outcome']} "
                       f"net {closed['pnl']:+.4f} USDT, din balance "
@@ -1700,6 +1722,7 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
             sym_candles = fetch_tf(sym_trade["symbol"], int(sym_trade["timeframe_minutes"]))
             sym_closed = sympathy_check_exit(sympathy, sym_candles, now=now)
             if sym_closed:
+                _exit_closed.append(("sympathy", sym_closed))
                 print(f"EXIT sympathy {sym_closed['timeframe_minutes']}m {sym_closed['symbol']} {sym_closed['direction']} {sym_closed['outcome']} margin {sym_closed.get('margin',20):.2f} {sym_closed.get('leverage',5):.0f}x net {sym_closed['pnl']:+.4f} USDT ({sym_closed['exit_reason']})")
         except DataError as exc:
             print(f"Sympathy khuli {sym_trade['symbol']}: data nahi ({exc})")
@@ -1707,6 +1730,8 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
         print("Cohort trial abhi shuru nahi — pehla ghanta "
               "2026-12-27 13:00 PKT 15m hai. Koi entry nahi.")
         if args.execute:
+            for _source, _closed in _exit_closed:
+                _exit_diary_record(_source, _closed, live=None)
             save_cohorts(cohorts_path, cohorts)
             save_daily_target(daily_path, daily)
             save_sympathy(sympathy_path, sympathy)
@@ -1889,6 +1914,11 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
     print(gate_rejection_line(tf, gate_coins, gate_data_fail,
                               gate_counts))
     if args.execute:
+        for _source, _closed in _exit_closed:
+            _exit_diary_record(
+                _source, _closed,
+                live=live_by_symbol.get(_closed.get("symbol")))
+    if args.execute:
         try:
             from .six_diary_pack import record_scan_event
             signal_symbols = {s.get("symbol") for s in signals}
@@ -1943,6 +1973,10 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
     danger,danger_found,danger_opened=danger_scan(candles_by_symbol,tf,danger,now=now,live_prices=live_by_symbol)
     if len(danger.get("closed_trades",[]))>_danger_closed_before:
         _dc=danger["closed_trades"][-1]
+        if args.execute:
+            _exit_diary_record(
+                f"danger_{_dc.get('skill')}", _dc,
+                live=live_by_symbol.get(_dc.get("symbol")))
         print(f"EXIT danger-skill {_dc['timeframe_minutes']}m {_dc['symbol']} {_dc['direction']} {_dc['outcome']} margin {_dc.get('margin',20):.2f} {_dc.get('leverage',5):.0f}x gross {_dc['gross_pnl']:+.4f} costs {_dc['costs']:.4f} net {_dc['pnl']:+.4f} USDT ({_dc['exit_reason']})")
     for found in danger_found:
         candles = candles_by_symbol.get(found["symbol"]) or []
@@ -1997,6 +2031,14 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
             if _match is not None:
                 danger_opened["order_book_depth"] = _match.get(
                     "order_book_depth")
+    if danger_opened:
+        try:
+            from .market_breadth import breadth_alignment as _align
+            danger_opened.update(_align(
+                danger_opened.get("direction"),
+                danger_opened.get("market_breadth") or {}))
+        except Exception:
+            pass
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} margin {danger_opened['margin']:.2f} {danger_opened['leverage']:.0f}x notional {danger_opened['notional']:.2f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
