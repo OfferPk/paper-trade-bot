@@ -1,0 +1,47 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:43:05.879806+05:00",
+ "exposure": {
+  "khuli_trade": 0,
+  "side_wise": {
+   "long": {
+    "khuli": 0,
+    "margin_kul": 0,
+    "notional_kul": 0
+   },
+   "short": {
+    "khuli": 0,
+    "margin_kul": 0,
+    "notional_kul": 0
+   },
+   "maloom_nahi": {
+    "khuli": 0,
+    "margin_kul": 0,
+    "notional_kul": 0
+   }
+  },
+  "margin_exposure_kul": 0,
+  "notional_exposure_kul": 0,
+  "ek_coin_dohrana": {},
+  "khuli_tafseel": [],
+  "note": "Ek waqt concurrent khuli, side aur kul margin/notional exposure; sirf log, size/risk qaida nahi badalta."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+ }
+}

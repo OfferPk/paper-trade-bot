@@ -1,49 +1,164 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T10:28:15.053552+05:00",
+ "updated_at_pkt": "2027-01-02T10:43:05.870981+05:00",
  "volume_histogram": {
-  "kul_check": 0,
+  "kul_check": 10,
   "buckets": {
    "vol_1_se_kam": {
     "label": "Volume <1x",
-    "check": 0,
-    "hissa_pct": null,
-    "ausat": null,
-    "median": null
+    "check": 1,
+    "hissa_pct": 10.0,
+    "ausat": 0.454,
+    "median": 0.454
    },
    "vol_1_2": {
     "label": "Volume 1-2x",
-    "check": 0,
-    "hissa_pct": null,
-    "ausat": null,
-    "median": null
+    "check": 7,
+    "hissa_pct": 70.0,
+    "ausat": 1.451,
+    "median": 1.691
    },
    "vol_2_3": {
     "label": "Volume 2-3x",
     "check": 0,
-    "hissa_pct": null,
+    "hissa_pct": 0.0,
     "ausat": null,
     "median": null
    },
    "vol_3_plus": {
     "label": "Volume >=3x",
-    "check": 0,
-    "hissa_pct": null,
-    "ausat": null,
-    "median": null
+    "check": 2,
+    "hissa_pct": 20.0,
+    "ausat": 4.527,
+    "median": 4.527
    },
    "maloom_nahi": {
     "label": "Volume maloom nahi",
     "check": 0,
-    "hissa_pct": null,
+    "hissa_pct": 0.0,
     "ausat": null,
     "median": null
    }
   },
-  "timeframe_wise": {},
-  "gate_pass_hissa_pct": null,
-  "hadd_ke_sab_qareeb": [],
-  "aakhri_scan_check": [],
+  "timeframe_wise": {
+   "15": {
+    "vol_1_se_kam": 1,
+    "vol_1_2": 7,
+    "vol_2_3": 0,
+    "vol_3_plus": 2,
+    "maloom_nahi": 0
+   }
+  },
+  "gate_pass_hissa_pct": 20.0,
+  "hadd_ke_sab_qareeb": [
+   {
+    "symbol": "BNBUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.823,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "SOLUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.789,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "XRPUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.733,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "NEARUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.691,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "HYPEUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.098,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   }
+  ],
+  "aakhri_scan_check": [
+   {
+    "symbol": "BTCUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.022,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "ETHUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 3.652,
+    "bucket": "vol_3_plus",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "SOLUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.789,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "BNBUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.823,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "XRPUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.733,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "LINKUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 5.402,
+    "bucket": "vol_3_plus",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "AEROUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.003,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "NEARUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.691,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "CRVUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 0.454,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   },
+   {
+    "symbol": "HYPEUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 1.098,
+    "bucket": "vol_1_2",
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
+   }
+  ],
   "halat": "data_abhi_jama_ho_raha",
   "note": "Har cohort check ka asal volume ratio; volume>=3 gate bilkul nahi badla, sirf taqseem ka saboot hai."
  },
@@ -65,6 +180,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 0
+  "event_check": 10
  }
 }

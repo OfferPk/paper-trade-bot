@@ -1,0 +1,95 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:43:05.879806+05:00",
+ "funding": {
+  "band_trade": 67,
+  "khuli_trade": 0,
+  "funding_record_wali": 0,
+  "entry_funding_rate": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "buckets": {
+   "manfi": {
+    "label": "Funding <0",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "sifar_qareeb": {
+    "label": "0-0.01%",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "darmiyan": {
+    "label": "0.01-0.05%",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "zyada": {
+    "label": ">=0.05%",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "maloom_nahi": {
+    "label": "Funding maloom nahi",
+    "band_trade": 67,
+    "win": 23,
+    "lose": 44,
+    "win_pct": 34.33,
+    "net_pnl": -40.970942,
+    "expectancy": -0.611507,
+    "nishan": "band 67 · sample ibtidai",
+    "warning": null
+   }
+  },
+  "khuli_running_cost": [],
+  "halat": "sample_chhota_saboot_nahi",
+  "note": "Entry funding rate record se hi; na ho to maloom_nahi. Khuli trade running cost sirf estimate flag ke saath andaza hai, asal fee dawa nahi. Bucket natija baray sample baad."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+ }
+}
