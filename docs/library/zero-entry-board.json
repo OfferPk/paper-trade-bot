@@ -1,10 +1,10 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T10:43:05.870981+05:00",
+ "updated_at_pkt": "2027-01-02T12:53:54.687485+05:00",
  "zero_entry": {
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
-  "streak_ghantay": 14.7,
-  "record_shuda_scan": 1,
+  "streak_ghantay": 16.88,
+  "record_shuda_scan": 3,
   "entry_walay_check": 0,
   "nearest_candidate": {
    "symbol": "CRVUSDT",
@@ -20,7 +20,7 @@
    "volume_faasa": 2.546,
    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
   },
-  "ek_satar": "Zero-entry streak: 14.7 ghantay se nayi entry nahi (aakhri entry 2027-01-01T20:01:09.860596+05:00) · sab se qareeb CRVUSDT short 15m gate ['volume>=3'] se ruka, volume 0.454x (hadd se 2.546 door)",
+  "ek_satar": "Zero-entry streak: 16.88 ghantay se nayi entry nahi (aakhri entry 2027-01-01T20:01:09.860596+05:00) · sab se qareeb CRVUSDT short 15m gate ['volume>=3'] se ruka, volume 0.454x (hadd se 2.546 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
@@ -41,6 +41,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 10
+  "event_check": 30
  }
 }

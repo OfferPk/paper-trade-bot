@@ -4342,6 +4342,108 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2027-01-02T11:01:57.080214+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -4.2078
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 1,
+   "approved": 0,
+   "rejected": 1,
+   "decisions": [
+    {
+     "symbol": "LINKUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T11:31:13.701392+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.462
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 3,
+   "approved": 0,
+   "rejected": 3,
+   "decisions": [
+    {
+     "symbol": "HYPEUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "SOLUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T12:01:17.119139+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -2.4689
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T12:31:38.481217+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -2.4689
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
   }
  ]
 }

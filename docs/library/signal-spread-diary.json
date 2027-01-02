@@ -1,35 +1,35 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T10:43:05.879806+05:00",
+ "updated_at_pkt": "2027-01-02T12:53:54.967688+05:00",
  "signal_spread": {
-  "kul_signal": 809,
-  "pass": 622,
-  "fail": 187,
+  "kul_signal": 852,
+  "pass": 644,
+  "fail": 208,
   "spread_pct": {
-   "ginti": 633,
-   "ausat": 0.5138,
+   "ginti": 655,
+   "ausat": 0.4985,
    "median": 0.0347,
-   "p95": 0.2927,
+   "p95": 0.2873,
    "sab_zyada": 71.2528,
    "sab_kam": 0.0
   },
   "buckets": {
    "tang": {
     "label": "Spread <0.05%",
-    "signal": 379,
-    "pass": 379,
+    "signal": 395,
+    "pass": 395,
     "fail": 0
    },
    "darmiyan": {
     "label": "0.05-0.2%",
-    "signal": 203,
-    "pass": 203,
+    "signal": 207,
+    "pass": 207,
     "fail": 0
    },
    "chaura": {
     "label": "0.2-0.5%",
-    "signal": 40,
-    "pass": 40,
+    "signal": 42,
+    "pass": 42,
     "fail": 0
    },
    "hadd_se_zyada": {
@@ -40,102 +40,102 @@
    },
    "maloom_nahi": {
     "label": "Spread maloom nahi",
-    "signal": 176,
+    "signal": 197,
     "pass": 0,
-    "fail": 176
+    "fail": 197
    }
   },
   "kharab_satar": 0,
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T10:30:56.057140+05:00",
-    "symbol": "BNBUSDT",
+    "at_pkt": "2027-01-02T12:45:53.685858+05:00",
+    "symbol": "BTCUSDT",
     "direction": "short",
-    "spread_pct": 0.0045,
+    "spread_pct": 0.0067,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T10:30:56.851166+05:00",
-    "symbol": "XRPUSDT",
+    "at_pkt": "2027-01-02T12:45:55.589978+05:00",
+    "symbol": "ETHUSDT",
     "direction": "short",
-    "spread_pct": 0.0,
+    "spread_pct": 0.0105,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T10:30:58.054256+05:00",
-    "symbol": "AVAXUSDT",
+    "at_pkt": "2027-01-02T12:45:57.479645+05:00",
+    "symbol": "SOLUSDT",
     "direction": "short",
-    "spread_pct": 0.0377,
+    "spread_pct": 0.0348,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T10:30:59.027016+05:00",
-    "symbol": "DOGEUSDT",
+    "at_pkt": "2027-01-02T12:45:59.792674+05:00",
+    "symbol": "OPUSDT",
     "direction": "short",
-    "spread_pct": 0.0,
+    "spread_pct": 0.1515,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T10:30:59.926676+05:00",
-    "symbol": "ARBUSDT",
-    "direction": "short",
-    "spread_pct": 0.1958,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T10:31:00.553603+05:00",
-    "symbol": "INJUSDT",
-    "direction": "short",
-    "spread_pct": 0.1294,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T10:35:45.747717+05:00",
-    "symbol": "XRPUSDT",
-    "direction": "short",
-    "spread_pct": 0.0,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T10:40:46.230870+05:00",
-    "symbol": "ARBUSDT",
-    "direction": "short",
-    "spread_pct": 0.1034,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T10:40:47.529557+05:00",
-    "symbol": "FARTCOINUSDT",
-    "direction": "short",
+    "at_pkt": "2027-01-02T12:46:02.078656+05:00",
+    "symbol": "BTCMTUSDT",
+    "direction": "long",
     "spread_pct": null,
     "max_spread_pct": 0.5,
     "passed": false,
     "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T10:40:48.727395+05:00",
-    "symbol": "GRVTUSDT",
+    "at_pkt": "2027-01-02T12:46:04.074389+05:00",
+    "symbol": "COINDEPOUSDT",
     "direction": "long",
-    "spread_pct": 0.0304,
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T12:50:47.584617+05:00",
+    "symbol": "XRPUSDT",
+    "direction": "short",
+    "spread_pct": 0.0,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T12:50:48.986476+05:00",
+    "symbol": "OPUSDT",
+    "direction": "short",
+    "spread_pct": 0.2873,
+    "max_spread_pct": 0.5,
+    "passed": true,
+    "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T12:50:50.991624+05:00",
+    "symbol": "INJUSDT",
+    "direction": "short",
+    "spread_pct": 0.0435,
+    "max_spread_pct": 0.5,
+    "passed": true,
+    "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T12:50:53.664275+05:00",
+    "symbol": "BAONUSDT",
+    "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
    }
   ],
   "note": "Ek hi spread log: har signal cross-exchange spread aur gate natija (No.22 spread bucket is mein jama). Bid/ask record nahi, andaza nahi. 0.5% hadd nahi badli."

@@ -263,6 +263,9 @@ class ContinuousScanner:
             from .ten_diary_pack import (
                 write_snapshot as _ten_snapshot)
             _ten_snapshot()
+            from .order_book_depth import (
+                write_snapshot as _depth_snapshot)
+            _depth_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
