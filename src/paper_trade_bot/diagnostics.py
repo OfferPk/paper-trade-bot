@@ -5469,3 +5469,62 @@ def counter_breadth_record(trade):
                          "alag din, skill/timeframe alag",
         "paper_only": True, "rule_change": "NONE",
     }
+
+
+def ledger_reconciliation(ledgers, shuru_balance=1000.0,
+                          reported_balance=None):
+    """Har ledger ke band/khuli trades ek dafa gin kar milaao.
+
+    Claude CFO 2027-01-02 23:05: band = win + lose + breakeven aur
+    balance = shuru + band net hona chahiye; khuli alag ginti.
+    Records haath se nahi badaltay — farq sirf report hota hai.
+    Ek hi trade_id do jagah aaye to duplicate flag.
+    """
+    seen = {}
+    rows = {}
+    kul_band = kul_win = kul_lose = kul_be = kul_khuli = 0
+    kul_net = 0.0
+    duplicates = []
+    for name, data in (ledgers or {}).items():
+        band = list((data or {}).get("closed_trades") or [])
+        khuli = (data or {}).get("open_trade")
+        khuli_list = khuli if isinstance(khuli, list) else (
+            [khuli] if khuli else [])
+        win = sum(1 for t in band if t.get("outcome") == "win")
+        lose = sum(1 for t in band if t.get("outcome") == "lose")
+        be = len(band) - win - lose
+        net = round(sum(float(t.get("net_pnl", t.get("pnl")) or 0)
+                        for t in band), 6)
+        for t in band + khuli_list:
+            tid = t.get("trade_id") or t.get("signal_id") or "|".join(
+                str(t.get(k)) for k in
+                ("symbol", "opened_at_pkt", "opened_at", "entry"))
+            if tid in seen:
+                duplicates.append({"trade_id": tid,
+                                   "pehla": seen[tid], "dusra": name})
+            else:
+                seen[tid] = name
+        rows[name] = {"band": len(band), "win": win, "lose": lose,
+                      "breakeven_ya_anya": be, "khuli": len(khuli_list),
+                      "net": net,
+                      "band_barabar_win_lose_be":
+                          len(band) == win + lose + be}
+        kul_band += len(band); kul_win += win; kul_lose += lose
+        kul_be += be; kul_khuli += len(khuli_list); kul_net += net
+    kul_net = round(kul_net, 6)
+    expected = round(float(shuru_balance) + kul_net, 6)
+    return {
+        "ledgers": rows, "band_kul": kul_band, "win_kul": kul_win,
+        "lose_kul": kul_lose, "breakeven_ya_anya_kul": kul_be,
+        "khuli_kul": kul_khuli, "net_kul": kul_net,
+        "band_barabar_win_lose_be":
+            kul_band == kul_win + kul_lose + kul_be,
+        "expected_balance": expected,
+        "reported_balance": reported_balance,
+        "balance_farq": (round(float(reported_balance) - expected, 6)
+                         if reported_balance is not None else None),
+        "duplicate_trade_ids": duplicates,
+        "paper_only": True, "rule_change": "NONE",
+        "note": "Sirf ginti milaana; purane records/balance haath se "
+                "nahi badaltay, farq wajah ke saath report hota hai.",
+    }

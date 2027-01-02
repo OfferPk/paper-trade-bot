@@ -27,3 +27,16 @@ pakka nahi.
 
 ## Funding accrual (21:01 HAAN, 2027-01-02)
 Khuli farzi trade ka funding accrual har cohort scan par mojooda funding diary mein hi log hota hai (`data/funding_accrual_events.jsonl`), alag pipeline nahi, extra API call nahi. Discrete settlement events (8h boundary 05/13/21 PKT) aur interim estimates hamesha alag ginti mein hain; jama shuda cost sirf settlement kul + har khuli trade ka aakhri interim hai, purane interim snapshot kabhi jama nahi hote (double-count hifazat). Rate scan/record se na mile to 0.01%/8h assumption estimate flag ke saath — asal exchange funding ka dawa nahi. Long positive rate par cost deta hai, short leta hai (cost manfi). Sirf report, qaida nahi badalta, paper farzi hi.
+
+## Ek-simt exposure risk (23:01 HAAN, 2027-01-02)
+Nayi entry/open-set badalne par mojooda exposure diary mein hi
+snapshot event log hota hai (`data/exposure_risk_events.jsonl`),
+alag pipeline nahi, extra API call zero. Per-ledger aur
+cross-ledger unique exposure alag hain; Daily 10->100 mirror
+per-ledger mein dikhta hai magar cross-ledger kul mein dobara
+nahi gina jata. Har ledger/cross summary mein kul margin,
+notional, ek hi simt ka margin hissa aur sab stop ek saath hit
+honay par fee+slippage+funding accrual estimate samet net
+nuqsan andaza hai — asal fill ka dawa nahi. Mark/unrealized
+mojooda open-trade-board snapshot se reuse hota hai. Sirf
+report/shadow saboot, gate/size/risk qaida nahi badalta.

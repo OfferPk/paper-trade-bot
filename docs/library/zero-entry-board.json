@@ -1,10 +1,10 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.586908+05:00",
  "zero_entry": {
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
-  "streak_ghantay": 0.38,
-  "record_shuda_scan": 12,
+  "streak_ghantay": 2.21,
+  "record_shuda_scan": 14,
   "entry_walay_check": 1,
   "nearest_candidate": {
    "symbol": "HYPEUSDT",
@@ -16,7 +16,7 @@
    "volume_faasa": -0.39,
    "at_pkt": "2027-01-02T21:01:17.201802+05:00"
   },
-  "ek_satar": "Zero-entry streak: 0.38 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)",
+  "ek_satar": "Zero-entry streak: 2.21 ghantay se nayi entry nahi (aakhri entry 2027-01-02T21:01:17.201802+05:00) · sab se qareeb HYPEUSDT long 60m gate [] se ruka, volume 3.39x (hadd se -0.39 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
@@ -37,6 +37,6 @@
   },
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 150
+  "event_check": 180
  }
 }

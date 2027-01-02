@@ -2,66 +2,66 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi.",
  "chief_faisla": "2027-01-02 16:01 PKT Gemini HAAN: tamam-gates pass/fail vector capture, sirf aggregated saboot, QAIDA-TABDEELI NONE.",
- "updated_at_pkt": "2027-01-02T21:23:51.356795+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.866171+05:00",
  "kharab_satar": 0,
  "aggregated": {
-  "kul_check": 90,
-  "direction_check": 180,
+  "kul_check": 120,
+  "direction_check": 240,
   "signal_check": 1,
   "data_not_ready": 0,
   "gates": {
    "volume": {
     "label": "volume>=3",
     "pass": 10,
-    "fail": 170,
+    "fail": 230,
     "missing": 0,
-    "pass_pct_known": 5.56
+    "pass_pct_known": 4.17
    },
    "trend": {
     "label": "trend_ema50_200",
-    "pass": 90,
-    "fail": 90,
+    "pass": 120,
+    "fail": 120,
     "missing": 0,
     "pass_pct_known": 50.0
    },
    "price_vs_ema200": {
     "label": "qeemat_ema200_taraf",
-    "pass": 90,
-    "fail": 90,
+    "pass": 120,
+    "fail": 120,
     "missing": 0,
     "pass_pct_known": 50.0
    },
    "pullback_touch": {
     "label": "pullback_ema20_chhua",
-    "pass": 153,
-    "fail": 27,
+    "pass": 210,
+    "fail": 30,
     "missing": 0,
-    "pass_pct_known": 85.0
+    "pass_pct_known": 87.5
    },
    "reclaim": {
     "label": "ema20_reclaim",
-    "pass": 17,
-    "fail": 163,
+    "pass": 23,
+    "fail": 217,
     "missing": 0,
-    "pass_pct_known": 9.44
+    "pass_pct_known": 9.58
    },
    "anti_chase": {
     "label": "anti_chase_1atr",
-    "pass": 90,
-    "fail": 90,
+    "pass": 132,
+    "fail": 108,
     "missing": 0,
-    "pass_pct_known": 50.0
+    "pass_pct_known": 55.0
    },
    "rsi": {
     "label": "rsi_hadd",
-    "pass": 128,
-    "fail": 52,
+    "pass": 180,
+    "fail": 60,
     "missing": 0,
-    "pass_pct_known": 71.11
+    "pass_pct_known": 75.0
    },
    "cost_cap": {
     "label": "cost_cap",
-    "pass": 180,
+    "pass": 240,
     "fail": 0,
     "missing": 0,
     "pass_pct_known": 100.0
@@ -70,71 +70,71 @@
   "failed_count_taqseem": {
    "0": 1,
    "1": 9,
-   "2": 30,
-   "3": 36,
-   "4": 50,
-   "5": 19,
-   "6": 35,
+   "2": 49,
+   "3": 49,
+   "4": 69,
+   "5": 23,
+   "6": 40,
    "7": 0,
    "8": 0
   },
   "near_miss_sirf_1_fail": 9,
   "tamam_pass": 1,
   "volume_fail_subset": {
-   "direction_check": 170,
+   "direction_check": 230,
    "gates": {
     "volume": {
      "label": "volume>=3",
      "pass": 0,
-     "fail": 170,
+     "fail": 230,
      "missing": 0,
      "pass_pct_known": 0.0
     },
     "trend": {
      "label": "trend_ema50_200",
-     "pass": 85,
-     "fail": 85,
+     "pass": 115,
+     "fail": 115,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "price_vs_ema200": {
      "label": "qeemat_ema200_taraf",
-     "pass": 85,
-     "fail": 85,
+     "pass": 115,
+     "fail": 115,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "pullback_touch": {
      "label": "pullback_ema20_chhua",
-     "pass": 145,
-     "fail": 25,
+     "pass": 202,
+     "fail": 28,
      "missing": 0,
-     "pass_pct_known": 85.29
+     "pass_pct_known": 87.83
     },
     "reclaim": {
      "label": "ema20_reclaim",
-     "pass": 16,
-     "fail": 154,
+     "pass": 22,
+     "fail": 208,
      "missing": 0,
-     "pass_pct_known": 9.41
+     "pass_pct_known": 9.57
     },
     "anti_chase": {
      "label": "anti_chase_1atr",
-     "pass": 84,
-     "fail": 86,
+     "pass": 126,
+     "fail": 104,
      "missing": 0,
-     "pass_pct_known": 49.41
+     "pass_pct_known": 54.78
     },
     "rsi": {
      "label": "rsi_hadd",
-     "pass": 122,
-     "fail": 48,
+     "pass": 174,
+     "fail": 56,
      "missing": 0,
-     "pass_pct_known": 71.76
+     "pass_pct_known": 75.65
     },
     "cost_cap": {
      "label": "cost_cap",
-     "pass": 170,
+     "pass": 230,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
@@ -203,70 +203,70 @@
    }
   },
   "short_circuit_muqaabla": {
-   "kul_fail": 682,
-   "pehla_fail_dikhta": 179,
-   "chhupay_fail": 503
+   "kul_fail": 885,
+   "pehla_fail_dikhta": 239,
+   "chhupay_fail": 646
   }
  },
  "timeframe_wise": {
   "15": {
-   "kul_check": 30,
-   "direction_check": 60,
+   "kul_check": 50,
+   "direction_check": 100,
    "signal_check": 0,
    "data_not_ready": 0,
    "gates": {
     "volume": {
      "label": "volume>=3",
      "pass": 4,
-     "fail": 56,
+     "fail": 96,
      "missing": 0,
-     "pass_pct_known": 6.67
+     "pass_pct_known": 4.0
     },
     "trend": {
      "label": "trend_ema50_200",
-     "pass": 30,
-     "fail": 30,
+     "pass": 50,
+     "fail": 50,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "price_vs_ema200": {
      "label": "qeemat_ema200_taraf",
-     "pass": 30,
-     "fail": 30,
+     "pass": 50,
+     "fail": 50,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "pullback_touch": {
      "label": "pullback_ema20_chhua",
-     "pass": 60,
-     "fail": 0,
+     "pass": 98,
+     "fail": 2,
      "missing": 0,
-     "pass_pct_known": 100.0
+     "pass_pct_known": 98.0
     },
     "reclaim": {
      "label": "ema20_reclaim",
-     "pass": 9,
-     "fail": 51,
+     "pass": 10,
+     "fail": 90,
      "missing": 0,
-     "pass_pct_known": 15.0
+     "pass_pct_known": 10.0
     },
     "anti_chase": {
      "label": "anti_chase_1atr",
-     "pass": 36,
-     "fail": 24,
+     "pass": 62,
+     "fail": 38,
      "missing": 0,
-     "pass_pct_known": 60.0
+     "pass_pct_known": 62.0
     },
     "rsi": {
      "label": "rsi_hadd",
-     "pass": 53,
-     "fail": 7,
+     "pass": 87,
+     "fail": 13,
      "missing": 0,
-     "pass_pct_known": 88.33
+     "pass_pct_known": 87.0
     },
     "cost_cap": {
      "label": "cost_cap",
-     "pass": 60,
+     "pass": 100,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
@@ -275,71 +275,71 @@
    "failed_count_taqseem": {
     "0": 0,
     "1": 6,
-    "2": 14,
-    "3": 14,
-    "4": 14,
-    "5": 6,
-    "6": 6,
+    "2": 26,
+    "3": 20,
+    "4": 29,
+    "5": 9,
+    "6": 10,
     "7": 0,
     "8": 0
    },
    "near_miss_sirf_1_fail": 6,
    "tamam_pass": 0,
    "volume_fail_subset": {
-    "direction_check": 56,
+    "direction_check": 96,
     "gates": {
      "volume": {
       "label": "volume>=3",
       "pass": 0,
-      "fail": 56,
+      "fail": 96,
       "missing": 0,
       "pass_pct_known": 0.0
      },
      "trend": {
       "label": "trend_ema50_200",
-      "pass": 28,
-      "fail": 28,
+      "pass": 48,
+      "fail": 48,
       "missing": 0,
       "pass_pct_known": 50.0
      },
      "price_vs_ema200": {
       "label": "qeemat_ema200_taraf",
-      "pass": 28,
-      "fail": 28,
+      "pass": 48,
+      "fail": 48,
       "missing": 0,
       "pass_pct_known": 50.0
      },
      "pullback_touch": {
       "label": "pullback_ema20_chhua",
-      "pass": 56,
-      "fail": 0,
+      "pass": 94,
+      "fail": 2,
       "missing": 0,
-      "pass_pct_known": 100.0
+      "pass_pct_known": 97.92
      },
      "reclaim": {
       "label": "ema20_reclaim",
-      "pass": 9,
-      "fail": 47,
+      "pass": 10,
+      "fail": 86,
       "missing": 0,
-      "pass_pct_known": 16.07
+      "pass_pct_known": 10.42
      },
      "anti_chase": {
       "label": "anti_chase_1atr",
-      "pass": 32,
-      "fail": 24,
+      "pass": 58,
+      "fail": 38,
       "missing": 0,
-      "pass_pct_known": 57.14
+      "pass_pct_known": 60.42
      },
      "rsi": {
       "label": "rsi_hadd",
-      "pass": 49,
-      "fail": 7,
+      "pass": 83,
+      "fail": 13,
       "missing": 0,
-      "pass_pct_known": 87.5
+      "pass_pct_known": 86.46
      },
      "cost_cap": {
       "label": "cost_cap",
-      "pass": 56,
+      "pass": 96,
       "fail": 0,
       "missing": 0,
       "pass_pct_known": 100.0
@@ -408,69 +408,69 @@
     }
    },
    "short_circuit_muqaabla": {
-    "kul_fail": 198,
-    "pehla_fail_dikhta": 60,
-    "chhupay_fail": 138
+    "kul_fail": 339,
+    "pehla_fail_dikhta": 100,
+    "chhupay_fail": 239
    }
   },
   "30": {
-   "kul_check": 40,
-   "direction_check": 80,
+   "kul_check": 50,
+   "direction_check": 100,
    "signal_check": 0,
    "data_not_ready": 0,
    "gates": {
     "volume": {
      "label": "volume>=3",
      "pass": 2,
-     "fail": 78,
+     "fail": 98,
      "missing": 0,
-     "pass_pct_known": 2.5
+     "pass_pct_known": 2.0
     },
     "trend": {
      "label": "trend_ema50_200",
-     "pass": 40,
-     "fail": 40,
+     "pass": 50,
+     "fail": 50,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "price_vs_ema200": {
      "label": "qeemat_ema200_taraf",
-     "pass": 40,
-     "fail": 40,
+     "pass": 50,
+     "fail": 50,
      "missing": 0,
      "pass_pct_known": 50.0
     },
     "pullback_touch": {
      "label": "pullback_ema20_chhua",
-     "pass": 72,
-     "fail": 8,
+     "pass": 91,
+     "fail": 9,
      "missing": 0,
-     "pass_pct_known": 90.0
+     "pass_pct_known": 91.0
     },
     "reclaim": {
      "label": "ema20_reclaim",
-     "pass": 6,
-     "fail": 74,
+     "pass": 11,
+     "fail": 89,
      "missing": 0,
-     "pass_pct_known": 7.5
+     "pass_pct_known": 11.0
     },
     "anti_chase": {
      "label": "anti_chase_1atr",
-     "pass": 46,
-     "fail": 34,
+     "pass": 62,
+     "fail": 38,
      "missing": 0,
-     "pass_pct_known": 57.5
+     "pass_pct_known": 62.0
     },
     "rsi": {
      "label": "rsi_hadd",
-     "pass": 56,
-     "fail": 24,
+     "pass": 74,
+     "fail": 26,
      "missing": 0,
-     "pass_pct_known": 70.0
+     "pass_pct_known": 74.0
     },
     "cost_cap": {
      "label": "cost_cap",
-     "pass": 80,
+     "pass": 100,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
@@ -479,71 +479,71 @@
    "failed_count_taqseem": {
     "0": 0,
     "1": 2,
-    "2": 15,
-    "3": 21,
-    "4": 22,
-    "5": 5,
-    "6": 15,
+    "2": 22,
+    "3": 28,
+    "4": 26,
+    "5": 6,
+    "6": 16,
     "7": 0,
     "8": 0
    },
    "near_miss_sirf_1_fail": 2,
    "tamam_pass": 0,
    "volume_fail_subset": {
-    "direction_check": 78,
+    "direction_check": 98,
     "gates": {
      "volume": {
       "label": "volume>=3",
       "pass": 0,
-      "fail": 78,
+      "fail": 98,
       "missing": 0,
       "pass_pct_known": 0.0
      },
      "trend": {
       "label": "trend_ema50_200",
-      "pass": 39,
-      "fail": 39,
+      "pass": 49,
+      "fail": 49,
       "missing": 0,
       "pass_pct_known": 50.0
      },
      "price_vs_ema200": {
       "label": "qeemat_ema200_taraf",
-      "pass": 39,
-      "fail": 39,
+      "pass": 49,
+      "fail": 49,
       "missing": 0,
       "pass_pct_known": 50.0
      },
      "pullback_touch": {
       "label": "pullback_ema20_chhua",
-      "pass": 70,
-      "fail": 8,
+      "pass": 89,
+      "fail": 9,
       "missing": 0,
-      "pass_pct_known": 89.74
+      "pass_pct_known": 90.82
      },
      "reclaim": {
       "label": "ema20_reclaim",
-      "pass": 6,
-      "fail": 72,
+      "pass": 11,
+      "fail": 87,
       "missing": 0,
-      "pass_pct_known": 7.69
+      "pass_pct_known": 11.22
      },
      "anti_chase": {
       "label": "anti_chase_1atr",
-      "pass": 46,
-      "fail": 32,
+      "pass": 62,
+      "fail": 36,
       "missing": 0,
-      "pass_pct_known": 58.97
+      "pass_pct_known": 63.27
      },
      "rsi": {
       "label": "rsi_hadd",
-      "pass": 56,
-      "fail": 22,
+      "pass": 74,
+      "fail": 24,
       "missing": 0,
-      "pass_pct_known": 71.79
+      "pass_pct_known": 75.51
      },
      "cost_cap": {
       "label": "cost_cap",
-      "pass": 78,
+      "pass": 98,
       "fail": 0,
       "missing": 0,
       "pass_pct_known": 100.0
@@ -612,9 +612,9 @@
     }
    },
    "short_circuit_muqaabla": {
-    "kul_fail": 298,
-    "pehla_fail_dikhta": 80,
-    "chhupay_fail": 218
+    "kul_fail": 360,
+    "pehla_fail_dikhta": 100,
+    "chhupay_fail": 260
    }
   },
   "60": {
@@ -824,63 +824,63 @@
  },
  "direction_wise": {
   "long": {
-   "kul_check": 90,
-   "direction_check": 90,
+   "kul_check": 120,
+   "direction_check": 120,
    "signal_check": 1,
    "data_not_ready": 0,
    "gates": {
     "volume": {
      "label": "volume>=3",
      "pass": 5,
-     "fail": 85,
+     "fail": 115,
      "missing": 0,
-     "pass_pct_known": 5.56
+     "pass_pct_known": 4.17
     },
     "trend": {
      "label": "trend_ema50_200",
-     "pass": 10,
-     "fail": 80,
+     "pass": 11,
+     "fail": 109,
      "missing": 0,
-     "pass_pct_known": 11.11
+     "pass_pct_known": 9.17
     },
     "price_vs_ema200": {
      "label": "qeemat_ema200_taraf",
-     "pass": 3,
-     "fail": 87,
+     "pass": 6,
+     "fail": 114,
      "missing": 0,
-     "pass_pct_known": 3.33
+     "pass_pct_known": 5.0
     },
     "pullback_touch": {
      "label": "pullback_ema20_chhua",
-     "pass": 90,
+     "pass": 120,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
     },
     "reclaim": {
      "label": "ema20_reclaim",
-     "pass": 8,
-     "fail": 82,
+     "pass": 14,
+     "fail": 106,
      "missing": 0,
-     "pass_pct_known": 8.89
+     "pass_pct_known": 11.67
     },
     "anti_chase": {
      "label": "anti_chase_1atr",
-     "pass": 45,
-     "fail": 45,
+     "pass": 66,
+     "fail": 54,
      "missing": 0,
-     "pass_pct_known": 50.0
+     "pass_pct_known": 55.0
     },
     "rsi": {
      "label": "rsi_hadd",
-     "pass": 49,
-     "fail": 41,
+     "pass": 75,
+     "fail": 45,
      "missing": 0,
-     "pass_pct_known": 54.44
+     "pass_pct_known": 62.5
     },
     "cost_cap": {
      "label": "cost_cap",
-     "pass": 90,
+     "pass": 120,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
@@ -890,70 +890,70 @@
     "0": 1,
     "1": 1,
     "2": 1,
-    "3": 11,
-    "4": 30,
-    "5": 12,
-    "6": 34,
+    "3": 18,
+    "4": 47,
+    "5": 14,
+    "6": 38,
     "7": 0,
     "8": 0
    },
    "near_miss_sirf_1_fail": 1,
    "tamam_pass": 1,
    "volume_fail_subset": {
-    "direction_check": 85,
+    "direction_check": 115,
     "gates": {
      "volume": {
       "label": "volume>=3",
       "pass": 0,
-      "fail": 85,
+      "fail": 115,
       "missing": 0,
       "pass_pct_known": 0.0
      },
      "trend": {
       "label": "trend_ema50_200",
-      "pass": 9,
-      "fail": 76,
+      "pass": 10,
+      "fail": 105,
       "missing": 0,
-      "pass_pct_known": 10.59
+      "pass_pct_known": 8.7
      },
      "price_vs_ema200": {
       "label": "qeemat_ema200_taraf",
-      "pass": 2,
-      "fail": 83,
+      "pass": 5,
+      "fail": 110,
       "missing": 0,
-      "pass_pct_known": 2.35
+      "pass_pct_known": 4.35
      },
      "pullback_touch": {
       "label": "pullback_ema20_chhua",
-      "pass": 85,
+      "pass": 115,
       "fail": 0,
       "missing": 0,
       "pass_pct_known": 100.0
      },
      "reclaim": {
       "label": "ema20_reclaim",
-      "pass": 7,
-      "fail": 78,
+      "pass": 13,
+      "fail": 102,
       "missing": 0,
-      "pass_pct_known": 8.24
+      "pass_pct_known": 11.3
      },
      "anti_chase": {
       "label": "anti_chase_1atr",
-      "pass": 42,
-      "fail": 43,
+      "pass": 63,
+      "fail": 52,
       "missing": 0,
-      "pass_pct_known": 49.41
+      "pass_pct_known": 54.78
      },
      "rsi": {
       "label": "rsi_hadd",
-      "pass": 46,
-      "fail": 39,
+      "pass": 72,
+      "fail": 43,
       "missing": 0,
-      "pass_pct_known": 54.12
+      "pass_pct_known": 62.61
      },
      "cost_cap": {
       "label": "cost_cap",
-      "pass": 85,
+      "pass": 115,
       "fail": 0,
       "missing": 0,
       "pass_pct_known": 100.0
@@ -1022,69 +1022,69 @@
     }
    },
    "short_circuit_muqaabla": {
-    "kul_fail": 420,
-    "pehla_fail_dikhta": 89,
-    "chhupay_fail": 331
+    "kul_fail": 543,
+    "pehla_fail_dikhta": 119,
+    "chhupay_fail": 424
    }
   },
   "short": {
-   "kul_check": 90,
-   "direction_check": 90,
+   "kul_check": 120,
+   "direction_check": 120,
    "signal_check": 1,
    "data_not_ready": 0,
    "gates": {
     "volume": {
      "label": "volume>=3",
      "pass": 5,
-     "fail": 85,
+     "fail": 115,
      "missing": 0,
-     "pass_pct_known": 5.56
+     "pass_pct_known": 4.17
     },
     "trend": {
      "label": "trend_ema50_200",
-     "pass": 80,
-     "fail": 10,
+     "pass": 109,
+     "fail": 11,
      "missing": 0,
-     "pass_pct_known": 88.89
+     "pass_pct_known": 90.83
     },
     "price_vs_ema200": {
      "label": "qeemat_ema200_taraf",
-     "pass": 87,
-     "fail": 3,
+     "pass": 114,
+     "fail": 6,
      "missing": 0,
-     "pass_pct_known": 96.67
+     "pass_pct_known": 95.0
     },
     "pullback_touch": {
      "label": "pullback_ema20_chhua",
-     "pass": 63,
-     "fail": 27,
+     "pass": 90,
+     "fail": 30,
      "missing": 0,
-     "pass_pct_known": 70.0
+     "pass_pct_known": 75.0
     },
     "reclaim": {
      "label": "ema20_reclaim",
      "pass": 9,
-     "fail": 81,
+     "fail": 111,
      "missing": 0,
-     "pass_pct_known": 10.0
+     "pass_pct_known": 7.5
     },
     "anti_chase": {
      "label": "anti_chase_1atr",
-     "pass": 45,
-     "fail": 45,
+     "pass": 66,
+     "fail": 54,
      "missing": 0,
-     "pass_pct_known": 50.0
+     "pass_pct_known": 55.0
     },
     "rsi": {
      "label": "rsi_hadd",
-     "pass": 79,
-     "fail": 11,
+     "pass": 105,
+     "fail": 15,
      "missing": 0,
-     "pass_pct_known": 87.78
+     "pass_pct_known": 87.5
     },
     "cost_cap": {
      "label": "cost_cap",
-     "pass": 90,
+     "pass": 120,
      "fail": 0,
      "missing": 0,
      "pass_pct_known": 100.0
@@ -1093,71 +1093,71 @@
    "failed_count_taqseem": {
     "0": 0,
     "1": 8,
-    "2": 29,
-    "3": 25,
-    "4": 20,
-    "5": 7,
-    "6": 1,
+    "2": 48,
+    "3": 31,
+    "4": 22,
+    "5": 9,
+    "6": 2,
     "7": 0,
     "8": 0
    },
    "near_miss_sirf_1_fail": 8,
    "tamam_pass": 0,
    "volume_fail_subset": {
-    "direction_check": 85,
+    "direction_check": 115,
     "gates": {
      "volume": {
       "label": "volume>=3",
       "pass": 0,
-      "fail": 85,
+      "fail": 115,
       "missing": 0,
       "pass_pct_known": 0.0
      },
      "trend": {
       "label": "trend_ema50_200",
-      "pass": 76,
-      "fail": 9,
+      "pass": 105,
+      "fail": 10,
       "missing": 0,
-      "pass_pct_known": 89.41
+      "pass_pct_known": 91.3
      },
      "price_vs_ema200": {
       "label": "qeemat_ema200_taraf",
-      "pass": 83,
-      "fail": 2,
+      "pass": 110,
+      "fail": 5,
       "missing": 0,
-      "pass_pct_known": 97.65
+      "pass_pct_known": 95.65
      },
      "pullback_touch": {
       "label": "pullback_ema20_chhua",
-      "pass": 60,
-      "fail": 25,
+      "pass": 87,
+      "fail": 28,
       "missing": 0,
-      "pass_pct_known": 70.59
+      "pass_pct_known": 75.65
      },
      "reclaim": {
       "label": "ema20_reclaim",
       "pass": 9,
-      "fail": 76,
+      "fail": 106,
       "missing": 0,
-      "pass_pct_known": 10.59
+      "pass_pct_known": 7.83
      },
      "anti_chase": {
       "label": "anti_chase_1atr",
-      "pass": 42,
-      "fail": 43,
+      "pass": 63,
+      "fail": 52,
       "missing": 0,
-      "pass_pct_known": 49.41
+      "pass_pct_known": 54.78
      },
      "rsi": {
       "label": "rsi_hadd",
-      "pass": 76,
-      "fail": 9,
+      "pass": 102,
+      "fail": 13,
       "missing": 0,
-      "pass_pct_known": 89.41
+      "pass_pct_known": 88.7
      },
      "cost_cap": {
       "label": "cost_cap",
-      "pass": 85,
+      "pass": 115,
       "fail": 0,
       "missing": 0,
       "pass_pct_known": 100.0
@@ -1226,18 +1226,18 @@
     }
    },
    "short_circuit_muqaabla": {
-    "kul_fail": 262,
-    "pehla_fail_dikhta": 90,
-    "chhupay_fail": 172
+    "kul_fail": 342,
+    "pehla_fail_dikhta": 120,
+    "chhupay_fail": 222
    }
   }
  },
- "halat": "sample_chhota_saboot_nahi",
+ "halat": "sample_100_plus",
  "note": "Vector candidate_diagnostics se hai jo tamam gates parkhta hai; live signal short-circuit raastay se hi banta hai, qaida nahi badla. Missing/NaN alag gina jata hai, pass kabhi nahi. Gate par dawa baray sample ke baad.",
  "dashboard_lines": [
-  "Gate vector: kul check 90 · direction-check 180 · tamam-pass 1 · near-miss(1 fail) 9 · data_not_ready 0 · sample_chhota_saboot_nahi",
-  "Har gate pass%: volume>=3 pass 5.56% (fail 170, missing 0) · trend_ema50_200 pass 50.00% (fail 90, missing 0) · qeemat_ema200_taraf pass 50.00% (fail 90, missing 0) · pullback_ema20_chhua pass 85.00% (fail 27, missing 0) · ema20_reclaim pass 9.44% (fail 163, missing 0) · anti_chase_1atr pass 50.00% (fail 90, missing 0) · rsi_hadd pass 71.11% (fail 52, missing 0) · cost_cap pass 100.00% (fail 0, missing 0)",
-  "Volume-fail (170) mein baqi gates pass%: trend_ema50_200 50.00% · qeemat_ema200_taraf 50.00% · pullback_ema20_chhua 85.29% · ema20_reclaim 9.41% · anti_chase_1atr 49.41% · rsi_hadd 71.76% · cost_cap 100.00%",
-  "Short-circuit mein chhupay fail 503 (kul fail 682, pehla fail 179) · failed-count taqseem {'0': 1, '1': 9, '2': 30, '3': 36, '4': 50, '5': 19, '6': 35, '7': 0, '8': 0}"
+  "Gate vector: kul check 120 · direction-check 240 · tamam-pass 1 · near-miss(1 fail) 9 · data_not_ready 0 · sample_100_plus",
+  "Har gate pass%: volume>=3 pass 4.17% (fail 230, missing 0) · trend_ema50_200 pass 50.00% (fail 120, missing 0) · qeemat_ema200_taraf pass 50.00% (fail 120, missing 0) · pullback_ema20_chhua pass 87.50% (fail 30, missing 0) · ema20_reclaim pass 9.58% (fail 217, missing 0) · anti_chase_1atr pass 55.00% (fail 108, missing 0) · rsi_hadd pass 75.00% (fail 60, missing 0) · cost_cap pass 100.00% (fail 0, missing 0)",
+  "Volume-fail (230) mein baqi gates pass%: trend_ema50_200 50.00% · qeemat_ema200_taraf 50.00% · pullback_ema20_chhua 87.83% · ema20_reclaim 9.57% · anti_chase_1atr 54.78% · rsi_hadd 75.65% · cost_cap 100.00%",
+  "Short-circuit mein chhupay fail 646 (kul fail 885, pehla fail 239) · failed-count taqseem {'0': 1, '1': 9, '2': 49, '3': 49, '4': 69, '5': 23, '6': 40, '7': 0, '8': 0}"
  ]
 }

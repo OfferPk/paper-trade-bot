@@ -2,23 +2,23 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_faisla": "2027-01-02 14:01 PKT Gemini HAAN: candle-close se faislay tak latency capture, sirf report, qaida tabdeeli nahi.",
- "updated_at_pkt": "2027-01-02T21:23:51.277794+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.823969+05:00",
  "capture": {
-  "kul_check": 120,
+  "kul_check": 150,
   "signal_check": 1,
   "kharab_satar": 0,
   "timeframe_wise": {
-   "15": 40,
-   "30": 50,
+   "15": 60,
+   "30": 60,
    "60": 30
   },
   "decision_age_seconds": {
-   "ginti": 120,
-   "ausat": 87.0528,
-   "median": 86.621,
-   "p95": 97.366,
+   "ginti": 150,
+   "ausat": 86.4079,
+   "median": 86.067,
+   "p95": 95.985,
    "sab_zyada": 103.385,
-   "sab_kam": 75.659
+   "sab_kam": 72.716
   },
   "signal_decision_age_seconds": {
    "ginti": 1,
@@ -32,39 +32,39 @@
   "hard_limit_breach": 0,
   "stage_seconds": {
    "candle_close_se_scan_shuru": {
-    "ginti": 120,
-    "ausat": 80.8247,
-    "median": 78.4365,
+    "ginti": 150,
+    "ausat": 79.6611,
+    "median": 77.626,
     "p95": 90.081,
     "sab_zyada": 90.081,
-    "sab_kam": 74.127
+    "sab_kam": 70.283
    },
    "candle_fetch": {
-    "ginti": 120,
-    "ausat": 0.5434,
+    "ginti": 150,
+    "ausat": 0.5711,
     "median": 0.515,
-    "p95": 0.845,
-    "sab_zyada": 1.26,
+    "p95": 1.031,
+    "sab_zyada": 1.318,
     "sab_kam": 0.28
    },
    "fetch_se_live": {
-    "ginti": 120,
-    "ausat": 0.006,
+    "ginti": 150,
+    "ausat": 0.0053,
     "median": 0.002,
-    "p95": 0.019,
+    "p95": 0.017,
     "sab_zyada": 0.079,
     "sab_kam": 0.001
    },
    "live_fetch": {
-    "ginti": 120,
-    "ausat": 0.5443,
-    "median": 0.5525,
-    "p95": 0.786,
-    "sab_zyada": 0.998,
+    "ginti": 150,
+    "ausat": 0.5712,
+    "median": 0.5875,
+    "p95": 0.898,
+    "sab_zyada": 1.217,
     "sab_kam": 0.273
    },
    "live_se_gate_faisla": {
-    "ginti": 120,
+    "ginti": 150,
     "ausat": 0.0,
     "median": 0.0,
     "p95": 0.0,
@@ -72,19 +72,19 @@
     "sab_kam": 0.0
    },
    "scan_shuru_se_faisla": {
-    "ginti": 120,
-    "ausat": 6.2281,
-    "median": 5.9615,
-    "p95": 11.902,
-    "sab_zyada": 14.502,
+    "ginti": 150,
+    "ausat": 6.7468,
+    "median": 6.3365,
+    "p95": 12.832,
+    "sab_zyada": 21.219,
     "sab_kam": 0.778
    }
   },
   "qeemat_harkat_bps": {
-   "ginti": 120,
-   "ausat": -0.7138,
-   "median": -1.3948,
-   "p95": 10.8607,
+   "ginti": 150,
+   "ausat": 0.7762,
+   "median": 0.0,
+   "p95": 17.2082,
    "sab_zyada": 68.0134,
    "sab_kam": -34.4404
   },
@@ -98,104 +98,104 @@
   },
   "aakhri_check": [
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:18.535247+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:12.716275+05:00",
     "symbol": "BTCUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 78.535,
+    "decision_age_seconds": 72.716,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": 6.979,
+    "qeemat_harkat_bps": -0.0212,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:19.830062+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:14.672648+05:00",
     "symbol": "ETHUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 79.83,
+    "decision_age_seconds": 74.673,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": 8.2833,
+    "qeemat_harkat_bps": 1.1929,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:20.873401+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:16.668399+05:00",
     "symbol": "SOLUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 80.873,
+    "decision_age_seconds": 76.668,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": -3.5002,
+    "qeemat_harkat_bps": 6.9589,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:22.126244+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:18.785026+05:00",
     "symbol": "BNBUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 82.126,
+    "decision_age_seconds": 78.785,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": 10.5289,
+    "qeemat_harkat_bps": -0.2231,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:23.143387+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:20.866748+05:00",
     "symbol": "XRPUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 83.143,
+    "decision_age_seconds": 80.867,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": -4.1999,
+    "qeemat_harkat_bps": 6.9686,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:24.947344+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:23.004172+05:00",
     "symbol": "LINKUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 84.947,
+    "decision_age_seconds": 83.004,
     "hard_limit_breach": false,
-    "qeemat_harkat_bps": 1.4306,
+    "qeemat_harkat_bps": 7.0902,
     "adverse_bps": null
    },
    {
-    "gate_decided_at_pkt": "2027-01-02T21:01:26.168267+05:00",
+    "gate_decided_at_pkt": "2027-01-02T23:01:25.078262+05:00",
     "symbol": "AEROUSDT",
-    "timeframe_minutes": 60,
+    "timeframe_minutes": 30,
     "signal_hui": false,
-    "decision_age_seconds": 86.168,
-    "hard_limit_breach": false,
-    "qeemat_harkat_bps": -8.2372,
-    "adverse_bps": null
-   },
-   {
-    "gate_decided_at_pkt": "2027-01-02T21:01:26.825204+05:00",
-    "symbol": "NEARUSDT",
-    "timeframe_minutes": 60,
-    "signal_hui": false,
-    "decision_age_seconds": 86.825,
-    "hard_limit_breach": false,
-    "qeemat_harkat_bps": -34.4404,
-    "adverse_bps": null
-   },
-   {
-    "gate_decided_at_pkt": "2027-01-02T21:01:27.844562+05:00",
-    "symbol": "CRVUSDT",
-    "timeframe_minutes": 60,
-    "signal_hui": false,
-    "decision_age_seconds": 87.845,
-    "hard_limit_breach": false,
-    "qeemat_harkat_bps": 16.2999,
-    "adverse_bps": null
-   },
-   {
-    "gate_decided_at_pkt": "2027-01-02T21:01:28.653013+05:00",
-    "symbol": "HYPEUSDT",
-    "timeframe_minutes": 60,
-    "signal_hui": true,
-    "decision_age_seconds": 88.653,
+    "decision_age_seconds": 85.078,
     "hard_limit_breach": false,
     "qeemat_harkat_bps": 0.0,
-    "adverse_bps": 0.0
+    "adverse_bps": null
+   },
+   {
+    "gate_decided_at_pkt": "2027-01-02T23:01:27.378378+05:00",
+    "symbol": "NEARUSDT",
+    "timeframe_minutes": 30,
+    "signal_hui": false,
+    "decision_age_seconds": 87.378,
+    "hard_limit_breach": false,
+    "qeemat_harkat_bps": 1.9471,
+    "adverse_bps": null
+   },
+   {
+    "gate_decided_at_pkt": "2027-01-02T23:01:29.658001+05:00",
+    "symbol": "CRVUSDT",
+    "timeframe_minutes": 30,
+    "signal_hui": false,
+    "decision_age_seconds": 89.658,
+    "hard_limit_breach": false,
+    "qeemat_harkat_bps": 16.1421,
+    "adverse_bps": null
+   },
+   {
+    "gate_decided_at_pkt": "2027-01-02T23:01:31.502375+05:00",
+    "symbol": "HYPEUSDT",
+    "timeframe_minutes": 30,
+    "signal_hui": false,
+    "decision_age_seconds": 91.502,
+    "hard_limit_breach": false,
+    "qeemat_harkat_bps": -10.0186,
+    "adverse_bps": null
    }
   ]
  },
@@ -348,8 +348,8 @@
  "khuli_trade": 2,
  "note": "Latency sirf cohort loop ke local timestamps se naapi jati hai, extra API call nahi. 120s hard line barqarar hai, ye capture qaida nahi badalta. Tez banam der expectancy muqabla latency-juri band 30+ ke baad hi pakka; purani trade par latency andaza nahi.",
  "dashboard_lines": [
-  "Latency capture: kul check 120 · signal 1 · faisla umar ausat 87.1s median 86.6s p95 97.4s · 120s breach 0",
-  "Stage ausat: candle fetch 0.54s · live fetch 0.54s · live se gate 0.00s · scan shuru se faisla 6.23s · signal adverse ausat 0.00bps",
+  "Latency capture: kul check 150 · signal 1 · faisla umar ausat 86.4s median 86.1s p95 96.0s · 120s breach 0",
+  "Stage ausat: candle fetch 0.57s · live fetch 0.57s · live se gate 0.00s · scan shuru se faisla 6.75s · signal adverse ausat 0.00bps",
   "Band natija latency ke saath: kul band 68 · latency juri 0 (band 0 · sample chhota, natija pakka nahi) · sample_chhota_saboot_nahi",
   "  Faisla 60s ke andar: band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
   "  Faisla 60-120s: band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",

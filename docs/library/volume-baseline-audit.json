@@ -2,98 +2,98 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi.",
  "chief_faisla": "2027-01-02 15:01 PKT Gemini HAAN: rvol denominator audit capture, sirf log, gate nahi badla.",
- "updated_at_pkt": "2027-01-02T21:23:51.354005+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.862314+05:00",
  "kharab_satar": 0,
  "aggregated": {
-  "kul_check": 110,
+  "kul_check": 140,
   "signal_check": 1,
   "gate_pass": 5,
-  "gate_pass_pct": 4.55,
+  "gate_pass_pct": 3.57,
   "median_shadow_gate_pass": 9,
-  "median_shadow_gate_pass_pct": 8.18,
+  "median_shadow_gate_pass_pct": 6.43,
   "rvol": {
-   "ginti": 110,
-   "ausat": 1.0823,
-   "median": 0.838,
+   "ginti": 140,
+   "ausat": 1.013,
+   "median": 0.7466,
    "sab_zyada": 3.6965,
    "sab_kam": 0.1333
   },
   "baseline_window": {
-   "ginti": 110,
+   "ginti": 140,
    "ausat": 20.0,
    "median": 20.0,
    "sab_zyada": 20.0,
    "sab_kam": 20.0
   },
   "baseline_mean_median_ratio": {
-   "ginti": 110,
-   "ausat": 1.3255,
-   "median": 1.2745,
+   "ginti": 140,
+   "ausat": 1.3696,
+   "median": 1.3277,
    "sab_zyada": 2.203,
    "sab_kam": 0.9758
   },
   "flags": {
-   "mean_spike_dominated": 3
+   "mean_spike_dominated": 4
   }
  },
  "timeframe_wise": {
   "15": {
-   "kul_check": 40,
+   "kul_check": 60,
    "signal_check": 0,
    "gate_pass": 2,
-   "gate_pass_pct": 5.0,
+   "gate_pass_pct": 3.33,
    "median_shadow_gate_pass": 2,
-   "median_shadow_gate_pass_pct": 5.0,
+   "median_shadow_gate_pass_pct": 3.33,
    "rvol": {
-    "ginti": 40,
-    "ausat": 0.9903,
-    "median": 0.8065,
+    "ginti": 60,
+    "ausat": 0.8221,
+    "median": 0.6496,
     "sab_zyada": 3.6965,
     "sab_kam": 0.1333
    },
    "baseline_window": {
-    "ginti": 40,
+    "ginti": 60,
     "ausat": 20.0,
     "median": 20.0,
     "sab_zyada": 20.0,
     "sab_kam": 20.0
    },
    "baseline_mean_median_ratio": {
-    "ginti": 40,
-    "ausat": 1.3467,
-    "median": 1.2318,
+    "ginti": 60,
+    "ausat": 1.434,
+    "median": 1.41,
     "sab_zyada": 2.203,
     "sab_kam": 0.9758
    },
    "flags": {
-    "mean_spike_dominated": 3
+    "mean_spike_dominated": 4
    }
   },
   "30": {
-   "kul_check": 40,
+   "kul_check": 50,
    "signal_check": 0,
    "gate_pass": 1,
-   "gate_pass_pct": 2.5,
+   "gate_pass_pct": 2.0,
    "median_shadow_gate_pass": 3,
-   "median_shadow_gate_pass_pct": 7.5,
+   "median_shadow_gate_pass_pct": 6.0,
    "rvol": {
-    "ginti": 40,
-    "ausat": 1.0692,
-    "median": 0.8551,
+    "ginti": 50,
+    "ausat": 1.1167,
+    "median": 0.907,
     "sab_zyada": 3.674,
     "sab_kam": 0.2255
    },
    "baseline_window": {
-    "ginti": 40,
+    "ginti": 50,
     "ausat": 20.0,
     "median": 20.0,
     "sab_zyada": 20.0,
     "sab_kam": 20.0
    },
    "baseline_mean_median_ratio": {
-    "ginti": 40,
-    "ausat": 1.3188,
-    "median": 1.3452,
+    "ginti": 50,
+    "ausat": 1.3302,
+    "median": 1.3449,
     "sab_zyada": 1.6854,
     "sab_kam": 1.0128
    },
@@ -133,10 +133,10 @@
  "halat": "sample_100_plus",
  "note": "Baseline pichli 20 band candles ki ausat volume hai (current candle shamil nahi). Median-baseline sirf shadow hisaab hai, live gate mean denominator par hi hai. Denominator par dawa baray sample ke baad.",
  "dashboard_lines": [
-  "Volume baseline audit: kul check 110 · gate-pass 5 (4.55%) · median-shadow pass 9 (8.18%) · rvol ausat 1.082 median 0.838 · sample_100_plus",
-  "Baseline window ausat 20.0 · mean/median ausat 1.325 · flags {'mean_spike_dominated': 3}",
-  "  15m: check 40 · gate-pass 5.00% · median-shadow 5.00% · rvol median 0.806",
-  "  30m: check 40 · gate-pass 2.50% · median-shadow 7.50% · rvol median 0.855",
+  "Volume baseline audit: kul check 140 · gate-pass 5 (3.57%) · median-shadow pass 9 (6.43%) · rvol ausat 1.013 median 0.747 · sample_100_plus",
+  "Baseline window ausat 20.0 · mean/median ausat 1.370 · flags {'mean_spike_dominated': 4}",
+  "  15m: check 60 · gate-pass 3.33% · median-shadow 3.33% · rvol median 0.650",
+  "  30m: check 50 · gate-pass 2.00% · median-shadow 6.00% · rvol median 0.907",
   "  60m: check 30 · gate-pass 6.67% · median-shadow 13.33% · rvol median 0.899"
  ]
 }

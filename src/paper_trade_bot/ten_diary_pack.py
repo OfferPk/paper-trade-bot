@@ -45,6 +45,9 @@ FUNDING_ESTIMATE_RATE_8H = 0.0001  # 0.01%/8h, sirf andaza label
 # PKT) aur interim estimate hamesha alag — double-count nahi.
 FUNDING_ACCRUAL_EVENTS = "funding_accrual_events.jsonl"
 SETTLEMENT_HOURS_PKT = (5, 13, 21)
+# 23:01 HAAN ek-simt exposure risk: mojooda exposure diary
+# mein hi merge, alag pipeline nahi, extra API call zero.
+EXPOSURE_RISK_EVENTS = "exposure_risk_events.jsonl"
 
 
 def _agg(vals):
@@ -594,41 +597,269 @@ def funding_report(closed, opened, now, root=None):
 
 
 # ------------------------------------------------------ 19 exposure
-def exposure_report(opened, now):
-    rows = []
-    for t in opened:
-        rows.append({
-            "symbol": t.get("symbol"), "source": t.get("_source"),
-            "direction": t.get("direction") or "maloom_nahi",
-            "timeframe_minutes": t.get("_tf"),
-            "margin": _num(t.get("margin")),
-            "leverage": _num(t.get("leverage")),
-            "notional": _num(t.get("notional")),
-            "opened_at": t.get("opened_at")
-            or t.get("opened_at_pkt")})
+def _daily_open_trades(root):
+    """Daily 10->100 khuli trade: cohort signal ka mirror hai,
+    per-ledger mein alag, cross-ledger unique mein dobara nahi."""
+    base = Path(root) if root else REPO_ROOT
+    daily = _read_json(base / "data" / "daily_target.json")
+    out = []
+    for day, ledger in sorted((daily.get("days") or {}).items()):
+        if not isinstance(ledger, dict):
+            continue
+        t = ledger.get("open_trade")
+        if isinstance(t, dict):
+            tf = t.get("timeframe_minutes")
+            out.append({**t, "_source": "daily_10_to_100",
+                        "_tf": tf, "_mirror": True,
+                        "_mirror_of": f"cohort_{tf}m" if tf else None,
+                        "_daily_day": day})
+    return out
+
+
+def _exposure_summary(rows):
+    margin = sum(r["margin"] or 0 for r in rows)
+    notional = sum(r["notional"] or 0 for r in rows)
     sides = {}
     for side in ("long", "short", "maloom_nahi"):
         sub = [r for r in rows if r["direction"] == side]
+        sm = sum(r["margin"] or 0 for r in sub)
+        sn = sum(r["notional"] or 0 for r in sub)
         sides[side] = {
-            "khuli": len(sub),
-            "margin_kul": _r(sum(r["margin"] or 0 for r in sub)),
-            "notional_kul": _r(sum(r["notional"] or 0 for r in sub))}
-    symbols = defaultdict(int)
-    for r in rows:
-        symbols[str(r["symbol"])] += 1
+            "khuli": len(sub), "margin_kul": _r(sm),
+            "notional_kul": _r(sn),
+            "margin_hissa_pct": _r(100.0 * sm / margin, 2)
+            if margin else None,
+            "notional_hissa_pct": _r(100.0 * sn / notional, 2)
+            if notional else None,
+            "sab_stop_net_nuqsan_andaza": _r(sum(
+                r["sab_stop_net_nuqsan_andaza"] or 0 for r in sub))
+            if sub and all(
+                r["sab_stop_net_nuqsan_andaza"] is not None
+                for r in sub) else None}
+    known = [r for r in rows
+             if r["direction"] in ("long", "short")]
+    dominant = max(("long", "short"),
+                   key=lambda x: sides[x]["margin_kul"] or 0) \
+        if known else None
     return {
-        "khuli_trade": len(rows), "side_wise": sides,
-        "margin_exposure_kul": _r(sum(r["margin"] or 0
-                                      for r in rows)),
-        "notional_exposure_kul": _r(sum(r["notional"] or 0
-                                        for r in rows)),
+        "khuli": len(rows), "margin_kul": _r(margin),
+        "notional_kul": _r(notional), "side_wise": sides,
+        "ghalib_simt": dominant,
+        "ghalib_margin_hissa_pct":
+            sides[dominant]["margin_hissa_pct"]
+            if dominant else None,
+        "ek_simt": bool(len(known) >= 2 and len(
+            {r["direction"] for r in known}) == 1),
+        "sab_stop_gross_nuqsan_andaza": _r(sum(
+            r["stop_gross_nuqsan_andaza"] or 0 for r in rows))
+        if rows and all(r["stop_gross_nuqsan_andaza"] is not None
+                        for r in rows) else None,
+        "sab_stop_kharch_andaza": _r(sum(
+            r["kharch_andaza"] or 0 for r in rows))
+        if rows and all(r["kharch_andaza"] is not None
+                        for r in rows) else None,
+        "sab_stop_net_nuqsan_andaza": _r(sum(
+            r["sab_stop_net_nuqsan_andaza"] or 0 for r in rows))
+        if rows and all(
+            r["sab_stop_net_nuqsan_andaza"] is not None
+            for r in rows) else None,
+        "stop_data_maloom_nahi": sum(
+            r["sab_stop_net_nuqsan_andaza"] is None for r in rows),
+    }
+
+
+def exposure_report(opened, now, root=None):
+    # Daily mirror per-ledger ke liye jodo; caller ne pehle se
+    # diya ho to dobara nahi. Extra API call bilkul nahi:
+    # mark/unrealized mojooda open-trade-board snapshot se,
+    # funding mojooda accrual summary se reuse hota hai.
+    trades = list(opened or [])
+    if root is not None and not any(
+            t.get("_source") == "daily_10_to_100" for t in trades):
+        trades += _daily_open_trades(root)
+    base = Path(root) if root else REPO_ROOT
+    board = _read_json(base / "docs" / "library"
+                       / "open-trade-board.json") if root else {}
+    marks = {}
+    for r in board.get("khuli_trades") or []:
+        if isinstance(r, dict):
+            marks[(r.get("source"), r.get("symbol"),
+                   r.get("direction"))] = r
+    accrual = {}
+    if root is not None:
+        try:
+            summary = funding_accrual_summary(
+                root, [t for t in trades if not t.get("_mirror")],
+                now)
+            for r in summary.get("khuli_tafseel") or []:
+                accrual[(r.get("source"), r.get("symbol"),
+                         r.get("direction"))] = r
+        except Exception:
+            accrual = {}
+    rows = []
+    for t in trades:
+        entry, stop = _num(t.get("entry")), _num(t.get("stop"))
+        notional = _num(t.get("notional"))
+        direction = str(t.get("direction") or "maloom_nahi").lower()
+        if direction not in ("long", "short"):
+            direction = "maloom_nahi"
+        stop_pct = (100.0 * abs(entry - stop) / entry
+                    if entry and stop else None)
+        stop_gross = (notional * stop_pct / 100.0
+                      if notional is not None
+                      and stop_pct is not None else None)
+        opened_at = t.get("opened_at") or t.get("opened_at_pkt")
+        start = _parse_time(opened_at)
+        acc = accrual.get((t.get("_source"), t.get("symbol"),
+                           direction)) or {}
+        funding = _num(acc.get("jama_shuda_cost"))
+        if funding is None and notional is not None and start:
+            # Accrual record na ho to wohi 0.01%/8h assumption,
+            # estimate label ke saath; asal dawa nahi.
+            hours = max(0.0, (now - start).total_seconds() / 3600.0)
+            rate = _funding_rate(t)
+            if rate is None:
+                rate = FUNDING_ESTIMATE_RATE_8H
+            sign = 1.0 if direction == "long" else -1.0
+            funding = sign * rate * notional * hours / 8.0
+        fee = notional * 0.001 if notional is not None else None
+        slippage = (notional * 0.0004
+                    if notional is not None else None)
+        kharch = (fee + slippage + (funding or 0)
+                  if fee is not None else None)
+        mark = marks.get((t.get("_source"), t.get("symbol"),
+                          direction)) or {}
+        rows.append({
+            "symbol": t.get("symbol"), "source": t.get("_source"),
+            "ledger": t.get("_source"), "direction": direction,
+            "timeframe_minutes": t.get("_tf"),
+            "entry": entry, "stop": stop,
+            "target": _num(t.get("target")),
+            "margin": _num(t.get("margin")),
+            "leverage": _num(t.get("leverage")),
+            "notional": notional, "opened_at": opened_at,
+            "mirror": bool(t.get("_mirror")),
+            "mirror_of": t.get("_mirror_of"),
+            "daily_day": t.get("_daily_day"),
+            "stop_faasla_pct": _r(stop_pct, 4),
+            "stop_gross_nuqsan_andaza": _r(stop_gross),
+            "fee_andaza": _r(fee), "slippage_andaza": _r(slippage),
+            "funding_accrual_andaza": _r(funding, 6),
+            "funding_basis": acc.get("basis")
+            or "0.01%/8h_assumption",
+            "kharch_andaza": _r(kharch),
+            "sab_stop_net_nuqsan_andaza":
+                _r(-(stop_gross + kharch))
+                if stop_gross is not None and kharch is not None
+                else None,
+            "mark_price_snapshot": mark.get("live_price"),
+            "mark_at_pkt": mark.get("live_at_pkt"),
+            "unrealized_gross_snapshot":
+                mark.get("unrealized_gross_pnl_farzi"),
+            "unrealized_r_snapshot": mark.get("unrealized_r"),
+            "estimate": True})
+    unique = [r for r in rows if not r["mirror"]]
+    per_ledger = {}
+    for ledger in sorted({str(r["ledger"]) for r in rows}):
+        per_ledger[ledger] = _exposure_summary(
+            [r for r in rows if str(r["ledger"]) == ledger])
+    cross = _exposure_summary(unique)
+    symbols = defaultdict(int)
+    for r in unique:
+        symbols[str(r["symbol"])] += 1
+    events, kharab = _read_exposure_events(root) \
+        if root is not None else ([], 0)
+    return {
+        "khuli_trade": len(unique),
+        "khuli_per_ledger_kul": len(rows),
+        "side_wise": cross["side_wise"],
+        "margin_exposure_kul": cross["margin_kul"],
+        "notional_exposure_kul": cross["notional_kul"],
+        "ek_simt": cross["ek_simt"],
+        "ghalib_simt": cross["ghalib_simt"],
+        "ghalib_margin_hissa_pct":
+            cross["ghalib_margin_hissa_pct"],
+        "sab_stop_net_nuqsan_andaza":
+            cross["sab_stop_net_nuqsan_andaza"],
+        "cross_ledger_unique": cross,
+        "per_ledger": per_ledger,
+        "daily_mirror": [r for r in rows if r["mirror"]],
         "ek_coin_dohrana": {k: v for k, v in symbols.items()
                             if v > 1},
         "khuli_tafseel": rows,
-        "note": ("Ek waqt concurrent khuli, side aur kul margin/"
-                 "notional exposure; sirf log, size/risk qaida "
-                 "nahi badalta."),
+        "capture_event_kul": len(events),
+        "capture_kharab_satar": kharab,
+        "aakhri_capture": events[-1] if events else None,
+        "mark_snapshot_at_pkt": board.get("updated_at_pkt"),
+        "note": ("Ek-simt exposure risk: per-ledger aur "
+                 "cross-ledger unique alag; Daily mirror cross "
+                 "mein dobara nahi gina. Sab stop ek saath hit "
+                 "hon to net nuqsan fee+slippage+funding "
+                 "accrual estimate samet hai, asal fill dawa "
+                 "nahi. Extra API call zero; sirf log, size/"
+                 "risk/gate qaida nahi badalta."),
     }
+
+
+def _read_exposure_events(root):
+    base = Path(root) if root else REPO_ROOT
+    rows, kharab = [], 0
+    try:
+        lines = (base / "data" / EXPOSURE_RISK_EVENTS) \
+            .read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            kharab += 1
+    return rows, kharab
+
+
+def capture_exposure_risk(root=None, now=None):
+    """Nayi entry/open-set par exposure snapshot event log.
+
+    Open set signature badlay tabhi naya event; wohi scan
+    dobara chale to dedupe. Extra API call zero, fail ho to
+    caller scan nahi rokta. Sirf report, qaida nahi."""
+    now = (now or datetime.now(PKT)).astimezone(PKT)
+    base = Path(root) if root else REPO_ROOT
+    _, opened = _raw_ledgers(base)
+    rep = exposure_report(opened, now, root=base)
+    signature = "|".join(sorted(
+        f"{r['ledger']}:{r['symbol']}:{r['direction']}:"
+        f"{r['opened_at']}:{r['margin']}:{r['notional']}"
+        for r in rep["khuli_tafseel"]))
+    events, _ = _read_exposure_events(base)
+    if events and events[-1].get("signature") == signature:
+        return {"naya_event": 0, "signature": signature,
+                "report": rep}
+    event = {
+        "kind": "exposure_risk_snapshot",
+        "captured_at_pkt": now.isoformat(),
+        "signature": signature,
+        "khuli_trade": rep["khuli_trade"],
+        "margin_exposure_kul": rep["margin_exposure_kul"],
+        "notional_exposure_kul": rep["notional_exposure_kul"],
+        "ek_simt": rep["ek_simt"],
+        "ghalib_simt": rep["ghalib_simt"],
+        "ghalib_margin_hissa_pct":
+            rep["ghalib_margin_hissa_pct"],
+        "sab_stop_net_nuqsan_andaza":
+            rep["sab_stop_net_nuqsan_andaza"],
+        "cross_ledger_unique": rep["cross_ledger_unique"],
+        "per_ledger": rep["per_ledger"],
+        "khuli_tafseel": rep["khuli_tafseel"],
+        "paper_only": True, "rule_change": "NONE"}
+    path = base / "data" / EXPOSURE_RISK_EVENTS
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+    return {"naya_event": 1, "signature": signature,
+            "report": rep}
 
 
 # ------------------------------------------------- 12 signal spread
@@ -776,7 +1007,7 @@ def build_pack(root=None, now=None) -> dict:
         "missed_slot": missed_slot_report(root, now),
         "entry_slippage": entry_slippage_report(root, now),
         "funding": funding_report(closed, opened, now, root),
-        "exposure": exposure_report(opened, now),
+        "exposure": exposure_report(opened, now, root=root),
         "signal_spread": signal_spread_report(root, now),
         "duration_net": duration_net_report(closed, now),
         # 18: 6-pack No.3 mein jama — raw stop% ke saath dobara
@@ -929,7 +1160,34 @@ def report_lines(pack, only=None) -> list[str]:
             f"{x['side_wise']['long']['khuli']} · short "
             f"{x['side_wise']['short']['khuli']} · margin kul "
             f"{_fmt(x['margin_exposure_kul'], 2)} · notional kul "
-            f"{_fmt(x['notional_exposure_kul'], 2)}")
+            f"{_fmt(x['notional_exposure_kul'], 2)} · ek-simt "
+            f"{x.get('ek_simt')} ghalib {x.get('ghalib_simt')} "
+            f"{_fmt(x.get('ghalib_margin_hissa_pct'), 2)}% · sab "
+            f"stop net nuqsan andaza "
+            f"{_fmt(x.get('sab_stop_net_nuqsan_andaza'), 4, sign=True)}"
+            f" kharch samet")
+        for ledger, led in (x.get("per_ledger") or {}).items():
+            lines.append(
+                f"  exposure {ledger}: khuli {led['khuli']} · "
+                f"margin {_fmt(led['margin_kul'], 2)} · notional "
+                f"{_fmt(led['notional_kul'], 2)} · ghalib "
+                f"{led['ghalib_simt']} "
+                f"{_fmt(led['ghalib_margin_hissa_pct'], 2)}% · sab "
+                f"stop net "
+                f"{_fmt(led['sab_stop_net_nuqsan_andaza'], 4, sign=True)}")
+        for r in x.get("khuli_tafseel") or []:
+            lines.append(
+                f"  exposure {r['symbol']} {r['direction']} "
+                f"({r['ledger']}{' mirror' if r['mirror'] else ''}): "
+                f"margin {_fmt(r['margin'], 2)} notional "
+                f"{_fmt(r['notional'], 2)} stop "
+                f"{_fmt(r['stop_faasla_pct'], 4)}% sab-stop net "
+                f"{_fmt(r['sab_stop_net_nuqsan_andaza'], 4, sign=True)}"
+                f" · mark snapshot {r['mark_price_snapshot']} "
+                f"unrealized gross "
+                f"{_fmt(r['unrealized_gross_snapshot'], 4, sign=True)}"
+                f" funding accrual "
+                f"{_fmt(r['funding_accrual_andaza'], 6)}")
     if only in (None, "signal_spread"):
         s = pack["signal_spread"]
         lines.append(

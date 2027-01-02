@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
+ "updated_at_pkt": "2027-01-02T23:13:44.586908+05:00",
  "stop_faasa": {
   "kul": {
    "band_trade": 68,
@@ -478,6 +478,6 @@
   },
   "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 150
+  "event_check": 180
  }
 }
