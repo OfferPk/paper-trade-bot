@@ -1,64 +1,91 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T16:13:58.380702+05:00",
+ "updated_at_pkt": "2027-01-02T18:25:54.127222+05:00",
  "signal_spread": {
-  "kul_signal": 937,
-  "pass": 694,
-  "fail": 243,
+  "kul_signal": 994,
+  "pass": 719,
+  "fail": 275,
   "spread_pct": {
-   "ginti": 705,
-   "ausat": 0.4661,
-   "median": 0.0327,
-   "p95": 0.2762,
+   "ginti": 731,
+   "ausat": 0.4523,
+   "median": 0.0319,
+   "p95": 0.2775,
    "sab_zyada": 71.2528,
    "sab_kam": 0.0
   },
   "buckets": {
    "tang": {
     "label": "Spread <0.05%",
-    "signal": 433,
-    "pass": 433,
+    "signal": 452,
+    "pass": 452,
     "fail": 0
    },
    "darmiyan": {
     "label": "0.05-0.2%",
-    "signal": 217,
-    "pass": 217,
+    "signal": 221,
+    "pass": 221,
     "fail": 0
    },
    "chaura": {
     "label": "0.2-0.5%",
-    "signal": 44,
-    "pass": 44,
+    "signal": 46,
+    "pass": 46,
     "fail": 0
    },
    "hadd_se_zyada": {
     "label": ">=0.5%",
-    "signal": 11,
+    "signal": 12,
     "pass": 0,
-    "fail": 11
+    "fail": 12
    },
    "maloom_nahi": {
     "label": "Spread maloom nahi",
-    "signal": 232,
+    "signal": 263,
     "pass": 0,
-    "fail": 232
+    "fail": 263
    }
   },
   "kharab_satar": 0,
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T15:55:40.670009+05:00",
-    "symbol": "QNTUSDT",
-    "direction": "long",
-    "spread_pct": 0.0605,
+    "at_pkt": "2027-01-02T18:00:42.246983+05:00",
+    "symbol": "AVAXUSDT",
+    "direction": "short",
+    "spread_pct": 0.019,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T15:55:42.563470+05:00",
-    "symbol": "BAONUSDT",
+    "at_pkt": "2027-01-02T18:00:43.546675+05:00",
+    "symbol": "ENJUSDT",
+    "direction": "short",
+    "spread_pct": 0.2111,
+    "max_spread_pct": 0.5,
+    "passed": true,
+    "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T18:00:45.552259+05:00",
+    "symbol": "ZYLOUSDT",
+    "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T18:00:47.940778+05:00",
+    "symbol": "PLONUSDT",
+    "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T18:05:26.516632+05:00",
+    "symbol": "ARTXUSDT",
     "direction": "short",
     "spread_pct": null,
     "max_spread_pct": 0.5,
@@ -66,17 +93,17 @@
     "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T16:00:36.272273+05:00",
-    "symbol": "DEODUSDT",
-    "direction": "long",
-    "spread_pct": null,
+    "at_pkt": "2027-01-02T18:10:26.414775+05:00",
+    "symbol": "INJUSDT",
+    "direction": "short",
+    "spread_pct": 0.1978,
     "max_spread_pct": 0.5,
-    "passed": false,
-    "reason_code": "not_listed_external"
+    "passed": true,
+    "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T16:00:38.109296+05:00",
-    "symbol": "OZOUSDT",
+    "at_pkt": "2027-01-02T18:10:28.288515+05:00",
+    "symbol": "ARTXUSDT",
     "direction": "short",
     "spread_pct": null,
     "max_spread_pct": 0.5,
@@ -84,17 +111,8 @@
     "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T16:00:39.011956+05:00",
-    "symbol": "QNTUSDT",
-    "direction": "long",
-    "spread_pct": 0.0173,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T16:05:39.352557+05:00",
-    "symbol": "WFIUSDT",
+    "at_pkt": "2027-01-02T18:10:30.073328+05:00",
+    "symbol": "XEFUSDT",
     "direction": "long",
     "spread_pct": null,
     "max_spread_pct": 0.5,
@@ -102,35 +120,17 @@
     "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T16:05:40.759483+05:00",
-    "symbol": "QNTUSDT",
+    "at_pkt": "2027-01-02T18:15:31.540370+05:00",
+    "symbol": "XEFUSDT",
     "direction": "long",
-    "spread_pct": 0.1119,
+    "spread_pct": null,
     "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
+    "passed": false,
+    "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T16:10:35.159446+05:00",
-    "symbol": "TRXUSDT",
-    "direction": "long",
-    "spread_pct": 0.0353,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T16:10:36.133252+05:00",
-    "symbol": "QNTUSDT",
-    "direction": "long",
-    "spread_pct": 0.0601,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T16:10:37.421450+05:00",
-    "symbol": "POPCATUSDT",
+    "at_pkt": "2027-01-02T18:15:33.557378+05:00",
+    "symbol": "MUSDT",
     "direction": "short",
     "spread_pct": null,
     "max_spread_pct": 0.5,

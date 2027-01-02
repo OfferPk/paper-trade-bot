@@ -121,18 +121,62 @@ def _enrich_diary_event(event: dict) -> dict:
     return ev
 
 
+def _candidate_fingerprint(cand):
+    return json.dumps(
+        {k: v for k, v in cand.items() if k != "diary_key"},
+        sort_keys=True, ensure_ascii=False, default=str)
+
+
 def record_scan_event(event: dict, root=None) -> bool:
     """Best-effort append; fail ho to scan nahi rukta.
 
-    Wohi slot+coin+timeframe dobara likha jaye to read_events
-    dedupe karke ek hi record deta hai (ek bar_close, coin,
-    timeframe, side = ek record ginti mein)."""
+    Claude CFO 2027-01-02 17:05: write-side dedupe bhi hai —
+    wohi diary_key (coin|timeframe|side|signal_bar_close_at)
+    dobara aaye to dohra record nahi likha jata; values alag
+    hon to chupke se phenkne ke bajaye kind=diary_conflict
+    record likha jata hai. Purane records mitaye nahi jate."""
     try:
         path = events_path(root)
         path.parent.mkdir(parents=True, exist_ok=True)
+        ev = _enrich_diary_event(event)
+        new_keys = {c.get("diary_key"): c
+                    for c in ev.get("candidates") or []
+                    if isinstance(c, dict) and c.get("diary_key")}
+        if new_keys and path.exists():
+            existing = {}
+            for line in path.read_text(
+                    encoding="utf-8").splitlines():
+                try:
+                    old = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(old, dict):
+                    continue
+                for c in old.get("candidates") or []:
+                    if isinstance(c, dict) and c.get("diary_key"):
+                        existing.setdefault(c["diary_key"], c)
+            dup = [k for k in new_keys if k in existing]
+            if dup and len(dup) == len(new_keys):
+                conflicts = [
+                    k for k in dup
+                    if _candidate_fingerprint(existing[k])
+                    != _candidate_fingerprint(new_keys[k])]
+                if conflicts:
+                    with path.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps({
+                            "kind": "diary_conflict",
+                            "paper_only": True,
+                            "at_pkt": ev.get("at_pkt"),
+                            "symbol": ev.get("symbol"),
+                            "timeframe_minutes":
+                                ev.get("timeframe_minutes"),
+                            "conflict_keys": conflicts,
+                            "candidates": [new_keys[k]
+                                           for k in conflicts],
+                        }, ensure_ascii=False) + "\n")
+                return True
         with path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(_enrich_diary_event(event),
-                                ensure_ascii=False) + "\n")
+            fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
         return True
     except OSError:
         return False
@@ -155,11 +199,16 @@ def read_events(root=None):
         except json.JSONDecodeError:
             kharab += 1
             continue
-        if not isinstance(ev, dict) or ev.get("kind") != "cohort_check":
+        if not isinstance(ev, dict):
             kharab += 1
             continue
-        key = (ev.get("slot_pkt"), ev.get("symbol"),
-               ev.get("timeframe_minutes"))
+        if ev.get("kind") == "diary_conflict":
+            continue
+        if ev.get("kind") != "cohort_check":
+            kharab += 1
+            continue
+        key = (ev.get("signal_bar_close_at") or ev.get("slot_pkt"),
+               ev.get("symbol"), ev.get("timeframe_minutes"))
         if key in seen:  # wohi slot dobara scan = duplicate
             continue
         seen.add(key)
