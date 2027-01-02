@@ -1,0 +1,52 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:28:15.053552+05:00",
+ "data_freshness": {
+  "kul_check": 0,
+  "candle_umar_seconds": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null
+  },
+  "live_farq_seconds": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "p95": null,
+   "sab_zyada": null
+  },
+  "umar_buckets": {
+   "120s_andar": 0,
+   "121_300s": 0,
+   "300s_se_zyada": 0,
+   "maloom_nahi": 0
+  },
+  "timeframe_wise": {},
+  "source_wise": {},
+  "aakhri_check": [],
+  "halat": "data_abhi_jama_ho_raha",
+  "note": "Candle umar scan waqt minus candle close; live farq live ticker waqt minus candle close. 120s hadd nahi badli, sirf log hai."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
+  "event_kharab_satar": 0,
+  "event_check": 0
+ }
+}

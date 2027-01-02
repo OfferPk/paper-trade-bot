@@ -52,6 +52,6 @@ def save_portfolio(portfolio,path=None):
     save_cohorts(str(p),portfolio)
 def line(p):
     op=p.get("open_trade")
-    return (f"Portfolio $1000 farzi: balance {p['balance']:.4f} total trade {p['total_trade']} "
+    return (f"Portfolio $1000 farzi (sirf danger-skill trades, cohort alag): balance {p['balance']:.4f} total trade {p['total_trade']} "
             f"win {p['total_win']} lose {p['total_lose']} net {p['net_pnl']:+.4f} "
             f"khuli {op['symbol']+' '+op['direction'] if op else 'koi nahi'}")

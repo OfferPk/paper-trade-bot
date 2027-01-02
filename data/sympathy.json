@@ -3673,6 +3673,641 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-01T23:01:28.511437+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-01T23:31:26.623574+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T00:01:01.929585+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T00:31:43.184963+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T01:01:25.072342+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T01:31:15.293326+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T02:01:23.966216+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T02:31:21.852370+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -3.4429
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -2.6952
+    },
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -2.6886
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -2.6753
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.5892
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -2.4106
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -2.3374
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T03:01:10.817830+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -3.7412
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.6795
+    },
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -3.4746
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.9657
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -2.959
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -2.7611
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -2.4438
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "move_pct": -2.4167
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -2.3191
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T03:31:23.809711+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -3.7412
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.6795
+    },
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -3.4746
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.9657
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -2.959
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -2.7611
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -2.4438
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "move_pct": -2.4167
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -2.3191
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T04:01:09.769053+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T04:31:35.883738+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -2.1962
+    }
+   ],
+   "exhausted_excluded": [
+    "LINKUSDT"
+   ],
+   "candidates": 1,
+   "approved": 0,
+   "rejected": 1,
+   "decisions": [
+    {
+     "symbol": "NEARUSDT",
+     "leader": "LINKUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T05:01:00.657329+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T05:31:02.416260+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -3.4818
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -3.1119
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -2.9464
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "move_pct": -2.6652
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.5337
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -2.5125
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -2.4461
+    },
+    {
+     "symbol": "XRPUSDT",
+     "move_pct": -2.1285
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "LINKUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T06:01:02.639980+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -6.9965
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -4.9256
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -4.9038
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "move_pct": -4.7521
+    },
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -4.585
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -4.3929
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -4.1558
+    },
+    {
+     "symbol": "XRPUSDT",
+     "move_pct": -3.893
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -3.8153
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.066
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T06:31:38.311743+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -6.9965
+    },
+    {
+     "symbol": "SOLUSDT",
+     "move_pct": -4.9256
+    },
+    {
+     "symbol": "LINKUSDT",
+     "move_pct": -4.9038
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "move_pct": -4.7521
+    },
+    {
+     "symbol": "CRVUSDT",
+     "move_pct": -4.585
+    },
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -4.3929
+    },
+    {
+     "symbol": "BTCUSDT",
+     "move_pct": -4.1558
+    },
+    {
+     "symbol": "XRPUSDT",
+     "move_pct": -3.893
+    },
+    {
+     "symbol": "BNBUSDT",
+     "move_pct": -3.8153
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.066
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+   ],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T07:01:21.853923+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T07:31:26.383763+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T08:01:07.891482+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T08:31:26.988178+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
+  },
+  {
+   "at": "2027-01-02T09:01:14.512290+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -2.702
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT"
+   ],
+   "candidates": 6,
+   "approved": 0,
+   "rejected": 6,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "BNBUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "LINKUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "XRPUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "CRVUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T09:31:32.656165+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "AEROUSDT",
+     "move_pct": -2.702
+    }
+   ],
+   "exhausted_excluded": [
+    "AEROUSDT"
+   ],
+   "candidates": 6,
+   "approved": 0,
+   "rejected": 6,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "ETHUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "BNBUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "LINKUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "XRPUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "CRVUSDT",
+     "leader": "AEROUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T10:01:23.221518+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [],
+   "exhausted_excluded": [],
+   "candidates": 0,
+   "approved": 0,
+   "rejected": 0,
+   "decisions": []
   }
  ]
 }

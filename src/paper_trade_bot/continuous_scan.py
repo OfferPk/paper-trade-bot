@@ -257,6 +257,9 @@ class ContinuousScanner:
             from .rsi_bucket_diary import (
                 write_snapshot as _rsi_snapshot)
             _rsi_snapshot()
+            from .six_diary_pack import (
+                write_snapshot as _six_snapshot)
+            _six_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event
