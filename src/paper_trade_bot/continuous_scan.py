@@ -266,6 +266,11 @@ class ContinuousScanner:
             from .order_book_depth import (
                 write_snapshot as _depth_snapshot)
             _depth_snapshot()
+            from .limit_market_shadow import (
+                write_snapshot as _limit_snapshot)
+            # 60s fill faisla yahin deferred hota hai, entry
+            # raastay par nahi — 120s hadd par asar sifar.
+            _limit_snapshot(resolve=True)
         except Exception:
             pass
         self.last_jobs[command] = event

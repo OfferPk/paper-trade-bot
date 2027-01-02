@@ -130,12 +130,21 @@ def _depth_capture(symbol, config, *, source, direction=None,
         return None
     try:
         from .order_book_depth import capture
-        return capture(symbol, config, source=source,
-                       direction=direction,
-                       timeframe_minutes=timeframe_minutes,
-                       entry=entry,
-                       candle_open_time_ms=candle_open_time_ms,
-                       notional=notional, fetcher=depth_fetcher)
+        event = capture(symbol, config, source=source,
+                        direction=direction,
+                        timeframe_minutes=timeframe_minutes,
+                        entry=entry,
+                        candle_open_time_ms=candle_open_time_ms,
+                        notional=notional, fetcher=depth_fetcher)
+        # Limit-vs-market shadow (Gemini HAAN 2027-01-02 13:01):
+        # wohi depth call reuse, extra API call/dair bilkul nahi;
+        # 60s fill faisla baad mein snapshot refresh par hota hai.
+        try:
+            from .limit_market_shadow import record_intent
+            record_intent(event)
+        except Exception:
+            pass
+        return event
     except Exception:
         return None
 
@@ -2290,6 +2299,17 @@ def cmd_order_book_depth(args) -> int:
     return 0
 
 
+def cmd_limit_market_shadow(args) -> int:
+    """Limit-vs-market shadow report, sirf shadow."""
+    from .limit_market_shadow import report_lines, write_snapshot
+    report = write_snapshot(resolve=True)
+    for line in report_lines(report):
+        print(line)
+    print("Snapshot: docs/library/limit-market-shadow.json "
+          "(dashboard par Limit-vs-Market hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2614,6 +2634,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="entry order-book depth capture patli/moti band "
              "natija net saath (sirf capture, qaida nahi badalta)")
     p_depth.set_defaults(func=cmd_order_book_depth)
+    p_limit = sub.add_parser(
+        "limit-market-shadow",
+        help="limit-vs-market entry shadow 60s fill/missed "
+             "(sirf shadow, qaida nahi badalta)")
+    p_limit.set_defaults(func=cmd_limit_market_shadow)
     return parser
 
 

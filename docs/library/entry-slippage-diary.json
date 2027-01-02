@@ -1,44 +1,44 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T12:53:54.967688+05:00",
+ "updated_at_pkt": "2027-01-02T13:38:28.968216+05:00",
  "entry_slippage": {
-  "kul_signal": 1384,
-  "adverse": 501,
-  "favourable": 529,
+  "kul_signal": 1410,
+  "adverse": 507,
+  "favourable": 541,
   "adverse_bps": {
-   "ginti": 1384,
-   "ausat": 0.8541,
+   "ginti": 1410,
+   "ausat": 0.7729,
    "median": 0.0,
    "p95": 20.35,
    "sab_zyada": 361.16,
    "sab_kam": -147.12
   },
   "farq_bps": {
-   "ginti": 1384,
-   "ausat": -0.9406,
+   "ginti": 1410,
+   "ausat": -0.9439,
    "median": 0.0,
    "p95": 17.68,
    "sab_zyada": 96.0,
    "sab_kam": -361.16
   },
   "edge_khaya_r": {
-   "ginti": 1335,
-   "ausat": -0.0008,
+   "ginti": 1361,
+   "ausat": -0.0021,
    "median": 0.0,
-   "p95": 0.4732,
+   "p95": 0.4717,
    "sab_zyada": 2.0156,
    "sab_kam": -1.7571
   },
   "signal_age_seconds": {
-   "ginti": 1384,
-   "ausat": 71.4853,
-   "median": 37.7,
-   "p95": 63.8,
+   "ginti": 1410,
+   "ausat": 70.8063,
+   "median": 37.5,
+   "p95": 63.5,
    "sab_zyada": 5484.6,
    "sab_kam": 8.9
   },
   "delay_bucket": {
-   "on_time": 1362,
+   "on_time": 1388,
    "delayed": 22
   },
   "source_wise": {
@@ -138,18 +138,18 @@
     }
    },
    "scalp_5m": {
-    "signal": 1321,
+    "signal": 1347,
     "adverse_bps": {
-     "ginti": 1321,
-     "ausat": -0.005,
+     "ginti": 1347,
+     "ausat": -0.0734,
      "median": 0.0,
      "p95": 18.58,
      "sab_zyada": 96.0,
      "sab_kam": -107.17
     },
     "edge_khaya_r": {
-     "ginti": 1321,
-     "ausat": -0.0034,
+     "ginti": 1347,
+     "ausat": -0.0047,
      "median": 0.0,
      "p95": 0.4618,
      "sab_zyada": 1.5515,
@@ -179,114 +179,114 @@
   "kharab_satar": 0,
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T12:45:45.071489+05:00",
+    "at_pkt": "2027-01-02T13:10:46.470033+05:00",
     "source": "scalp_5m",
-    "symbol": "BTCUSDT",
+    "symbol": "MAONUSDT",
     "direction": "short",
-    "candle_close": 46851.9,
-    "live_price": 46857.25,
-    "adverse_bps": -1.14,
-    "edge_khaya_r": -0.045676,
-    "signal_age_seconds": 45.0
+    "candle_close": 664.57,
+    "live_price": 664.67,
+    "adverse_bps": -1.5,
+    "edge_khaya_r": -0.060189,
+    "signal_age_seconds": 46.5
    },
    {
-    "at_pkt": "2027-01-02T12:45:46.384269+05:00",
+    "at_pkt": "2027-01-02T13:15:36.094248+05:00",
     "source": "scalp_5m",
-    "symbol": "ETHUSDT",
+    "symbol": "AVAXUSDT",
     "direction": "short",
-    "candle_close": 1523.47,
-    "live_price": 1523.53,
-    "adverse_bps": -0.39,
-    "edge_khaya_r": -0.015754,
-    "signal_age_seconds": 46.4
+    "candle_close": 5.297,
+    "live_price": 5.303,
+    "adverse_bps": -11.33,
+    "edge_khaya_r": -0.329651,
+    "signal_age_seconds": 36.0
    },
    {
-    "at_pkt": "2027-01-02T12:45:47.196012+05:00",
+    "at_pkt": "2027-01-02T13:15:37.272931+05:00",
     "source": "scalp_5m",
-    "symbol": "SOLUSDT",
+    "symbol": "NEARUSDT",
     "direction": "short",
-    "candle_close": 57.41,
-    "live_price": 57.44,
-    "adverse_bps": -5.23,
-    "edge_khaya_r": -0.209023,
-    "signal_age_seconds": 47.2
+    "candle_close": 2.4352,
+    "live_price": 2.4318,
+    "adverse_bps": 13.96,
+    "edge_khaya_r": 0.318956,
+    "signal_age_seconds": 37.3
    },
    {
-    "at_pkt": "2027-01-02T12:45:48.164157+05:00",
-    "source": "scalp_5m",
-    "symbol": "OPUSDT",
-    "direction": "short",
-    "candle_close": 0.05939,
-    "live_price": 0.05939,
-    "adverse_bps": -0.0,
-    "edge_khaya_r": -0.0,
-    "signal_age_seconds": 48.2
-   },
-   {
-    "at_pkt": "2027-01-02T12:45:49.201132+05:00",
-    "source": "scalp_5m",
-    "symbol": "BTCMTUSDT",
-    "direction": "long",
-    "candle_close": 0.653,
-    "live_price": 0.653,
-    "adverse_bps": 0.0,
-    "edge_khaya_r": 0.0,
-    "signal_age_seconds": 49.2
-   },
-   {
-    "at_pkt": "2027-01-02T12:45:50.578888+05:00",
-    "source": "scalp_5m",
-    "symbol": "COINDEPOUSDT",
-    "direction": "long",
-    "candle_close": 0.1013,
-    "live_price": 0.10138,
-    "adverse_bps": 7.9,
-    "edge_khaya_r": 0.242155,
-    "signal_age_seconds": 50.6
-   },
-   {
-    "at_pkt": "2027-01-02T12:50:41.064520+05:00",
+    "at_pkt": "2027-01-02T13:20:25.900562+05:00",
     "source": "scalp_5m",
     "symbol": "XRPUSDT",
     "direction": "short",
-    "candle_close": 0.7161,
-    "live_price": 0.7159,
-    "adverse_bps": 2.79,
-    "edge_khaya_r": 0.111716,
-    "signal_age_seconds": 41.0
+    "candle_close": 0.7147,
+    "live_price": 0.7147,
+    "adverse_bps": -0.0,
+    "edge_khaya_r": -0.0,
+    "signal_age_seconds": 25.9
    },
    {
-    "at_pkt": "2027-01-02T12:50:42.880627+05:00",
+    "at_pkt": "2027-01-02T13:20:27.267885+05:00",
     "source": "scalp_5m",
-    "symbol": "OPUSDT",
-    "direction": "short",
-    "candle_close": 0.05917,
-    "live_price": 0.05914,
-    "adverse_bps": 5.07,
-    "edge_khaya_r": 0.191688,
-    "signal_age_seconds": 42.9
-   },
-   {
-    "at_pkt": "2027-01-02T12:50:44.076955+05:00",
-    "source": "scalp_5m",
-    "symbol": "INJUSDT",
-    "direction": "short",
-    "candle_close": 4.593,
-    "live_price": 4.575,
-    "adverse_bps": 39.19,
-    "edge_khaya_r": 0.958457,
-    "signal_age_seconds": 44.1
-   },
-   {
-    "at_pkt": "2027-01-02T12:50:45.273943+05:00",
-    "source": "scalp_5m",
-    "symbol": "BAONUSDT",
+    "symbol": "POPCATUSDT",
     "direction": "long",
-    "candle_close": 158.9,
-    "live_price": 159.01,
-    "adverse_bps": 6.92,
-    "edge_khaya_r": 0.232919,
-    "signal_age_seconds": 45.3
+    "candle_close": 0.02882,
+    "live_price": 0.02882,
+    "adverse_bps": 0.0,
+    "edge_khaya_r": 0.0,
+    "signal_age_seconds": 27.3
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:50.793579+05:00",
+    "source": "scalp_5m",
+    "symbol": "XEFUSDT",
+    "direction": "long",
+    "candle_close": 0.0041757,
+    "live_price": 0.004177,
+    "adverse_bps": 3.11,
+    "edge_khaya_r": 0.068869,
+    "signal_age_seconds": 50.8
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:52.270892+05:00",
+    "source": "scalp_5m",
+    "symbol": "POPCATUSDT",
+    "direction": "long",
+    "candle_close": 0.029,
+    "live_price": 0.02883,
+    "adverse_bps": -58.62,
+    "edge_khaya_r": -0.877543,
+    "signal_age_seconds": 52.3
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:53.792862+05:00",
+    "source": "scalp_5m",
+    "symbol": "MEYUSDT",
+    "direction": "short",
+    "candle_close": 0.02748,
+    "live_price": 0.02748,
+    "adverse_bps": -0.0,
+    "edge_khaya_r": -0.0,
+    "signal_age_seconds": 53.8
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:55.192355+05:00",
+    "source": "scalp_5m",
+    "symbol": "PUMPUSDT",
+    "direction": "long",
+    "candle_close": 0.003537,
+    "live_price": 0.003528,
+    "adverse_bps": -25.45,
+    "edge_khaya_r": -0.475761,
+    "signal_age_seconds": 55.2
+   },
+   {
+    "at_pkt": "2027-01-02T13:35:33.376626+05:00",
+    "source": "scalp_5m",
+    "symbol": "KAMIRAIUSDT",
+    "direction": "short",
+    "candle_close": 9.02e-06,
+    "live_price": 9.02e-06,
+    "adverse_bps": -0.0,
+    "edge_khaya_r": -0.0,
+    "signal_age_seconds": 33.4
    }
   ],
   "note": "Signal candle close aur asal live fill qeemat farq alag diary; purani slippage diary se record jama, qaida nahi badalta."
