@@ -21,6 +21,11 @@ Enhancements:
 5. Counter-breadth tag (2027-01-02 19:01 XRP short, breadth
    10/10 oopar): direction mazboot breadth ke khilaf ho to sirf
    tag/log, entry qaida nahi badalta.
+7. Counter-breadth aggregated summary (2027-01-02 20:01 Gemini
+   HAAN): mojooda band-trade ledger mein exact raw-ratio column
+   (maslan "10/10 up · 0/10 down", stored counts se, extra API
+   call nahi) aur counter banam breadth-ke-saath gross/costs/net
+   summary, chhota sample label ke saath. Alag diary nahi.
 6. Dedupe key, atomic dashboard snapshot, kharab satar skip,
    purani trade (snapshot se pehle ki) alag ginti, recording fail
    ho to scan kabhi nahi rukta.
@@ -175,6 +180,7 @@ def compute_breadth(candles_by_symbol: dict, timeframe_minutes,
         "barabar_coins": flat,
         "neechay_pct": down_pct,
         "oopar_pct": up_pct,
+        "raw_ratio": f"{up}/{total} up · {down}/{total} down",
         "advancers_decliners_ratio": (
             round(up / down, 3) if down else None),
         "median_harkat_4candle_pct": median4,
@@ -200,6 +206,24 @@ def compute_breadth(candles_by_symbol: dict, timeframe_minutes,
         "girti_market": regime == "girti_market",
         "paper_only": True,
     }
+
+
+def breadth_raw_ratio(breadth: dict | None) -> str | None:
+    """Exact raw ratio column, maslan "10/10 up · 0/10 down".
+
+    Sirf stored counts se banta hai (extra API call nahi); count
+    missing/na-mumkin ho to None — andaza kabhi nahi.
+    """
+    breadth = breadth or {}
+    try:
+        coins = int(breadth["coins"])
+        up = int(breadth["oopar_coins"])
+        down = int(breadth["neechay_coins"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if coins <= 0 or up < 0 or down < 0 or up + down > coins:
+        return None
+    return f"{up}/{coins} up · {down}/{coins} down"
 
 
 def breadth_alignment(direction, breadth: dict | None) -> dict:
@@ -233,6 +257,7 @@ def breadth_alignment(direction, breadth: dict | None) -> dict:
     return {
         "breadth_alignment": alignment,
         "counter_breadth": counter,
+        "breadth_raw_ratio": breadth_raw_ratio(breadth),
         "counter_breadth_wajah": (
             f"{direction} entry, breadth oopar {up}% neechay "
             f"{down}% regime {breadth.get('regime')}"
@@ -346,12 +371,19 @@ def _outcome_stats(rows: list[dict]) -> dict:
                  if float(r.get("pnl") or 0) > 0)
     loss = -sum(float(r["pnl"]) for r in rows
                 if float(r.get("pnl") or 0) < 0)
+    gross = round(sum(float(r.get("gross_pnl") or 0)
+                      for r in rows), 6)
+    costs = round(sum(float(r.get("costs") or 0) for r in rows), 6)
     return {
         "band": closed,
         "win": len(wins),
         "lose": len(losses),
         "win_ratio_pct": (round(len(wins) / closed * 100, 1)
                           if closed else None),
+        "lose_ratio_pct": (round(len(losses) / closed * 100, 1)
+                           if closed else None),
+        "gross_pnl": gross,
+        "costs": costs,
         "net_pnl": net,
         "expectancy": round(net / closed, 6) if closed else None,
         "profit_factor": round(profit / loss, 4) if loss else None,
@@ -372,6 +404,47 @@ def _load_danger(root: Path | None = None) -> dict:
     except (OSError, json.JSONDecodeError):
         return {}
     return data if isinstance(data, dict) else {}
+
+
+def _counter_summary(candidates, entries, open_trade,
+                     outcome_by_alignment) -> dict:
+    """Counter banam breadth-ke-saath aggregated summary.
+
+    Chhotay sample par gate faisla nahi — label saaf hai; expectancy
+    farq tabhi jab dono taraf band trade hon, warna None.
+    """
+    def count_counter(items):
+        return sum(1 for r in items if r.get("counter_breadth")
+                   or breadth_alignment(
+                       r.get("direction"), r.get("breadth") or {})
+                   ["counter_breadth"])
+    counter = outcome_by_alignment["counter_breadth"]
+    aligned = outcome_by_alignment["breadth_ke_saath"]
+    open_align = breadth_alignment(
+        (open_trade or {}).get("direction"),
+        (open_trade or {}).get("market_breadth") or {})
+    return {
+        "candidate_counter": count_counter(candidates),
+        "entry_counter": count_counter(entries),
+        "khuli_counter": bool(open_trade
+                              and open_align["counter_breadth"]),
+        "khuli_raw_ratio": (open_align["breadth_raw_ratio"]
+                            if open_trade else None),
+        "band_counter": counter,
+        "band_breadth_ke_saath": aligned,
+        "expectancy_farq_counter_minus_aligned": (
+            round(counter["expectancy"] - aligned["expectancy"], 6)
+            if counter["expectancy"] is not None
+            and aligned["expectancy"] is not None else None),
+        "sample_halat": counter["sample_halat"],
+        "saboot_note": (
+            "Counter-breadth band sample chhota hai; gate faisla "
+            "is summary se nahi hoga jab tak band sample bara "
+            f"(kam az kam {MIN_EVIDENCE_SAMPLE}) na ho."
+            if counter["band"] < MIN_EVIDENCE_SAMPLE else
+            "Band sample behtar hai, phir bhi qaida tabdeeli "
+            "saboot + Chief hukm se hi hogi."),
+    }
 
 
 def build_diary(events: list[dict] | None = None,
@@ -404,6 +477,7 @@ def build_diary(events: list[dict] | None = None,
             entry_by_open[(event.get("symbol"), event.get("skill"),
                            opened.isoformat())] = event
     joined = []
+    band_ledger = []
     bina_snapshot_band = 0
     for trade in ledger.get("closed_trades") or []:
         if not isinstance(trade, dict):
@@ -414,11 +488,26 @@ def build_diary(events: list[dict] | None = None,
              opened.isoformat() if opened else None))
         breadth = (trade.get("market_breadth") or
                    (event or {}).get("breadth") or {})
+        align = breadth_alignment(trade.get("direction"), breadth)
+        band_ledger.append({
+            "symbol": trade.get("symbol"),
+            "skill": trade.get("skill"),
+            "direction": trade.get("direction"),
+            "opened_at_pkt": trade.get("opened_at_pkt"),
+            "outcome": trade.get("outcome"),
+            "breadth_alignment": align["breadth_alignment"],
+            "counter_breadth": align["counter_breadth"],
+            "breadth_raw_ratio": align["breadth_raw_ratio"],
+            "gross_pnl": trade.get("gross_pnl"),
+            "costs": trade.get("costs"),
+            "net_pnl": trade.get("pnl"),
+        })
         regime = breadth.get("regime")
         if not regime:
             bina_snapshot_band += 1
             continue
-        joined.append({**trade, "_regime": regime})
+        joined.append({**trade, "_regime": regime,
+                       "_breadth": breadth})
     outcome_by_regime = {
         regime: _outcome_stats(
             [t for t in joined if t["_regime"] == regime])
@@ -430,7 +519,7 @@ def build_diary(events: list[dict] | None = None,
     for trade in joined:
         trade["_alignment"] = breadth_alignment(
             trade.get("direction"),
-            trade.get("market_breadth") or {})["breadth_alignment"]
+            trade.get("_breadth") or {})["breadth_alignment"]
     outcome_by_alignment = {
         name: _outcome_stats(
             [t for t in joined if t["_alignment"] == name])
@@ -468,6 +557,9 @@ def build_diary(events: list[dict] | None = None,
         "candidate_alignment_wise": alignment_counts(candidates),
         "entry_alignment_wise": alignment_counts(entries),
         "band_trade_outcome_alignment_wise": outcome_by_alignment,
+        "counter_breadth_summary": _counter_summary(
+            candidates, entries, open_trade, outcome_by_alignment),
+        "band_trade_ledger": band_ledger,
         "snapshot_walay_band_trade": len(joined),
         "bina_snapshot_band_trade": bina_snapshot_band,
         "khuli_trade": (
@@ -560,6 +652,17 @@ def report_lines(diary: dict | None = None) -> list[str]:
         f"{diary.get('candidate_alignment_wise')} entry "
         f"{diary.get('entry_alignment_wise')} band outcome "
         f"{ {k: (v['band'], v['net_pnl']) for k, v in diary.get('band_trade_outcome_alignment_wise', {}).items()} }")
+    cs = diary.get("counter_breadth_summary") or {}
+    bc = cs.get("band_counter") or {}
+    lines.append(
+        f"  counter-breadth: candidate {cs.get('candidate_counter')} "
+        f"entry {cs.get('entry_counter')} khuli "
+        f"{cs.get('khuli_counter')} ({cs.get('khuli_raw_ratio')}) "
+        f"band {bc.get('band')} win {bc.get('win')} "
+        f"lose {bc.get('lose')} gross {bc.get('gross_pnl')} "
+        f"costs {bc.get('costs')} net {bc.get('net_pnl')} "
+        f"expectancy {bc.get('expectancy')} "
+        f"({cs.get('sample_halat')})")
     khuli = diary.get("khuli_trade")
     if khuli:
         lines.append(

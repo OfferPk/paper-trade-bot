@@ -67,3 +67,20 @@ oopar, long ke khilaf 70%+ coins neechay. Ye sirf tag/saboot hai;
 entry qaida abhi nahi badla. Band natija alignment wise bhi alag
 dikhaya jata hai taake counter-breadth entry ka asal net saboot se
 parkha ja sakay.
+
+## Counter-breadth aggregated summary (2027-01-02 20:01 Gemini HAAN)
+
+Duplicate audit: counter tag aur alignment outcome pehle se thay;
+asal gap raw-ratio column aur counter summary tha, alag diary
+nahi banayi. Mojooda band-trade ledger (`band_trade_ledger`) mein
+har band trade par exact raw-ratio column hai, maslan
+`10/10 up · 0/10 down` — stored counts se banta hai, extra API
+call nahi, 120s lag nahi barhta. Bina snapshot wali purani trade
+par raw ratio `null` hai, andaza nahi.
+
+`counter_breadth_summary` mein candidate/entry/khuli counter
+ginti, band counter gross/costs/net, win/lose %, expectancy,
+breadth-ke-saath muqabla aur expectancy farq hai. Chhota sample
+label saaf hai; is summary se gate faisla nahi hoga jab tak band
+sample bara (kam az kam 20) na ho, aur qaida tabdeeli phir bhi
+saboot + Chief hukm se hi hogi.

@@ -1,36 +1,36 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T19:20:49.989159+05:00",
+ "updated_at_pkt": "2027-01-02T20:23:19.671048+05:00",
  "volume_histogram": {
-  "kul_check": 110,
+  "kul_check": 130,
   "buckets": {
    "vol_1_se_kam": {
     "label": "Volume <1x",
-    "check": 77,
-    "hissa_pct": 70.0,
-    "ausat": 0.606,
-    "median": 0.611
+    "check": 92,
+    "hissa_pct": 70.77,
+    "ausat": 0.634,
+    "median": 0.644
    },
    "vol_1_2": {
     "label": "Volume 1-2x",
-    "check": 27,
-    "hissa_pct": 24.55,
-    "ausat": 1.363,
+    "check": 29,
+    "hissa_pct": 22.31,
+    "ausat": 1.371,
     "median": 1.293
    },
    "vol_2_3": {
     "label": "Volume 2-3x",
-    "check": 2,
-    "hissa_pct": 1.82,
-    "ausat": 2.553,
-    "median": 2.553
+    "check": 3,
+    "hissa_pct": 2.31,
+    "ausat": 2.422,
+    "median": 2.222
    },
    "vol_3_plus": {
     "label": "Volume >=3x",
-    "check": 4,
-    "hissa_pct": 3.64,
-    "ausat": 4.495,
-    "median": 4.463
+    "check": 6,
+    "hissa_pct": 4.62,
+    "ausat": 4.207,
+    "median": 3.719
    },
    "maloom_nahi": {
     "label": "Volume maloom nahi",
@@ -42,14 +42,14 @@
   },
   "timeframe_wise": {
    "15": {
-    "vol_1_se_kam": 21,
-    "vol_1_2": 15,
-    "vol_2_3": 1,
-    "vol_3_plus": 3,
+    "vol_1_se_kam": 26,
+    "vol_1_2": 17,
+    "vol_2_3": 2,
+    "vol_3_plus": 5,
     "maloom_nahi": 0
    },
    "30": {
-    "vol_1_se_kam": 31,
+    "vol_1_se_kam": 41,
     "vol_1_2": 7,
     "vol_2_3": 1,
     "vol_3_plus": 1,
@@ -63,7 +63,7 @@
     "maloom_nahi": 0
    }
   },
-  "gate_pass_hissa_pct": 3.64,
+  "gate_pass_hissa_pct": 4.62,
   "hadd_ke_sab_qareeb": [
    {
     "symbol": "CRVUSDT",
@@ -80,6 +80,13 @@
     "at_pkt": "2027-01-02T19:01:17.105471+05:00"
    },
    {
+    "symbol": "SOLUSDT",
+    "timeframe_minutes": 15,
+    "volume_ratio": 2.162,
+    "bucket": "vol_2_3",
+    "at_pkt": "2027-01-02T19:31:17.945767+05:00"
+   },
+   {
     "symbol": "HYPEUSDT",
     "timeframe_minutes": 15,
     "volume_ratio": 1.936,
@@ -92,85 +99,78 @@
     "volume_ratio": 1.823,
     "bucket": "vol_1_2",
     "at_pkt": "2027-01-02T10:31:13.082014+05:00"
-   },
-   {
-    "symbol": "SOLUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 1.789,
-    "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T10:31:13.082014+05:00"
    }
   ],
   "aakhri_scan_check": [
    {
     "symbol": "BTCUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.931,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.866,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "ETHUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.95,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.914,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "SOLUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 1.315,
-    "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.995,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "BNBUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 1.018,
-    "bucket": "vol_1_2",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.875,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "XRPUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 2.222,
-    "bucket": "vol_2_3",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.643,
+    "bucket": "vol_1_se_kam",
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "LINKUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.849,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.705,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "AEROUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.588,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.356,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "NEARUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.618,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.745,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "CRVUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.458,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.722,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    },
    {
     "symbol": "HYPEUSDT",
-    "timeframe_minutes": 15,
-    "volume_ratio": 0.133,
+    "timeframe_minutes": 30,
+    "volume_ratio": 0.659,
     "bucket": "vol_1_se_kam",
-    "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+    "at_pkt": "2027-01-02T20:01:18.926859+05:00"
    }
   ],
   "halat": "taqseem_saboot_maujood",
@@ -194,6 +194,6 @@
   },
   "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
   "event_kharab_satar": 0,
-  "event_check": 110
+  "event_check": 130
  }
 }

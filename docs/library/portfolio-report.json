@@ -2,7 +2,7 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_hadaf": "Kharch ke baad musbat expectancy aur capital munafe mein; trade count sirf hisaab ke liye, hadaf nahi.",
- "updated_at_pkt": "2027-01-02T19:18:54.273000+05:00",
+ "updated_at_pkt": "2027-01-02T20:22:25.544231+05:00",
  "portfolio_started_at_pkt": "2026-12-30T14:21:00.565034+05:00",
  "kul": {
   "band_trade": 2,
@@ -62,9 +62,9 @@
    "sab_se_achi_trade": null,
    "sab_se_buri_trade": null,
    "label": "12 ghantay",
-   "since_pkt": "2027-01-02T07:18:54.273000+05:00",
+   "since_pkt": "2027-01-02T08:22:25.544231+05:00",
    "coverage": "poori_muddat",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "24_ghantay": {
    "band_trade": 1,
@@ -96,9 +96,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "24 ghantay",
-   "since_pkt": "2027-01-01T19:18:54.273000+05:00",
+   "since_pkt": "2027-01-01T20:22:25.544231+05:00",
    "coverage": "poori_muddat",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "3_din": {
    "band_trade": 2,
@@ -130,9 +130,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "3 din",
-   "since_pkt": "2026-12-30T19:18:54.273000+05:00",
+   "since_pkt": "2026-12-30T20:22:25.544231+05:00",
    "coverage": "poori_muddat",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "7_din": {
    "band_trade": 2,
@@ -164,9 +164,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "7 din",
-   "since_pkt": "2026-12-26T19:18:54.273000+05:00",
+   "since_pkt": "2026-12-26T20:22:25.544231+05:00",
    "coverage": "data_muddat_se_kam",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "10_din": {
    "band_trade": 2,
@@ -198,9 +198,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "10 din",
-   "since_pkt": "2026-12-23T19:18:54.273000+05:00",
+   "since_pkt": "2026-12-23T20:22:25.544231+05:00",
    "coverage": "data_muddat_se_kam",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "15_din": {
    "band_trade": 2,
@@ -232,9 +232,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "15 din",
-   "since_pkt": "2026-12-18T19:18:54.273000+05:00",
+   "since_pkt": "2026-12-18T20:22:25.544231+05:00",
    "coverage": "data_muddat_se_kam",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   },
   "30_din": {
    "band_trade": 2,
@@ -266,9 +266,9 @@
     "exit_at_pkt": "2027-01-01T22:15:00+05:00"
    },
    "label": "30 din",
-   "since_pkt": "2026-12-03T19:18:54.273000+05:00",
+   "since_pkt": "2026-12-03T20:22:25.544231+05:00",
    "coverage": "data_muddat_se_kam",
-   "portfolio_umar_din": 3.21
+   "portfolio_umar_din": 3.25
   }
  },
  "kharab_record": 0,
