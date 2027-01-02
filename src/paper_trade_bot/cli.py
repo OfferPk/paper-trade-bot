@@ -1791,6 +1791,12 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
                 "kind": "cohort_check", "paper_only": True,
                 "slot_pkt": now.replace(minute=0, second=0,
                                         microsecond=0).isoformat(),
+                # Claude CFO 2027-01-02 17:05: key asal parkhi
+                # gayi candle ke close se, ghante walay slot se
+                # nahi (16:31 ki 15m candle 16:30 close hai).
+                "signal_bar_close_at": close_at.isoformat()
+                if close_at else None,
+                "candle_open_time_ms": open_ms,
                 "at_pkt": now.isoformat(), "symbol": symbol,
                 "timeframe_minutes": tf,
                 "volume_ratio": cands[0].get("volume_ratio")
@@ -2418,6 +2424,14 @@ def cmd_gate_vector_capture(args) -> int:
     return 0
 
 
+def cmd_near_miss_forward_shadow(args) -> int:
+    from .near_miss_forward_shadow import report_lines, write_snapshot
+    report = write_snapshot(resolve=True)
+    for line in report_lines(report): print(line)
+    print("Snapshot: docs/library/near-miss-forward-shadow.json")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2759,6 +2773,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_gv = sub.add_parser("gate-vector-capture",
         help="tamam gates pass/fail/missing vector aggregated (sirf saboot, qaida nahi badalta)")
     p_gv.set_defaults(func=cmd_gate_vector_capture)
+    p_nm = sub.add_parser("near-miss-forward-shadow",
+        help="sirf volume par rukay candidate forward shadow band-candle natija kharch baad net saath (sirf saboot, qaida nahi badalta)")
+    p_nm.set_defaults(func=cmd_near_miss_forward_shadow)
     return parser
 
 

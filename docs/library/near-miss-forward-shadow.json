@@ -1,0 +1,230 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi.",
+ "chief_faisla": "2027-01-02 18:01 PKT Gemini HAAN: near-miss forward shadow, sirf volume par rukay candidate, QAIDA-TABDEELI NONE.",
+ "updated_at_pkt": "2027-01-02T18:26:26.238999+05:00",
+ "kharab_satar": 0,
+ "duplicate_audit": "6-diary near-miss sparse scan qeemat + flat cost par hai; ye volume-only forward band-candle high/low, max-hold 24h, fee+slippage+funding, stop-first hai.",
+ "kul": {
+  "candidate": 6,
+  "band": 2,
+  "pending": 4,
+  "data_gap": 0,
+  "win": 0,
+  "lose": 2,
+  "breakeven": 0,
+  "win_pct": 0.0,
+  "lose_pct": 100.0,
+  "gross_pnl": -8.86461,
+  "costs": 1.41066,
+  "fee": 1.0,
+  "slippage": 0.4,
+  "funding": 0.01066,
+  "net_pnl": -10.27527,
+  "expectancy": -5.137635,
+  "profit_factor": 0.0,
+  "exit_reasons": {
+   "stop": 2
+  },
+  "ausat_holding_minutes": 51.17,
+  "nishan": "band 2 · sample chhota, natija pakka nahi",
+  "warning": "sample chhota, natija pakka nahi"
+ },
+ "direction_wise": {
+  "short": {
+   "candidate": 6,
+   "band": 2,
+   "pending": 4,
+   "data_gap": 0,
+   "win": 0,
+   "lose": 2,
+   "breakeven": 0,
+   "win_pct": 0.0,
+   "lose_pct": 100.0,
+   "gross_pnl": -8.86461,
+   "costs": 1.41066,
+   "fee": 1.0,
+   "slippage": 0.4,
+   "funding": 0.01066,
+   "net_pnl": -10.27527,
+   "expectancy": -5.137635,
+   "profit_factor": 0.0,
+   "exit_reasons": {
+    "stop": 2
+   },
+   "ausat_holding_minutes": 51.17,
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  }
+ },
+ "timeframe_wise": {
+  "15": {
+   "candidate": 3,
+   "band": 2,
+   "pending": 1,
+   "data_gap": 0,
+   "win": 0,
+   "lose": 2,
+   "breakeven": 0,
+   "win_pct": 0.0,
+   "lose_pct": 100.0,
+   "gross_pnl": -8.86461,
+   "costs": 1.41066,
+   "fee": 1.0,
+   "slippage": 0.4,
+   "funding": 0.01066,
+   "net_pnl": -10.27527,
+   "expectancy": -5.137635,
+   "profit_factor": 0.0,
+   "exit_reasons": {
+    "stop": 2
+   },
+   "ausat_holding_minutes": 51.17,
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "30": {
+   "candidate": 3,
+   "band": 0,
+   "pending": 3,
+   "data_gap": 0,
+   "win": 0,
+   "lose": 0,
+   "breakeven": 0,
+   "win_pct": null,
+   "lose_pct": null,
+   "gross_pnl": 0,
+   "costs": 0,
+   "fee": 0,
+   "slippage": 0,
+   "funding": 0,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "exit_reasons": {},
+   "ausat_holding_minutes": null,
+   "nishan": "band 0 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  }
+ },
+ "volume_bucket_wise": {
+  "vol_1_2": {
+   "candidate": 1,
+   "band": 0,
+   "pending": 1,
+   "data_gap": 0,
+   "win": 0,
+   "lose": 0,
+   "breakeven": 0,
+   "win_pct": null,
+   "lose_pct": null,
+   "gross_pnl": 0,
+   "costs": 0,
+   "fee": 0,
+   "slippage": 0,
+   "funding": 0,
+   "net_pnl": 0,
+   "expectancy": null,
+   "profit_factor": null,
+   "exit_reasons": {},
+   "ausat_holding_minutes": null,
+   "nishan": "band 0 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  },
+  "vol_1_se_kam": {
+   "candidate": 5,
+   "band": 2,
+   "pending": 3,
+   "data_gap": 0,
+   "win": 0,
+   "lose": 2,
+   "breakeven": 0,
+   "win_pct": 0.0,
+   "lose_pct": 100.0,
+   "gross_pnl": -8.86461,
+   "costs": 1.41066,
+   "fee": 1.0,
+   "slippage": 0.4,
+   "funding": 0.01066,
+   "net_pnl": -10.27527,
+   "expectancy": -5.137635,
+   "profit_factor": 0.0,
+   "exit_reasons": {
+    "stop": 2
+   },
+   "ausat_holding_minutes": 51.17,
+   "nishan": "band 2 · sample chhota, natija pakka nahi",
+   "warning": "sample chhota, natija pakka nahi"
+  }
+ },
+ "aakhri_candidate": [
+  {
+   "symbol": "CRVUSDT",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "at_pkt": "2027-01-02T10:31:13.082014+05:00",
+   "volume_ratio": 0.454,
+   "halat": "band",
+   "exit_reason": "stop",
+   "net_pnl": -5.277197
+  },
+  {
+   "symbol": "CRVUSDT",
+   "direction": "short",
+   "timeframe_minutes": 30,
+   "at_pkt": "2027-01-02T11:31:13.701392+05:00",
+   "volume_ratio": 0.762,
+   "halat": "pending",
+   "exit_reason": null,
+   "net_pnl": null
+  },
+  {
+   "symbol": "CRVUSDT",
+   "direction": "short",
+   "timeframe_minutes": 30,
+   "at_pkt": "2027-01-02T14:31:23.318886+05:00",
+   "volume_ratio": 1.136,
+   "halat": "pending",
+   "exit_reason": null,
+   "net_pnl": null
+  },
+  {
+   "symbol": "LINKUSDT",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "at_pkt": "2027-01-02T16:01:26.629315+05:00",
+   "volume_ratio": 0.64,
+   "halat": "pending",
+   "exit_reason": null,
+   "net_pnl": null
+  },
+  {
+   "symbol": "AEROUSDT",
+   "direction": "short",
+   "timeframe_minutes": 15,
+   "at_pkt": "2027-01-02T16:01:26.629315+05:00",
+   "volume_ratio": 0.437,
+   "halat": "band",
+   "exit_reason": "stop",
+   "net_pnl": -4.998073
+  },
+  {
+   "symbol": "BTCUSDT",
+   "direction": "short",
+   "timeframe_minutes": 30,
+   "at_pkt": "2027-01-02T17:01:26.644083+05:00",
+   "volume_ratio": 0.765,
+   "halat": "pending",
+   "exit_reason": null,
+   "net_pnl": null
+  }
+ ],
+ "halat": "sample_chhota_saboot_nahi",
+ "note": "Sirf faislay ke baad khulne wali band candles; same-candle tie par stop pehle. Band 30 se kam gate par koi dawa nahi, qaida saboot + Chief hukm se hi badlega.",
+ "dashboard_lines": [
+  "Near-miss forward shadow (sirf volume rukay): candidate 6 · band 2 · pending 4 · data_gap 0 · win 0 (0.00%) · lose 2 (100.00%) · net -10.2753 · expectancy -5.1376 · PF 0.000 · kharch 1.4107 (fee 1.0000, slippage 0.4000, funding 0.0107)",
+  "  exit {'stop': 2} · ausat holding 51.2m · sample_chhota_saboot_nahi — band 30 se kam gate dawa nahi, qaida nahi badla",
+  "  vol_1_2: candidate 1 band 0 net 0.0000 expectancy —",
+  "  vol_1_se_kam: candidate 5 band 2 net -10.2753 expectancy -5.1376"
+ ]
+}

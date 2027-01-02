@@ -1,7 +1,7 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, coin ban/qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-02T16:12:27.786122+05:00",
+ "updated_at_pkt": "2027-01-02T18:23:23.634883+05:00",
  "kul": {
   "coin": 82,
   "band": 67,
@@ -9,7 +9,7 @@
   "lose": 44,
   "net_pnl": -40.970942,
   "costs": 20.99586,
-  "rukay_signal_unique": 882
+  "rukay_signal_unique": 883
  },
  "repeat_offender_top10": [
   {
@@ -1301,6 +1301,61 @@
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
+   "symbol": "SOLUSDT",
+   "band": 0,
+   "win": 0,
+   "lose": 0,
+   "breakeven": 0,
+   "liquidation": 0,
+   "win_ratio_pct": null,
+   "net_pnl": 0,
+   "gross_pnl": 0,
+   "costs": 0,
+   "expectancy": null,
+   "ausat_jeet": null,
+   "ausat_haar": null,
+   "profit_factor": null,
+   "kul_nuqsan_ka_hissa_pct": 0.0,
+   "rukay_signal": 48,
+   "kul_rukay_ka_hissa_pct": 5.4,
+   "offender_score": 5.4,
+   "wajah_category_wise": {
+    "cohort_gates": 24,
+    "cost_fees": 23,
+    "deegar": 7,
+    "rozana_hadd": 6,
+    "volume": 5,
+    "cross_exchange_tasdeeq": 2,
+    "khuli_trade_capacity": 2
+   },
+   "top_wajah": [
+    {
+     "wajah": "maujooda cohort gates pass nahi — no trade",
+     "ginti": 24
+    },
+    {
+     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
+     "ginti": 9
+    },
+    {
+     "wajah": "regime choppy — no-trade (RAMS gatekeeper)",
+     "ginti": 7
+    }
+   ],
+   "source_wise_band": {},
+   "source_wise_rukay": {
+    "sympathy": 24,
+    "wallet_20": 11,
+    "leverage": 8,
+    "challenge": 7
+   },
+   "direction_wise_band": {},
+   "timeframe_wise_band": {},
+   "aakhri_ruka_signal_at": "2027-01-02T17:01:26.644083+05:00",
+   "sample_halat": "band_trade_nahi",
+   "repeat_ishara": "bar_bar_rukta_ishara"
+  },
+  {
    "symbol": "XRPUSDT",
    "band": 1,
    "win": 0,
@@ -1358,61 +1413,6 @@
    },
    "aakhri_ruka_signal_at": "2027-01-02T10:31:13.082014+05:00",
    "sample_halat": "kam_sample",
-   "repeat_ishara": "bar_bar_rukta_ishara"
-  },
-  {
-   "symbol": "SOLUSDT",
-   "band": 0,
-   "win": 0,
-   "lose": 0,
-   "breakeven": 0,
-   "liquidation": 0,
-   "win_ratio_pct": null,
-   "net_pnl": 0,
-   "gross_pnl": 0,
-   "costs": 0,
-   "expectancy": null,
-   "ausat_jeet": null,
-   "ausat_haar": null,
-   "profit_factor": null,
-   "kul_nuqsan_ka_hissa_pct": 0.0,
-   "rukay_signal": 47,
-   "kul_rukay_ka_hissa_pct": 5.3,
-   "offender_score": 5.3,
-   "wajah_category_wise": {
-    "cost_fees": 23,
-    "cohort_gates": 23,
-    "deegar": 7,
-    "rozana_hadd": 6,
-    "volume": 5,
-    "cross_exchange_tasdeeq": 2,
-    "khuli_trade_capacity": 2
-   },
-   "top_wajah": [
-    {
-     "wajah": "maujooda cohort gates pass nahi — no trade",
-     "ginti": 23
-    },
-    {
-     "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
-     "ginti": 9
-    },
-    {
-     "wajah": "regime choppy — no-trade (RAMS gatekeeper)",
-     "ginti": 7
-    }
-   ],
-   "source_wise_band": {},
-   "source_wise_rukay": {
-    "sympathy": 23,
-    "wallet_20": 11,
-    "leverage": 8,
-    "challenge": 7
-   },
-   "direction_wise_band": {},
-   "timeframe_wise_band": {},
-   "aakhri_ruka_signal_at": "2027-01-02T11:31:13.701392+05:00",
-   "sample_halat": "band_trade_nahi",
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
   {
@@ -2542,12 +2542,12 @@
    "ausat_haar": null,
    "profit_factor": null,
    "kul_nuqsan_ka_hissa_pct": 0.0,
-   "rukay_signal": 47,
-   "kul_rukay_ka_hissa_pct": 5.3,
-   "offender_score": 5.3,
+   "rukay_signal": 48,
+   "kul_rukay_ka_hissa_pct": 5.4,
+   "offender_score": 5.4,
    "wajah_category_wise": {
+    "cohort_gates": 24,
     "cost_fees": 23,
-    "cohort_gates": 23,
     "deegar": 7,
     "rozana_hadd": 6,
     "volume": 5,
@@ -2557,7 +2557,7 @@
    "top_wajah": [
     {
      "wajah": "maujooda cohort gates pass nahi — no trade",
-     "ginti": 23
+     "ginti": 24
     },
     {
      "wajah": "target faasla 0.375% round-trip cost 0.140% ke 3.0 guna se kam hai — fees edge kha jayengi, reject",
@@ -2570,14 +2570,14 @@
    ],
    "source_wise_band": {},
    "source_wise_rukay": {
-    "sympathy": 23,
+    "sympathy": 24,
     "wallet_20": 11,
     "leverage": 8,
     "challenge": 7
    },
    "direction_wise_band": {},
    "timeframe_wise_band": {},
-   "aakhri_ruka_signal_at": "2027-01-02T11:31:13.701392+05:00",
+   "aakhri_ruka_signal_at": "2027-01-02T17:01:26.644083+05:00",
    "sample_halat": "band_trade_nahi",
    "repeat_ishara": "bar_bar_rukta_ishara"
   },
@@ -6099,7 +6099,7 @@
  "saboot_note": "Coin par dawa/ban tab jab kam az kam 10 band trade hon aur source/ticket size ka farq parkha jaye; 20+ rukay signal sirf repeat ishara hai. Qaida Chief ke faislay baghair nahi badalna.",
  "data_quality": {
   "blocked": {
-   "raw_record": 1043,
+   "raw_record": 1044,
    "duplicate_chhoray": 161,
    "kharab_record": 0,
    "source_files": {
@@ -6109,9 +6109,9 @@
     "challenge_scout_volume": 109,
     "challenge_capacity": 14,
     "challenge_skip": 3,
-    "sympathy": 195
+    "sympathy": 196
    },
-   "unique_event": 882
+   "unique_event": 883
   },
   "band_trade": {
    "kharab_record": 0,

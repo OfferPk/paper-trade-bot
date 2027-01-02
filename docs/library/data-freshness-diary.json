@@ -1,24 +1,24 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T16:13:58.372194+05:00",
+ "updated_at_pkt": "2027-01-02T18:25:33.039765+05:00",
  "data_freshness": {
-  "kul_check": 70,
+  "kul_check": 100,
   "candle_umar_seconds": {
-   "ginti": 70,
-   "ausat": 84.8,
-   "median": 83.0,
+   "ginti": 100,
+   "ausat": 83.2,
+   "median": 80.3,
    "p95": 117.1,
    "sab_zyada": 117.1
   },
   "live_farq_seconds": {
-   "ginti": 70,
-   "ausat": 92.9,
-   "median": 88.5,
-   "p95": 131.5,
+   "ginti": 100,
+   "ausat": 90.8,
+   "median": 87.5,
+   "p95": 129.8,
    "sab_zyada": 136.2
   },
   "umar_buckets": {
-   "120s_andar": 70,
+   "120s_andar": 100,
    "121_300s": 0,
    "300s_se_zyada": 0,
    "maloom_nahi": 0
@@ -35,21 +35,21 @@
     }
    },
    "30": {
-    "check": 20,
+    "check": 40,
     "candle_umar": {
-     "ginti": 20,
-     "ausat": 100.0,
-     "median": 100.0,
+     "ginti": 40,
+     "ausat": 90.2,
+     "median": 84.8,
      "p95": 117.1,
      "sab_zyada": 117.1
     }
    },
    "60": {
-    "check": 20,
+    "check": 30,
     "candle_umar": {
-     "ginti": 20,
-     "ausat": 80.0,
-     "median": 80.0,
+     "ginti": 30,
+     "ausat": 79.2,
+     "median": 77.6,
      "p95": 83.0,
      "sab_zyada": 83.0
     }
@@ -57,101 +57,101 @@
   },
   "source_wise": {
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=AEROUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 94.6,
-     "median": 90.1,
+     "ginti": 10,
+     "ausat": 92.5,
+     "median": 89.8,
      "p95": 131.5,
      "sab_zyada": 131.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BNBUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 91.1,
-     "median": 86.5,
+     "ginti": 10,
+     "ausat": 88.9,
+     "median": 86.1,
      "p95": 127.1,
      "sab_zyada": 127.1
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 87.6,
-     "median": 83.8,
+     "ginti": 10,
+     "ausat": 85.5,
+     "median": 83.2,
      "p95": 122.5,
      "sab_zyada": 122.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=CRVUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 97.0,
-     "median": 92.3,
+     "ginti": 10,
+     "ausat": 94.9,
+     "median": 92.2,
      "p95": 134.5,
      "sab_zyada": 134.5
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=ETHUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 88.8,
-     "median": 84.7,
+     "ginti": 10,
+     "ausat": 86.7,
+     "median": 84.2,
      "p95": 124.0,
      "sab_zyada": 124.0
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 98.3,
-     "median": 93.5,
+     "ginti": 10,
+     "ausat": 96.1,
+     "median": 93.2,
      "p95": 136.2,
      "sab_zyada": 136.2
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 93.4,
-     "median": 88.6,
+     "ginti": 10,
+     "ausat": 91.2,
+     "median": 88.5,
      "p95": 129.8,
      "sab_zyada": 129.8
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=NEARUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 95.8,
+     "ginti": 10,
+     "ausat": 93.7,
      "median": 91.0,
      "p95": 132.9,
      "sab_zyada": 132.9
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=SOLUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 90.0,
-     "median": 85.5,
+     "ginti": 10,
+     "ausat": 87.8,
+     "median": 85.1,
      "p95": 125.3,
      "sab_zyada": 125.3
     }
    },
    "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT": {
-    "check": 7,
+    "check": 10,
     "live_farq": {
-     "ginti": 7,
-     "ausat": 92.2,
-     "median": 87.5,
+     "ginti": 10,
+     "ausat": 90.1,
+     "median": 87.3,
      "p95": 128.5,
      "sab_zyada": 128.5
     }
@@ -160,83 +160,83 @@
   "aakhri_check": [
    {
     "symbol": "BTCUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 87.7,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 78.9,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "ETHUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 88.4,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 80.1,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=ETHUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "SOLUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 89.0,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 81.3,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=SOLUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "BNBUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 89.9,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 82.5,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=BNBUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "XRPUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 90.6,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 83.6,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=XRPUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "LINKUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 91.4,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 84.6,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=LINKUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "AEROUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 92.0,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 85.8,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=AEROUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "NEARUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 92.8,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 87.1,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=NEARUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "CRVUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 93.7,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 88.4,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=CRVUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    },
    {
     "symbol": "HYPEUSDT",
-    "timeframe_minutes": 15,
-    "candle_age_seconds": 86.6,
-    "live_farq_seconds": 94.9,
+    "timeframe_minutes": 60,
+    "candle_age_seconds": 77.6,
+    "live_farq_seconds": 89.4,
     "live_source": "mexc:https://api.mexc.com/api/v3/ticker/price?symbol=HYPEUSDT",
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00"
+    "at_pkt": "2027-01-02T18:01:17.625828+05:00"
    }
   ],
   "halat": "taazgi_saboot_maujood",
@@ -260,6 +260,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 70
+  "event_check": 100
  }
 }

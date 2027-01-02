@@ -1,8 +1,8 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-02T16:12:57.929390+05:00",
- "current_hour_pkt": "2027-01-02T16:00:00+05:00",
+ "updated_at_pkt": "2027-01-02T18:23:52.151294+05:00",
+ "current_hour_pkt": "2027-01-02T18:00:00+05:00",
  "is_ghantay": {
   "kul_signal": 0,
   "long": 0,
@@ -16,66 +16,42 @@
   "balance_label": "data_nahi"
  },
  "aaj": {
-  "kul_signal": 19,
+  "kul_signal": 20,
   "long": 0,
   "short": 0,
-  "maloom_nahi": 19,
+  "maloom_nahi": 20,
   "long_pct": null,
   "short_pct": null,
   "farq_long_minus_short": 0,
   "khulay_signal": 0,
-  "rukay_signal": 19,
+  "rukay_signal": 20,
   "balance_label": "data_nahi"
  },
  "pichlay_24_ghantay": {
-  "kul_signal": 39,
+  "kul_signal": 26,
   "long": 0,
   "short": 1,
-  "maloom_nahi": 38,
+  "maloom_nahi": 25,
   "long_pct": 0.0,
   "short_pct": 100.0,
   "farq_long_minus_short": -1,
   "khulay_signal": 1,
-  "rukay_signal": 38,
+  "rukay_signal": 25,
   "balance_label": "kam_sample"
  },
  "kul": {
-  "kul_signal": 778,
+  "kul_signal": 779,
   "long": 311,
   "short": 248,
-  "maloom_nahi": 219,
+  "maloom_nahi": 220,
   "long_pct": 55.6,
   "short_pct": 44.4,
   "farq_long_minus_short": 63,
   "khulay_signal": 45,
-  "rukay_signal": 733,
+  "rukay_signal": 734,
   "balance_label": "mutawazan"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-31T17:00:00+05:00": {
-   "kul_signal": 5,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 5,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 5,
-   "balance_label": "data_nahi"
-  },
-  "2026-12-31T18:00:00+05:00": {
-   "kul_signal": 10,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 10,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 10,
-   "balance_label": "data_nahi"
-  },
   "2026-12-31T19:00:00+05:00": {
    "kul_signal": 0,
    "long": 0,
@@ -627,6 +603,30 @@
    "khulay_signal": 0,
    "rukay_signal": 0,
    "balance_label": "data_nahi"
+  },
+  "2027-01-02T17:00:00+05:00": {
+   "kul_signal": 1,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 1,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 1,
+   "balance_label": "data_nahi"
+  },
+  "2027-01-02T18:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
   }
  },
  "source_wise": {
@@ -691,15 +691,15 @@
    "balance_label": "mutawazan"
   },
   "sympathy": {
-   "kul_signal": 161,
+   "kul_signal": 162,
    "long": 0,
    "short": 0,
-   "maloom_nahi": 161,
+   "maloom_nahi": 162,
    "long_pct": null,
    "short_pct": null,
    "farq_long_minus_short": 0,
    "khulay_signal": 0,
-   "rukay_signal": 161,
+   "rukay_signal": 162,
    "balance_label": "data_nahi"
   },
   "wallet_20": {
@@ -729,15 +729,15 @@
    "balance_label": "kam_sample"
   },
   "30": {
-   "kul_signal": 57,
+   "kul_signal": 58,
    "long": 0,
    "short": 1,
-   "maloom_nahi": 56,
+   "maloom_nahi": 57,
    "long_pct": 0.0,
    "short_pct": 100.0,
    "farq_long_minus_short": -1,
    "khulay_signal": 1,
-   "rukay_signal": 56,
+   "rukay_signal": 57,
    "balance_label": "kam_sample"
   },
   "5": {
@@ -852,6 +852,19 @@
   ]
  },
  "aakhri_signal": [
+  {
+   "symbol": "SOLUSDT",
+   "at_pkt": "2027-01-02T17:01:26.644083+05:00",
+   "hour_pkt": "2027-01-02T17:00:00+05:00",
+   "sources": [
+    "sympathy"
+   ],
+   "direction": "maloom_nahi",
+   "timeframe_minutes": 30,
+   "opened": false,
+   "passed": null,
+   "paper_only": true
+  },
   {
    "symbol": "ETHUSDT",
    "at_pkt": "2027-01-02T11:31:13.701392+05:00",
@@ -968,25 +981,12 @@
    "opened": false,
    "passed": null,
    "paper_only": true
-  },
-  {
-   "symbol": "BNBUSDT",
-   "at_pkt": "2027-01-02T09:31:32.656165+05:00",
-   "hour_pkt": "2027-01-02T09:00:00+05:00",
-   "sources": [
-    "sympathy"
-   ],
-   "direction": "maloom_nahi",
-   "timeframe_minutes": 60,
-   "opened": false,
-   "passed": null,
-   "paper_only": true
   }
  ],
  "saboot_halat": "balance_ishara",
  "saboot_note": "Long/short balance ka ishara kam az kam 20 maloom-direction signal par hai; source/timeframe farq parkhay baghair qaida nahi badalna. Direction darj na ho to maloom_nahi, andaza nahi.",
  "data_quality": {
-  "raw_record": 840,
+  "raw_record": 841,
   "duplicate_chhoray": 62,
   "kharab_record": 0,
   "source_files": {
@@ -995,9 +995,9 @@
    "challenge_10_to_100": 70,
    "cohort_15m": 1,
    "cohort_30m": 1,
-   "sympathy": 195,
+   "sympathy": 196,
    "danger_skills": 3
   },
-  "unique_event": 778
+  "unique_event": 779
  }
 }

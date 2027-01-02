@@ -278,6 +278,11 @@ class ContinuousScanner:
             _vb_snapshot()
             from .gate_vector_capture import write_snapshot as _gv_snapshot
             _gv_snapshot()
+            from .near_miss_forward_shadow import (
+                write_snapshot as _nm_snapshot)
+            # Forward resolution deferred hai, entry raastay par
+            # nahi; group cap/timeout module ke andar hai.
+            _nm_snapshot(resolve=True)
         except Exception:
             pass
         self.last_jobs[command] = event
