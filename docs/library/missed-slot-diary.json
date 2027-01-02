@@ -1,0 +1,177 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:43:05.879806+05:00",
+ "missed_slot": {
+  "kul_slot": 602,
+  "command_wise": {
+   "cohort-scan": {
+    "slot": 85,
+    "completed": 85,
+    "failed": 0,
+    "claimed_adhoora": 0,
+    "breach_120s": 0,
+    "lag_seconds": {
+     "ginti": 85,
+     "ausat": 79.0424,
+     "median": 77.4,
+     "p95": 98.2,
+     "sab_zyada": 107.4,
+     "sab_kam": 60.6
+    },
+    "duration_seconds": {
+     "ginti": 85,
+     "ausat": 19.6906,
+     "median": 18.4,
+     "p95": 31.8,
+     "sab_zyada": 36.1,
+     "sab_kam": 8.9
+    }
+   },
+   "scalp-scan": {
+    "slot": 517,
+    "completed": 516,
+    "failed": 1,
+    "claimed_adhoora": 0,
+    "breach_120s": 0,
+    "lag_seconds": {
+     "ginti": 517,
+     "ausat": 22.0191,
+     "median": 22.7,
+     "p95": 35.7,
+     "sab_zyada": 69.8,
+     "sab_kam": 5.2
+    },
+    "duration_seconds": {
+     "ginti": 517,
+     "ausat": 20.4017,
+     "median": 18.7,
+     "p95": 37.5,
+     "sab_zyada": 143.9,
+     "sab_kam": 0.3
+    }
+   }
+  },
+  "breach_120s_kul": 0,
+  "cohort_gap": [
+   {
+    "se": "2026-12-31T19:30:00+05:00",
+    "tak": "2026-12-31T20:30:00+05:00",
+    "gap_minutes": 60.0,
+    "ghayb_slot_andaza": 1
+   }
+  ],
+  "cohort_gap_kul": 1,
+  "aakhri_slot": [
+   {
+    "slot": "scalp-scan:2027-01-02T10:00:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:00:00+05:00",
+    "lag_seconds": 23.1,
+    "duration_seconds": 11.0,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:05:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:05:00+05:00",
+    "lag_seconds": 26.4,
+    "duration_seconds": 17.4,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:10:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:10:00+05:00",
+    "lag_seconds": 21.5,
+    "duration_seconds": 12.5,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:15:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:15:00+05:00",
+    "lag_seconds": 32.8,
+    "duration_seconds": 19.5,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:20:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:20:00+05:00",
+    "lag_seconds": 9.8,
+    "duration_seconds": 12.9,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:25:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:25:00+05:00",
+    "lag_seconds": 35.8,
+    "duration_seconds": 13.7,
+    "breach_120s": false
+   },
+   {
+    "slot": "cohort-scan:2027-01-02T10:30:00+05:00",
+    "command": "cohort-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:30:00+05:00",
+    "lag_seconds": 72.9,
+    "duration_seconds": 15.6,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:30:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:30:00+05:00",
+    "lag_seconds": 35.7,
+    "duration_seconds": 25.3,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:35:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:35:00+05:00",
+    "lag_seconds": 35.6,
+    "duration_seconds": 10.6,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T10:40:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T10:40:00+05:00",
+    "lag_seconds": 34.6,
+    "duration_seconds": 14.5,
+    "breach_120s": false
+   }
+  ],
+  "wajah_nishan": "status/lag/gap record se; wajah ka andaza nahi — failed/claimed/gap alag nishan ke saath.",
+  "note": "Missed/late slot, 120s breach aur jitter/gap record; 120s hadd nahi badli, sirf diary hai."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+ }
+}

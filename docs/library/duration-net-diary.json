@@ -1,0 +1,140 @@
+{
+ "paper_only": true,
+ "updated_at_pkt": "2027-01-02T10:43:05.879806+05:00",
+ "duration_net": {
+  "kul_band": 67,
+  "buckets": {
+   "15m_se_kam": {
+    "label": "Muddat <15m",
+    "band_trade": 39,
+    "win": 15,
+    "lose": 24,
+    "win_pct": 38.46,
+    "net_pnl": -29.287826,
+    "expectancy": -0.75097,
+    "duration_minutes": {
+     "ginti": 39,
+     "ausat": 5.4315,
+     "median": 3.94,
+     "p95": 13.44,
+     "sab_zyada": 13.44,
+     "sab_kam": 0.38
+    },
+    "nishan": "band 39 · sample ibtidai",
+    "warning": null
+   },
+   "15_60m": {
+    "label": "Muddat 15-60m",
+    "band_trade": 18,
+    "win": 3,
+    "lose": 15,
+    "win_pct": 16.67,
+    "net_pnl": -16.609095,
+    "expectancy": -0.922728,
+    "duration_minutes": {
+     "ginti": 18,
+     "ausat": 29.0867,
+     "median": 25.35,
+     "p95": 52.75,
+     "sab_zyada": 52.75,
+     "sab_kam": 15.88
+    },
+    "nishan": "band 18 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "1_4h": {
+    "label": "Muddat 1-4h",
+    "band_trade": 5,
+    "win": 3,
+    "lose": 2,
+    "win_pct": 60.0,
+    "net_pnl": 1.862876,
+    "expectancy": 0.372575,
+    "duration_minutes": {
+     "ginti": 5,
+     "ausat": 131.146,
+     "median": 131.9,
+     "p95": 191.97,
+     "sab_zyada": 191.97,
+     "sab_kam": 60.0
+    },
+    "nishan": "band 5 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "4h_plus": {
+    "label": "Muddat >=4h",
+    "band_trade": 5,
+    "win": 2,
+    "lose": 3,
+    "win_pct": 40.0,
+    "net_pnl": 3.063103,
+    "expectancy": 0.612621,
+    "duration_minutes": {
+     "ginti": 5,
+     "ausat": 711.59,
+     "median": 240.74,
+     "p95": 1513.68,
+     "sab_zyada": 1513.68,
+     "sab_kam": 240.54
+    },
+    "nishan": "band 5 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   },
+   "maloom_nahi": {
+    "label": "Muddat maloom nahi",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "duration_minutes": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "win_duration_minutes": {
+   "ginti": 23,
+   "ausat": 92.5883,
+   "median": 7.02,
+   "p95": 240.74,
+   "sab_zyada": 1322.25,
+   "sab_kam": 0.73
+  },
+  "lose_duration_minutes": {
+   "ginti": 44,
+   "ausat": 64.0805,
+   "median": 12.065,
+   "p95": 240.54,
+   "sab_zyada": 1513.68,
+   "sab_kam": 0.38
+  },
+  "raw_muddat_record": 67,
+  "note": "Raw muddat record se lazmi; bucket natija baray sample (band 30+) ke baad hi pakka. No.23 holding-duration is mein jama, alag nahi."
+ },
+ "data_quality": {
+  "kharab_record": 0,
+  "mirror_duplicate_chhoray": 4,
+  "source_files": {
+   "challenge_10_to_100": 6,
+   "leverage_50x": 29,
+   "leverage_100x": 15,
+   "wallet_20": 12,
+   "cohort_15m": 1,
+   "cohort_30m": 1,
+   "cohort_60m": 0,
+   "danger_skills": 3,
+   "sympathy": 0,
+   "live_spot": 0,
+   "paper_1000_to_10000": 0
+  },
+  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+ }
+}

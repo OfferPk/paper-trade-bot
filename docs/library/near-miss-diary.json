@@ -1,11 +1,11 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T10:28:15.053552+05:00",
+ "updated_at_pkt": "2027-01-02T10:42:54.244870+05:00",
  "near_miss": {
   "kul": {
-   "near_miss": 0,
+   "near_miss": 1,
    "band": 0,
-   "pending": 0,
+   "pending": 1,
    "win": 0,
    "lose": 0,
    "win_pct": null,
@@ -14,9 +14,45 @@
    "nishan": "band 0 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
   },
-  "gate_wise": {},
-  "timeframe_wise": {},
-  "aakhri_near_miss": [],
+  "gate_wise": {
+   "volume": {
+    "near_miss": 1,
+    "band": 0,
+    "pending": 1,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "timeframe_wise": {
+   "15": {
+    "near_miss": 1,
+    "band": 0,
+    "pending": 1,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
+   }
+  },
+  "aakhri_near_miss": [
+   {
+    "symbol": "CRVUSDT",
+    "direction": "short",
+    "gate": "volume",
+    "timeframe_minutes": 15,
+    "at_pkt": "2027-01-02T10:31:13.082014+05:00",
+    "shadow_halat": "pending",
+    "shadow_net": null
+   }
+  ],
   "note": "Sirf ek gate se rukay candidate; shadow natija baad walay scan ki live qeemat se hai (sparse), candle high/low ka dawa nahi. Band 30 se kam natija pakka nahi; qaida is diary se nahi badalta."
  },
  "data_quality": {
@@ -37,6 +73,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 0
+  "event_check": 10
  }
 }

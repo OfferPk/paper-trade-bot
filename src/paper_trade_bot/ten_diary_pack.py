@@ -1,0 +1,688 @@
+"""Gemini HAAN 10 diary pack — sirf report, qaida kabhi nahi.
+
+Chief hukm 2027-01-02: baqi 19 Bot ideas par Gemini HAAN walay
+implement, NA skip. HAAN 10 (kuch jama): 11 expectancy-after-
+costs, 25 cost-share, A missed-slot, 15 entry slippage,
+B/20 funding log, 19 ek-waqt exposure, 12 signal-time spread
+(22 jama), 13 duration vs net (23 jama), 18 stop-distance
+(6-pack No.3 stop-faasa mein jama, raw stop% yahan bhi save).
+NA skip: 14,16,17,21,24,C,D — repeat nahi.
+
+Sab sirf report/diary, paper/farzi hi, asal paisa/login/order
+kabhi nahi. Gate/volume>=3/120s/size/entry/exit nahi badalta.
+Jo record mein nahi woh maloom_nahi, andaza estimate flag ke
+baghair nahi. Diary fail ho to scan nahi rukta (snapshot
+best-effort continuous scan se).
+"""
+from __future__ import annotations
+
+import json
+import os
+import statistics
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .sample_confidence import WARNING, confidence_label
+from .six_diary_pack import (REPO_ROOT, _num, _parse_time, _r,
+                             _read_json, _stats, collect_trades,
+                             stop_faasa_report)
+
+PKT = timezone(timedelta(hours=5))
+SNAPSHOTS = {
+    "expectancy_costs": "expectancy-after-costs-diary.json",
+    "cost_share": "cost-share-diary.json",
+    "missed_slot": "missed-slot-diary.json",
+    "entry_slippage": "entry-slippage-diary.json",
+    "funding": "funding-diary.json",
+    "exposure": "exposure-diary.json",
+    "signal_spread": "signal-spread-diary.json",
+    "duration_net": "duration-net-diary.json",
+}
+FUNDING_ESTIMATE_RATE_8H = 0.0001  # 0.01%/8h, sirf andaza label
+
+
+def _agg(vals):
+    vals = [v for v in vals if v is not None]
+    return {"ginti": len(vals),
+            "ausat": _r(statistics.fmean(vals), 4) if vals else None,
+            "median": _r(statistics.median(vals), 4) if vals else None,
+            "p95": _r(sorted(vals)[min(len(vals) - 1,
+                                       int(0.95 * len(vals)))], 4)
+            if vals else None,
+            "sab_zyada": _r(max(vals), 4) if vals else None,
+            "sab_kam": _r(min(vals), 4) if vals else None}
+
+
+def _raw_ledgers(root):
+    """Band + khuli trades raw fields ke saath (mirror nahi)."""
+    base = Path(root) if root else REPO_ROOT
+    data = base / "data"
+    closed, opened = [], []
+
+    def add(ledger, source, tf=None):
+        if not isinstance(ledger, dict):
+            return
+        for t in ledger.get("closed_trades") or []:
+            if isinstance(t, dict):
+                closed.append({**t, "_source": source,
+                               "_tf": t.get("timeframe_minutes", tf)})
+        ot = ledger.get("open_trade")
+        if isinstance(ot, dict):
+            opened.append({**ot, "_source": source,
+                           "_tf": ot.get("timeframe_minutes", tf)})
+
+    add(_read_json(data / "challenge_10_to_100.json"),
+        "challenge_10_to_100", 60)
+    lev = _read_json(data / "leverage_experiment.json")
+    for sleeve, ledger in (lev.get("sleeves") or {}).items():
+        add(ledger, f"leverage_{sleeve}", 5)
+    add(_read_json(data / "wallet_20.json"), "wallet_20", 5)
+    cohorts = _read_json(data / "cohorts.json")
+    for label, ledger in (cohorts.get("cohorts") or {}).items():
+        add(ledger, f"cohort_{label}",
+            {"15m": 15, "30m": 30, "60m": 60}.get(label))
+    add(_read_json(data / "danger_skills.json"), "danger_skills")
+    add(_read_json(data / "sympathy.json"), "sympathy")
+    add(_read_json(data / "ledger.json"), "live_spot")
+    add(_read_json(data / "paper_1000_to_10000.json"),
+        "paper_1000_to_10000")
+    return closed, opened
+
+
+def _duration_minutes(t):
+    v = _num(t.get("holding_minutes"))
+    if v is not None:
+        return v
+    v = _num(t.get("hold_hours"))
+    if v is not None:
+        return v * 60.0
+    start = _parse_time(t.get("opened_at") or t.get("opened_at_pkt"))
+    end = _parse_time(t.get("exit_at") or t.get("closed_at"))
+    if start and end and end >= start:
+        return (end - start).total_seconds() / 60.0
+    return None
+
+
+def _funding_rate(t):
+    for key in ("funding_rate", "entry_funding_rate"):
+        v = _num(t.get(key))
+        if v is not None:
+            return v
+    sig = t.get("signal")
+    if isinstance(sig, dict):
+        return _num(sig.get("funding_rate"))
+    return None
+
+
+# ------------------------------------------------ 11 + 25 expectancy/cost
+def expectancy_costs_report(rows, now):
+    by_source = defaultdict(list)
+    by_day = defaultdict(list)
+    for r in rows:
+        by_source[r["source"]].append(r)
+        when = _parse_time(r.get("opened_at"))
+        by_day[when.strftime("%Y-%m-%d") if when
+               else "maloom_nahi"].append(r)
+    roz = [{"din": din, **_stats(by_day[din])}
+           for din in sorted(by_day)]
+    return {
+        "kul": _stats(rows),
+        "source_wise": {k: _stats(v)
+                        for k, v in sorted(by_source.items())},
+        "roz_ek_satar": roz[-14:],
+        "aakhri_din": roz[-1] if roz else None,
+        "note": ("Har cohort/source aur roz post-cost net/"
+                 "expectancy ek satar; band 30 se kam natija "
+                 "pakka nahi, qaida nahi badalta."),
+    }
+
+
+def cost_share_report(rows, now):
+    def share(sub):
+        gross = sum(r["gross_pnl"] for r in sub)
+        costs = sum(r["costs"] for r in sub)
+        parts = {}
+        for field in ("fee", "slippage", "funding"):
+            vals = [r[field] for r in sub if r[field] is not None]
+            parts[field] = {
+                "kul": _r(sum(vals)), "ginti": len(vals),
+                "gross_hissa_pct": _r(100.0 * sum(vals) / abs(gross), 2)
+                if gross else None}
+        return {**_stats(sub), "hissay": parts,
+                "kul_kharch_gross_hissa_pct":
+                _r(100.0 * costs / abs(gross), 2) if gross else None}
+    by_source = defaultdict(list)
+    for r in rows:
+        by_source[r["source"]].append(r)
+    return {
+        "kul": share(rows),
+        "win": share([r for r in rows if r["outcome"] == "win"]),
+        "lose": share([r for r in rows
+                       if r["outcome"] in ("lose", "liquidation")]),
+        "source_wise": {k: share(v)
+                        for k, v in sorted(by_source.items())},
+        "note": ("Fees/slippage/funding gross ka kitna feesad "
+                 "kha gaya; hissa record se hi, scalar cost ka "
+                 "hissa maloom_nahi. Qaida nahi badalta."),
+    }
+
+
+# ------------------------------------------------------- A missed-slot
+def missed_slot_report(root, now):
+    base = Path(root) if root else REPO_ROOT
+    slots = _read_json(base / "data" / "scan_slots.json") \
+        .get("slots") or {}
+    rows = []
+    for key, v in slots.items():
+        if not isinstance(v, dict):
+            continue
+        start = _parse_time(v.get("slot_start_pkt"))
+        claimed = _parse_time(v.get("claimed_at_pkt"))
+        finished = _parse_time(v.get("finished_at_pkt"))
+        lag = (claimed - start).total_seconds() \
+            if start and claimed else None
+        dur = (finished - claimed).total_seconds() \
+            if claimed and finished else None
+        rows.append({"slot": key, "command": v.get("command"),
+                     "status": v.get("status"),
+                     "slot_start_pkt": v.get("slot_start_pkt"),
+                     "lag_seconds": _r(lag, 1),
+                     "duration_seconds": _r(dur, 1),
+                     "breach_120s": bool(lag is not None and lag > 120)})
+    rows.sort(key=lambda r: str(r["slot_start_pkt"] or ""))
+    # Cohort slot gaps: :01/:31 cadence se ghayb slot ginno.
+    cohort = [r for r in rows if r["command"] == "cohort-scan"]
+    starts = sorted(_parse_time(r["slot_start_pkt"])
+                    for r in cohort
+                    if _parse_time(r["slot_start_pkt"]))
+    gaps = []
+    for a, b in zip(starts, starts[1:]):
+        mins = (b - a).total_seconds() / 60.0
+        if mins > 31:
+            gaps.append({"se": a.isoformat(), "tak": b.isoformat(),
+                         "gap_minutes": _r(mins, 1),
+                         "ghayb_slot_andaza": int(mins // 30) - 1})
+    by_cmd = {}
+    for cmd in sorted({str(r["command"]) for r in rows}):
+        sub = [r for r in rows if r["command"] == cmd]
+        by_cmd[cmd] = {
+            "slot": len(sub),
+            "completed": sum(r["status"] == "completed" for r in sub),
+            "failed": sum(r["status"] == "failed" for r in sub),
+            "claimed_adhoora": sum(r["status"] == "claimed"
+                                   for r in sub),
+            "breach_120s": sum(r["breach_120s"] for r in sub),
+            "lag_seconds": _agg([r["lag_seconds"] for r in sub]),
+            "duration_seconds": _agg(
+                [r["duration_seconds"] for r in sub])}
+    return {
+        "kul_slot": len(rows), "command_wise": by_cmd,
+        "breach_120s_kul": sum(r["breach_120s"] for r in rows),
+        "cohort_gap": gaps[-10:], "cohort_gap_kul": len(gaps),
+        "aakhri_slot": rows[-10:],
+        "wajah_nishan": ("status/lag/gap record se; wajah ka "
+                         "andaza nahi — failed/claimed/gap alag "
+                         "nishan ke saath."),
+        "note": ("Missed/late slot, 120s breach aur jitter/gap "
+                 "record; 120s hadd nahi badli, sirf diary hai."),
+    }
+
+
+# ------------------------------------------- 15 entry slippage (alag)
+def entry_slippage_report(root, now):
+    base = Path(root) if root else REPO_ROOT
+    path = base / "data" / "slippage_diary_events.jsonl"
+    rows, kharab, seen = [], 0, set()
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            kharab += 1
+            continue
+        key = ev.get("dedupe_key")
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(ev)
+    adverse = [r for r in rows if (_num(r.get("adverse_bps")) or 0) > 0]
+    favourable = [r for r in rows
+                  if (_num(r.get("adverse_bps")) or 0) < 0]
+    by_source = {}
+    for src in sorted({str(r.get("source")) for r in rows}):
+        sub = [r for r in rows if r.get("source") == src]
+        by_source[src] = {
+            "signal": len(sub),
+            "adverse_bps": _agg([_num(r.get("adverse_bps"))
+                                 for r in sub]),
+            "edge_khaya_r": _agg([_num(r.get("edge_khaya_r"))
+                                  for r in sub])}
+    return {
+        "kul_signal": len(rows), "adverse": len(adverse),
+        "favourable": len(favourable),
+        "adverse_bps": _agg([_num(r.get("adverse_bps"))
+                             for r in rows]),
+        "farq_bps": _agg([_num(r.get("farq_bps")) for r in rows]),
+        "edge_khaya_r": _agg([_num(r.get("edge_khaya_r"))
+                              for r in rows]),
+        "signal_age_seconds": _agg(
+            [_num(r.get("signal_age_seconds")) for r in rows]),
+        "delay_bucket": {
+            b: len([r for r in rows if r.get("delay_bucket") == b])
+            for b in ("on_time", "delayed")},
+        "source_wise": by_source, "kharab_satar": kharab,
+        "aakhri_signal": [
+            {k: r.get(k) for k in
+             ("at_pkt", "source", "symbol", "direction",
+              "candle_close", "live_price", "adverse_bps",
+              "edge_khaya_r", "signal_age_seconds")}
+            for r in rows[-10:]],
+        "note": ("Signal candle close aur asal live fill qeemat "
+                 "farq alag diary; purani slippage diary se "
+                 "record jama, qaida nahi badalta."),
+    }
+
+
+# ------------------------------------------------ B/20 funding log
+def funding_report(closed, opened, now):
+    rates = [_funding_rate(t) for t in closed + opened]
+    known = [r for r in rates if r is not None]
+    buckets_def = (("manfi", "Funding <0"), ("sifar_qareeb", "0-0.01%"),
+                   ("darmiyan", "0.01-0.05%"), ("zyada", ">=0.05%"),
+                   ("maloom_nahi", "Funding maloom nahi"))
+
+    def bucket(rate):
+        if rate is None:
+            return "maloom_nahi"
+        if rate < 0:
+            return "manfi"
+        if rate < 0.0001:
+            return "sifar_qareeb"
+        if rate < 0.0005:
+            return "darmiyan"
+        return "zyada"
+
+    grouped = defaultdict(list)
+    for t in closed:
+        grouped[bucket(_funding_rate(t))].append(t)
+    buckets = {}
+    for key, label in buckets_def:
+        sub = grouped.get(key, [])
+        pnl = [_num(t.get("pnl")) or 0.0 for t in sub]
+        win = sum(p > 0 for p in pnl)
+        buckets[key] = {
+            "label": label, "band_trade": len(sub), "win": win,
+            "lose": len(sub) - win,
+            "win_pct": _r(100.0 * win / len(sub), 2) if sub else None,
+            "net_pnl": _r(sum(pnl)),
+            "expectancy": _r(sum(pnl) / len(sub)) if sub else None,
+            "nishan": confidence_label(len(sub)),
+            "warning": WARNING if len(sub) < 30 else None}
+    khuli = []
+    for t in opened:
+        start = _parse_time(t.get("opened_at")
+                            or t.get("opened_at_pkt"))
+        umar_h = (now - start).total_seconds() / 3600.0 \
+            if start else None
+        notional = _num(t.get("notional"))
+        rate = _funding_rate(t)
+        est = None
+        if umar_h is not None and notional:
+            est = notional * (rate if rate is not None
+                              else FUNDING_ESTIMATE_RATE_8H) \
+                * (umar_h / 8.0)
+        khuli.append({
+            "symbol": t.get("symbol"), "source": t.get("_source"),
+            "direction": t.get("direction"),
+            "entry_funding_rate": rate,
+            "umar_ghantay": _r(umar_h, 2),
+            "notional": notional,
+            "running_cost_andaza": _r(est),
+            "estimate": True,
+            "basis": "record_rate" if rate is not None
+            else "0.01%/8h_assumption"})
+    return {
+        "band_trade": len(closed), "khuli_trade": len(opened),
+        "funding_record_wali": len(known),
+        "entry_funding_rate": _agg(known),
+        "buckets": buckets, "khuli_running_cost": khuli,
+        "halat": ("sample_chhota_saboot_nahi"
+                  if len(known) < 30 else "parkha_ja_sakta"),
+        "note": ("Entry funding rate record se hi; na ho to "
+                 "maloom_nahi. Khuli trade running cost sirf "
+                 "estimate flag ke saath andaza hai, asal fee "
+                 "dawa nahi. Bucket natija baray sample baad."),
+    }
+
+
+# ------------------------------------------------------ 19 exposure
+def exposure_report(opened, now):
+    rows = []
+    for t in opened:
+        rows.append({
+            "symbol": t.get("symbol"), "source": t.get("_source"),
+            "direction": t.get("direction") or "maloom_nahi",
+            "timeframe_minutes": t.get("_tf"),
+            "margin": _num(t.get("margin")),
+            "leverage": _num(t.get("leverage")),
+            "notional": _num(t.get("notional")),
+            "opened_at": t.get("opened_at")
+            or t.get("opened_at_pkt")})
+    sides = {}
+    for side in ("long", "short", "maloom_nahi"):
+        sub = [r for r in rows if r["direction"] == side]
+        sides[side] = {
+            "khuli": len(sub),
+            "margin_kul": _r(sum(r["margin"] or 0 for r in sub)),
+            "notional_kul": _r(sum(r["notional"] or 0 for r in sub))}
+    symbols = defaultdict(int)
+    for r in rows:
+        symbols[str(r["symbol"])] += 1
+    return {
+        "khuli_trade": len(rows), "side_wise": sides,
+        "margin_exposure_kul": _r(sum(r["margin"] or 0
+                                      for r in rows)),
+        "notional_exposure_kul": _r(sum(r["notional"] or 0
+                                        for r in rows)),
+        "ek_coin_dohrana": {k: v for k, v in symbols.items()
+                            if v > 1},
+        "khuli_tafseel": rows,
+        "note": ("Ek waqt concurrent khuli, side aur kul margin/"
+                 "notional exposure; sirf log, size/risk qaida "
+                 "nahi badalta."),
+    }
+
+
+# ------------------------------------------------- 12 signal spread
+def signal_spread_report(root, now):
+    base = Path(root) if root else REPO_ROOT
+    path = base / "data" / "cross_exchange_diary_events.jsonl"
+    rows, kharab, seen = [], 0, set()
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            kharab += 1
+            continue
+        key = ev.get("dedupe_key") or json.dumps(ev, sort_keys=True)
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(ev)
+    spreads = [_num(r.get("spread_pct")) for r in rows]
+    buckets_def = (("tang", "Spread <0.05%"), ("darmiyan", "0.05-0.2%"),
+                   ("chaura", "0.2-0.5%"), ("hadd_se_zyada", ">=0.5%"),
+                   ("maloom_nahi", "Spread maloom nahi"))
+
+    def bucket(v):
+        if v is None:
+            return "maloom_nahi"
+        if v < 0.05:
+            return "tang"
+        if v < 0.2:
+            return "darmiyan"
+        if v < 0.5:
+            return "chaura"
+        return "hadd_se_zyada"
+
+    buckets = {}
+    for key, label in buckets_def:
+        sub = [r for r in rows
+               if bucket(_num(r.get("spread_pct"))) == key]
+        buckets[key] = {
+            "label": label, "signal": len(sub),
+            "pass": sum(bool(r.get("passed")) for r in sub),
+            "fail": sum(not r.get("passed") for r in sub)}
+    return {
+        "kul_signal": len(rows),
+        "pass": sum(bool(r.get("passed")) for r in rows),
+        "fail": sum(not r.get("passed") for r in rows),
+        "spread_pct": _agg(spreads), "buckets": buckets,
+        "kharab_satar": kharab,
+        "aakhri_signal": [
+            {k: r.get(k) for k in
+             ("at_pkt", "symbol", "direction", "spread_pct",
+              "max_spread_pct", "passed", "reason_code")}
+            for r in rows[-10:]],
+        "note": ("Ek hi spread log: har signal cross-exchange "
+                 "spread aur gate natija (No.22 spread bucket "
+                 "is mein jama). Bid/ask record nahi, andaza "
+                 "nahi. 0.5% hadd nahi badli."),
+    }
+
+
+# ---------------------------------------------------- 13 duration/net
+def duration_net_report(closed, now):
+    rows = []
+    for t in closed:
+        pnl = _num(t.get("pnl"))
+        if pnl is None:
+            continue
+        rows.append({"symbol": t.get("symbol"),
+                     "source": t.get("_source"),
+                     "direction": t.get("direction")
+                     or "maloom_nahi",
+                     "duration_minutes": _r(_duration_minutes(t), 2),
+                     "pnl": pnl,
+                     "outcome": "win" if pnl > 0 else "lose"
+                     if pnl < 0 else "breakeven"})
+    buckets_def = (("15m_se_kam", "Muddat <15m"),
+                   ("15_60m", "Muddat 15-60m"),
+                   ("1_4h", "Muddat 1-4h"), ("4h_plus", "Muddat >=4h"),
+                   ("maloom_nahi", "Muddat maloom nahi"))
+
+    def bucket(v):
+        if v is None:
+            return "maloom_nahi"
+        if v < 15:
+            return "15m_se_kam"
+        if v < 60:
+            return "15_60m"
+        if v < 240:
+            return "1_4h"
+        return "4h_plus"
+
+    buckets = {}
+    for key, label in buckets_def:
+        sub = [r for r in rows
+               if bucket(r["duration_minutes"]) == key]
+        win = sum(r["outcome"] == "win" for r in sub)
+        net = sum(r["pnl"] for r in sub)
+        buckets[key] = {
+            "label": label, "band_trade": len(sub), "win": win,
+            "lose": len(sub) - win,
+            "win_pct": _r(100.0 * win / len(sub), 2) if sub else None,
+            "net_pnl": _r(net),
+            "expectancy": _r(net / len(sub)) if sub else None,
+            "duration_minutes": _agg(
+                [r["duration_minutes"] for r in sub]),
+            "nishan": confidence_label(len(sub)),
+            "warning": WARNING if len(sub) < 30 else None}
+    win_d = [r["duration_minutes"] for r in rows
+             if r["outcome"] == "win"]
+    lose_d = [r["duration_minutes"] for r in rows
+              if r["outcome"] == "lose"]
+    return {
+        "kul_band": len(rows), "buckets": buckets,
+        "win_duration_minutes": _agg(win_d),
+        "lose_duration_minutes": _agg(lose_d),
+        "raw_muddat_record": len([r for r in rows
+                                  if r["duration_minutes"]
+                                  is not None]),
+        "note": ("Raw muddat record se lazmi; bucket natija "
+                 "baray sample (band 30+) ke baad hi pakka. "
+                 "No.23 holding-duration is mein jama, alag nahi."),
+    }
+
+
+# ---------------------------------------------------------------- pack
+def build_pack(root=None, now=None) -> dict:
+    now = (now or datetime.now(PKT)).astimezone(PKT)
+    rows, quality = collect_trades(root)
+    closed, opened = _raw_ledgers(root)
+    pack = {
+        "paper_only": True,
+        "warning": ("Sirf farzi paisa, asal paisa/login/order "
+                    "kabhi nahi. Munafa zamanat nahi."),
+        "chief_faisla": ("2027-01-02 Gemini HAAN 10 Bot ideas "
+                         "implement, NA 9 skip, repeat nahi."),
+        "updated_at_pkt": now.isoformat(),
+        "expectancy_costs": expectancy_costs_report(rows, now),
+        "cost_share": cost_share_report(rows, now),
+        "missed_slot": missed_slot_report(root, now),
+        "entry_slippage": entry_slippage_report(root, now),
+        "funding": funding_report(closed, opened, now),
+        "exposure": exposure_report(opened, now),
+        "signal_spread": signal_spread_report(root, now),
+        "duration_net": duration_net_report(closed, now),
+        # 18: 6-pack No.3 mein jama — raw stop% ke saath dobara
+        # hisaab yahan sirf hawala, dohra diary nahi.
+        "stop_distance_jama": {
+            "jama_hai": "six_diary_pack.stop_faasa (No.3)",
+            "raw_stop_pct_record": len(
+                [r for r in rows
+                 if r["stop_distance_pct"] is not None]),
+            "kul": stop_faasa_report(rows, quality, now)["kul"]},
+        "data_quality": quality,
+    }
+    pack["dashboard_lines"] = report_lines(pack)
+    return pack
+
+
+def write_snapshot(now=None, root=None) -> dict:
+    base = Path(root) if root else REPO_ROOT
+    pack = build_pack(base, now=now)
+    dest_dir = base / "docs" / "library"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    targets = {"ten-diary-pack.json": pack}
+    for key, filename in SNAPSHOTS.items():
+        targets[filename] = {
+            "paper_only": True,
+            "updated_at_pkt": pack["updated_at_pkt"],
+            key: pack[key], "data_quality": pack["data_quality"]}
+    for filename, payload in targets.items():
+        dest = dest_dir / filename
+        tmp = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False,
+                                  indent=1) + "\n",
+                       encoding="utf-8")
+        os.replace(tmp, dest)
+    return pack
+
+
+def _fmt(v, d=4, sign=False):
+    if v is None:
+        return "—"
+    return f"{v:+.{d}f}" if sign else f"{v:.{d}f}"
+
+
+def report_lines(pack, only=None) -> list[str]:
+    lines = []
+    if only in (None, "expectancy_costs"):
+        e = pack["expectancy_costs"]
+        k = e["kul"]
+        lines.append(
+            f"Expectancy-after-costs: band {k['band_trade']} · win "
+            f"{k['win']} ({_fmt(k['win_pct'], 2)}%) · lose "
+            f"{k['lose']} ({_fmt(k['lose_pct'], 2)}%) · net "
+            f"{_fmt(k['net_pnl'], sign=True)} · expectancy "
+            f"{_fmt(k['expectancy'], sign=True)} ({k['nishan']})")
+        for src, s in e["source_wise"].items():
+            lines.append(
+                f"  {src}: band {s['band_trade']} · net "
+                f"{_fmt(s['net_pnl'], sign=True)} · expectancy "
+                f"{_fmt(s['expectancy'], sign=True)}")
+        if e["aakhri_din"]:
+            d = e["aakhri_din"]
+            lines.append(
+                f"  aakhri din {d['din']}: band {d['band_trade']} "
+                f"· net {_fmt(d['net_pnl'], sign=True)} · "
+                f"expectancy {_fmt(d['expectancy'], sign=True)}")
+    if only in (None, "cost_share"):
+        c = pack["cost_share"]["kul"]
+        h = c["hissay"]
+        lines.append(
+            f"Cost-share: kharch {_fmt(c['costs'])} gross ka "
+            f"{_fmt(c['kul_kharch_gross_hissa_pct'], 2)}% · fee "
+            f"{_fmt(h['fee']['kul'])} "
+            f"({_fmt(h['fee']['gross_hissa_pct'], 2)}%) · slippage "
+            f"{_fmt(h['slippage']['kul'])} "
+            f"({_fmt(h['slippage']['gross_hissa_pct'], 2)}%) · "
+            f"funding {_fmt(h['funding']['kul'])} "
+            f"({_fmt(h['funding']['gross_hissa_pct'], 2)}%)")
+    if only in (None, "missed_slot"):
+        m = pack["missed_slot"]
+        lines.append(
+            f"Missed-slot: kul slot {m['kul_slot']} · 120s breach "
+            f"{m['breach_120s_kul']} · cohort gap {m['cohort_gap_kul']}")
+        for cmd, s in m["command_wise"].items():
+            lines.append(
+                f"  {cmd}: slot {s['slot']} · completed "
+                f"{s['completed']} · failed {s['failed']} · "
+                f"adhoora {s['claimed_adhoora']} · breach "
+                f"{s['breach_120s']} · lag ausat "
+                f"{_fmt(s['lag_seconds']['ausat'], 1)}s p95 "
+                f"{_fmt(s['lag_seconds']['p95'], 1)}s")
+    if only in (None, "entry_slippage"):
+        s = pack["entry_slippage"]
+        lines.append(
+            f"Entry slippage: signal {s['kul_signal']} · adverse "
+            f"{s['adverse']} · favourable {s['favourable']} · "
+            f"adverse ausat {_fmt(s['adverse_bps']['ausat'], 2)}bps"
+            f" median {_fmt(s['adverse_bps']['median'], 2)}bps · "
+            f"edge khaya ausat {_fmt(s['edge_khaya_r']['ausat'])}R")
+    if only in (None, "funding"):
+        f = pack["funding"]
+        lines.append(
+            f"Funding log: band {f['band_trade']} · khuli "
+            f"{f['khuli_trade']} · funding record wali "
+            f"{f['funding_record_wali']} · {f['halat']}")
+        for b in f["buckets"].values():
+            lines.append(
+                f"  {b['label']}: band {b['band_trade']} · win "
+                f"{_fmt(b['win_pct'], 2)}% · net "
+                f"{_fmt(b['net_pnl'], sign=True)} · expectancy "
+                f"{_fmt(b['expectancy'], sign=True)}")
+    if only in (None, "exposure"):
+        x = pack["exposure"]
+        lines.append(
+            f"Ek-waqt exposure: khuli {x['khuli_trade']} · long "
+            f"{x['side_wise']['long']['khuli']} · short "
+            f"{x['side_wise']['short']['khuli']} · margin kul "
+            f"{_fmt(x['margin_exposure_kul'], 2)} · notional kul "
+            f"{_fmt(x['notional_exposure_kul'], 2)}")
+    if only in (None, "signal_spread"):
+        s = pack["signal_spread"]
+        lines.append(
+            f"Signal spread: signal {s['kul_signal']} · pass "
+            f"{s['pass']} · fail {s['fail']} · spread ausat "
+            f"{_fmt(s['spread_pct']['ausat'])}% median "
+            f"{_fmt(s['spread_pct']['median'])}% p95 "
+            f"{_fmt(s['spread_pct']['p95'])}%")
+    if only in (None, "duration_net"):
+        d = pack["duration_net"]
+        lines.append(
+            f"Duration vs net: kul band {d['kul_band']} · raw "
+            f"muddat record {d['raw_muddat_record']} · win muddat "
+            f"ausat {_fmt(d['win_duration_minutes']['ausat'], 1)}m"
+            f" · lose ausat "
+            f"{_fmt(d['lose_duration_minutes']['ausat'], 1)}m")
+        for b in d["buckets"].values():
+            lines.append(
+                f"  {b['label']}: band {b['band_trade']} · win "
+                f"{_fmt(b['win_pct'], 2)}% · net "
+                f"{_fmt(b['net_pnl'], sign=True)} · expectancy "
+                f"{_fmt(b['expectancy'], sign=True)} ({b['nishan']})")
+    return lines

@@ -2175,6 +2175,35 @@ cmd_zero_entry_board = _six_diary_cmd("zero_entry",
                                       "zero-entry-board.json")
 
 
+def _ten_diary_cmd(only, snapshot):
+    def run(args) -> int:
+        from .ten_diary_pack import report_lines, write_snapshot
+        pack = write_snapshot()
+        for line in report_lines(pack, only=only):
+            print(line)
+        print(f"Snapshot: docs/library/{snapshot} "
+              "(dashboard par 10 Diary Pack hissa)")
+        return 0
+    return run
+
+
+cmd_expectancy_costs = _ten_diary_cmd(
+    "expectancy_costs", "expectancy-after-costs-diary.json")
+cmd_cost_share = _ten_diary_cmd("cost_share",
+                                "cost-share-diary.json")
+cmd_missed_slot = _ten_diary_cmd("missed_slot",
+                                 "missed-slot-diary.json")
+cmd_entry_slippage = _ten_diary_cmd("entry_slippage",
+                                    "entry-slippage-diary.json")
+cmd_funding_diary = _ten_diary_cmd("funding", "funding-diary.json")
+cmd_exposure_diary = _ten_diary_cmd("exposure",
+                                    "exposure-diary.json")
+cmd_signal_spread = _ten_diary_cmd("signal_spread",
+                                   "signal-spread-diary.json")
+cmd_duration_net = _ten_diary_cmd("duration_net",
+                                  "duration-net-diary.json")
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2467,6 +2496,33 @@ def build_parser() -> argparse.ArgumentParser:
              "(sirf report, qaida nahi badalta)")):
         p_six = sub.add_parser(name, help=help_text)
         p_six.set_defaults(func=func)
+    for name, func, help_text in (
+            ("expectancy-after-costs-diary", cmd_expectancy_costs,
+             "cohort/portfolio post-cost net expectancy roz satar "
+             "(sirf report, qaida nahi badalta)"),
+            ("cost-share-diary", cmd_cost_share,
+             "fee/slippage/funding gross ka feesad hissa "
+             "(sirf report, qaida nahi badalta)"),
+            ("missed-slot-diary", cmd_missed_slot,
+             "missed/late slot 120s breach jitter gap record "
+             "(sirf report, hadd nahi badalti)"),
+            ("entry-slippage-diary", cmd_entry_slippage,
+             "signal candle close vs live fill farq alag "
+             "(sirf report, qaida nahi badalta)"),
+            ("funding-diary", cmd_funding_diary,
+             "entry funding rate + khuli running cost andaza "
+             "estimate flag saath (sirf report)"),
+            ("exposure-diary", cmd_exposure_diary,
+             "ek waqt khuli side margin notional exposure "
+             "(sirf report, size qaida nahi badalta)"),
+            ("signal-spread-diary", cmd_signal_spread,
+             "har signal spread aur gate natija ek log "
+             "(sirf report, hadd nahi badalti)"),
+            ("duration-net-diary", cmd_duration_net,
+             "band trade muddat bucket win net expectancy "
+             "(sirf report, qaida nahi badalta)")):
+        p_ten = sub.add_parser(name, help=help_text)
+        p_ten.set_defaults(func=func)
     return parser
 
 

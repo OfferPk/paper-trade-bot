@@ -4308,6 +4308,40 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-02T10:31:13.082014+05:00",
+   "timeframe_minutes": 15,
+   "leaders": [
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": -3.3608
+    }
+   ],
+   "exhausted_excluded": [
+    "NEARUSDT"
+   ],
+   "candidates": 2,
+   "approved": 0,
+   "rejected": 2,
+   "decisions": [
+    {
+     "symbol": "BNBUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "XRPUSDT",
+     "leader": "NEARUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
   }
  ]
 }
