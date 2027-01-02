@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from paper_trade_bot.ten_diary_pack import (
+    audit_alert, capture_open_funding,
     build_pack, duration_net_report, exposure_report,
     funding_report, missed_slot_report, report_lines,
     write_snapshot)
@@ -131,6 +132,31 @@ class TenDiaryPackTests(unittest.TestCase):
             pack = build_pack(Path(tmp), now=NOW)
             self.assertEqual(pack["exposure"]["khuli_trade"], 0)
             self.assertEqual(pack["missed_slot"]["kul_slot"], 0)
+
+    def test_funding_accrual_settlement_interim_alag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.root(tmp)
+            # root() danger open BTC long 2027-01-01? check via capture
+            r1 = capture_open_funding(root, now=NOW,
+                                      rates={"BTCUSDT": 0.0002})
+            r2 = capture_open_funding(root, now=NOW,
+                                      rates={"BTCUSDT": 0.0002})
+            self.assertGreaterEqual(r1["naye_event"], 1)
+            self.assertEqual(r2["naye_event"], 0)  # dedupe
+            pack = build_pack(root, now=NOW)
+            a = pack["funding"]["accrual"]
+            self.assertIn("kabhi jama nahi", a["double_count_hifazat"])
+            for row in a["khuli_tafseel"]:
+                self.assertAlmostEqual(
+                    row["jama_shuda_cost"],
+                    row["settlement_cost_kul"]
+                    + row["interim_estimate_aakhri"], places=6)
+
+    def test_audit_alert_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            au = audit_alert(Path(tmp))
+            self.assertIsNone(au["xrp_exit"])
+            self.assertIsNone(au["btc_entry"])
 
 
 if __name__ == "__main__":

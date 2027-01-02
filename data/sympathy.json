@@ -4610,6 +4610,79 @@
    "approved": 0,
    "rejected": 0,
    "decisions": []
+  },
+  {
+   "at": "2027-01-02T20:31:17.266500+05:00",
+   "timeframe_minutes": 30,
+   "leaders": [
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.6501
+    }
+   ],
+   "exhausted_excluded": [
+    "ETHUSDT"
+   ],
+   "candidates": 2,
+   "approved": 0,
+   "rejected": 2,
+   "decisions": [
+    {
+     "symbol": "CRVUSDT",
+     "leader": "ETHUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "HYPEUSDT",
+     "leader": "ETHUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T21:01:17.201802+05:00",
+   "timeframe_minutes": 60,
+   "leaders": [
+    {
+     "symbol": "ETHUSDT",
+     "move_pct": -2.3044
+    },
+    {
+     "symbol": "NEARUSDT",
+     "move_pct": 2.1142
+    }
+   ],
+   "exhausted_excluded": [
+    "ETHUSDT",
+    "NEARUSDT"
+   ],
+   "candidates": 2,
+   "approved": 0,
+   "rejected": 2,
+   "decisions": [
+    {
+     "symbol": "BTCUSDT",
+     "leader": "ETHUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    },
+    {
+     "symbol": "CRVUSDT",
+     "leader": "ETHUSDT",
+     "approved": false,
+     "reasons": [
+      "maujooda cohort gates pass nahi — no trade"
+     ]
+    }
+   ]
   }
  ]
 }

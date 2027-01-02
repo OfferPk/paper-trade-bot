@@ -5398,3 +5398,74 @@ def diary_dedupe(events):
     return {"kept": kept, "kept_count": len(kept),
             "duplicate_count": dup, "paper_only": True,
             "rule_change": "NONE"}
+
+
+def joint_exposure_report(open_trades):
+    """Claude CFO 2027-01-02 21:05: mushtarka exposure report.
+
+    Tamam ledgers ki khuli trades simt ke hisaab se: notional,
+    stop tak risk, andaza kharch. Sirf report, koi rok/hadd nahi;
+    exposure hadd QAIDA-TABDEELI (Chief faisla) hogi. Risk record
+    ke risk_usdt se, na ho to entry/stop/notional se hisaab;
+    kharch record mein na ho to maloom_nahi, andaza nahi lagta.
+    """
+    sides = {}
+    for t in open_trades or []:
+        side = str(t.get("direction") or "maloom_nahi").lower()
+        notional = float(t.get("notional") or 0)
+        risk = t.get("risk_usdt")
+        if risk is None and t.get("entry") and t.get("stop"):
+            risk = abs(float(t["entry"]) - float(t["stop"])) \
+                / float(t["entry"]) * notional
+        cost = t.get("est_cost_usdt")
+        row = sides.setdefault(side, {
+            "khuli": 0, "notional_kul": 0.0, "stop_risk_kul": 0.0,
+            "est_cost_kul": 0.0, "cost_maloom_nahi": 0, "coins": []})
+        row["khuli"] += 1
+        row["notional_kul"] = round(row["notional_kul"] + notional, 6)
+        row["stop_risk_kul"] = round(
+            row["stop_risk_kul"] + float(risk or 0), 6)
+        if cost is None:
+            row["cost_maloom_nahi"] += 1
+        else:
+            row["est_cost_kul"] = round(
+                row["est_cost_kul"] + float(cost), 6)
+        row["coins"].append(t.get("symbol"))
+    for row in sides.values():
+        row["stop_plus_cost_andaza"] = round(
+            row["stop_risk_kul"] + row["est_cost_kul"], 6)
+    return {"side_wise": sides, "paper_only": True,
+            "rule_change": "NONE",
+            "note": "Sirf report; ek simt exposure hadd "
+                    "QAIDA-TABDEELI hai."}
+
+
+def counter_breadth_record(trade):
+    """Entry waqt ka counter_breadth tag + net_r, tag baad mein
+    nahi badalta. Breadth candle signal candle se peechay ho to
+    breadth_stale_unverified. Muqabla counter/aligned dono mein
+    100 resolved (alag din, skill/timeframe alag) ke baad hi."""
+    t = trade or {}
+    breadth = t.get("market_breadth") or {}
+    fresh = breadth.get("signal_candle_close_at_pkt") == \
+        t.get("signal_bar_close_at_pkt")
+    risk = t.get("risk_usdt")
+    if risk is None and t.get("entry") and t.get("stop") \
+            and t.get("notional"):
+        risk = abs(float(t["entry"]) - float(t["stop"])) \
+            / float(t["entry"]) * float(t["notional"])
+    pnl = t.get("pnl")
+    return {
+        "symbol": t.get("symbol"), "skill": t.get("skill"),
+        "timeframe_minutes": t.get("timeframe_minutes"),
+        "counter_breadth": t.get("counter_breadth"),
+        "breadth_alignment": t.get("breadth_alignment"),
+        "breadth_raw_ratio": t.get("breadth_raw_ratio"),
+        "breadth_freshness": ("taaza" if fresh
+                              else "breadth_stale_unverified"),
+        "net_r": (round(float(pnl) / float(risk), 6)
+                  if pnl is not None and risk else None),
+        "muqabla_shart": "counter aur aligned dono 100 resolved, "
+                         "alag din, skill/timeframe alag",
+        "paper_only": True, "rule_change": "NONE",
+    }

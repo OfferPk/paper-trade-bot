@@ -2082,6 +2082,14 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
         save_cohorts(cohorts_path, cohorts)
         save_daily_target(daily_path, daily)
         save_sympathy(sympathy_path, sympathy)
+        try:
+            # 21:01 funding accrual: mojooda funding diary mein
+            # merge, extra API call nahi, fail ho to scan nahi
+            # rukta. Rate scan mein na ho to estimate flag.
+            from .ten_diary_pack import capture_open_funding
+            capture_open_funding(now=now)
+        except Exception:
+            pass
     print(cohort_line(cohorts))
     print(daily_line(daily, now))
     return 0

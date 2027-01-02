@@ -1,17 +1,17 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:19.671048+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
  "near_miss": {
   "kul": {
-   "near_miss": 11,
-   "band": 3,
-   "pending": 8,
-   "win": 2,
+   "near_miss": 12,
+   "band": 6,
+   "pending": 6,
+   "win": 5,
    "lose": 1,
-   "win_pct": 66.67,
-   "net_pnl": 4.988922,
-   "expectancy": 1.662974,
-   "nishan": "band 3 · sample chhota, natija pakka nahi",
+   "win_pct": 83.33,
+   "net_pnl": 19.732151,
+   "expectancy": 3.288692,
+   "nishan": "band 6 · sample chhota, natija pakka nahi",
    "warning": "sample chhota, natija pakka nahi"
   },
   "gate_wise": {
@@ -28,29 +28,29 @@
     "warning": "sample chhota, natija pakka nahi"
    },
    "volume": {
-    "near_miss": 9,
-    "band": 3,
-    "pending": 6,
-    "win": 2,
+    "near_miss": 10,
+    "band": 6,
+    "pending": 4,
+    "win": 5,
     "lose": 1,
-    "win_pct": 66.67,
-    "net_pnl": 4.988922,
-    "expectancy": 1.662974,
-    "nishan": "band 3 · sample chhota, natija pakka nahi",
+    "win_pct": 83.33,
+    "net_pnl": 19.732151,
+    "expectancy": 3.288692,
+    "nishan": "band 6 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    }
   },
   "timeframe_wise": {
    "15": {
     "near_miss": 9,
-    "band": 3,
-    "pending": 6,
-    "win": 2,
+    "band": 6,
+    "pending": 3,
+    "win": 5,
     "lose": 1,
-    "win_pct": 66.67,
-    "net_pnl": 4.988922,
-    "expectancy": 1.662974,
-    "nishan": "band 3 · sample chhota, natija pakka nahi",
+    "win_pct": 83.33,
+    "net_pnl": 19.732151,
+    "expectancy": 3.288692,
+    "nishan": "band 6 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
    },
    "30": {
@@ -64,18 +64,21 @@
     "expectancy": null,
     "nishan": "band 0 · sample chhota, natija pakka nahi",
     "warning": "sample chhota, natija pakka nahi"
+   },
+   "60": {
+    "near_miss": 1,
+    "band": 0,
+    "pending": 1,
+    "win": 0,
+    "lose": 0,
+    "win_pct": null,
+    "net_pnl": 0,
+    "expectancy": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi"
    }
   },
   "aakhri_near_miss": [
-   {
-    "symbol": "LINKUSDT",
-    "direction": "short",
-    "gate": "volume",
-    "timeframe_minutes": 15,
-    "at_pkt": "2027-01-02T16:01:26.629315+05:00",
-    "shadow_halat": "band",
-    "shadow_net": 5.713004
-   },
    {
     "symbol": "AEROUSDT",
     "direction": "short",
@@ -109,8 +112,8 @@
     "gate": "volume",
     "timeframe_minutes": 15,
     "at_pkt": "2027-01-02T19:01:17.105471+05:00",
-    "shadow_halat": "pending",
-    "shadow_net": null
+    "shadow_halat": "band",
+    "shadow_net": 4.172553
    },
    {
     "symbol": "XRPUSDT",
@@ -118,8 +121,8 @@
     "gate": "volume",
     "timeframe_minutes": 15,
     "at_pkt": "2027-01-02T19:01:17.105471+05:00",
-    "shadow_halat": "pending",
-    "shadow_net": null
+    "shadow_halat": "band",
+    "shadow_net": 3.647597
    },
    {
     "symbol": "AEROUSDT",
@@ -127,8 +130,8 @@
     "gate": "volume",
     "timeframe_minutes": 15,
     "at_pkt": "2027-01-02T19:01:17.105471+05:00",
-    "shadow_halat": "pending",
-    "shadow_net": null
+    "shadow_halat": "band",
+    "shadow_net": 6.923079
    },
    {
     "symbol": "AEROUSDT",
@@ -156,13 +159,22 @@
     "at_pkt": "2027-01-02T20:01:18.926859+05:00",
     "shadow_halat": "pending",
     "shadow_net": null
+   },
+   {
+    "symbol": "NEARUSDT",
+    "direction": "long",
+    "gate": "volume",
+    "timeframe_minutes": 60,
+    "at_pkt": "2027-01-02T21:01:17.201802+05:00",
+    "shadow_halat": "pending",
+    "shadow_net": null
    }
   ],
   "note": "Sirf ek gate se rukay candidate; shadow natija baad walay scan ki live qeemat se hai (sparse), candle high/low ka dawa nahi. Band 30 se kam natija pakka nahi; qaida is diary se nahi badalta."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -171,13 +183,13 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 130
+  "event_check": 150
  }
 }

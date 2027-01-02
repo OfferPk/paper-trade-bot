@@ -1,21 +1,21 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T20:23:19.671048+05:00",
+ "updated_at_pkt": "2027-01-02T21:23:50.979285+05:00",
  "stop_faasa": {
   "kul": {
-   "band_trade": 67,
-   "win": 23,
+   "band_trade": 68,
+   "win": 24,
    "lose": 44,
    "breakeven": 0,
-   "win_pct": 34.33,
-   "lose_pct": 65.67,
-   "net_pnl": -40.970942,
-   "gross_pnl": -19.975082,
-   "costs": 20.99586,
-   "expectancy": -0.611507,
-   "gross_expectancy": -0.298136,
-   "kharch_edge_hissa_pct": 105.11,
-   "nishan": "band 67 · sample ibtidai",
+   "win_pct": 35.29,
+   "lose_pct": 64.71,
+   "net_pnl": -36.245678,
+   "gross_pnl": -14.540585,
+   "costs": 21.705092,
+   "expectancy": -0.533025,
+   "gross_expectancy": -0.213832,
+   "kharch_edge_hissa_pct": 149.27,
+   "nishan": "band 68 · sample ibtidai",
    "warning": null
   },
   "buckets": {
@@ -40,21 +40,21 @@
    },
    "stop_025_05": {
     "label": "Stop 0.25-0.5%",
-    "band_trade": 43,
-    "win": 12,
+    "band_trade": 44,
+    "win": 13,
     "lose": 31,
     "breakeven": 0,
-    "win_pct": 27.91,
-    "lose_pct": 72.09,
-    "net_pnl": -27.24693,
-    "gross_pnl": -10.359778,
-    "costs": 16.887152,
-    "expectancy": -0.63365,
-    "gross_expectancy": -0.240925,
-    "kharch_edge_hissa_pct": 163.01,
-    "nishan": "band 43 · sample ibtidai",
+    "win_pct": 29.55,
+    "lose_pct": 70.45,
+    "net_pnl": -22.521666,
+    "gross_pnl": -4.925281,
+    "costs": 17.596384,
+    "expectancy": -0.511856,
+    "gross_expectancy": -0.111938,
+    "kharch_edge_hissa_pct": 357.27,
+    "nishan": "band 44 · sample ibtidai",
     "warning": null,
-    "stop_pct_ausat": 0.3367,
+    "stop_pct_ausat": 0.3389,
     "stop_pct_median": 0.3244
    },
    "stop_05_1": {
@@ -135,8 +135,8 @@
    }
   },
   "win_stop_pct": {
-   "ginti": 23,
-   "ausat": 0.6873
+   "ginti": 24,
+   "ausat": 0.6768
   },
   "lose_stop_pct": {
    "ginti": 44,
@@ -267,19 +267,19 @@
     },
     "stop_025_05": {
      "label": "Stop 0.25-0.5%",
-     "band_trade": 1,
-     "win": 1,
+     "band_trade": 2,
+     "win": 2,
      "lose": 0,
      "breakeven": 0,
      "win_pct": 100.0,
      "lose_pct": 0.0,
-     "net_pnl": 0.054949,
-     "gross_pnl": 0.082027,
-     "costs": 0.027078,
-     "expectancy": 0.054949,
-     "gross_expectancy": 0.082027,
-     "kharch_edge_hissa_pct": 33.01,
-     "nishan": "band 1 · sample chhota, natija pakka nahi",
+     "net_pnl": 4.780213,
+     "gross_pnl": 5.516524,
+     "costs": 0.73631,
+     "expectancy": 2.390106,
+     "gross_expectancy": 2.758262,
+     "kharch_edge_hissa_pct": 13.35,
+     "nishan": "band 2 · sample chhota, natija pakka nahi",
      "warning": "sample chhota, natija pakka nahi"
     },
     "stop_05_1": {
@@ -456,13 +456,13 @@
     }
    }
   },
-  "tang_banam_chaura_expectancy_farq": -1.330829,
+  "tang_banam_chaura_expectancy_farq": -1.209035,
   "halat": "sample_chhota_saboot_nahi",
   "note": "Stop faasla record stop_distance_pct ya entry/stop se; na ho to maloom_nahi. Band 30 se kam bucket natija pakka nahi; qaida nahi badalta."
  },
  "data_quality": {
   "kharab_record": 0,
-  "mirror_duplicate_chhoray": 4,
+  "mirror_duplicate_chhoray": 5,
   "source_files": {
    "challenge_10_to_100": 6,
    "leverage_50x": 29,
@@ -471,13 +471,13 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "cohort_60m": 0,
-   "danger_skills": 3,
+   "danger_skills": 4,
    "sympathy": 0,
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
+  "aakhri_entry_at": "2027-01-02T21:01:17.201802+05:00",
   "event_kharab_satar": 0,
-  "event_check": 130
+  "event_check": 150
  }
 }
