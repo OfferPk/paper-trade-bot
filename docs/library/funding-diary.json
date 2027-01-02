@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T19:20:49.997597+05:00",
+ "updated_at_pkt": "2027-01-02T20:23:19.680801+05:00",
  "funding": {
   "band_trade": 67,
   "khuli_trade": 1,
@@ -76,9 +76,9 @@
     "source": "danger_skills",
     "direction": "short",
     "entry_funding_rate": null,
-    "umar_ghantay": 0.33,
+    "umar_ghantay": 1.37,
     "notional": 500.0,
-    "running_cost_andaza": 0.002036,
+    "running_cost_andaza": 0.008546,
     "estimate": true,
     "basis": "0.01%/8h_assumption"
    }

@@ -156,6 +156,68 @@ class MarketBreadthTests(unittest.TestCase):
         self.assertFalse(breadth.breadth_alignment(
             "long", snap)["counter_breadth"])
 
+    def test_counter_summary_raw_ratio_ledger_column(self):
+        up = {f"UP{i}USDT": candles(f"UP{i}USDT", 0.002)
+              for i in range(10)}
+        snap = breadth.compute_breadth(up, 15, now=NOW)
+        self.assertEqual(snap["raw_ratio"], "10/10 up · 0/10 down")
+        self.assertEqual(breadth.breadth_raw_ratio(snap),
+                         "10/10 up · 0/10 down")
+        # Missing/impossible counts: andaza nahi, None.
+        self.assertIsNone(breadth.breadth_raw_ratio({}))
+        self.assertIsNone(breadth.breadth_raw_ratio(
+            {"coins": 10, "oopar_coins": 11, "neechay_coins": 0}))
+        counter_trade = {
+            "symbol": "XRPUSDT", "skill": "falling_market_short",
+            "direction": "short", "timeframe_minutes": 15,
+            "opened_at_pkt": NOW.isoformat(), "outcome": "lose",
+            "gross_pnl": -4.0, "costs": 0.7, "pnl": -4.7,
+            "market_breadth": snap}
+        aligned_trade = {
+            "symbol": "ETHUSDT", "skill": "x", "direction": "long",
+            "timeframe_minutes": 15,
+            "opened_at_pkt": NOW.isoformat(), "outcome": "win",
+            "gross_pnl": 3.0, "costs": 0.7, "pnl": 2.3,
+            "market_breadth": snap}
+        purani = {"symbol": "AEROUSDT", "skill": "y",
+                  "direction": "long",
+                  "opened_at_pkt": "2026-12-29T15:57:15+05:00",
+                  "outcome": "win", "gross_pnl": 4.7,
+                  "costs": 0.17, "pnl": 4.53}
+        event = breadth.build_event(
+            "entry", counter_trade, snap, now=NOW)
+        self.assertEqual(event["breadth_raw_ratio"],
+                         "10/10 up · 0/10 down")
+        diary = breadth.build_diary(
+            [event], danger={
+                "closed_trades": [counter_trade, aligned_trade,
+                                  purani],
+                "open_trade": counter_trade}, now=NOW)
+        cs = diary["counter_breadth_summary"]
+        self.assertEqual(cs["entry_counter"], 1)
+        self.assertTrue(cs["khuli_counter"])
+        self.assertEqual(cs["khuli_raw_ratio"],
+                         "10/10 up · 0/10 down")
+        self.assertEqual(cs["band_counter"]["band"], 1)
+        self.assertEqual(cs["band_counter"]["gross_pnl"], -4.0)
+        self.assertEqual(cs["band_counter"]["costs"], 0.7)
+        self.assertEqual(cs["band_counter"]["net_pnl"], -4.7)
+        self.assertEqual(cs["band_counter"]["lose_ratio_pct"], 100.0)
+        self.assertEqual(
+            cs["expectancy_farq_counter_minus_aligned"], -7.0)
+        self.assertEqual(cs["sample_halat"], "kam_sample")
+        ledger = {r["symbol"]: r
+                  for r in diary["band_trade_ledger"]}
+        self.assertEqual(ledger["XRPUSDT"]["breadth_raw_ratio"],
+                         "10/10 up · 0/10 down")
+        self.assertTrue(ledger["XRPUSDT"]["counter_breadth"])
+        # Bina snapshot: raw ratio andazay se nahi banta.
+        self.assertIsNone(ledger["AEROUSDT"]["breadth_raw_ratio"])
+        self.assertEqual(ledger["AEROUSDT"]["breadth_alignment"],
+                         "breadth_data_nahi")
+        self.assertIn("counter-breadth: candidate 0 entry 1",
+                      "\n".join(breadth.report_lines(diary)))
+
     def test_snapshot_atomic_aur_scan_safe(self):
         with tempfile.TemporaryDirectory() as tmp:
             snapshot = Path(tmp) / "market-breadth.json"

@@ -1,19 +1,19 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, trade qaida nahi badalta. Sirf farzi paisa.",
- "updated_at_pkt": "2027-01-02T19:18:53.838585+05:00",
- "current_hour_pkt": "2027-01-02T19:00:00+05:00",
+ "updated_at_pkt": "2027-01-02T20:22:24.526320+05:00",
+ "current_hour_pkt": "2027-01-02T20:00:00+05:00",
  "is_ghantay": {
-  "kul_signal": 1,
+  "kul_signal": 0,
   "long": 0,
-  "short": 1,
+  "short": 0,
   "maloom_nahi": 0,
-  "long_pct": 0.0,
-  "short_pct": 100.0,
-  "farq_long_minus_short": -1,
-  "khulay_signal": 1,
+  "long_pct": null,
+  "short_pct": null,
+  "farq_long_minus_short": 0,
+  "khulay_signal": 0,
   "rukay_signal": 0,
-  "balance_label": "kam_sample"
+  "balance_label": "data_nahi"
  },
  "aaj": {
   "kul_signal": 21,
@@ -28,14 +28,14 @@
   "balance_label": "kam_sample"
  },
  "pichlay_24_ghantay": {
-  "kul_signal": 22,
+  "kul_signal": 21,
   "long": 0,
-  "short": 2,
+  "short": 1,
   "maloom_nahi": 20,
   "long_pct": 0.0,
   "short_pct": 100.0,
-  "farq_long_minus_short": -2,
-  "khulay_signal": 2,
+  "farq_long_minus_short": -1,
+  "khulay_signal": 1,
   "rukay_signal": 20,
   "balance_label": "kam_sample"
  },
@@ -52,18 +52,6 @@
   "balance_label": "mutawazan"
  },
  "ghanta_wise_pichlay_48": {
-  "2026-12-31T20:00:00+05:00": {
-   "kul_signal": 4,
-   "long": 0,
-   "short": 0,
-   "maloom_nahi": 4,
-   "long_pct": null,
-   "short_pct": null,
-   "farq_long_minus_short": 0,
-   "khulay_signal": 0,
-   "rukay_signal": 4,
-   "balance_label": "data_nahi"
-  },
   "2026-12-31T21:00:00+05:00": {
    "kul_signal": 1,
    "long": 0,
@@ -627,6 +615,18 @@
    "khulay_signal": 1,
    "rukay_signal": 0,
    "balance_label": "kam_sample"
+  },
+  "2027-01-02T20:00:00+05:00": {
+   "kul_signal": 0,
+   "long": 0,
+   "short": 0,
+   "maloom_nahi": 0,
+   "long_pct": null,
+   "short_pct": null,
+   "farq_long_minus_short": 0,
+   "khulay_signal": 0,
+   "rukay_signal": 0,
+   "balance_label": "data_nahi"
   }
  },
  "source_wise": {
@@ -986,8 +986,8 @@
  "saboot_halat": "balance_ishara",
  "saboot_note": "Long/short balance ka ishara kam az kam 20 maloom-direction signal par hai; source/timeframe farq parkhay baghair qaida nahi badalna. Direction darj na ho to maloom_nahi, andaza nahi.",
  "data_quality": {
-  "raw_record": 843,
-  "duplicate_chhoray": 63,
+  "raw_record": 842,
+  "duplicate_chhoray": 62,
   "kharab_record": 0,
   "source_files": {
    "wallet_20": 371,
@@ -996,7 +996,7 @@
    "cohort_15m": 1,
    "cohort_30m": 1,
    "sympathy": 196,
-   "danger_skills": 5
+   "danger_skills": 4
   },
   "unique_event": 780
  }

@@ -1,26 +1,26 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T19:20:49.989159+05:00",
+ "updated_at_pkt": "2027-01-02T20:23:19.671048+05:00",
  "zero_entry": {
   "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
-  "streak_ghantay": 0.33,
-  "record_shuda_scan": 10,
+  "streak_ghantay": 1.37,
+  "record_shuda_scan": 11,
   "entry_walay_check": 0,
   "nearest_candidate": {
-   "symbol": "XRPUSDT",
+   "symbol": "CRVUSDT",
    "direction": "short",
    "timeframe_minutes": 15,
    "failed_gates": [
-    "volume"
+    "reclaim"
    ],
    "failed_labels": [
-    "volume>=3"
+    "ema20_reclaim"
    ],
-   "volume_ratio": 2.222,
-   "volume_faasa": 0.778,
-   "at_pkt": "2027-01-02T19:01:17.105471+05:00"
+   "volume_ratio": 3.696,
+   "volume_faasa": -0.696,
+   "at_pkt": "2027-01-02T19:31:17.945767+05:00"
   },
-  "ek_satar": "Zero-entry streak: 0.33 ghantay se nayi entry nahi (aakhri entry 2027-01-02T19:01:17.105471+05:00) · sab se qareeb XRPUSDT short 15m gate ['volume>=3'] se ruka, volume 2.222x (hadd se 0.778 door)",
+  "ek_satar": "Zero-entry streak: 1.37 ghantay se nayi entry nahi (aakhri entry 2027-01-02T19:01:17.105471+05:00) · sab se qareeb CRVUSDT short 15m gate ['ema20_reclaim'] se ruka, volume 3.696x (hadd se -0.696 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
@@ -41,6 +41,6 @@
   },
   "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
   "event_kharab_satar": 0,
-  "event_check": 110
+  "event_check": 130
  }
 }
