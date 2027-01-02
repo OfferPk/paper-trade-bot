@@ -529,6 +529,122 @@ def fetch_live_price(symbol: str, config: dict, opener=None) -> dict:
     raise DataError("live qeemat kisi source se nahi mili, entry "
                     "purani qeemat par nahi hogi: " + " | ".join(errors))
 
+def parse_order_book_depth(payload, symbol: str, exchange: str = "mexc",
+                           levels: int = 20) -> dict:
+    """Public depth jawab se top-level bid/ask depth hisaab.
+
+    Sirf capture hai: qeemat/quantity record se, andaza nahi.
+    Kharab/crossed book par DataError — caller entry nahi rokega,
+    sirf capture fail record karega.
+    """
+    try:
+        if exchange == "okx":
+            if not isinstance(payload, dict) or str(payload.get("code")) != "0":
+                raise DataError(f"okx depth error: {payload}")
+            book = payload["data"][0]
+            raw_bids, raw_asks = book.get("bids") or [], book.get("asks") or []
+        else:
+            if not isinstance(payload, dict):
+                raise DataError(f"{exchange} depth jawab kharab hai")
+            raw_bids, raw_asks = payload.get("bids") or [], payload.get("asks") or []
+
+        def side(rows):
+            out = []
+            for row in rows[:max(1, int(levels))]:
+                price, qty = float(row[0]), float(row[1])
+                if price <= 0 or qty < 0:
+                    raise DataError("depth qeemat/quantity durust nahi")
+                if qty > 0:
+                    out.append((price, qty))
+            return out
+
+        bids, asks = side(raw_bids), side(raw_asks)
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        if isinstance(exc, DataError):
+            raise
+        raise DataError(f"{exchange} depth kharab hai: {payload!r:.200}") from exc
+    if not bids or not asks:
+        raise DataError(f"{exchange} depth khaali hai ({symbol})")
+    best_bid, best_ask = bids[0][0], asks[0][0]
+    if best_ask <= best_bid:
+        raise DataError(f"{exchange} depth crossed hai ({symbol})")
+    bid_qty = sum(q for _, q in bids)
+    ask_qty = sum(q for _, q in asks)
+    bid_notional = sum(p * q for p, q in bids)
+    ask_notional = sum(p * q for p, q in asks)
+    mid = (best_bid + best_ask) / 2.0
+    spread_pct = (best_ask - best_bid) / mid * 100.0
+    total_notional = bid_notional + ask_notional
+    return {
+        "symbol": symbol.upper(), "exchange": exchange,
+        "levels_requested": int(levels),
+        "bid_levels": len(bids), "ask_levels": len(asks),
+        "best_bid": best_bid, "best_ask": best_ask,
+        "mid_price": round(mid, 10),
+        "bid_ask_spread_pct": round(spread_pct, 6),
+        "bid_ask_spread_bps": round(spread_pct * 100.0, 4),
+        "bid_depth_qty": round(bid_qty, 10),
+        "ask_depth_qty": round(ask_qty, 10),
+        "bid_depth_notional_usdt": round(bid_notional, 6),
+        "ask_depth_notional_usdt": round(ask_notional, 6),
+        "total_depth_notional_usdt": round(total_notional, 6),
+        "min_side_depth_notional_usdt": round(
+            min(bid_notional, ask_notional), 6),
+        "depth_imbalance": round(
+            (bid_notional - ask_notional) / total_notional, 6)
+        if total_notional else None,
+    }
+
+
+def fetch_order_book_depth(symbol: str, config: dict, opener=None,
+                           levels: int = 20) -> dict:
+    """Signal/entry waqt public order-book depth, bina key/login.
+
+    Gemini hidayat 2027-01-02: mojooda spread capture ke saath
+    jor kar, extra bhaar kam — is liye sirf asal signal par ek
+    call, top 20 levels, timeout zyada se zyada 2 second. Ye
+    capture hai, gate nahi; fail ho to caller entry nahi rokega.
+    MEXC primary hai; woh na mile to Binance mirror ek koshish.
+    """
+    import time as _time
+    symbol = symbol.upper()
+    ex_cfg = config.get("exchange", {})
+    timeout = min(float(config.get("data", {}).get(
+        "timeout_seconds", 20)), 2.0)
+    errors = []
+    for exchange in ("mexc", "binance"):
+        base = str(ex_cfg.get(f"{exchange}_base_url", "")).rstrip("/")
+        if not base:
+            continue
+        url = f"{base}/api/v3/depth?symbol={symbol}&limit={int(levels)}"
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "paper-trade-bot (paper only)"})
+        from . import exchange_health as _eh
+        _t = _eh.timer()
+        started = _time.monotonic()
+        try:
+            with (opener or _default_opener)(request, timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            result = parse_order_book_depth(payload, symbol, exchange, levels)
+        except Exception as exc:
+            if opener is None:
+                _eh.record(exchange, "order_book_depth",
+                           _eh.classify_error(exc), _t.ms(),
+                           f"{symbol} {exc}")
+            errors.append(f"{exchange}: {exc}")
+            continue
+        if opener is None:
+            _eh.record(exchange, "order_book_depth", "ok", _t.ms(), symbol)
+        result.update({
+            "source": f"{exchange}:{url}",
+            "fetched_at_pkt": datetime.now(PKT_TZ).isoformat(),
+            "latency_ms": round((_time.monotonic() - started) * 1000, 1),
+            "timeout_seconds": timeout,
+        })
+        return result
+    raise DataError("order-book depth nahi mili: " + " | ".join(errors))
+
+
 def fetch_public_extras(symbol: str, config: dict, opener=None) -> dict:
     """Funding rate / open interest / order-book imbalance — sirf log.
 

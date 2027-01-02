@@ -207,6 +207,7 @@ def open_trade(ledger, candidate, signal, now=None):
              "entry_price_basis": signal.get("entry_price_basis", "live_ticker"),
              "entry_price_source": signal.get("entry_price_source"),
              "entry_price_at_pkt": signal.get("entry_price_at_pkt"),
+             "order_book_depth": signal.get("order_book_depth"),
              "evidence": {k: candidate.get(k) for k in (
                  "leader_move_pct", "candidate_move_pct", "lag_pct",
                  "correlation", "correlation_lookback")},

@@ -116,6 +116,29 @@ def _diary_record(source, symbol, direction, timeframe_minutes,
         return None
 
 
+
+def _depth_capture(symbol, config, *, source, direction=None,
+                   timeframe_minutes=None, entry=None,
+                   candle_open_time_ms=None, notional=500.0,
+                   depth_fetcher=None, execute=False):
+    """Entry depth capture: sirf asal signal + execute par.
+
+    Best-effort hai — fail ho to entry/gate kabhi nahi rukta.
+    Dry-run par API call/record nahi (ledger nahi badalti).
+    """
+    if not execute:
+        return None
+    try:
+        from .order_book_depth import capture
+        return capture(symbol, config, source=source,
+                       direction=direction,
+                       timeframe_minutes=timeframe_minutes,
+                       entry=entry,
+                       candle_open_time_ms=candle_open_time_ms,
+                       notional=notional, fetcher=depth_fetcher)
+    except Exception:
+        return None
+
 def _load_config(path: str | None) -> dict:
     cfg_path = Path(path) if path else REPO_ROOT / "config.json"
     with cfg_path.open(encoding="utf-8") as fh:
@@ -431,7 +454,8 @@ def _dream_datasets(args, config, fetcher=None, extra_symbols=None):
 
 
 def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
-                   extras_fetcher=None, live_fetcher=None) -> int:
+                   extras_fetcher=None, live_fetcher=None,
+                   depth_fetcher=None) -> int:
     """Har ghantay dream scan: score, regime, shadow signals.
 
     Dry-run default hai — challenge ledger nahi badalti. --execute
@@ -668,6 +692,13 @@ def cmd_dream_scan(args, fetcher=None, universe_fetcher=None,
             s.entry_price_basis = "live_ticker"
             s.entry_price_source = live.get("source")
             s.entry_price_at_pkt = live.get("fetched_at_pkt")
+            s.order_book_depth = _depth_capture(
+                s.symbol, config, source="dream", direction="long",
+                timeframe_minutes=60, entry=s.entry,
+                candle_open_time_ms=getattr(
+                    s, "candle_open_time_ms", None),
+                notional=500.0, depth_fetcher=depth_fetcher,
+                execute=True)
             live_eligible.append(s)
         eligible = live_eligible
     if eligible and not challenge.get("open_trade"):
@@ -1102,7 +1133,7 @@ def cmd_dream_report(args) -> int:
 
 
 def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
-                   live_fetcher=None) -> int:
+                   live_fetcher=None, depth_fetcher=None) -> int:
     """Tez 1m/3m/5m scalp scan + 50x/100x leverage shadow hisaab.
 
     Dry-run default hai — koi ledger nahi badalti. --execute sirf
@@ -1284,6 +1315,13 @@ def cmd_scalp_scan(args, fetcher=None, universe_fetcher=None,
             check = cross_exchange_check(sig["symbol"], sig["price"],
                                          config)
             sig["cross_exchange"] = check
+            sig["order_book_depth"] = _depth_capture(
+                sig["symbol"], config, source="scalp_5m",
+                direction=sig.get("direction"),
+                timeframe_minutes=5, entry=sig.get("price"),
+                candle_open_time_ms=sig.get("candle_open_time_ms"),
+                notional=1000.0, depth_fetcher=depth_fetcher,
+                execute=bool(args.execute))
             if args.execute:
                 try:
                     from .cross_exchange_diary import record as _cross_record
@@ -1543,7 +1581,8 @@ def _candle_dicts(ds, symbol):
             for c in ds.candles]
 
 
-def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
+def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
+                    depth_fetcher=None) -> int:
     """15m/30m/1H rotation cohort + daily 10->100, sirf farzi.
 
     Rotation waqt PKT se tay hai: 2026-12-27 13:00 PKT 15m,
@@ -1732,6 +1771,13 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
             sig["entry_price_basis"] = "live_ticker"
             sig["entry_price_source"] = live.get("source")
             sig["entry_price_at_pkt"] = live.get("fetched_at_pkt")
+            sig["order_book_depth"] = _depth_capture(
+                symbol, config, source=f"cohort_{tf}m",
+                direction=sig["direction"], timeframe_minutes=tf,
+                entry=sig["entry"],
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                notional=500.0, depth_fetcher=depth_fetcher,
+                execute=bool(args.execute))
             _diary_record(
                 f"cohort_{tf}m", symbol, sig["direction"], tf,
                 candles[-1]["close"], live["price"],
@@ -1767,6 +1813,16 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
         sympathy_record(sympathy, sym_found, sym_decisions, tf, now=now)
         for dec in sym_decisions:
             if dec["approved"]:
+                dec["signal"]["order_book_depth"] = _depth_capture(
+                    dec["candidate"]["symbol"], config,
+                    source="sympathy",
+                    direction=dec["signal"].get("direction"),
+                    timeframe_minutes=tf,
+                    entry=dec["signal"].get("entry"),
+                    candle_open_time_ms=dec["candidate"].get(
+                        "decision_candle_open_time_ms"),
+                    notional=500.0, depth_fetcher=depth_fetcher,
+                    execute=True)
                 sym_opened = sympathy_open(sympathy, dec["candidate"], dec["signal"], now=now)
                 if sym_opened:
                     print(f"ENTRY sympathy {tf}m {sym_opened['symbol']} {sym_opened['direction']} entry {sym_opened['entry']:.6f} leader {sym_opened['leader']} margin {sym_opened['margin']:.2f} {sym_opened['leverage']:.0f}x notional {sym_opened['notional']:.2f}")
@@ -1826,6 +1882,25 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None) -> int:
                                 now=now)
         except Exception:
             pass
+    if args.execute:
+        for found in danger_found:
+            if found.get("decision_price"):
+                found["order_book_depth"] = _depth_capture(
+                    found["symbol"], config,
+                    source=f"danger_{found['skill']}",
+                    direction=found.get("direction"),
+                    timeframe_minutes=tf,
+                    entry=found.get("decision_price"),
+                    candle_open_time_ms=None, notional=500.0,
+                    depth_fetcher=depth_fetcher, execute=True)
+        if danger_opened:
+            _match = next((f for f in danger_found
+                           if f["symbol"] == danger_opened["symbol"]
+                           and f["skill"] == danger_opened["skill"]),
+                          None)
+            if _match is not None:
+                danger_opened["order_book_depth"] = _match.get(
+                    "order_book_depth")
     if danger_opened: print(f"ENTRY danger-skill {tf}m {danger_opened['symbol']} {danger_opened['direction']} {danger_opened['skill']} entry {danger_opened['entry']:.6f} margin {danger_opened['margin']:.2f} {danger_opened['leverage']:.0f}x notional {danger_opened['notional']:.2f} shadow farzi")
     print(danger_line(danger,danger_found))
     if args.execute: save_danger(danger_path,danger)
@@ -2204,6 +2279,17 @@ cmd_duration_net = _ten_diary_cmd("duration_net",
                                   "duration-net-diary.json")
 
 
+def cmd_order_book_depth(args) -> int:
+    """Entry order-book depth capture report, sirf capture."""
+    from .order_book_depth import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report):
+        print(line)
+    print("Snapshot: docs/library/order-book-depth.json "
+          "(dashboard par Order-Book Depth hissa)")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2523,6 +2609,11 @@ def build_parser() -> argparse.ArgumentParser:
              "(sirf report, qaida nahi badalta)")):
         p_ten = sub.add_parser(name, help=help_text)
         p_ten.set_defaults(func=func)
+    p_depth = sub.add_parser(
+        "order-book-depth",
+        help="entry order-book depth capture patli/moti band "
+             "natija net saath (sirf capture, qaida nahi badalta)")
+    p_depth.set_defaults(func=cmd_order_book_depth)
     return parser
 
 

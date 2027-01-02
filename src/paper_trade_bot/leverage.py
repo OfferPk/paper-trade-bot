@@ -593,6 +593,7 @@ def open_shadow_trade(experiment: dict, signal: dict, config: dict,
             "signal": {k: signal.get(k) for k in (
                 "momentum_5m_pct", "volume_ratio_5m",
                 "stop_distance_pct", "checks")},
+            "order_book_depth": signal.get("order_book_depth"),
             "source": signal.get("source"), "shadow_only": True,
             "signal_id": signal_id, "reentry_no": reentry_no,
             "minutes_since_last_exit": minutes_since,

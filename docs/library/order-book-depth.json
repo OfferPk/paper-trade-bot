@@ -1,0 +1,327 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
+ "chief_faisla": "2027-01-02 12:01 PKT Gemini HAAN: entry order-book depth capture, sirf capture, qaida tabdeeli nahi.",
+ "updated_at_pkt": "2027-01-02T12:56:23.169490+05:00",
+ "capture": {
+  "kul": 30,
+  "ok": 30,
+  "fail": 0,
+  "kharab_satar": 0,
+  "source_wise": {
+   "scalp_5m": 30
+  },
+  "coverage_x": {
+   "ginti": 30,
+   "ausat": 249.9586,
+   "median": 26.8388,
+   "p95": 894.3711,
+   "sab_zyada": 1346.9061,
+   "sab_kam": 0.5456
+  },
+  "bid_ask_spread_bps": {
+   "ginti": 30,
+   "ausat": 18.7325,
+   "median": 2.1141,
+   "p95": 128.7472,
+   "sab_zyada": 128.7472,
+   "sab_kam": 0.0021
+  },
+  "total_depth_notional_usdt": {
+   "ginti": 30,
+   "ausat": 677615.6142,
+   "median": 160928.3681,
+   "p95": 2115231.7254,
+   "sab_zyada": 3323145.6781,
+   "sab_kam": 1168.3665
+  },
+  "latency_ms": {
+   "ginti": 30,
+   "ausat": 555.4567,
+   "median": 581.75,
+   "p95": 702.8,
+   "sab_zyada": 819.6,
+   "sab_kam": 307.7
+  },
+  "aakhri_capture": [
+   {
+    "at_pkt": "2027-01-02T12:55:37.098721+05:00",
+    "source": "scalp_5m",
+    "symbol": "BTCUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 727.441829,
+    "bid_ask_spread_bps": 0.0021,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:39.087644+05:00",
+    "source": "scalp_5m",
+    "symbol": "ETHUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 211.386201,
+    "bid_ask_spread_bps": 0.0657,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:40.976838+05:00",
+    "source": "scalp_5m",
+    "symbol": "XRPUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 645.717496,
+    "bid_ask_spread_bps": 1.3979,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:42.603156+05:00",
+    "source": "scalp_5m",
+    "symbol": "SUIUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 213.589912,
+    "bid_ask_spread_bps": 1.9333,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:44.286932+05:00",
+    "source": "scalp_5m",
+    "symbol": "DOGEUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 555.740379,
+    "bid_ask_spread_bps": 2.2949,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:46.272319+05:00",
+    "source": "scalp_5m",
+    "symbol": "NEARUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 374.039817,
+    "bid_ask_spread_bps": 0.408,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:47.588133+05:00",
+    "source": "scalp_5m",
+    "symbol": "OPUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "moti",
+    "depth_coverage_x": 27.675439,
+    "bid_ask_spread_bps": 5.0723,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:49.801969+05:00",
+    "source": "scalp_5m",
+    "symbol": "FARTCOINUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "darmiyan",
+    "depth_coverage_x": 4.136422,
+    "bid_ask_spread_bps": 32.5859,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:52.278160+05:00",
+    "source": "scalp_5m",
+    "symbol": "VVVUSDT",
+    "direction": "short",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "patli",
+    "depth_coverage_x": 0.549742,
+    "bid_ask_spread_bps": 19.4239,
+    "error": null
+   },
+   {
+    "at_pkt": "2027-01-02T12:55:53.964042+05:00",
+    "source": "scalp_5m",
+    "symbol": "ZYLOUSDT",
+    "direction": "long",
+    "timeframe_minutes": 5,
+    "status": "ok",
+    "bucket": "darmiyan",
+    "depth_coverage_x": 1.206069,
+    "bid_ask_spread_bps": 54.6697,
+    "error": null
+   }
+  ]
+ },
+ "band_natija": {
+  "kul_band": 67,
+  "depth_juri_band": 0,
+  "join_quality": {
+   "embedded": 0,
+   "waqt_entry_match": 0,
+   "maloom_nahi": 67
+  },
+  "buckets": {
+   "patli": {
+    "label": "Patli depth (coverage <1x)",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "coverage_x": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "bid_ask_spread_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "darmiyan": {
+    "label": "Darmiyan depth (coverage 1-10x)",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "coverage_x": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "bid_ask_spread_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "moti": {
+    "label": "Moti depth (coverage >=10x)",
+    "band_trade": 0,
+    "win": 0,
+    "lose": 0,
+    "breakeven": 0,
+    "win_pct": null,
+    "lose_pct": null,
+    "net_pnl": 0,
+    "gross_pnl": 0,
+    "costs": 0,
+    "expectancy": null,
+    "gross_expectancy": null,
+    "kharch_edge_hissa_pct": null,
+    "nishan": "band 0 · sample chhota, natija pakka nahi",
+    "warning": "sample chhota, natija pakka nahi",
+    "coverage_x": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "bid_ask_spread_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   },
+   "maloom_nahi": {
+    "label": "Depth maloom nahi",
+    "band_trade": 67,
+    "win": 23,
+    "lose": 44,
+    "breakeven": 0,
+    "win_pct": 34.33,
+    "lose_pct": 65.67,
+    "net_pnl": -40.970942,
+    "gross_pnl": -20.009761,
+    "costs": 20.961181,
+    "expectancy": -0.611507,
+    "gross_expectancy": -0.298653,
+    "kharch_edge_hissa_pct": 104.75,
+    "nishan": "band 67 · sample ibtidai",
+    "warning": null,
+    "coverage_x": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    },
+    "bid_ask_spread_bps": {
+     "ginti": 0,
+     "ausat": null,
+     "median": null,
+     "p95": null,
+     "sab_zyada": null,
+     "sab_kam": null
+    }
+   }
+  },
+  "patli_vs_moti_expectancy_farq": null,
+  "halat": "sample_chhota_saboot_nahi",
+  "nishan": "band 0 · sample chhota, natija pakka nahi",
+  "warning": "sample chhota, natija pakka nahi"
+ },
+ "khuli_trade": 0,
+ "note": "Depth sirf asal signal par top-20 public book se capture hoti hai (timeout <=2s, fail par entry nahi rukti). Bucket coverage = min-side depth notional / trade notional. Patli vs moti post-cost net muqabla band 30+ ke baad hi pakka; purani trade par depth andaza nahi. Qaida is capture se nahi badalta.",
+ "dashboard_lines": [
+  "Order-book depth capture: kul 30 · ok 30 · fail 0 · coverage ausat 249.96x · bid-ask spread ausat 18.73bps · latency ausat 555.5ms",
+  "Band natija depth ke saath: kul band 67 · depth juri 0 (band 0 · sample chhota, natija pakka nahi) · sample_chhota_saboot_nahi",
+  "  Patli depth (coverage <1x): band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Darmiyan depth (coverage 1-10x): band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Moti depth (coverage >=10x): band 0 · win —% · lose —% · net +0.0000 · expectancy — (band 0 · sample chhota, natija pakka nahi)",
+  "  Depth maloom nahi: band 67 · win 34.33% · lose 65.67% · net -40.9709 · expectancy -0.6115 (band 67 · sample ibtidai)",
+  "Patli minus moti expectancy farq — · ⚠ sample chhota, natija pakka nahi"
+ ]
+}

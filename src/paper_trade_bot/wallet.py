@@ -160,6 +160,7 @@ def open_wallet_trade(wallet: dict, signal: dict, config: dict,
         "signal": {k: signal.get(k) for k in (
             "momentum_5m_pct", "volume_ratio_5m", "stop_distance_pct",
             "checks")},
+        "order_book_depth": signal.get("order_book_depth"),
         "source": signal.get("source"), "shadow_only": True}
     wallet["open_trade"] = trade
     return {**trade, "plan": plan}
