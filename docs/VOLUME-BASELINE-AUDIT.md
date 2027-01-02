@@ -1,0 +1,2 @@
+# Volume Baseline Audit
+Chief/Gemini HAAN 2027-01-02 15:01 PKT. Har cohort check par current volume, pichli 20 band candles ki baseline ausat/median/max, window size aur rvol local JSONL mein log hota hai. Extra API call nahi, live volume>=3 gate nahi badla. Median-baseline sirf shadow hisaab hai. Dashboard par aggregated summary hai, raw rows nahi. Command: volume-baseline-audit. Sirf farzi paisa.

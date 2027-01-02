@@ -160,6 +160,15 @@ def _latency_record(event, execute=False):
     return event
 
 
+def _volume_baseline_record(event, execute=False):
+    if not execute or not event: return None
+    try:
+        from .volume_baseline_audit import record_event
+        record_event(event)
+    except Exception: pass
+    return event
+
+
 def _load_config(path: str | None) -> dict:
     cfg_path = Path(path) if path else REPO_ROOT / "config.json"
     with cfg_path.open(encoding="utf-8") as fh:
@@ -1817,6 +1826,14 @@ def cmd_cohort_scan(args, fetcher=None, live_fetcher=None,
                             execute=bool(args.execute))
         except Exception:
             _latency_event = None
+        try:
+            from .volume_baseline_audit import build_event as _vb_build
+            _volume_baseline_record(_vb_build(
+                symbol=symbol, timeframe_minutes=tf,
+                candle_open_time_ms=candles[-1].get("open_time_ms"),
+                indicator=indicators[i], signal_hui=bool(sig)),
+                execute=bool(args.execute))
+        except Exception: pass
         if sig:
             sig["latency_capture"] = _latency_event
             sig["symbol"] = symbol
@@ -2364,6 +2381,14 @@ def cmd_latency_capture(args) -> int:
     return 0
 
 
+def cmd_volume_baseline_audit(args) -> int:
+    from .volume_baseline_audit import report_lines, write_snapshot
+    report = write_snapshot()
+    for line in report_lines(report): print(line)
+    print("Snapshot: docs/library/volume-baseline-audit.json")
+    return 0
+
+
 def cmd_continuous_scan(args) -> int:
     """Lagatar scan service (systemd foreground process)."""
     from .continuous_scan import cmd_continuous_scan as _run
@@ -2699,6 +2724,9 @@ def build_parser() -> argparse.ArgumentParser:
              "qeemat harkat band net saath (sirf report, 120s "
              "hadd/qaida nahi badalta)")
     p_latency.set_defaults(func=cmd_latency_capture)
+    p_vb = sub.add_parser("volume-baseline-audit",
+        help="rvol denominator baseline/window aggregated audit (sirf log, gate nahi badalta)")
+    p_vb.set_defaults(func=cmd_volume_baseline_audit)
     return parser
 
 

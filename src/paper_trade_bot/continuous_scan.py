@@ -274,6 +274,8 @@ class ContinuousScanner:
             from .latency_capture import (
                 write_snapshot as _latency_snapshot)
             _latency_snapshot()
+            from .volume_baseline_audit import write_snapshot as _vb_snapshot
+            _vb_snapshot()
         except Exception:
             pass
         self.last_jobs[command] = event

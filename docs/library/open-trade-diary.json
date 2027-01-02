@@ -1,8 +1,8 @@
 {
  "paper_only": true,
  "warning": "Sirf report hai, qaida nahi badalta. Sirf farzi paisa. Kharch andaza farzi assumption hai (fee 0.05% + slippage 0.02% har taraf notional par, funding 0.01%/8h prorated), asal exchange fee ka dawa nahi; net andaza hai, pakka nahi.",
- "updated_at_pkt": "2027-01-02T14:13:32.197419+05:00",
- "ghanta_pkt": "2027-01-02T14:00+05:00",
+ "updated_at_pkt": "2027-01-02T15:12:24.486862+05:00",
+ "ghanta_pkt": "2027-01-02T15:00+05:00",
  "kul_khuli": 0,
  "live_qeemat_wali": 0,
  "data_gap_wali": 0,

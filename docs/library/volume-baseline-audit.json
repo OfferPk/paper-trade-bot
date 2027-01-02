@@ -1,0 +1,44 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi.",
+ "chief_faisla": "2027-01-02 15:01 PKT Gemini HAAN: rvol denominator audit capture, sirf log, gate nahi badla.",
+ "updated_at_pkt": "2027-01-02T15:13:31.677830+05:00",
+ "kharab_satar": 0,
+ "aggregated": {
+  "kul_check": 0,
+  "signal_check": 0,
+  "gate_pass": 0,
+  "gate_pass_pct": null,
+  "median_shadow_gate_pass": 0,
+  "median_shadow_gate_pass_pct": null,
+  "rvol": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "baseline_window": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "baseline_mean_median_ratio": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "sab_zyada": null,
+   "sab_kam": null
+  },
+  "flags": {}
+ },
+ "timeframe_wise": {},
+ "halat": "sample_chhota_saboot_nahi",
+ "note": "Baseline pichli 20 band candles ki ausat volume hai (current candle shamil nahi). Median-baseline sirf shadow hisaab hai, live gate mean denominator par hi hai. Denominator par dawa baray sample ke baad.",
+ "dashboard_lines": [
+  "Volume baseline audit: kul check 0 · gate-pass 0 (—%) · median-shadow pass 0 (—%) · rvol ausat — median — · sample_chhota_saboot_nahi",
+  "Baseline window ausat — · mean/median ausat — · flags koi nahi"
+ ]
+}
