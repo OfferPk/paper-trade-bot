@@ -1,26 +1,26 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T18:25:33.039765+05:00",
+ "updated_at_pkt": "2027-01-02T19:20:49.989159+05:00",
  "zero_entry": {
-  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
-  "streak_ghantay": 22.41,
-  "record_shuda_scan": 9,
+  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
+  "streak_ghantay": 0.33,
+  "record_shuda_scan": 10,
   "entry_walay_check": 0,
   "nearest_candidate": {
-   "symbol": "BTCUSDT",
+   "symbol": "XRPUSDT",
    "direction": "short",
-   "timeframe_minutes": 30,
+   "timeframe_minutes": 15,
    "failed_gates": [
     "volume"
    ],
    "failed_labels": [
     "volume>=3"
    ],
-   "volume_ratio": 0.765,
-   "volume_faasa": 2.235,
-   "at_pkt": "2027-01-02T17:01:26.644083+05:00"
+   "volume_ratio": 2.222,
+   "volume_faasa": 0.778,
+   "at_pkt": "2027-01-02T19:01:17.105471+05:00"
   },
-  "ek_satar": "Zero-entry streak: 22.41 ghantay se nayi entry nahi (aakhri entry 2027-01-01T20:01:09.860596+05:00) · sab se qareeb BTCUSDT short 30m gate ['volume>=3'] se ruka, volume 0.765x (hadd se 2.235 door)",
+  "ek_satar": "Zero-entry streak: 0.33 ghantay se nayi entry nahi (aakhri entry 2027-01-02T19:01:17.105471+05:00) · sab se qareeb XRPUSDT short 15m gate ['volume>=3'] se ruka, volume 2.222x (hadd se 0.778 door)",
   "note": "Streak asal ledgers ki aakhri entry se; nearest candidate record shuda cohort check se. Qaida nahi badalta, sirf board hai."
  },
  "data_quality": {
@@ -39,8 +39,8 @@
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
+  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00",
   "event_kharab_satar": 0,
-  "event_check": 100
+  "event_check": 110
  }
 }

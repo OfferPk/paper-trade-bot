@@ -63,16 +63,18 @@ class MarketBreadthTests(unittest.TestCase):
                          "data_nahi")
 
     def test_lookahead_nahi_signal_candle_tak(self):
+        # Claude CFO 2027-01-02 19:05: danger signal aakhri band
+        # candle par banta hai, breadth bhi wohi candle par — ek
+        # candle peechay nahi. Us se aagay ki candle data mein hai
+        # hi nahi, is liye lookahead nahi.
         data = universe()
-        # Aakhri candle mein tez ulta jump — snapshot nahi badalna
-        # chahiye kyunke signal dusri aakhri band candle par hai.
-        for rows in data.values():
-            rows[-1] = {**rows[-1],
-                        "close": rows[-1]["close"] * 2,
-                        "low": rows[-1]["close"]}
         snap = breadth.compute_breadth(data, 60, now=NOW)
+        last_open_ms = data["BTCUSDT"][-1]["open_time_ms"]
+        expected_close = datetime.fromtimestamp(
+            (last_open_ms + 3_600_000) / 1000, tz=PKT).isoformat()
+        self.assertEqual(snap["signal_candle_close_at_pkt"],
+                         expected_close)
         self.assertEqual(snap["regime"], "girti_market")
-        self.assertLess(snap["median_harkat_4candle_pct"], 0)
 
     def test_record_dedupe_aur_kharab_skip(self):
         snap = breadth.compute_breadth(universe(), 60, now=NOW)
@@ -126,6 +128,33 @@ class MarketBreadthTests(unittest.TestCase):
         self.assertIn("Danger market breadth diary", lines[0])
         self.assertIn("girti_market: candidate 0 entry 1 band 1",
                       "\n".join(lines))
+
+    def test_counter_breadth_xrp_short_10_10_oopar(self):
+        up = {f"UP{i}USDT": candles(f"UP{i}USDT", 0.002)
+              for i in range(10)}
+        snap = breadth.compute_breadth(up, 15, now=NOW)
+        self.assertEqual(snap["oopar_coins"], 10)
+        self.assertEqual(snap["oopar_pct"], 100.0)
+        trade = {"symbol": "XRPUSDT",
+                 "skill": "falling_market_short",
+                 "direction": "short", "timeframe_minutes": 15,
+                 "entry": 0.7202, "opened_at_pkt": NOW.isoformat(),
+                 "market_breadth": snap}
+        event = breadth.build_event("entry", trade, snap, now=NOW)
+        self.assertTrue(event["counter_breadth"])
+        self.assertEqual(event["breadth_alignment"],
+                         "counter_breadth")
+        diary = breadth.build_diary(
+            [event], danger={"closed_trades": [],
+                             "open_trade": trade}, now=NOW)
+        self.assertEqual(
+            diary["entry_alignment_wise"]["counter_breadth"], 1)
+        self.assertTrue(diary["khuli_trade"]["counter_breadth"])
+        self.assertIn("counter_breadth=True",
+                      "\n".join(breadth.report_lines(diary)))
+        # Long usi breadth mein counter nahi.
+        self.assertFalse(breadth.breadth_alignment(
+            "long", snap)["counter_breadth"])
 
     def test_snapshot_atomic_aur_scan_safe(self):
         with tempfile.TemporaryDirectory() as tmp:

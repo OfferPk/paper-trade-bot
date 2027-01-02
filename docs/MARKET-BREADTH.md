@@ -55,3 +55,15 @@ Girti market mein skill kaam karti hai — ye dawa tab jab
 pehle sirf ishara hai, qaida nahi badalna. Snapshot se pehle ki
 band trade (AERO, CRV) aur snapshot se pehle khuli trade (XRP)
 ka breadth andazay se nahi banaya jata; woh alag ginti mein hain.
+
+## Counter-breadth tag (2027-01-02 19:01 XRP short)
+
+2027-01-02 19:01 PKT XRPUSDT short entry par breadth 10/10 coins
+oopar (100%, regime `barhti_market`) thi. Aisi entry ab
+`counter_breadth=true` aur `breadth_alignment=counter_breadth` tag
+ke saath candidate/entry event, khuli trade aur dashboard mein log
+hoti hai. Hadd mazboot breadth hai: short ke khilaf 70%+ coins
+oopar, long ke khilaf 70%+ coins neechay. Ye sirf tag/saboot hai;
+entry qaida abhi nahi badla. Band natija alignment wise bhi alag
+dikhaya jata hai taake counter-breadth entry ka asal net saboot se
+parkha ja sakay.

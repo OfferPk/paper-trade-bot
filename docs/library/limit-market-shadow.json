@@ -2,191 +2,192 @@
  "paper_only": true,
  "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
  "chief_faisla": "2027-01-02 13:01 PKT Gemini HAAN: limit-vs-market entry shadow capture, sirf shadow, qaida tabdeeli nahi.",
- "updated_at_pkt": "2027-01-02T18:25:54.946057+05:00",
+ "updated_at_pkt": "2027-01-02T19:21:19.734499+05:00",
  "assumption": "Long limit=best_bid, short limit=best_ask; fill sirf trade-through par (touch=unfilled); fee dono 0.05% wohi, bachat = qeemat farq + entry slippage 0.02% notional. Maker fee bachat ka dawa nahi.",
  "capture": {
-  "kul": 121,
+  "kul": 153,
   "kharab_satar": 0,
   "source_wise": {
-   "scalp_5m": 121
+   "danger_falling_market_short": 1,
+   "scalp_5m": 152
   },
   "status_wise": {
-   "filled_through": 38,
-   "touch_only_unfilled": 7,
-   "unfilled_missed": 10,
+   "filled_through": 51,
+   "touch_only_unfilled": 11,
+   "unfilled_missed": 12,
    "unfilled_no_trades": 0,
    "book_unavailable": 0,
-   "data_gap": 66,
-   "pending": 0
+   "data_gap": 76,
+   "pending": 3
   },
-  "resolved": 55,
-  "fill_rate_pct": 69.09,
+  "resolved": 74,
+  "fill_rate_pct": 68.92,
   "spread_bps": {
-   "ginti": 121,
-   "ausat": 27.6237,
-   "median": 12.4896,
-   "kul": 3342.4735
+   "ginti": 153,
+   "ausat": 24.8822,
+   "median": 8.5118,
+   "kul": 3806.9783
   },
   "price_saving_usdt_filled": {
-   "ginti": 38,
-   "ausat": 0.3795,
-   "median": 0.0,
-   "kul": 14.4212
+   "ginti": 51,
+   "ausat": 0.5508,
+   "median": 0.1178,
+   "kul": 28.0913
   },
   "saving_usdt_filled": {
-   "ginti": 38,
-   "ausat": 0.5795,
-   "median": 0.2,
-   "kul": 22.0212
+   "ginti": 51,
+   "ausat": 0.7488,
+   "median": 0.3083,
+   "kul": 38.1913
   },
   "first_through_offset_s": {
-   "ginti": 38,
-   "ausat": 12.8718,
-   "median": 4.3935,
-   "kul": 489.129
+   "ginti": 51,
+   "ausat": 15.487,
+   "median": 9.395,
+   "kul": 789.835
   },
   "window_end_move_bps_filled": {
-   "ginti": 38,
-   "ausat": -6.8279,
-   "median": -5.195,
-   "kul": -259.46
+   "ginti": 51,
+   "ausat": -7.7476,
+   "median": -6.81,
+   "kul": -395.13
   },
   "window_end_move_bps_missed": {
-   "ginti": 17,
-   "ausat": 5.9494,
-   "median": 4.57,
-   "kul": 101.14
+   "ginti": 23,
+   "ausat": 5.9743,
+   "median": 5.34,
+   "kul": 137.41
   },
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T18:00:41.658326+05:00",
+    "at_pkt": "2027-01-02T19:10:36.063703+05:00",
     "source": "scalp_5m",
-    "symbol": "AVAXUSDT",
+    "symbol": "SUIUSDT",
     "direction": "short",
     "status": "filled_through",
-    "market_entry": 5.258,
-    "best_bid": 5.252,
-    "best_ask": 5.254,
-    "mid_price": 5.253,
-    "limit_price": 5.254,
-    "saving_usdt": -0.560746
+    "market_entry": 0.5163,
+    "best_bid": 0.5176,
+    "best_ask": 0.5177,
+    "mid_price": 0.51765,
+    "limit_price": 0.5177,
+    "saving_usdt": 2.911602
    },
    {
-    "at_pkt": "2027-01-02T18:00:43.230874+05:00",
+    "at_pkt": "2027-01-02T19:10:36.946580+05:00",
     "source": "scalp_5m",
-    "symbol": "ENJUSDT",
+    "symbol": "DOGEUSDT",
     "direction": "short",
     "status": "filled_through",
-    "market_entry": 0.01895,
-    "best_bid": 0.01905,
-    "best_ask": 0.01908,
-    "mid_price": 0.019065,
-    "limit_price": 0.01908,
-    "saving_usdt": 7.060158
+    "market_entry": 0.04347,
+    "best_bid": 0.04355,
+    "best_ask": 0.04356,
+    "mid_price": 0.043555,
+    "limit_price": 0.04356,
+    "saving_usdt": 2.270393
    },
    {
-    "at_pkt": "2027-01-02T18:00:45.165002+05:00",
+    "at_pkt": "2027-01-02T19:10:38.203996+05:00",
     "source": "scalp_5m",
-    "symbol": "ZYLOUSDT",
+    "symbol": "NEARUSDT",
+    "direction": "short",
+    "status": "touch_only_unfilled",
+    "market_entry": 2.4323,
+    "best_bid": 2.4347,
+    "best_ask": 2.436,
+    "mid_price": 2.43535,
+    "limit_price": 2.436,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T19:10:39.642138+05:00",
+    "source": "scalp_5m",
+    "symbol": "ARBUSDT",
+    "direction": "short",
+    "status": "touch_only_unfilled",
+    "market_entry": 0.08731,
+    "best_bid": 0.08746,
+    "best_ask": 0.0876,
+    "mid_price": 0.08753,
+    "limit_price": 0.0876,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T19:10:41.086853+05:00",
+    "source": "scalp_5m",
+    "symbol": "SPCMUSDT",
     "direction": "long",
     "status": "data_gap",
-    "market_entry": 0.02193,
-    "best_bid": 0.02187,
-    "best_ask": 0.02199,
-    "mid_price": 0.02193,
-    "limit_price": 0.02187,
+    "market_entry": 0.000647,
+    "best_bid": 0.0006458,
+    "best_ask": 0.0006469,
+    "mid_price": 0.00064635,
+    "limit_price": 0.0006458,
     "saving_usdt": 0.0
    },
    {
-    "at_pkt": "2027-01-02T18:00:47.232071+05:00",
+    "at_pkt": "2027-01-02T19:15:25.030657+05:00",
     "source": "scalp_5m",
-    "symbol": "PLONUSDT",
+    "symbol": "SOLUSDT",
+    "direction": "short",
+    "status": "touch_only_unfilled",
+    "market_entry": 57.07,
+    "best_bid": 57.07,
+    "best_ask": 57.08,
+    "mid_price": 57.075,
+    "limit_price": 57.08,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T19:15:26.011849+05:00",
+    "source": "scalp_5m",
+    "symbol": "NEARUSDT",
+    "direction": "short",
+    "status": "filled_through",
+    "market_entry": 2.4293,
+    "best_bid": 2.4289,
+    "best_ask": 2.4302,
+    "mid_price": 2.42955,
+    "limit_price": 2.4302,
+    "saving_usdt": 0.570477
+   },
+   {
+    "at_pkt": "2027-01-02T19:20:25.257257+05:00",
+    "source": "scalp_5m",
+    "symbol": "SOLUSDT",
+    "direction": "short",
+    "status": "pending",
+    "market_entry": 57.04,
+    "best_bid": 57.0,
+    "best_ask": 57.01,
+    "mid_price": 57.005,
+    "limit_price": 57.01,
+    "saving_usdt": null
+   },
+   {
+    "at_pkt": "2027-01-02T19:20:26.644908+05:00",
+    "source": "scalp_5m",
+    "symbol": "DOGEUSDT",
+    "direction": "short",
+    "status": "pending",
+    "market_entry": 0.04348,
+    "best_bid": 0.04342,
+    "best_ask": 0.04343,
+    "mid_price": 0.043425,
+    "limit_price": 0.04343,
+    "saving_usdt": null
+   },
+   {
+    "at_pkt": "2027-01-02T19:20:27.794144+05:00",
+    "source": "scalp_5m",
+    "symbol": "BANANAUSDT",
     "direction": "long",
-    "status": "data_gap",
-    "market_entry": 11.54,
-    "best_bid": 11.45,
-    "best_ask": 11.57,
-    "mid_price": 11.51,
-    "limit_price": 11.45,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:05:26.046727+05:00",
-    "source": "scalp_5m",
-    "symbol": "ARTXUSDT",
-    "direction": "short",
-    "status": "data_gap",
-    "market_entry": 0.12188,
-    "best_bid": 0.12169,
-    "best_ask": 0.12198,
-    "mid_price": 0.121835,
-    "limit_price": 0.12198,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:10:26.066155+05:00",
-    "source": "scalp_5m",
-    "symbol": "INJUSDT",
-    "direction": "short",
-    "status": "unfilled_missed",
-    "market_entry": 4.55,
-    "best_bid": 4.55,
-    "best_ask": 4.552,
-    "mid_price": 4.551,
-    "limit_price": 4.552,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:10:27.725657+05:00",
-    "source": "scalp_5m",
-    "symbol": "ARTXUSDT",
-    "direction": "short",
-    "status": "data_gap",
-    "market_entry": 0.12174,
-    "best_bid": 0.12162,
-    "best_ask": 0.12205,
-    "mid_price": 0.121835,
-    "limit_price": 0.12205,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:10:29.598660+05:00",
-    "source": "scalp_5m",
-    "symbol": "XEFUSDT",
-    "direction": "long",
-    "status": "data_gap",
-    "market_entry": 0.0041977,
-    "best_bid": 0.004182,
-    "best_ask": 0.0041977,
-    "mid_price": 0.00418985,
-    "limit_price": 0.004182,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:15:30.930397+05:00",
-    "source": "scalp_5m",
-    "symbol": "XEFUSDT",
-    "direction": "long",
-    "status": "data_gap",
-    "market_entry": 0.0041936,
-    "best_bid": 0.0041814,
-    "best_ask": 0.0041977,
-    "mid_price": 0.00418955,
-    "limit_price": 0.0041814,
-    "saving_usdt": 0.0
-   },
-   {
-    "at_pkt": "2027-01-02T18:15:32.928843+05:00",
-    "source": "scalp_5m",
-    "symbol": "MUSDT",
-    "direction": "short",
-    "status": "data_gap",
-    "market_entry": 0.31091,
-    "best_bid": 0.309,
-    "best_ask": 0.31075,
-    "mid_price": 0.309875,
-    "limit_price": 0.31075,
-    "saving_usdt": 0.0
+    "status": "pending",
+    "market_entry": 5.133,
+    "best_bid": 5.109,
+    "best_ask": 5.12,
+    "mid_price": 5.1145,
+    "limit_price": 5.109,
+    "saving_usdt": null
    }
   ]
  },
@@ -199,14 +200,14 @@
   "hypothetical_limit_expectancy_har_signal": null,
   "farq_har_signal": null,
   "halat": "sample_30_plus",
-  "nishan": "band 55 · sample ibtidai",
+  "nishan": "band 74 · sample ibtidai",
   "warning": null
  },
- "khuli_trade": 0,
+ "khuli_trade": 1,
  "note": "Signal par extra API call nahi (depth call reuse), 60s faisla baad mein asal aggTrades se hota hai is liye entry dair nahi hoti. Missed signal hypothetical limit mein 0 gina jata hai. Resolved 30 se kam koi dawa nahi; qaida is shadow se nahi badalta.",
  "dashboard_lines": [
-  "Limit-vs-market shadow: kul signal 121 · resolved 55 · filled-through 38 · touch-unfilled 7 · missed 10 · pending 0 · book nahi 0 · data-gap 66 · fill rate 69.09%",
-  "Bachat filled par: kul +22.0212 · ausat +0.5795 · pehla through ausat 12.9s · window-end harkat filled -6.8bps · missed +5.9bps",
-  "Band natija join 0 (band 55 · sample ibtidai) · market expectancy/signal — · hypothetical limit expectancy/signal — · farq — · sample_30_plus"
+  "Limit-vs-market shadow: kul signal 153 · resolved 74 · filled-through 51 · touch-unfilled 11 · missed 12 · pending 3 · book nahi 0 · data-gap 76 · fill rate 68.92%",
+  "Bachat filled par: kul +38.1913 · ausat +0.7488 · pehla through ausat 15.5s · window-end harkat filled -7.7bps · missed +6.0bps",
+  "Band natija join 0 (band 74 · sample ibtidai) · market expectancy/signal — · hypothetical limit expectancy/signal — · farq — · sample_30_plus"
  ]
 }

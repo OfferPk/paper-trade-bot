@@ -1,51 +1,51 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T18:25:54.127222+05:00",
+ "updated_at_pkt": "2027-01-02T19:20:49.997597+05:00",
  "missed_slot": {
-  "kul_slot": 710,
+  "kul_slot": 723,
   "command_wise": {
    "cohort-scan": {
-    "slot": 100,
-    "completed": 100,
+    "slot": 102,
+    "completed": 102,
     "failed": 0,
     "claimed_adhoora": 0,
     "breach_120s": 0,
     "lag_seconds": {
-     "ginti": 100,
-     "ausat": 79.734,
-     "median": 79.7,
-     "p95": 98.6,
+     "ginti": 102,
+     "ausat": 79.6853,
+     "median": 78.0,
+     "p95": 98.2,
      "sab_zyada": 116.6,
      "sab_kam": 60.6
     },
     "duration_seconds": {
-     "ginti": 100,
-     "ausat": 18.844,
-     "median": 17.25,
-     "p95": 31.8,
+     "ginti": 102,
+     "ausat": 18.7167,
+     "median": 16.9,
+     "p95": 31.7,
      "sab_zyada": 36.1,
      "sab_kam": 8.7
     }
    },
    "scalp-scan": {
-    "slot": 610,
-    "completed": 609,
+    "slot": 621,
+    "completed": 620,
     "failed": 1,
     "claimed_adhoora": 0,
     "breach_120s": 0,
     "lag_seconds": {
-     "ginti": 610,
-     "ausat": 22.1162,
-     "median": 22.95,
-     "p95": 35.6,
+     "ginti": 621,
+     "ausat": 22.0304,
+     "median": 22.9,
+     "p95": 35.2,
      "sab_zyada": 69.8,
      "sab_kam": 5.2
     },
     "duration_seconds": {
-     "ginti": 610,
-     "ausat": 19.5459,
-     "median": 17.65,
-     "p95": 37.1,
+     "ginti": 621,
+     "ausat": 19.4375,
+     "median": 17.5,
+     "p95": 37.0,
      "sab_zyada": 143.9,
      "sab_kam": 0.3
     }
@@ -63,93 +63,93 @@
   "cohort_gap_kul": 1,
   "aakhri_slot": [
    {
-    "slot": "scalp-scan:2027-01-02T17:45:00+05:00",
+    "slot": "scalp-scan:2027-01-02T18:40:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T17:45:00+05:00",
-    "lag_seconds": 18.9,
-    "duration_seconds": 19.9,
+    "slot_start_pkt": "2027-01-02T18:40:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 11.5,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T17:50:00+05:00",
+    "slot": "scalp-scan:2027-01-02T18:45:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T17:50:00+05:00",
-    "lag_seconds": 20.0,
-    "duration_seconds": 13.0,
+    "slot_start_pkt": "2027-01-02T18:45:00+05:00",
+    "lag_seconds": 17.8,
+    "duration_seconds": 12.0,
     "breach_120s": false
    },
    {
-    "slot": "scalp-scan:2027-01-02T17:55:00+05:00",
+    "slot": "scalp-scan:2027-01-02T18:50:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T17:55:00+05:00",
-    "lag_seconds": 18.5,
+    "slot_start_pkt": "2027-01-02T18:50:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 12.6,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T18:55:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T18:55:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 8.8,
+    "breach_120s": false
+   },
+   {
+    "slot": "cohort-scan:2027-01-02T19:00:00+05:00",
+    "command": "cohort-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T19:00:00+05:00",
+    "lag_seconds": 77.0,
+    "duration_seconds": 11.3,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T19:00:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T19:00:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 17.2,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T19:05:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T19:05:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 8.3,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T19:10:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T19:10:00+05:00",
+    "lag_seconds": 17.0,
+    "duration_seconds": 24.7,
+    "breach_120s": false
+   },
+   {
+    "slot": "scalp-scan:2027-01-02T19:15:00+05:00",
+    "command": "scalp-scan",
+    "status": "completed",
+    "slot_start_pkt": "2027-01-02T19:15:00+05:00",
+    "lag_seconds": 17.1,
     "duration_seconds": 9.5,
     "breach_120s": false
    },
    {
-    "slot": "cohort-scan:2027-01-02T18:00:00+05:00",
-    "command": "cohort-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:00:00+05:00",
-    "lag_seconds": 77.5,
-    "duration_seconds": 12.4,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:00:00+05:00",
+    "slot": "scalp-scan:2027-01-02T19:20:00+05:00",
     "command": "scalp-scan",
     "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:00:00+05:00",
-    "lag_seconds": 23.3,
-    "duration_seconds": 25.1,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:05:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:05:00+05:00",
+    "slot_start_pkt": "2027-01-02T19:20:00+05:00",
     "lag_seconds": 17.0,
-    "duration_seconds": 9.6,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:10:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:10:00+05:00",
-    "lag_seconds": 17.0,
-    "duration_seconds": 13.1,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:15:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:15:00+05:00",
-    "lag_seconds": 19.7,
-    "duration_seconds": 14.2,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:20:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:20:00+05:00",
-    "lag_seconds": 19.1,
-    "duration_seconds": 9.8,
-    "breach_120s": false
-   },
-   {
-    "slot": "scalp-scan:2027-01-02T18:25:00+05:00",
-    "command": "scalp-scan",
-    "status": "completed",
-    "slot_start_pkt": "2027-01-02T18:25:00+05:00",
-    "lag_seconds": 18.4,
-    "duration_seconds": 7.7,
+    "duration_seconds": 11.1,
     "breach_120s": false
    }
   ],
@@ -172,6 +172,6 @@
    "live_spot": 0,
    "paper_1000_to_10000": 0
   },
-  "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00"
+  "aakhri_entry_at": "2027-01-02T19:01:17.105471+05:00"
  }
 }
