@@ -5361,3 +5361,40 @@ def volume_ratio_base_rate(candles_by_symbol, threshold=3.0):
         "gate_relaxation_evidence": False,
         "paper_only": True, "rule_change": "NONE",
     }
+
+
+def diary_event_key(*, symbol, timeframe, side, signal_bar_close_at):
+    """Claude CFO 2027-01-02 13:05: tamam diaries ki ek key.
+
+    Key = coin/timeframe/side/signal_bar_close_at, taake ek hi signal
+    mukhtalif diaries mein dohri ginti na banay. Diagnostic sirf,
+    signal/entry code nahi chhuta. QAIDA-TABDEELI: NONE.
+    """
+    return "|".join([str(symbol).upper(), str(timeframe),
+                     str(side).lower(), str(signal_bar_close_at)])
+
+
+def diary_gate_fields(failed_gates):
+    """failed_gate_count + near-miss (sirf ek gate ruka) ek tareef se."""
+    gates = list(failed_gates or [])
+    return {"failed_gates": gates, "failed_gate_count": len(gates),
+            "is_near_miss": len(gates) == 1,
+            "blocking_gate": gates[0] if len(gates) == 1 else None}
+
+
+def diary_dedupe(events):
+    """Ek key ek record: pehla rakho, baqi duplicate gin kar batao."""
+    seen, kept, dup = set(), [], 0
+    for e in events or []:
+        k = e.get("diary_key") or diary_event_key(
+            symbol=e.get("symbol"), timeframe=e.get("timeframe"),
+            side=e.get("side"),
+            signal_bar_close_at=e.get("signal_bar_close_at"))
+        if k in seen:
+            dup += 1
+            continue
+        seen.add(k)
+        kept.append({**e, "diary_key": k})
+    return {"kept": kept, "kept_count": len(kept),
+            "duplicate_count": dup, "paper_only": True,
+            "rule_change": "NONE"}

@@ -1,6 +1,6 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T12:53:54.687485+05:00",
+ "updated_at_pkt": "2027-01-02T13:38:28.907074+05:00",
  "cost_killer": {
   "kul": {
    "band_trade": 67,
@@ -210,6 +210,6 @@
   },
   "aakhri_entry_at": "2027-01-01T20:01:09.860596+05:00",
   "event_kharab_satar": 0,
-  "event_check": 30
+  "event_check": 40
  }
 }

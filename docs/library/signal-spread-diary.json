@@ -1,35 +1,35 @@
 {
  "paper_only": true,
- "updated_at_pkt": "2027-01-02T12:53:54.967688+05:00",
+ "updated_at_pkt": "2027-01-02T13:38:28.968216+05:00",
  "signal_spread": {
-  "kul_signal": 852,
-  "pass": 644,
-  "fail": 208,
+  "kul_signal": 878,
+  "pass": 659,
+  "fail": 219,
   "spread_pct": {
-   "ginti": 655,
-   "ausat": 0.4985,
-   "median": 0.0347,
-   "p95": 0.2873,
+   "ginti": 670,
+   "ausat": 0.4882,
+   "median": 0.0335,
+   "p95": 0.2775,
    "sab_zyada": 71.2528,
    "sab_kam": 0.0
   },
   "buckets": {
    "tang": {
     "label": "Spread <0.05%",
-    "signal": 395,
-    "pass": 395,
+    "signal": 407,
+    "pass": 407,
     "fail": 0
    },
    "darmiyan": {
     "label": "0.05-0.2%",
-    "signal": 207,
-    "pass": 207,
+    "signal": 209,
+    "pass": 209,
     "fail": 0
    },
    "chaura": {
     "label": "0.2-0.5%",
-    "signal": 42,
-    "pass": 42,
+    "signal": 43,
+    "pass": 43,
     "fail": 0
    },
    "hadd_se_zyada": {
@@ -40,98 +40,98 @@
    },
    "maloom_nahi": {
     "label": "Spread maloom nahi",
-    "signal": 197,
+    "signal": 208,
     "pass": 0,
-    "fail": 197
+    "fail": 208
    }
   },
   "kharab_satar": 0,
   "aakhri_signal": [
    {
-    "at_pkt": "2027-01-02T12:45:53.685858+05:00",
-    "symbol": "BTCUSDT",
+    "at_pkt": "2027-01-02T13:10:51.479388+05:00",
+    "symbol": "MAONUSDT",
     "direction": "short",
-    "spread_pct": 0.0067,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:45:55.589978+05:00",
-    "symbol": "ETHUSDT",
-    "direction": "short",
-    "spread_pct": 0.0105,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:45:57.479645+05:00",
-    "symbol": "SOLUSDT",
-    "direction": "short",
-    "spread_pct": 0.0348,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:45:59.792674+05:00",
-    "symbol": "OPUSDT",
-    "direction": "short",
-    "spread_pct": 0.1515,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:46:02.078656+05:00",
-    "symbol": "BTCMTUSDT",
-    "direction": "long",
     "spread_pct": null,
     "max_spread_pct": 0.5,
     "passed": false,
     "reason_code": "not_listed_external"
    },
    {
-    "at_pkt": "2027-01-02T12:46:04.074389+05:00",
-    "symbol": "COINDEPOUSDT",
-    "direction": "long",
-    "spread_pct": null,
+    "at_pkt": "2027-01-02T13:15:39.968697+05:00",
+    "symbol": "AVAXUSDT",
+    "direction": "short",
+    "spread_pct": 0.0378,
     "max_spread_pct": 0.5,
-    "passed": false,
-    "reason_code": "not_listed_external"
+    "passed": true,
+    "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T12:50:47.584617+05:00",
+    "at_pkt": "2027-01-02T13:15:41.689123+05:00",
+    "symbol": "NEARUSDT",
+    "direction": "short",
+    "spread_pct": 0.0082,
+    "max_spread_pct": 0.5,
+    "passed": true,
+    "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T13:20:29.370526+05:00",
     "symbol": "XRPUSDT",
     "direction": "short",
-    "spread_pct": 0.0,
+    "spread_pct": 0.028,
     "max_spread_pct": 0.5,
     "passed": true,
     "reason_code": "confirmed"
    },
    {
-    "at_pkt": "2027-01-02T12:50:48.986476+05:00",
-    "symbol": "OPUSDT",
-    "direction": "short",
-    "spread_pct": 0.2873,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:50:50.991624+05:00",
-    "symbol": "INJUSDT",
-    "direction": "short",
-    "spread_pct": 0.0435,
-    "max_spread_pct": 0.5,
-    "passed": true,
-    "reason_code": "confirmed"
-   },
-   {
-    "at_pkt": "2027-01-02T12:50:53.664275+05:00",
-    "symbol": "BAONUSDT",
+    "at_pkt": "2027-01-02T13:20:31.970889+05:00",
+    "symbol": "POPCATUSDT",
     "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:58.097937+05:00",
+    "symbol": "XEFUSDT",
+    "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:59.900126+05:00",
+    "symbol": "POPCATUSDT",
+    "direction": "long",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T13:26:01.983693+05:00",
+    "symbol": "MEYUSDT",
+    "direction": "short",
+    "spread_pct": null,
+    "max_spread_pct": 0.5,
+    "passed": false,
+    "reason_code": "not_listed_external"
+   },
+   {
+    "at_pkt": "2027-01-02T13:26:03.868994+05:00",
+    "symbol": "PUMPUSDT",
+    "direction": "long",
+    "spread_pct": 0.2545,
+    "max_spread_pct": 0.5,
+    "passed": true,
+    "reason_code": "confirmed"
+   },
+   {
+    "at_pkt": "2027-01-02T13:35:34.988207+05:00",
+    "symbol": "KAMIRAIUSDT",
+    "direction": "short",
     "spread_pct": null,
     "max_spread_pct": 0.5,
     "passed": false,

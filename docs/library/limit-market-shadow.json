@@ -1,0 +1,147 @@
+{
+ "paper_only": true,
+ "warning": "Sirf farzi paisa, asal paisa/login/order kabhi nahi. Munafa zamanat nahi.",
+ "chief_faisla": "2027-01-02 13:01 PKT Gemini HAAN: limit-vs-market entry shadow capture, sirf shadow, qaida tabdeeli nahi.",
+ "updated_at_pkt": "2027-01-02T13:38:59.463625+05:00",
+ "assumption": "Long limit=best_bid, short limit=best_ask; fill sirf trade-through par (touch=unfilled); fee dono 0.05% wohi, bachat = qeemat farq + entry slippage 0.02% notional. Maker fee bachat ka dawa nahi.",
+ "capture": {
+  "kul": 5,
+  "kharab_satar": 0,
+  "source_wise": {
+   "scalp_5m": 5
+  },
+  "status_wise": {
+   "filled_through": 1,
+   "touch_only_unfilled": 0,
+   "unfilled_missed": 0,
+   "unfilled_no_trades": 0,
+   "book_unavailable": 0,
+   "data_gap": 4,
+   "pending": 0
+  },
+  "resolved": 1,
+  "fill_rate_pct": 100.0,
+  "spread_bps": {
+   "ginti": 5,
+   "ausat": 46.992,
+   "median": 36.3901,
+   "kul": 234.9601
+  },
+  "price_saving_usdt_filled": {
+   "ginti": 1,
+   "ausat": 3.9582,
+   "median": 3.9582,
+   "kul": 3.9582
+  },
+  "saving_usdt_filled": {
+   "ginti": 1,
+   "ausat": 4.1582,
+   "median": 4.1582,
+   "kul": 4.1582
+  },
+  "first_through_offset_s": {
+   "ginti": 1,
+   "ausat": 3.182,
+   "median": 3.182,
+   "kul": 3.182
+  },
+  "window_end_move_bps_filled": {
+   "ginti": 1,
+   "ausat": -22.62,
+   "median": -22.62,
+   "kul": -22.62
+  },
+  "window_end_move_bps_missed": {
+   "ginti": 0,
+   "ausat": null,
+   "median": null,
+   "kul": null
+  },
+  "aakhri_signal": [
+   {
+    "at_pkt": "2027-01-02T13:25:57.674792+05:00",
+    "source": "scalp_5m",
+    "symbol": "XEFUSDT",
+    "direction": "long",
+    "status": "data_gap",
+    "market_entry": 0.0041757,
+    "best_bid": 0.0041755,
+    "best_ask": 0.0042001,
+    "mid_price": 0.0041878,
+    "limit_price": 0.0041755,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:25:59.584788+05:00",
+    "source": "scalp_5m",
+    "symbol": "POPCATUSDT",
+    "direction": "long",
+    "status": "data_gap",
+    "market_entry": 0.029,
+    "best_bid": 0.02879,
+    "best_ask": 0.02885,
+    "mid_price": 0.02882,
+    "limit_price": 0.02879,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:26:01.297320+05:00",
+    "source": "scalp_5m",
+    "symbol": "MEYUSDT",
+    "direction": "short",
+    "status": "data_gap",
+    "market_entry": 0.02748,
+    "best_bid": 0.02743,
+    "best_ask": 0.02753,
+    "mid_price": 0.02748,
+    "limit_price": 0.02753,
+    "saving_usdt": 0.0
+   },
+   {
+    "at_pkt": "2027-01-02T13:26:03.288042+05:00",
+    "source": "scalp_5m",
+    "symbol": "PUMPUSDT",
+    "direction": "long",
+    "status": "filled_through",
+    "market_entry": 0.003537,
+    "best_bid": 0.003523,
+    "best_ask": 0.003526,
+    "mid_price": 0.0035245,
+    "limit_price": 0.003523,
+    "saving_usdt": 4.158157
+   },
+   {
+    "at_pkt": "2027-01-02T13:35:34.588113+05:00",
+    "source": "scalp_5m",
+    "symbol": "KAMIRAIUSDT",
+    "direction": "short",
+    "status": "data_gap",
+    "market_entry": 9.02e-06,
+    "best_bid": 9e-06,
+    "best_ask": 9.1e-06,
+    "mid_price": 9.05e-06,
+    "limit_price": 9.1e-06,
+    "saving_usdt": 0.0
+   }
+  ]
+ },
+ "band_natija": {
+  "joined_band": 0,
+  "joined_resolved": 0,
+  "market_net": null,
+  "market_expectancy_har_signal": null,
+  "hypothetical_limit_net": null,
+  "hypothetical_limit_expectancy_har_signal": null,
+  "farq_har_signal": null,
+  "halat": "sample_chhota_saboot_nahi",
+  "nishan": "band 1 · sample chhota, natija pakka nahi",
+  "warning": "sample chhota, natija pakka nahi"
+ },
+ "khuli_trade": 0,
+ "note": "Signal par extra API call nahi (depth call reuse), 60s faisla baad mein asal aggTrades se hota hai is liye entry dair nahi hoti. Missed signal hypothetical limit mein 0 gina jata hai. Resolved 30 se kam koi dawa nahi; qaida is shadow se nahi badalta.",
+ "dashboard_lines": [
+  "Limit-vs-market shadow: kul signal 5 · resolved 1 · filled-through 1 · touch-unfilled 0 · missed 0 · pending 0 · book nahi 0 · data-gap 4 · fill rate 100.00%",
+  "Bachat filled par: kul +4.1582 · ausat +4.1582 · pehla through ausat 3.2s · window-end harkat filled -22.6bps · missed —bps",
+  "Band natija join 0 (band 1 · sample chhota, natija pakka nahi) · market expectancy/signal — · hypothetical limit expectancy/signal — · farq — · sample_chhota_saboot_nahi · ⚠ sample chhota, natija pakka nahi"
+ ]
+}
